@@ -1,0 +1,113 @@
+const $ = s=>document.querySelector(s)
+const all = s=>[...document.querySelectorAll(s)]
+const modal=$('dialog'), query=$('#query'), results=$('#results')
+const words=s=>s.trim().toLowerCase().split(/\s+/)
+function search(){
+  const terms=words(query.value)
+  const matches=indexData.map(p=>{
+    const name=p.title.toLowerCase(), body=p.body.toLowerCase()
+    const score=terms.map(t=>name.includes(t)?10:body.includes(t)?1:0)
+    return {p,score:score.includes(0)?0:score.reduce((a,b)=>a+b,0)}
+  }).filter(x=>x.score).sort((a,b)=>b.score-a.score)
+  results.textContent=matches.length?'':'没有匹配的内容，试试更短的关键词。'
+  for(const {p} of matches){
+    const a=document.createElement('a'), hint=document.createElement('p')
+    a.href=p.url
+    a.textContent=p.title
+    const pos=p.body.toLowerCase().indexOf(terms[0])
+    hint.textContent=pos>60?'…'+p.body.slice(pos-30,pos+60)+'…':p.desc
+    a.append(hint)
+    results.append(a)
+  }
+  results.scrollTop=0
+}
+$('#search').onclick=()=>{modal.showModal();query.focus();query.select();search()}
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+query.oninput=search
+query.onkeydown=e=>{
+  if(e.key==='Enter'){
+    e.preventDefault()
+    results.querySelector('a')?.click()
+  }
+  if(e.key==='ArrowDown'){e.preventDefault();results.querySelector('a')?.focus()}
+}
+results.onclick=()=>modal.close()
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!modal.open&&!e.target.matches('input,textarea')){
+    e.preventDefault();$('#search').click()
+  }
+})
+if($('#filter')){
+  const update=()=>{
+    let count=0
+    const ch=$('select').value, terms=words($('#filter').value)
+    for(const row of all('.entry')){
+      row.hidden=(ch!==''&&!row.dataset.ch.split(',').includes(ch))||!terms.every(t=>row.textContent.toLowerCase().includes(t))
+      if(!row.hidden)count++
+    }
+    $('#count').textContent=count?count+' 项':'无匹配结果'
+  }
+  $('#filter').oninput=$('select').onchange=update
+  update()
+}
+if($('.side')){
+  $('.side').open=innerWidth>850
+  const active=all('.side a').find(a=>a.pathname===location.pathname)
+  active?.classList.add('active')
+  if(active&&innerWidth>850)$('aside').scrollTop=active.offsetTop-145
+  const headings=all('article h2')
+  const update=()=>{
+    const current=headings.filter(h=>h.getBoundingClientRect().top<160).pop()
+    all('.outline a').forEach(a=>a.classList.toggle('active',!!current&&a.hash==='#'+current.id))
+  }
+  addEventListener('scroll',update,{passive:true})
+  update()
+}
+const done=new Set()
+try{ for(const id of JSON.parse(localStorage.getItem('atlas-read')||'[]'))done.add(id) }catch{}
+const finish=$('#finish')
+function progress(){
+  const links=all('.side a,.catalog a,.path a')
+  links.forEach(a=>a.classList.toggle('done',done.has(a.getAttribute('href').replace('.html',''))))
+  if($('#progress'))$('#progress').textContent='已读 '+all('.catalog .done').length+' / '+links.length
+  if(finish){
+    const read=done.has(finish.dataset.id)
+    finish.textContent=read?'✓ 已读 · 取消标记':'标记已读'
+    finish.setAttribute('aria-pressed',read)
+  }
+}
+progress()
+if(finish)finish.onclick=()=>{
+  const id=finish.dataset.id
+  if(done.has(id))done.delete(id)
+  else done.add(id)
+  progress()
+  try{localStorage.setItem('atlas-read',JSON.stringify([...done]))}catch{finish.textContent+='（仅本页有效）'}
+}
+for(const pre of all('pre')){
+  const btn=document.createElement('button')
+  btn.className='copy'
+  btn.textContent='复制'
+  btn.onclick=async()=>{
+    try{await navigator.clipboard.writeText(pre.querySelector('code').textContent);btn.textContent='已复制'}
+    catch{const range=document.createRange();range.selectNodeContents(pre.querySelector('code'));const sel=getSelection();sel.removeAllRanges();sel.addRange(range);btn.textContent='已选中'}
+    setTimeout(()=>btn.textContent='复制',1800)
+  }
+  pre.append(btn)
+}
+
+if($('.calc')){
+  const sliders=all('.calc input')
+  const compute=()=>{
+    const [n,d,gpu,mfu,kv,len,batch]=sliders.map(el=>+el.value)
+    const values=[n+' B',d+' B',2**gpu,mfu+'%',2**kv,2**len,batch]
+    all('.calc output').forEach((o,i)=>o.textContent=values[i])
+    const days=6*n*d*1e18/(2**gpu*312e12*mfu/100)/86400
+    const cache=2*32*2**kv*128*2*2**len*batch/2**30
+    const state=16*n*1e9/2**30/2**gpu
+    $('#estimates').textContent='训练约 '+days.toFixed(2)+' 天 · 全分片状态约 '+state.toFixed(2)+' GiB / 卡 · 推理 KV 共 '+cache.toFixed(2)+' GiB'
+  }
+  sliders.forEach(el=>el.oninput=compute)
+  $('.calc button').onclick=()=>{sliders.forEach(el=>el.value=el.defaultValue);compute()}
+  compute()
+}

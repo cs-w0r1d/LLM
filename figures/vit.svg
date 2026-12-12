@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 608" role="img" aria-labelledby="title desc">
+  <title id="title">ViT 从图像切块到输入序列</title>
+  <desc id="desc">一幅灯塔风景画被分为上下两行，每行三块，按从左到右、从上到下的顺序排成六个图块。每块通过共享投影得到一个向量，加上首位的分类向量和各位置嵌入，共七个输入向量。</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="#f0f9ff"/><stop offset="1" stop-color="#e1f7f4"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#65c1ed"/><stop offset=".9" stop-color="#e0faee"/>
+    </linearGradient>
+    <linearGradient id="sea" x2=".25" y2="1">
+      <stop stop-color="#3ebaca"/><stop offset="1" stop-color="#0868a1"/>
+    </linearGradient>
+    <style>
+      text {font-family:Inter,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#123c56}
+      .label {font-size:31px;font-weight:700}
+      .body {font-size:25px;fill:#325c74}
+      .num text {font:bold 23px Arial,sans-serif;fill:#fff;text-anchor:middle}
+      .navy {fill:#164e73}
+      .teal {fill:#05786f}
+      .line {stroke:#398393;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <!-- The full drawing and its six cropped views share the same geometry. -->
+    <g id="coast">
+      <path fill="url(#sky)" d="M0 0H324V131H0Z"/>
+      <circle cx="70" cy="65" r="31" fill="#fff7be" opacity=".38"/>
+      <circle cx="70" cy="65" r="23" fill="#ffdd82"/>
+      <path fill="#fff" opacity=".9" d="M0 91q4-13 15-11c3-16 29-19 34-2 9-5 17 1 17 8l17 5Zm126-36q4-10 14-9c7-14 28-13 33 1q11-2 16 8Z"/>
+      <path fill="none" stroke="#295375" stroke-width="3" stroke-linecap="round" d="M142 77q9-3 14 4 4-8 13-9m7 19q6-3 10 2 2-6 9-7"/>
+      <path fill="#66a9bb" d="m0 106 23-7 21 7 30 11 16-4 23-10 25 5 29 15 41-17 34 5 82-42v66H0Z"/>
+      <path fill="url(#sea)" d="M0 126H324V216H0Z"/>
+      <path stroke="#c7f7ed" stroke-width="3" stroke-linecap="round" d="M28 136h42m13 0h9m-80 17h23m80-19h30m-15 15h57m-10 17h36M47 176h43m26 14h28m30 14h52M8 200h25m20 8h22"/>
+      <path stroke="#fff3be" stroke-width="4" stroke-linecap="round" d="M56 141h36m-28 9h14m-31 12h27m-15 9h30m-25 15h12"/>
+      <path fill="#fff" d="M137 174h44l-8 7h-31Zm23-4h-21l21-27Zm4 0h13l-13-20Z"/>
+      <path fill="#235776" d="M324 104v112h-63l-9-16-25-7-22-20 7-12-28-11 18-23 24-9 35 1 34-17Z"/>
+      <path fill="#0b8f85" d="m184 150 18-26 21-8 31 1 36-13 19-2 15-9v29l-40 4-30 19-21-5-20 10Z"/>
+      <path fill="#42c9a6" d="m185 149 15-27 24-8 40-2 27-9 33-10v10l-60 18-34-1Z"/>
+      <path fill="#0d385d" d="m265 215-12-16-20-6 18-3 9-32 16-11-4 32 15 12 12-13 9-36 16-13v87Z"/>
+      <path fill="#fff9ed" d="m250 59 23 0 8 57h-39Z"/>
+      <path fill="#ef6856" d="M247 78h29l2 14h-33Zm-7-22h43v6h-43Zm6-17 15-11 16 11Z"/>
+      <path fill="#114667" d="M247 39h29v17h-29Zm11 64h7v13h-7Zm1-80h4v7h-4Z"/>
+      <path fill="#ffe299" d="M251 42h8v11h-8Zm12 0h9v11h-9Z"/>
+    </g>
+    <clipPath id="rounded"><rect width="324" height="216" rx="13"/></clipPath>
+    <clipPath id="patch"><rect width="108" height="108" rx="10"/></clipPath>
+    <g id="n1" class="num"><circle class="navy" r="15"/><text y="8">1</text></g>
+    <g id="n2" class="num"><circle class="navy" r="15"/><text y="8">2</text></g>
+    <g id="n3" class="num"><circle class="navy" r="15"/><text y="8">3</text></g>
+    <g id="n4" class="num"><circle class="teal" r="15"/><text y="8">4</text></g>
+    <g id="n5" class="num"><circle class="teal" r="15"/><text y="8">5</text></g>
+    <g id="n6" class="num"><circle class="teal" r="15"/><text y="8">6</text></g>
+    <g id="connector" class="line"><path d="M0 0v26M0 86v24m-7-7 7 7 7-7"/></g>
+    <g id="vector">
+      <rect width="78" height="56" x="-39" rx="10"/>
+      <path stroke="#fff" stroke-opacity=".32" stroke-width="2" d="M-19.5 0v56M0 0v56M19.5 0v56"/>
+    </g>
+  </defs>
+  <rect width="720" height="608" rx="20" fill="url(#paper)"/>
+  <g transform="translate(32 30)">
+    <g clip-path="url(#rounded)">
+      <use xlink:href="#coast"/>
+      <path stroke="#fff" stroke-width="4" d="M108 0v216M216 0v216M0 108h324"/>
+    </g>
+    <use xlink:href="#n1" x="20" y="20"/><use xlink:href="#n2" x="128" y="20"/><use xlink:href="#n3" x="236" y="20"/>
+    <use xlink:href="#n4" x="20" y="128"/><use xlink:href="#n5" x="128" y="128"/><use xlink:href="#n6" x="236" y="128"/>
+  </g>
+  <g transform="translate(398 0)">
+    <text y="75" class="label">切成 2 × 3 个图块</text>
+    <text y="115" class="body">每块 P × P × 3</text>
+    <path stroke="#b5dcd9" stroke-width="2" d="M0 141h282"/>
+    <text y="184" class="label">逐行展开</text>
+    <text y="224" class="body">先读上排，再读下排</text>
+  </g>
+  <path class="line" d="M72 247v64q0 12 12 12h28m-9-9 9 9-9 9"/>
+  <g transform="translate(127 280) scale(.8)">
+    <g clip-path="url(#patch)"><use xlink:href="#coast"/></g>
+    <use xlink:href="#n1" x="20" y="20"/>
+    <g transform="translate(119 0)">
+      <g clip-path="url(#patch)"><use xlink:href="#coast" x="-108"/></g>
+      <use xlink:href="#n2" x="20" y="20"/>
+    </g>
+    <g transform="translate(238 0)">
+      <g clip-path="url(#patch)"><use xlink:href="#coast" x="-216"/></g>
+      <use xlink:href="#n3" x="20" y="20"/>
+    </g>
+    <g transform="translate(357 0)">
+      <g clip-path="url(#patch)"><use xlink:href="#coast" y="-108"/></g>
+      <use xlink:href="#n4" x="20" y="20"/>
+    </g>
+    <g transform="translate(476 0)">
+      <g clip-path="url(#patch)"><use xlink:href="#coast" x="-108" y="-108"/></g>
+      <use xlink:href="#n5" x="20" y="20"/>
+    </g>
+    <g transform="translate(595 0)">
+      <g clip-path="url(#patch)"><use xlink:href="#coast" x="-216" y="-108"/></g>
+      <use xlink:href="#n6" x="20" y="20"/>
+    </g>
+  </g>
+  <g transform="translate(0 367)">
+    <use xlink:href="#connector" x="170"/><use xlink:href="#connector" x="265"/><use xlink:href="#connector" x="360"/>
+    <use xlink:href="#connector" x="456"/><use xlink:href="#connector" x="551"/><use xlink:href="#connector" x="646"/>
+    <rect x="127" y="26" width="563" height="60" fill="white" rx="13" stroke="#91c5d4" stroke-width="2"/>
+    <text class="body" x="408" y="65" text-anchor="middle">展平每块，共享线性投影 E</text>
+  </g>
+  <g transform="translate(0 487)">
+    <rect x="36" width="78" height="56" rx="10" fill="#fff1c7" stroke="#e4b04b" stroke-width="2"/>
+    <text x="75" y="38" font-size="27" font-weight="700" text-anchor="middle" style="fill:#754415">CLS</text>
+    <g class="navy"><use xlink:href="#vector" x="170"/><use xlink:href="#vector" x="265"/><use xlink:href="#vector" x="360"/></g>
+    <g class="teal"><use xlink:href="#vector" x="456"/><use xlink:href="#vector" x="551"/><use xlink:href="#vector" x="646"/></g>
+  </g>
+  <text x="360" y="583" text-anchor="middle" class="body">拼入 CLS，再给 7 个向量分别加上位置嵌入</text>
+</svg>

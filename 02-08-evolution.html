@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从 BERT、GPT 到 Llama，怎样读懂预训练路线 · LLM Atlas</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="code.css"><link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.svg" width="34" alt="">LLM Atlas</a><nav><a class="active" href="index.html">知识地图</a><a class="" href="papers.html">论文索引</a><a class="" href="labs.html">代码实验</a><a class="" href="path.html">学习路线</a></nav>
+<button id="search" aria-label="搜索知识库"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>搜索知识库</span><kbd>/</kbd></button><a class="gh" aria-label="GitHub 仓库" href="https://github.com/cs-w0r1d/LLM"><svg width="23" height="23" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.21-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
+</div></header><main class="wrap"><div class="reader"><aside><details class="side" open><summary>章节目录</summary><details ><summary>01　模型基础与架构</summary><a href="01-01-gradients.html"><small>01.01</small>从交叉熵到反向传播</a><a href="01-02-transformer.html"><small>01.02</small>从零搭建 Transformer 解码器</a><a href="01-03-attention.html"><small>01.03</small>因果注意力与掩码的边界条件</a><a href="01-04-residual.html"><small>01.04</small>残差流、归一化与门控前馈网络</a><a href="01-05-position.html"><small>01.05</small>RoPE 位置编码与长上下文外推</a><a href="01-06-kv.html"><small>01.06</small>KV 缓存、GQA 与 MLA 的显存账本</a><a href="01-07-moe.html"><small>01.07</small>混合专家 MoE 的路由与负载均衡</a><a href="01-08-ssm.html"><small>01.08</small>从线性递推到选择性状态空间模型</a><a href="01-09-decoding.html"><small>01.09</small>从温度采样到结构化输出</a></details><details open><summary>02　预训练</summary><a href="02-01-tokenization.html"><small>02.01</small>分词器如何分配模型的阅读预算</a><a href="02-02-corpus.html"><small>02.02</small>预训练语料的清洗、去重与配比</a><a href="02-03-objectives.html"><small>02.03</small>训练目标与样本拼接的边界条件</a><a href="02-04-scaling.html"><small>02.04</small>Scaling Laws 与训练预算的反推</a><a href="02-05-optimization.html"><small>02.05</small>从 AdamW 到学习率调度</a><a href="02-06-debugging.html"><small>02.06</small>训练稳定性与故障回放</a><a href="02-07-evaluation.html"><small>02.07</small>评估预训练与领域继续训练</a><a href="02-08-evolution.html"><small>02.08</small>从 BERT、GPT 到 Llama，怎样读懂预训练路线</a></details><details ><summary>03　后训练与强化学习</summary><a href="03-01-sft.html"><small>03.01</small>监督微调：对话模板与损失掩码</a><a href="03-02-lora.html"><small>03.02</small>参数高效微调：LoRA 与 QLoRA</a><a href="03-03-reward.html"><small>03.03</small>奖励模型：把人类比较转成学习信号</a><a href="03-04-mdp.html"><small>03.04</small>从 MDP 到策略梯度与 GAE</a><a href="03-05-ppo.html"><small>03.05</small>RLHF 与 PPO：从采样到受约束更新</a><a href="03-06-dpo.html"><small>03.06</small>DPO 与离线偏好优化</a><a href="03-07-grpo.html"><small>03.07</small>GRPO、可验证奖励与 DeepSeek-R1</a><a href="03-08-distillation.html"><small>03.08</small>推理蒸馏与测试时计算</a></details><details ><summary>04　视觉与多模态</summary><a href="04-01-vit.html"><small>04.01</small>ViT 与 Swin：把像素变成序列</a><a href="04-02-self-supervision.html"><small>04.02</small>MAE 与 DINO：没有标签时学什么</a><a href="04-03-clip.html"><small>04.03</small>CLIP 与 SigLIP：图文对齐的两种损失</a><a href="04-04-vlm.html"><small>04.04</small>从 BLIP-2 到 LLaVA：视觉特征如何进入语言模型</a><a href="04-05-grounding.html"><small>04.05</small>Qwen2.5-VL：动态分辨率、文档定位与视频时间</a><a href="04-06-omni.html"><small>04.06</small>从语音识别到 Qwen2.5-Omni 全模态对话</a><a href="04-07-vla.html"><small>04.07</small>具身智能：视觉语言动作模型与世界模型</a></details><details ><summary>05　扩散与生成模型</summary><a href="05-01-generative.html"><small>05.01</small>生成建模的起点：从似然到 VAE 与 GAN</a><a href="05-02-ddpm.html"><small>05.02</small>DDPM：把逐步生成变成一次随机去噪训练</a><a href="05-03-sampling.html"><small>05.03</small>从分数函数到 DDIM：采样为什么可以加速</a><a href="05-04-latent.html"><small>05.04</small>潜空间扩散：文本条件、CFG 与 ControlNet</a><a href="05-05-dit-video.html"><small>05.05</small>DiT 与视频生成：从图像块到时空序列</a><a href="05-06-flow.html"><small>05.06</small>Flow Matching 与 Rectified Flow：学习概率流的速度</a><a href="05-07-discrete.html"><small>05.07</small>离散扩散语言模型：从掩码恢复到并行解码</a></details><details ><summary>06　大模型系统</summary><a href="06-01-roofline.html"><small>06.01</small>GPU 性能与混合精度：用 Roofline 找瓶颈</a><a href="06-02-flash-attention.html"><small>06.02</small>FlashAttention 与 Triton：让注意力分块计算</a><a href="06-03-sharding.html"><small>06.03</small>数据并行与 ZeRO、FSDP：算清每卡显存</a><a href="06-04-parallelism.html"><small>06.04</small>张量、流水、上下文与专家并行</a><a href="06-05-recovery.html"><small>06.05</small>多机训练与容错：让断点恢复可验证</a><a href="06-06-serving.html"><small>06.06</small>vLLM 与 PagedAttention：管理 KV 缓存和请求队列</a><a href="06-07-compression.html"><small>06.07</small>量化与推测解码：少搬权重，少等串行步骤</a><a href="06-08-slo.html"><small>06.08</small>在线压测与 SLO：找出可承诺的服务容量</a></details><details ><summary>07　应用、评测与前沿</summary><a href="07-01-rag.html"><small>07.01</small>RAG 如何从文档得到有据可查的回答</a><a href="07-02-embeddings.html"><small>07.02</small>Embedding 对比学习与向量索引</a><a href="07-03-agents.html"><small>07.03</small>智能体：ReAct、函数调用与 MCP</a><a href="07-04-evaluation.html"><small>07.04</small>大模型评测：基准、裁判与统计判断</a><a href="07-05-interpretability.html"><small>07.05</small>机制可解释性与因果干预</a><a href="07-06-trust.html"><small>07.06</small>幻觉、概率校准与安全评测</a><a href="07-07-qwen.html"><small>07.07</small>通义千问案例：从模型报告到推理配置</a><a href="07-08-sparsity.html"><small>07.08</small>前沿精读：稀疏计算、稀疏注意力与条件记忆</a></details><details ><summary>08　课程与综合实践</summary><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a><a href="08-02-training.html"><small>08.02</small>综合实验：从零训练微型 Transformer</a><a href="08-03-budget.html"><small>08.03</small>实战设计：从七十亿参数到服务预算</a></details></details></aside>
+    <article><div class="kicker">02.08　/　预训练</div><h1>从 BERT、GPT 到 Llama，怎样读懂预训练路线</h1><p>沿着输入可见范围、生成接口和计算预算三条线索读原论文，可以分清模型能力变化来自训练目标、架构还是规模。</p>
+<figure class="flow"><figcaption>PROCESS　/　流程图</figcaption><ol><li><b>01</b>选择下游任务</li><li><b>02</b>对照信息可见性</li><li><b>03</b>检查预训练目标</li><li><b>04</b>核算数据与算力</li><li><b>05</b>复核评测协议</li></ol></figure><h2 id="s1">2018 年的两条路线</h2>
+<p>先拿同一句话做实验，原句为「银行批准了贷款」。早期 GPT 在单向 Transformer 上学习续写，看到「银行批准了」时预测下一个词元。BERT 将一部分位置选作预测目标，能利用两侧上下文，从「银行 [MASK] 了贷款」恢复被遮住的片段。为简化比较，这里假设「批准」恰好是一个词元。</p>
+<p>BERT 原论文选择约 15% 的词元作监督，其中约 80% 换成掩码，10% 换成随机词元，10% 保持原样，还训练下一句预测任务。读论文时要问双向信息是否能在部署中获得。句子分类时全文已经存在，双向编码自然合适。实时写作只能访问当前前缀，因果模型可以逐步追加输出并复用历史缓存。</p>
+<h2 id="s2">从微调迁移到上下文示例</h2>
+<p>GPT-2 将很多任务写成自然的文本续写形式。GPT-3 系统比较零样本、单样本和少样本提示，展示大模型如何利用演示样例完成任务。上下文学习时参数固定，样例本身占据上下文窗口。监督微调把样例转成梯度，部署时通常不必重复传入相同的演示。比较两条路线还要考虑训练费用和单次请求的提示长度。</p>
+<pre><code class="language-text">for test_item in held_out_items:
+    demos = select_examples(train_only, k)
+    prefix = format_task(demos, test_item.input)
+    for answer in candidate_answers:
+        score[answer] = sum_logprob(answer, given=prefix)
+    record(argmax(score), test_item.label)
+</code></pre>
+<p>候选答案越长，累加对数概率通常越低。需要事先决定是按整段概率、长度归一化，还是改用同长度选项标签。保持选项顺序、分隔空格和分词规则一致，并报告更换演示样例后的波动。</p>
+<h2 id="s3">T5 和 UL2 如何统一不同任务</h2>
+<p>T5 将分类、翻译、摘要都变成文本到文本任务。编码器双向读取输入，解码器自回归生成输出，借助交叉注意力读取编码结果。预训练时把若干跨度替换为不同的哨兵，解码器只生成对应的缺失片段和分隔标记。相比逐位置独立恢复，目标序列中的多个词可以互相提供生成历史。</p>
+<p>UL2 进一步混合三类任务。R 类恢复普通短跨度，S 类给定连续前缀生成后缀，X 类用更长跨度或更高噪声率迫使模型整合更远信息。模式标记可以提示模型所需行为。理解 UL2 的关键在于把网络结构与训练目标拆开讨论，同一套编码器和解码器可以接收多种可见范围的样本。</p>
+<h2 id="s4">Llama 系列把哪些变量推高了</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>论文披露的典型规模</th>
+<th>阅读时应关注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLaMA，2023</td>
+<td>7B 训练约 1T token，65B 约 1.4T</td>
+<td>Pre-Norm、RMSNorm、SwiGLU、RoPE 及较小模型的长训练</td>
+</tr>
+<tr>
+<td>Llama 2，2023</td>
+<td>主系列训练 2T token，窗口 4096</td>
+<td>较大模型的 GQA、基础版与聊天版不同训练阶段</td>
+</tr>
+<tr>
+<td>Llama 3.1，2024</td>
+<td>405B 模型预训练约 15.6T token，支持 128K 上下文</td>
+<td>词表、数据筛选、多语比例、长上下文扩展与分阶段训练</td>
+</tr>
+</tbody>
+</table></div>
+<p>以 7B 参数和 1T token 为例，每个参数约对应 143 个 token，显著高于 Chinchilla 的经典案例。推理规模受限、允许增加训练开销时，这种选择可能合理。跨代比较时还要考虑词表变化，同样数量的 token 不一定覆盖同样数量的中文或代码。128K 的最终支持长度也不表示整个预训练都采用这个长度。</p>
+<h3>阅读练习</h3>
+<p>挑一个共同基准，用表格记录模型版本、基础版或对齐版、题库版本、样例数量、提示格式、解码与评分方式、污染检查。若其中一篇报告使用思维链，另一篇直接输出答案，就把二者标成不同协议。若要归因于某个架构改动，优先查找固定训练设置的消融实验。模型排行榜只能给出特定协议下的结果。</p>
+<h2 id="s5">延伸阅读</h2>
+<ul>
+<li><a href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf">Radford 等，2018，GPT</a> 检查不同下游任务怎样转为有序输入。</li>
+<li><a href="https://arxiv.org/abs/1810.04805">Devlin 等，2018，BERT</a> 对照双向模型如何适配分类任务。</li>
+<li><a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf">Radford 等，2019，GPT-2</a> 阅读零样本评测如何组织文本格式。</li>
+<li><a href="https://arxiv.org/abs/2005.14165">Brown 等，2020，GPT-3</a> 对照几种样例数量下的上下文学习结果。</li>
+<li><a href="https://arxiv.org/abs/1910.10683">Raffel 等，2019 预印本，T5</a> 查看各种任务怎样统一成文本输入和文本输出。</li>
+<li><a href="https://arxiv.org/abs/2205.05131">Tay 等，2022，UL2</a> 追踪混合去噪目标的定义和消融。</li>
+<li><a href="https://arxiv.org/abs/2302.13971">Touvron 等，2023，LLaMA</a> 比较不同参数规模对应的训练 token 数。</li>
+<li><a href="https://arxiv.org/abs/2307.09288">Touvron 等，2023，Llama 2</a> 区分基础模型预训练和聊天模型对齐的消融。</li>
+<li><a href="https://arxiv.org/abs/2407.21783">Dubey 等，2024，The Llama 3 Herd of Models</a> 检查数据、架构和上下文扩展章节。</li>
+</ul>
+
+    <button id="finish" data-id="02-08-evolution">标记已读</button><div class="pager"><a href="02-07-evaluation.html"><small>← 上一篇 · 02.07</small>评估预训练与领域继续训练</a><a href="03-01-sft.html"><small>下一篇 → · 03.01</small>监督微调：对话模板与损失掩码</a></div></article>
+    <aside class="outline"><b>本页内容</b><a href="#s1">2018 年的两条路线</a><a href="#s2">从微调迁移到上下文示例</a><a href="#s3">T5 和 UL2 如何统一不同任务</a><a href="#s4">Llama 系列把哪些变量推高了</a><a href="#s5">延伸阅读</a><a href="https://github.com/cs-w0r1d/LLM/blob/main/docs/02-08-evolution.md">查看原文 ↗</a></aside></div></main>
+<footer class="wrap"><b>LLM Atlas</b> · 开放的大模型学习笔记<a href="https://github.com/cs-w0r1d/LLM">GitHub ↗</a></footer>
+<dialog><form method="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input id="query" placeholder="搜索全文、论文或实验，如 RoPE" aria-label="搜索内容"><button>关闭</button></form><section id="results"></section></dialog></body></html>

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 472" role="img" aria-labelledby="title desc">
+  <title id="title">四阶段流水并行的填充与排空</title>
+  <desc id="desc">四个微批依次前向，第四阶段从微批四开始反向。每个阶段在十四个时间片中忙碌八个，空闲六个。</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#eff7ff"/>
+      <stop offset="1" stop-color="#f1fcfb"/>
+    </linearGradient>
+    <pattern id="idle" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f8fbff"/>
+      <path d="M0 0V8" stroke="#d6e1ee" stroke-width="3"/>
+    </pattern>
+    <rect id="cell" width="52" height="47" rx="8"/>
+    <g id="forward" fill="#c9e4ff" stroke="#91bff0"><use href="#cell"/></g>
+    <g id="backward" fill="#a4efe3" stroke="#60ccbb"><use href="#cell"/></g>
+    <g id="bubble" fill="url(#idle)" stroke="#d9e6f0"><use href="#cell"/></g>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; font-size: 20px; fill: #173450 }
+      .title { font-size: 27px; font-weight: 700 }
+      .muted { font-size: 18px; fill: #4e6680 }
+      .f,.b { font-family: "DejaVu Sans Mono", monospace; font-size: 22px; font-weight: 700; fill: #144c95 }
+      .b { fill: #07574d }
+      .metric { font-weight: 700; fill: #0e6665; font-size: 22px }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="958" height="470" rx="22" fill="url(#panel)" stroke="#c7dcec"/>
+  <text x="30" y="49" class="title">流水并行 · 4 阶段 × 4 微批</text>
+  <g transform="translate(495 25)">
+    <rect width="25" height="25" rx="5" fill="#c9e4ff" stroke="#91bff0"/>
+    <text x="35" y="20">F 前向</text>
+    <rect x="142" width="25" height="25" rx="5" fill="#a4efe3" stroke="#60ccbb"/>
+    <text x="177" y="20">B 反向</text>
+    <rect x="282" width="25" height="25" rx="5" fill="url(#idle)" stroke="#cbd9e9"/>
+    <text x="317" y="20">空闲气泡</text>
+  </g>
+  <path d="M30 75H930" stroke="#caddea"/>
+  <text x="30" y="114" class="muted">时间片</text>
+  <g text-anchor="middle">
+    <text x="141" y="114" class="muted">1</text>
+    <text x="199" y="114" class="muted">2</text>
+    <text x="257" y="114" class="muted">3</text>
+    <text x="315" y="114" class="muted">4</text>
+    <text x="373" y="114" class="muted">5</text>
+    <text x="431" y="114" class="muted">6</text>
+    <text x="489" y="114" class="muted">7</text>
+    <text x="547" y="114" class="muted">8</text>
+    <text x="605" y="114" class="muted">9</text>
+    <text x="663" y="114" class="muted">10</text>
+    <text x="721" y="114" class="muted">11</text>
+    <text x="779" y="114" class="muted">12</text>
+    <text x="837" y="114" class="muted">13</text>
+    <text x="895" y="114" class="muted">14</text>
+    <g transform="translate(0 135)">
+      <text x="60" y="31">阶段 1</text>
+      <use href="#forward" x="115"/>
+      <text class="f" x="141" y="31">F1</text>
+      <use href="#forward" x="173"/>
+      <text class="f" x="199" y="31">F2</text>
+      <use href="#forward" x="231"/>
+      <text class="f" x="257" y="31">F3</text>
+      <use href="#forward" x="289"/>
+      <text class="f" x="315" y="31">F4</text>
+      <use href="#bubble" x="347"/>
+      <use href="#bubble" x="405"/>
+      <use href="#bubble" x="463"/>
+      <use href="#bubble" x="521"/>
+      <use href="#bubble" x="579"/>
+      <use href="#bubble" x="637"/>
+      <use href="#backward" x="695"/>
+      <text class="b" x="721" y="31">B4</text>
+      <use href="#backward" x="753"/>
+      <text class="b" x="779" y="31">B3</text>
+      <use href="#backward" x="811"/>
+      <text class="b" x="837" y="31">B2</text>
+      <use href="#backward" x="869"/>
+      <text class="b" x="895" y="31">B1</text>
+    </g>
+    <g transform="translate(0 196)">
+      <text x="60" y="31">阶段 2</text>
+      <use href="#bubble" x="115"/>
+      <use href="#forward" x="173"/>
+      <text class="f" x="199" y="31">F1</text>
+      <use href="#forward" x="231"/>
+      <text class="f" x="257" y="31">F2</text>
+      <use href="#forward" x="289"/>
+      <text class="f" x="315" y="31">F3</text>
+      <use href="#forward" x="347"/>
+      <text class="f" x="373" y="31">F4</text>
+      <use href="#bubble" x="405"/>
+      <use href="#bubble" x="463"/>
+      <use href="#bubble" x="521"/>
+      <use href="#bubble" x="579"/>
+      <use href="#backward" x="637"/>
+      <text class="b" x="663" y="31">B4</text>
+      <use href="#backward" x="695"/>
+      <text class="b" x="721" y="31">B3</text>
+      <use href="#backward" x="753"/>
+      <text class="b" x="779" y="31">B2</text>
+      <use href="#backward" x="811"/>
+      <text class="b" x="837" y="31">B1</text>
+      <use href="#bubble" x="869"/>
+    </g>
+    <g transform="translate(0 257)">
+      <text x="60" y="31">阶段 3</text>
+      <use href="#bubble" x="115"/>
+      <use href="#bubble" x="173"/>
+      <use href="#forward" x="231"/>
+      <text class="f" x="257" y="31">F1</text>
+      <use href="#forward" x="289"/>
+      <text class="f" x="315" y="31">F2</text>
+      <use href="#forward" x="347"/>
+      <text class="f" x="373" y="31">F3</text>
+      <use href="#forward" x="405"/>
+      <text class="f" x="431" y="31">F4</text>
+      <use href="#bubble" x="463"/>
+      <use href="#bubble" x="521"/>
+      <use href="#backward" x="579"/>
+      <text class="b" x="605" y="31">B4</text>
+      <use href="#backward" x="637"/>
+      <text class="b" x="663" y="31">B3</text>
+      <use href="#backward" x="695"/>
+      <text class="b" x="721" y="31">B2</text>
+      <use href="#backward" x="753"/>
+      <text class="b" x="779" y="31">B1</text>
+      <use href="#bubble" x="811"/>
+      <use href="#bubble" x="869"/>
+    </g>
+    <g transform="translate(0 318)">
+      <text x="60" y="31">阶段 4</text>
+      <use href="#bubble" x="115"/>
+      <use href="#bubble" x="173"/>
+      <use href="#bubble" x="231"/>
+      <use href="#forward" x="289"/>
+      <text class="f" x="315" y="31">F1</text>
+      <use href="#forward" x="347"/>
+      <text class="f" x="373" y="31">F2</text>
+      <use href="#forward" x="405"/>
+      <text class="f" x="431" y="31">F3</text>
+      <use href="#forward" x="463"/>
+      <text class="f" x="489" y="31">F4</text>
+      <use href="#backward" x="521"/>
+      <text class="b" x="547" y="31">B4</text>
+      <use href="#backward" x="579"/>
+      <text class="b" x="605" y="31">B3</text>
+      <use href="#backward" x="637"/>
+      <text class="b" x="663" y="31">B2</text>
+      <use href="#backward" x="695"/>
+      <text class="b" x="721" y="31">B1</text>
+      <use href="#bubble" x="753"/>
+      <use href="#bubble" x="811"/>
+      <use href="#bubble" x="869"/>
+    </g>
+  </g>
+  <path d="M518 92V375" stroke="#7499ad" stroke-dasharray="5 5" stroke-width="1.5"/>
+  <rect x="28" y="390" width="904" height="59" rx="12" fill="#fff" fill-opacity=".88"/>
+  <text x="48" y="427">每阶段共 14 个时间片，计算占 8 个，空闲占 6 个</text>
+  <text class="metric" x="912" y="427" text-anchor="end">气泡占比 6 / 14 ≈ 42.9%</text>
+</svg>
