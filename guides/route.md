@@ -2,15 +2,15 @@
 
 LLM 讲模型原理、推导和小实验，AIinfra 侧重系统源码、测量和故障定位。每天约 60 到 90 分钟时，可以选下面的主线。学过相应内容就直接做验收题，卡住再读原理。两库可共用这份[术语与符号表](glossary.md)。
 
-这份计划与 [AIinfra 第六版联学课表](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/joint.md)按周对应。两份课表任选一份跟读。这里从模型端提出问题，AIinfra 给出系统端的命令和验收步骤。下文的 AIinfra 链接固定到第六版，便于复核实验和代码行号。
+这份计划与 [AIinfra 联学课表](https://github.com/cs-w0r1d/AIinfra/blob/main/docs/joint.md)按周对应。两份课表任选一份跟读。这里从模型端提出问题，AIinfra 给出系统端的命令和验收步骤。下文的 AIinfra 链接固定到第六版，便于复核实验和代码行号。
 
 ## 第一阶段 · 第 1 到 2 周，建立直觉
 
-先浏览 [LLM 图解集](https://cs-w0r1d.github.io/LLM/figures.html)和 [AIinfra 图解](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/pictures.md)。打开网页讲义，选择“只看直觉”。读到公式卡住时，先回到最小的例子。
+先浏览 [LLM 的 52 张图](https://cs-w0r1d.github.io/LLM/figures.html)和 [AIinfra 的 12 张图](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/pictures.md)。打开网页讲义，选择“只看直觉”。读到公式卡住时，先回到最小的例子。
 
 | 周次 | 阅读与实践 | 过关条件 |
 | --- | --- | --- |
-| 1 | 形状生疏时先读[张量](../docs/00-01-tensors.md)，接着读[解码器](../docs/01-02-transformer.md)、[因果注意力](../docs/01-03-attention.md)、[分词](../docs/02-01-tokenization.md) | 画出三个位置各自能看到什么，完成 [BPE 与 RoPE 填空](../challenges/README.md) |
+| 1 | 按需查[张量与广播](../docs/00-01-tensors.md)、[矩阵求导](../docs/00-02-calculus.md)、[概率与信息量](../docs/00-03-probability.md)和[矩阵几何](../docs/00-04-geometry.md)。再读[解码器](../docs/01-02-transformer.md)、[因果注意力](../docs/01-03-attention.md)、[分词](../docs/02-01-tokenization.md) | 画出三个位置各自能看到什么，完成 [BPE 与 RoPE 填空](../challenges/README.md) |
 | 2 | 从[概率](../docs/00-03-probability.md)读到[训练目标](../docs/02-03-objectives.md)、[监督微调](../docs/03-01-sft.md)和 [GRPO](../docs/03-07-grpo.md)，运行[复制序列实验](../examples/08_train.py) | 比较基线、移除位置向量、只读自身三组结果，解释两个零分模型各自缺少什么信息 |
 
 如果要跟读斯坦福课程，可改走 [CS336 八周对照](../docs/08-01-cs336.md)。每次实验先写预期，再只改一个变量，最后记录什么观察能推翻预期。
@@ -32,13 +32,15 @@ LLM 讲模型原理、推导和小实验，AIinfra 侧重系统源码、测量�
 
 ## 第三阶段 · 第 9 到 12 周，带着模型问题做实验
 
-每周先做左侧任务。有对应设备再选右侧实验。两个仓库的命令、版本和虚拟环境各自独立。记录日志时要写清仓库、版本和启动参数。
+每周先做左侧任务。有对应设备再选右侧实验。记录日志时写清仓库、版本和启动参数。
+
+**同一主题只选一套实验，两个仓库的依赖不要装进同一个虚拟环境。** 想轻量试跑、用 `lm-eval` 做 ARC-Easy 标准评测，选 [LLM 的 GPU 实验](../gpu_labs/README.md)。想追踪通信开销、对照 FP8 配方或用 BBH 做配对评测，选 [AIinfra 的 GPU 实验](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/gpu.md)。两边的算子环境分别用 PyTorch 2.8.0 / Triton 3.4.0 和 PyTorch 2.9.0 / Triton 3.5.0。服务实验另建环境，分别用 vLLM 0.10.2 和 0.35.0。
 
 | 周次 | 模型问题与 CPU 路线 | 可选设备实验 |
 | --- | --- | --- |
 | 9 | [多模态网格](../docs/04-05-grounding.md)中高和宽都翻倍，视觉位置会增加几倍？用 [Triton 解释器](../gpu_labs/README.md#lab-1)检验分块矩阵乘法的尾块 | 固定矩阵形状，改变输出块大小，用 Nsight 对照实际读写字节数与两种理论估计 |
 | 10 | 对比[扩散采样](../docs/05-03-sampling.md)与[流匹配](../docs/05-06-flow.md)。再用[低秩实验](../examples/03_lora.py)核对适配器参数量 | 做 [SFT 与 GRPO](../gpu_labs/README.md#lab-4)，再单独比较[量化前后的任务表现](../gpu_labs/README.md#lab-5) |
-| 11 | 在[上下文预算](../docs/07-09-context.md)内完成[表格检索](../docs/07-12-advanced-rag.md)，用[安全评测](../docs/07-11-safety.md)检查工具边界 | 做 [vLLM 压测](../gpu_labs/README.md#lab-3)，核对长短请求的首段时延与迟发。对照[另一版服务实验](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/serving.md#L34-L81)时先核实分块设置 |
+| 11 | 在[上下文预算](../docs/07-09-context.md)内完成[表格检索](../docs/07-12-advanced-rag.md)，用[多智能体编排](../docs/07-10-orchestration.md)说明谁核对证据，再用[安全评测](../docs/07-11-safety.md)检查工具边界 | 做 [vLLM 压测](../gpu_labs/README.md#lab-3)，核对长短请求的首段时延与迟发。对照[另一版服务实验](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/serving.md#L34-L81)时先核实分块设置 |
 | 12 | 从 [Mega MoE](../docs/09-11-mega-moe.md)提取一个通信假设，用[并行组](../docs/06-04-parallelism.md)和 CPU 时间线找出待测项 | 有双卡时做 [FSDP2 对照](../gpu_labs/README.md#lab-2)，结合 [NCCL 基线](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/network.md#L51-L76)与 [DCGM 指标](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/reliability.md#L109-L149)解释差异 |
 
 只有 NumPy 时，第 9 周可改做[时空切块](../examples/05_video.py)，第 12 周可改做[专家通信模拟](../examples/09_11_mega_moe.py)。按下面的表格交付一份结论，标明哪些是手算、模拟、公开记录复算或本机实测。

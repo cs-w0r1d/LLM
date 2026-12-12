@@ -2,7 +2,7 @@
 
 从读懂一张成绩表，走到模型的训练与上线。全中文讲义，配套公式推导、论文导读、Mermaid 流程图与独立的 Python 数值实验。
 
-**10 个模块 · 85 篇讲义 · 85 道互动自测 · 52 张图解 · 362 个讲义资料链接 · 84 个 CPU 实验**
+**10 个模块 · 85 篇讲义 · 85 道互动自测 · 52 张图解 · 363 个讲义资料链接 · 84 个 CPU 实验**
 
 **[看图入门](https://cs-w0r1d.github.io/LLM/figures.html)** · [下载 52 页图解手册 PDF](https://cs-w0r1d.github.io/LLM/LLM-Atlas.pdf) · [查看原图](docs/figures/)
 
