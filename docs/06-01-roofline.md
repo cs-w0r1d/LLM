@@ -110,4 +110,6 @@ $$
 - [Mixed Precision Training](https://arxiv.org/abs/1710.03740) 从细小的权重更新理解主权重和损失缩放。
 - [FP8 Formats for Deep Learning](https://arxiv.org/abs/2209.05433) 比较两种浮点编码能覆盖的数值范围。
 
-**AIinfra 工程衔接**　转置前后读写的元素数相同，为什么耗时不同？按[第 1 周的 Roofline 估算](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/01.md#L40-L72)算有效字节数，照[设备端计时方法](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/01.md#L294-L326)划定测量区间。沿[转置源码导读](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/cuda.md#L37-L71)画出一个线程束的写地址，在 [CUDA 转置实验](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/labs/transpose.cu#L31-L60)中对比朴素、分块和多填充一列三种写法，分别检查合并写和共享内存冲突。
+**AIinfra 工程衔接**　转置前后读写的元素数相同，为什么耗时不同？按[第 1 周的 Roofline 估算](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/01.md#L50-L86)算有效字节数，照[设备端计时方法](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/01.md#L316-L348)划定测量区间。沿[转置源码导读](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/cuda.md#L43-L79)画出一个线程束的写地址，在 [CUDA 转置实验](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/labs/transpose.cu#L31-L60)中对比朴素、分块和多填充一列三种写法，分别检查合并写和共享内存冲突。
+
+**再看矩阵乘法**　把[选修实验 1](../gpu_labs/README.md#lab-1)的输出块边长从 32 调到 128。输入各读一次的字节数不变，为什么每块独立读数的估计变了？结合[三代 GPU 的矩阵搬运与计算](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/hardware.md#L13-L66)画出一次 `tl.dot` 的输入去向。

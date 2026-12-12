@@ -139,4 +139,4 @@ python examples/01_context.py
 - [Native Sparse Attention](https://arxiv.org/abs/2502.11089) 和 [DeepSeek-V3.2](https://arxiv.org/abs/2512.02556) 分别介绍分块与词元选择。
 - [Gated Delta Networks](https://arxiv.org/abs/2412.06464) 与 [Jamba](https://arxiv.org/abs/2403.19887) 展示递推记忆和混合架构的设计。
 
-**去 AIinfra 做实验**　[长上下文实验](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/paper09.md)。试着压缩 KV 缓存，再构造一次查询偏好变化的反例。
+**去 AIinfra 做实验**　[长上下文实验](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/paper09.md)。试着压缩 KV 缓存，再构造一次查询偏好变化的反例。

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">一项损失怎样把梯度传回两个输入？</title>
+  <desc id="desc">在 x 等于 2、y 等于 3 时，乘积、x 的平方、两数之和收到的上游梯度分别是 1、负 2 和 3。对 x 的三条贡献为 3、负 8、3，合计负 2。对 y 的贡献为 2、0、3，合计 5。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#edf6ff"/><stop offset="1" stop-color="#e1f6f1"/></linearGradient>
+    <style>
+      text{font:500 22px "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#173653}
+      .title{font-weight:700;font-size:30px}
+      .bold{font-weight:700}
+      .math{font:500 24px "DejaVu Sans",sans-serif}
+      .out{font:700 26px "DejaVu Sans",sans-serif}
+      .x{fill:#155ba5}.y{fill:#007363}.up{fill:#98410b}
+      .arrow{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:3}
+    </style>
+    <g id="branch">
+      <rect x="281" y="-24" width="158" height="48" rx="11" fill="#fff1db"/>
+      <path d="M362 -15V15" stroke="#e5bd8f" stroke-width="1.5"/>
+      <path d="M267 0h-33m9 -8-9 8 9 8" class="arrow" stroke="#155ba5"/>
+      <path d="M453 0h33m-9 -8 9 8-9 8" class="arrow" stroke="#007363"/>
+    </g>
+  </defs>
+  <rect width="720" height="540" rx="22" fill="url(#bg)"/>
+  <text class="title" x="27" y="45">一项损失怎样把梯度传回两个输入？</text>
+  <text x="28" y="85">在 x = 2、y = 3 处，每条路径都算「上游梯度 × 局部斜率」。</text>
+  <rect x="20" y="105" width="680" height="350" rx="18" fill="white"/>
+  <g text-anchor="middle">
+    <text x="130" y="147" class="bold x">传给 x 的贡献</text>
+    <text x="360" y="147" class="bold up">读数与上游梯度</text>
+    <text x="590" y="147" class="bold y">传给 y 的贡献</text>
+    <use href="#branch" y="190"/><use href="#branch" y="255"/><use href="#branch" y="320"/>
+    <text class="math" x="322" y="198">xy</text>
+    <text class="math" x="322" y="263">x²</text>
+    <text class="math" x="322" y="328">x+y</text>
+    <text class="out up" x="400" y="199">1</text>
+    <text class="out up" x="400" y="264">−2</text>
+    <text class="out up" x="400" y="329">3</text>
+    <text class="math" x="130" y="198"><tspan class="up">1</tspan> × 3 = <tspan class="x">3</tspan></text>
+    <text class="math" x="130" y="263"><tspan class="up">−2</tspan> × 4 = <tspan class="x">−8</tspan></text>
+    <text class="math" x="130" y="328"><tspan class="up">3</tspan> × 1 = <tspan class="x">3</tspan></text>
+    <text class="math" x="590" y="198"><tspan class="up">1</tspan> × 2 = <tspan class="y">2</tspan></text>
+    <text class="math" x="590" y="263"><tspan class="up">−2</tspan> × 0 = <tspan class="y">0</tspan></text>
+    <text class="math" x="590" y="328"><tspan class="up">3</tspan> × 1 = <tspan class="y">3</tspan></text>
+    <path class="arrow" stroke="#155ba5" d="M130 347v25m-8-8 8 8 8-8"/>
+    <path class="arrow" stroke="#007363" d="M590 347v25m-8-8 8 8 8-8"/>
+    <rect x="40" y="383" width="180" height="54" rx="12" fill="#deeeff"/>
+    <rect x="500" y="383" width="180" height="54" rx="12" fill="#d6f5ed"/>
+    <text x="130" y="419" class="out x">∂L/∂x = −2</text>
+    <text x="360" y="418" class="bold">两边各自加起来</text>
+    <text x="590" y="419" class="out y">∂L/∂y = 5</text>
+    <text x="360" y="506">只改 y，第二个读数 x² 保持不变，所以它传给 y 的贡献是 0。</text>
+  </g>
+</svg>

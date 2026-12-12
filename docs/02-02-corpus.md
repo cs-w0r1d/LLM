@@ -95,4 +95,6 @@ for cluster in connected_components():
 - [Penedo 等，2024，FineWeb](https://arxiv.org/abs/2406.17557) 关注各过滤步骤的消融设计。
 - [Xie 等，2023，DoReMi](https://arxiv.org/abs/2305.10429) 追踪域权重的更新方向和参考损失的作用。
 
-**去 AIinfra 做实验**　[数据污染与时间边界](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/07.md#L80-L159)。用一条带时间戳的样本检查训练时到底能看到哪些信息。
+**去 AIinfra 做实验**　[数据污染与时间边界](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/07.md#L62-L103)。用一条带时间戳的样本检查训练时到底能看到哪些信息。
+
+**从样本到训练批次**　去 AIinfra 做 [DataLoader 读数实验](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/storage.md#L24-L74)。用相同样本比较多次打开小文件和连续读取，区分样本吞吐、读取字节数和训练等待时间。

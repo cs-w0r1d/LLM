@@ -11,7 +11,7 @@ for folder, target in [('challenges', 'challenges'), ('gpu_labs', 'gpu')]:
                 continue
             if path.suffix not in {'.py', '.svg'} and path.name not in {'README.md', 'catalog.json'} and not path.match('requirements-*.txt'):
                 continue
-            key = str(path.relative_to(ROOT))
+            key = path.relative_to(ROOT).as_posix()
             data = path.read_bytes()
             out = ROOT / 'dist' / key
             out.parent.mkdir(parents=True, exist_ok=True)

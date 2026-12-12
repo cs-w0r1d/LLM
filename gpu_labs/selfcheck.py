@@ -5,10 +5,11 @@ import re
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from align import exact, records
-from compare import paired
+from compare import configure_padding, paired
 from preflight import pins
 from serve import agent, launch, stream, summary, tokens
 
@@ -33,6 +34,7 @@ class TestLab(unittest.TestCase):
         with patch("serve.subprocess.run") as proc, redirect_stdout(io.StringIO()):
             launch(Path("."), 8000, True, False)
             self.assertIn("--no-enable-prefix-caching", proc.call_args.args[0])
+            self.assertIn("--enforce-eager", proc.call_args.args[0])
             self.assertEqual(proc.call_args.kwargs["env"]["VLLM_USE_V1"], "0")
 
     def test_stream(self):
@@ -59,6 +61,15 @@ class TestLab(unittest.TestCase):
         with patch("serve.post", return_value={"choices":[{"message":{"content":"unknown"}}]}):
             with self.assertRaises(ValueError):
                 agent(8000)
+
+    def test_generation_padding(self):
+        for pad, eos, expected in [(0, 2, 0), (3, None, 3), (None, 2, 2), (None, 0, 0)]:
+            with self.subTest(pad=pad, eos=eos):
+                tokenizer = SimpleNamespace(pad_token_id=pad, eos_token_id=eos)
+                configure_padding(tokenizer)
+                self.assertEqual(tokenizer.pad_token_id, expected)
+        with self.assertRaisesRegex(ValueError, "PAD 和 EOS"):
+            configure_padding(SimpleNamespace(pad_token_id=None, eos_token_id=None))
 
     def test_comparison(self):
         x = dict(mode="bf16", setup={}, scores={"a":0, "b":1, "c":0}, seconds=[2, 3, 4])

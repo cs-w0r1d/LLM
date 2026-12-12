@@ -108,4 +108,4 @@ $$
 - [PyTorch FSDP](https://arxiv.org/abs/2304.11277) 阅读分片单元、预取和显存管理的工程细节。
 - [ZeRO-Offload](https://arxiv.org/abs/2101.06840) 理解怎样分配 CPU 与 GPU 的计算和状态。
 
-**AIinfra 工程衔接**　每个进程分到的有效词元数不同，更新后还能和单进程一致吗？先读[第 2 周的分片更新](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/02.md#L43-L109)，标出每个参数的负责人。按 [DDP 源码导读](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/ddp.md#L40-L88)找出默认归约已除过的进程数，再用[双进程实验](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/labs/ddp.py#L23-L73)对照先求局部均值和按全局词元数归一化的梯度，核对修正后的参数。
+**AIinfra 工程衔接**　每个进程分到的有效词元数不同，更新后还能和单进程一致吗？先读[第 2 周的分片更新](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/02.md#L87-L123)，标出每个参数的负责人。按 [DDP 源码导读](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/ddp.md#L46-L94)找出默认归约已除过的进程数，再用[双进程实验](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/labs/ddp.py#L23-L73)对照先求局部均值和按全局词元数归一化的梯度，核对修正后的参数。

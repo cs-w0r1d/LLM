@@ -117,4 +117,4 @@ python3 examples/09_05_feedback.py
 - [DeepSeek-R1 技术报告](https://github.com/deepseek-ai/DeepSeek-R1/blob/0cf78561f1d51c84a21b2190626b21116d5c68bb/DeepSeek_R1.pdf) 联读第 2.3.3、2.4、3 与 4.1 节，从数据来源追到表 6。
 - [DeepSeek-R1 官方模型说明](https://github.com/deepseek-ai/DeepSeek-R1/blob/0cf78561f1d51c84a21b2190626b21116d5c68bb/README.md) 核对不同规模的 Qwen 和 Llama 起点，以及作者对配置与分词器变动的提醒。
 
-**去 AIinfra 做实验**　[强化学习采样](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/paper06.md)。把同一道题的多次采样放进有效样本量与计算成本的估计中。
+**去 AIinfra 做实验**　[强化学习采样](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/paper06.md)。把同一道题的多次采样放进有效样本量与计算成本的估计中。

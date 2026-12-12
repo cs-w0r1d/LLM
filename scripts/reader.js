@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import {execFileSync} from 'node:child_process'
+import {runPython} from './python.js'
 
 const tiers={'核心直觉':1,'数学推导':2,'源码机制':2,'工程反例':3,'排障实战':3}
 const paths={'guides/route.md':'route','guides/glossary.md':'glossary',
@@ -44,10 +44,10 @@ export function linkRule(md){
 }
 
 export function renderGuides({md,pages,esc,shell,write}){
-  execFileSync('python3',['scripts/packs.py'])
+  runPython(['scripts/packs.py'])
   const search=[]
   for(const [file,name] of Object.entries(paths)){
-    const raw=fs.readFileSync(file,'utf8')
+    const raw=fs.readFileSync(file,'utf8').replace(/\r\n?/g,'\n')
     const title=raw.split('\n')[0].replace(/^# /,'')
     const html=md.render(raw.slice(raw.indexOf('\n')),{file})
       .replace(/<p>&lt;a id=&quot;(lab-\d+)&quot;&gt;&lt;\/a&gt;<\/p>\s*<h2>/g, '<h2 id="$1">')

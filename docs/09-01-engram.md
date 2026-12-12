@@ -121,4 +121,4 @@ python3 examples/09_01_engram.py
 - [Conditional Memory via Scalable Lookup](https://github.com/deepseek-ai/Engram/blob/fb7f84a21f91223715394a33a1dc24bbfb7f788e/Engram_paper.pdf) 先看式（1）至（5）和表 1，再分别核对表 4 的硬件设置与附录中的规范化示例。
 - [Engram 官方演示实现](https://github.com/deepseek-ai/Engram/blob/fb7f84a21f91223715394a33a1dc24bbfb7f788e/engram_demo_v1.py) 从后缀混合函数跟踪到前向门控，留意与论文不完全相同的数值处理。
 
-**去 AIinfra 做实验**　[条件记忆实验](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/paper10.md)。查表地址什么时候确定？能否靠预取隐藏传输时间？
+**去 AIinfra 做实验**　[条件记忆实验](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/paper10.md)。查表地址什么时候确定？能否靠预取隐藏传输时间？

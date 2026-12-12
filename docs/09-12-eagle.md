@@ -123,4 +123,4 @@ Vicuna 组中第三代相对第二代的比率约为 $5.6/4.1=1.37$。原图没�
 - [候选树生成源码](https://github.com/SafeAILab/EAGLE/blob/cb7e0841fe0c206c6ed74a197ad5e2a1f13f5a2b/eagle/model/cnets.py#L670-L827) 核对累积分数、树形注意力和位置编号。
 - [验收与缓存源码](https://github.com/SafeAILab/EAGLE/blob/cb7e0841fe0c206c6ed74a197ad5e2a1f13f5a2b/eagle/model/utils.py#L337-L471) 逐行比较贪心和随机采样路径。
 
-**去 AIinfra 做实验**　[推测解码实验](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/paper04.md)。用穷举算一次拒绝修正，重新选择草稿长度。
+**去 AIinfra 做实验**　[推测解码实验](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/paper04.md)。用穷举算一次拒绝修正，重新选择草稿长度。

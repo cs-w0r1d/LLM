@@ -111,4 +111,6 @@ MoE 路由器把每个 token 送往少数专家。一次 All-to-All 按目的专
 - [Ring Attention](https://arxiv.org/abs/2310.01889) 理解跨设备的分块归约。
 - [DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437) 研究跨节点专家交换与计算重叠。
 
-**AIinfra 工程衔接**　申请到相同数量的卡，通信就一样快吗？先看[第 2 周的并行组与梯度桶](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/02.md#L194-L239)，再沿[第 3 周的设备插件源码](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/03.md#L43-L80)区分选节点与分配设备。固定数据并行度，在[环形通信模拟](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/labs/w02.py#L51-L99)中只降低 `--gbps`，比较不同分桶数下反向计算结束后还要等多久。
+**AIinfra 工程衔接**　申请到相同数量的卡，通信就一样快吗？先看[第 2 周的并行组与设备放置](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/02.md#L203-L233)，再沿[第 3 周的设备插件源码](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/03.md#L51-L80)区分选节点与分配设备。固定数据并行度，在[环形通信模拟](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/labs/w02.py#L51-L99)中只降低 `--gbps`，比较不同分桶数下反向计算结束后还要等多久。
+
+**用物理拓扑复核**　沿[网络与 RDMA](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/network.md#L13-L76)把同一组进程映射到节点和网卡。先区分机内与跨机路径，再说明 `nccl-tests` 的算法带宽与总线带宽为何不同。

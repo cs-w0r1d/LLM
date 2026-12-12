@@ -21,7 +21,7 @@ const chapters=[
 ]
 const pad=n=>String(n).padStart(2,'0')
 const write=(name,s)=>fs.writeFileSync('dist/'+name,s)
-const read=name=>fs.readFileSync(name,'utf8')
+const read=name=>fs.readFileSync(name,'utf8').replace(/\r\n?/g,'\n')
 const copy=(src,dst)=>fs.cpSync(src,'dist/'+dst,{recursive:true})
 fs.rmSync('dist',{recursive:true,force:true})
 copy('web','')

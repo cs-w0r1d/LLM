@@ -4,7 +4,7 @@
 
 ## 开始第一题
 
-在仓库根目录安装依赖、查看目录、运行一次尚未填写的 BPE 练习。
+在仓库根目录安装依赖、查看目录、运行一次尚未填写的 BPE 练习。Windows 用户可把下面的 `python3` 换成 `python -X utf8`，保证把中文提示重定向到文件时也使用 UTF-8。
 
 ```bash
 python3 -m pip install -r requirements.txt

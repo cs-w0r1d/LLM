@@ -37,12 +37,21 @@ def score(lm, limit):
     return scores
 
 
+def configure_padding(tokenizer):
+    """评分与计时共用同一个填充符，已有的 ID 0 也是有效值。"""
+    if tokenizer.pad_token_id is None:
+        if tokenizer.eos_token_id is None:
+            raise ValueError("分词器缺少 PAD 和 EOS，请先指定可用的填充符")
+        tokenizer.pad_token_id = tokenizer.eos_token_id
+
+
 def measure(a):
     import torch
     from importlib.metadata import version
     from lm_eval.models.huggingface import HFLM
     from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
     tokenizer = AutoTokenizer.from_pretrained(a.model, local_files_only=True)
+    configure_padding(tokenizer)
     options = dict(dtype=torch.bfloat16, device_map={"": 0}, local_files_only=True)
     if a.mode == "nf4":
         options["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True,
@@ -58,7 +67,7 @@ def measure(a):
     setup = dict(model=str(a.model.resolve()), task="arc_easy", fewshot=0, limit=a.limit,
                  gpu=torch.cuda.get_device_name(), prompt_ids=inputs.input_ids[0].tolist(),
                  packages={k: version(k) for k in ("lm-eval", "transformers", "torch", "bitsandbytes")},
-                 new_tokens=32)
+                 new_tokens=32, pad_token_id=tokenizer.pad_token_id)
     elapsed = []
     torch.cuda.reset_peak_memory_stats()
     with torch.inference_mode():
@@ -76,8 +85,8 @@ def measure(a):
     report = dict(setup=setup, mode=a.mode, seconds=elapsed, acc=statistics.mean(scores.values()),
                   output_tokens_s=32/statistics.median(elapsed), peak_bytes=torch.cuda.max_memory_allocated())
     print(json.dumps(report))
-    with a.out.open("x") as handle:
-        json.dump({**report, "scores": scores}, handle)
+    with a.out.open("x", encoding="utf-8") as handle:
+        json.dump({**report, "scores": scores}, handle, ensure_ascii=False)
 
 
 if __name__ == "__main__":
@@ -98,4 +107,6 @@ if __name__ == "__main__":
         a.limit = a.limit or None
         measure(a)
     else:
-        print(json.dumps(paired(json.loads(a.bf16.read_text()), json.loads(a.nf4.read_text()))))
+        before = json.loads(a.bf16.read_text(encoding="utf-8"))
+        after = json.loads(a.nf4.read_text(encoding="utf-8"))
+        print(json.dumps(paired(before, after)))

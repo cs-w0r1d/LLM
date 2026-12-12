@@ -99,4 +99,6 @@ if rank == 0 and verify_all(receipts, world_size):
 - [PyTorch Distributed Checkpoint](https://pytorch.org/docs/stable/distributed.checkpoint.html) 查阅分片加载与异步保存的接口约束。
 - [ZeRO](https://arxiv.org/abs/1910.02054) 结合优化器分片理解跨卡快照需要汇集哪些元数据。
 
-**AIinfra 工程衔接**　恢复后的第一次损失相同，能证明断点完整吗？沿[第 2 周的 FSDP2 源码入口](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/02.md#L231-L239)理清哪些参数归同一分片组。再按[恢复实验导读](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/restart.md#L27-L75)列出还需保存的状态，在[双进程重启实验](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/labs/restart.py#L163-L186)中找到漏载优化器的分支，核对权重和损失各在哪一步首次偏离连续训练。
+**AIinfra 工程衔接**　恢复后的第一次损失相同，能证明断点完整吗？沿[第 2 周的 FSDP2 源码入口](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/02.md#L254-L261)理清哪些参数归同一分片组。再按[恢复实验导读](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/restart.md#L33-L83)列出还需保存的状态，在[双进程重启实验](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/labs/restart.py#L163-L186)中找到漏载优化器的分支，核对权重和损失各在哪一步首次偏离连续训练。
+
+**扩大故障范围**　从[分布式断点](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/storage.md#L164-L188)找出何时可以复用训练缓冲区、何时可以宣布保存成功。再按[集群恢复流程](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/reliability.md#L198-L230)推演一个进程失联后其余进程如何恢复。

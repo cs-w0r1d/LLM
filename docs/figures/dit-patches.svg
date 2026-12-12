@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">四帧视频怎样切出八个时空块？</title>
+  <desc id="desc">视频每帧有四行六列，每格两个通道。每两帧分一组，将对应位置的两行三列合成一个块。前两帧有一至四号块，后两帧有五至八号块。每块包含二十四个数。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#edf3ff"/><stop offset="1" stop-color="#dcf6f0"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#436a97"/></marker>
+    <style>
+      text{font:500 22px "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#173552}
+      .heading{font-size:30px;font-weight:700}.b{font-weight:700}.note{font-size:20px;fill:#3f5974}
+      .blue{fill:#195eae}.teal{fill:#006a61}.orange{fill:#a23f05}.large{font-size:26px}
+      .mid{text-anchor:middle}.arrow{stroke:#436a97;stroke-width:3;fill:none;stroke-linejoin:round;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="720" height="540" rx="24" fill="url(#bg)"/>
+  <text x="28" y="48" class="heading">四帧视频怎样切出八个时空块？</text>
+  <text x="28" y="84" class="note">每帧有 4 行、6 列，每格有 2 个通道。相邻两帧中同编号的区域合成一块。</text>
+  <rect x="22" y="107" width="676" height="309" rx="17" fill="#fff"/>
+  <text x="113" y="143" class="mid b">第 1 帧</text>
+  <rect x="38" y="158" width="73" height="48" rx="5" fill="#2665b1"/>
+  <path d="M62 158v48 M87 158v48 M38 182h73" stroke="#90bcf2" stroke-width="1.7"/>
+  <circle cx="74.5" cy="182" r="16" fill="#2665b1"/>
+  <text x="74.5" y="190" class="mid b" style="fill:#fff">1</text>
+  <rect x="114" y="158" width="73" height="48" rx="5" fill="#d3e6fd"/>
+  <path d="M138 158v48 M163 158v48 M114 182h73" stroke="#83b4ec" stroke-width="1.7"/>
+  <circle cx="150.5" cy="182" r="16" fill="#d3e6fd"/>
+  <text x="150.5" y="190" class="mid b" style="fill:#174b88">2</text>
+  <rect x="38" y="209" width="73" height="48" rx="5" fill="#d3e6fd"/>
+  <path d="M62 209v48 M87 209v48 M38 233h73" stroke="#83b4ec" stroke-width="1.7"/>
+  <circle cx="74.5" cy="233" r="16" fill="#d3e6fd"/>
+  <text x="74.5" y="241" class="mid b" style="fill:#174b88">3</text>
+  <rect x="114" y="209" width="73" height="48" rx="5" fill="#d3e6fd"/>
+  <path d="M138 209v48 M163 209v48 M114 233h73" stroke="#83b4ec" stroke-width="1.7"/>
+  <circle cx="150.5" cy="233" r="16" fill="#d3e6fd"/>
+  <text x="150.5" y="241" class="mid b" style="fill:#174b88">4</text>
+  <text x="273" y="143" class="mid b">第 2 帧</text>
+  <rect x="198" y="158" width="73" height="48" rx="5" fill="#2665b1"/>
+  <path d="M222 158v48 M247 158v48 M198 182h73" stroke="#90bcf2" stroke-width="1.7"/>
+  <circle cx="234.5" cy="182" r="16" fill="#2665b1"/>
+  <text x="234.5" y="190" class="mid b" style="fill:#fff">1</text>
+  <rect x="274" y="158" width="73" height="48" rx="5" fill="#d3e6fd"/>
+  <path d="M298 158v48 M323 158v48 M274 182h73" stroke="#83b4ec" stroke-width="1.7"/>
+  <circle cx="310.5" cy="182" r="16" fill="#d3e6fd"/>
+  <text x="310.5" y="190" class="mid b" style="fill:#174b88">2</text>
+  <rect x="198" y="209" width="73" height="48" rx="5" fill="#d3e6fd"/>
+  <path d="M222 209v48 M247 209v48 M198 233h73" stroke="#83b4ec" stroke-width="1.7"/>
+  <circle cx="234.5" cy="233" r="16" fill="#d3e6fd"/>
+  <text x="234.5" y="241" class="mid b" style="fill:#174b88">3</text>
+  <rect x="274" y="209" width="73" height="48" rx="5" fill="#d3e6fd"/>
+  <path d="M298 209v48 M323 209v48 M274 233h73" stroke="#83b4ec" stroke-width="1.7"/>
+  <circle cx="310.5" cy="233" r="16" fill="#d3e6fd"/>
+  <text x="310.5" y="241" class="mid b" style="fill:#174b88">4</text>
+  <text x="448" y="143" class="mid b">第 3 帧</text>
+  <rect x="373" y="158" width="73" height="48" rx="5" fill="#c4eee5"/>
+  <path d="M397 158v48 M422 158v48 M373 182h73" stroke="#71c6b8" stroke-width="1.7"/>
+  <circle cx="409.5" cy="182" r="16" fill="#c4eee5"/>
+  <text x="409.5" y="190" class="mid b" style="fill:#00665b">5</text>
+  <rect x="449" y="158" width="73" height="48" rx="5" fill="#c4eee5"/>
+  <path d="M473 158v48 M498 158v48 M449 182h73" stroke="#71c6b8" stroke-width="1.7"/>
+  <circle cx="485.5" cy="182" r="16" fill="#c4eee5"/>
+  <text x="485.5" y="190" class="mid b" style="fill:#00665b">6</text>
+  <rect x="373" y="209" width="73" height="48" rx="5" fill="#c4eee5"/>
+  <path d="M397 209v48 M422 209v48 M373 233h73" stroke="#71c6b8" stroke-width="1.7"/>
+  <circle cx="409.5" cy="233" r="16" fill="#c4eee5"/>
+  <text x="409.5" y="241" class="mid b" style="fill:#00665b">7</text>
+  <rect x="449" y="209" width="73" height="48" rx="5" fill="#c4eee5"/>
+  <path d="M473 209v48 M498 209v48 M449 233h73" stroke="#71c6b8" stroke-width="1.7"/>
+  <circle cx="485.5" cy="233" r="16" fill="#c4eee5"/>
+  <text x="485.5" y="241" class="mid b" style="fill:#00665b">8</text>
+  <text x="608" y="143" class="mid b">第 4 帧</text>
+  <rect x="533" y="158" width="73" height="48" rx="5" fill="#c4eee5"/>
+  <path d="M557 158v48 M582 158v48 M533 182h73" stroke="#71c6b8" stroke-width="1.7"/>
+  <circle cx="569.5" cy="182" r="16" fill="#c4eee5"/>
+  <text x="569.5" y="190" class="mid b" style="fill:#00665b">5</text>
+  <rect x="609" y="158" width="73" height="48" rx="5" fill="#c4eee5"/>
+  <path d="M633 158v48 M658 158v48 M609 182h73" stroke="#71c6b8" stroke-width="1.7"/>
+  <circle cx="645.5" cy="182" r="16" fill="#c4eee5"/>
+  <text x="645.5" y="190" class="mid b" style="fill:#00665b">6</text>
+  <rect x="533" y="209" width="73" height="48" rx="5" fill="#c4eee5"/>
+  <path d="M557 209v48 M582 209v48 M533 233h73" stroke="#71c6b8" stroke-width="1.7"/>
+  <circle cx="569.5" cy="233" r="16" fill="#c4eee5"/>
+  <text x="569.5" y="241" class="mid b" style="fill:#00665b">7</text>
+  <rect x="609" y="209" width="73" height="48" rx="5" fill="#c4eee5"/>
+  <path d="M633 209v48 M658 209v48 M609 233h73" stroke="#71c6b8" stroke-width="1.7"/>
+  <circle cx="645.5" cy="233" r="16" fill="#c4eee5"/>
+  <text x="645.5" y="241" class="mid b" style="fill:#00665b">8</text>
+  <path d="M38 268v11h309v-11" fill="none" stroke="#6788a7" stroke-width="2.5"/>
+  <text x="192.5" y="311" class="mid b blue">前两帧  ·  共 4 块</text>
+  <path class="arrow" d="M192.5 320v20"/>
+  <rect x="39" y="350" width="69" height="47" rx="9" fill="#2665b1"/>
+  <circle cx="73.5" cy="373.5" r="16" fill="#2665b1"/>
+  <text x="73.5" y="381.5" class="mid b" style="fill:#fff">1</text>
+  <rect x="118" y="350" width="69" height="47" rx="9" fill="#d3e6fd"/>
+  <circle cx="152.5" cy="373.5" r="16" fill="#d3e6fd"/>
+  <text x="152.5" y="381.5" class="mid b" style="fill:#174b88">2</text>
+  <rect x="197" y="350" width="69" height="47" rx="9" fill="#d3e6fd"/>
+  <circle cx="231.5" cy="373.5" r="16" fill="#d3e6fd"/>
+  <text x="231.5" y="381.5" class="mid b" style="fill:#174b88">3</text>
+  <rect x="276" y="350" width="69" height="47" rx="9" fill="#d3e6fd"/>
+  <circle cx="310.5" cy="373.5" r="16" fill="#d3e6fd"/>
+  <text x="310.5" y="381.5" class="mid b" style="fill:#174b88">4</text>
+  <path d="M373 268v11h309v-11" fill="none" stroke="#6788a7" stroke-width="2.5"/>
+  <text x="527.5" y="311" class="mid b teal">后两帧  ·  共 4 块</text>
+  <path class="arrow" d="M527.5 320v20"/>
+  <rect x="374" y="350" width="69" height="47" rx="9" fill="#c4eee5"/>
+  <circle cx="408.5" cy="373.5" r="16" fill="#c4eee5"/>
+  <text x="408.5" y="381.5" class="mid b" style="fill:#00665b">5</text>
+  <rect x="453" y="350" width="69" height="47" rx="9" fill="#c4eee5"/>
+  <circle cx="487.5" cy="373.5" r="16" fill="#c4eee5"/>
+  <text x="487.5" y="381.5" class="mid b" style="fill:#00665b">6</text>
+  <rect x="532" y="350" width="69" height="47" rx="9" fill="#c4eee5"/>
+  <circle cx="566.5" cy="373.5" r="16" fill="#c4eee5"/>
+  <text x="566.5" y="381.5" class="mid b" style="fill:#00665b">7</text>
+  <rect x="611" y="350" width="69" height="47" rx="9" fill="#c4eee5"/>
+  <circle cx="645.5" cy="373.5" r="16" fill="#c4eee5"/>
+  <text x="645.5" y="381.5" class="mid b" style="fill:#00665b">8</text>
+  <text x="30" y="461" class="blue b">第 1 块</text>
+  <text x="125" y="461" class="b">2 帧 × 2 行 × 3 列 × 2 通道 = 24 个数</text>
+  <text x="30" y="506" class="teal b">8 块合计  8 × 24 = 192 个数，和分块前相同。</text>
+</svg>

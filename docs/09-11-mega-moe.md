@@ -118,4 +118,4 @@ $$
 - [DeepGEMM 原始性能报告](https://github.com/deepseek-ai/DeepGEMM/pull/316) 阅读两张按批量分组的结果表和每进程口径说明。
 - [DeepEP 接口](https://github.com/deepseek-ai/DeepEP) 对比新版 EPBuffer 和历史测试源码中的 ElasticBuffer，复现实验时固定相应版本。
 
-**去 AIinfra 做实验**　[专家并行实验](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/paper02.md)。试着让总传输量下降、最忙的设备却承担更多通信。
+**去 AIinfra 做实验**　[专家并行实验](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/paper02.md)。试着让总传输量下降、最忙的设备却承担更多通信。

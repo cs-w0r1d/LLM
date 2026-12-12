@@ -111,7 +111,7 @@ def run(a):
     report = {"model": str(a.model), "adapter_in": str(a.adapter), "stage": a.stage,
               "cpu": a.cpu, "seed": 336, "max_abs_delta": delta, "steps": a.steps, "lr": a.lr,
               "log": trainer.state.log_history}
-    (a.out/"run.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
+    (a.out / "run.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print("max_abs_delta", delta)
 
 

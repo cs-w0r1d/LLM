@@ -21,20 +21,22 @@
 
 | 口径 | 方差分母 | 实际用于归一化的量 | 两个优势 |
 | --- | --- | --- | --- |
-| [LLM 03.07](../docs/03-07-grpo.md) 的手算 | $G=2$ | $\max(0.5,\varepsilon)$，取很小的正数 | $+1,-1$ |
-| [AIinfra 第 6 周](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/06.md#L166-L177) 的主实验 | $G-1=1$ | $\sqrt{0.5}+10^{-6}$ | 约 $+0.707106,-0.707106$ |
-| [AIinfra 论文课 06](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/paper06.md) 的简化推演 | $G$ | 总体标准差，忽略稳定项 | 此例为 $+1,-1$ |
+| [LLM 03.07](../docs/03-07-grpo.md) 的手算 | $G=2$ | $\max(0.5,\varepsilon)$，[示例代码](../examples/03_advantage.py)取 $10^{-8}$ | $+1,-1$ |
+| [AIinfra 第 6 周](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/06.md#L193-L207) 的主实验 | $G-1=1$ | $\sqrt{0.5}+10^{-6}$ | 约 $+0.707106,-0.707106$ |
+| [AIinfra 论文课 06](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/paper06.md) 的简化推演 | $G$ | 总体标准差，忽略稳定项 | 此例为 $+1,-1$ |
 
 ```python
 import numpy as np
 
 reward = np.array([1., 0.])
 delta = reward - reward.mean()
-print(delta / max(reward.std(ddof=0), 1e-6))
+print(delta / max(reward.std(ddof=0), 1e-8))
 print(delta / (reward.std(ddof=1) + 1e-6))
 ```
 
 NumPy 的 `ddof=0/1` 对应 PyTorch 的 `correction=0/1`。两端都显式传参。全组同分时先约定返回零优势或跳过，只有一个样本时样本方差没有定义，给 NaN 加稳定项也无效。排查梯度差异时，还应比较在词元内取平均、先按回答取平均和按固定常数归约的区别。
+
+**用两库同一题复核。** 把上面代码的 `reward` 换成 `[1., 0., 0., 0.]`。[AIinfra 的对照表](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/glossary.md#L52-L70)用 $N$ 表示本节的组大小 $G$。按本库公式，答对的优势约为 1.732051，每条错误回答约为 −0.577350。改用样本标准差并加稳定项，两项变成 1.499997 和 −0.499999。只改分母就能复现差异，不必调整奖励。
 
 ## 概率、损失与梯度
 
@@ -55,6 +57,6 @@ NumPy 的 `ddof=0/1` 对应 PyTorch 的 `correction=0/1`。两端都显式传参
 - **DP、TP、PP、EP**。数据并行切批次，张量并行切层内计算，流水并行切阶段，专家并行分配专家。记录每个通信组有哪些卡，避免把同一批数据重复计数。见[并行网格](../docs/06-04-parallelism.md)。
 - **Prefill 与 Decode**。先处理输入提示，再逐步生成新词。前缀缓存减少重复计算，仍占用上下文位置。见[上下文预算](../docs/07-09-context.md)。
 - **TTFT、TPOT 与 ITL**。从请求发出到首个输出的时间、首个输出之后每个词元的平均时间、相邻输出的间隔。流式接口若把多个词元合并为一块，首块和逐块时间必须单独标清。只生成一个词元的请求没有可算的后续平均间隔。
-- **P95 与达标吞吐量**。百分位描述一个延迟分布。达标吞吐量只统计同时满足质量和延迟门槛的成功请求，分母为观测时间。参考[服务验收](../docs/06-08-slo.md)与[AIinfra 实测口径](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/bench.md#L61-L79)。
+- **P95 与达标吞吐量**。百分位描述一个延迟分布。达标吞吐量只统计同时满足质量和延迟门槛的成功请求，分母为观测时间。参考[服务验收](../docs/06-08-slo.md)与[AIinfra 实测口径](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/bench.md#L61-L79)。
 
 记录实验结果时，写清这是纸面估计、CPU 对照、公开记录复算，还是本机实测。只有最后一类能直接说明这台机器在当前设置下的表现。

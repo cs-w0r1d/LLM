@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">能马上开口，为什么越说越卡？</title>
+  <desc id="desc">文字、图像、音频、视频进入 Thinker，输出文本及隐藏表征。Talker 利用表征等条件生成语音码，再解码为波形。假设一秒语音需要二百个码，每秒只生成一百六十个码，生成速度跟不上播放。</desc>
+  <defs>
+    <style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#e7faf5"/>
+    </linearGradient>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#245cc1" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#007765" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ad4908" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#496782" d="M0 0L10 5L0 10Z"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="540" rx="22" fill="url(#bg)" stroke="none" stroke-width="1"/>
+  <text x="26" y="45" font-size="30" font-weight="700" text-anchor="start" fill="#173353">能马上开口，为什么越说越卡？</text>
+  <text x="26" y="81" font-size="21" font-weight="500" text-anchor="start" fill="#496782">先看回答怎样变成声音，再比较每秒要播多少、能生成多少。</text>
+  <rect x="614" y="17" width="80" height="39" rx="16" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="654" y="43" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">Omni</text>
+  <rect x="22" y="100" width="676" height="182" rx="17" fill="#fff" stroke="#c9deed" stroke-width="1"/>
+  <rect x="40" y="109" width="70" height="33" rx="10" fill="#edf4fb" stroke="none" stroke-width="1"/>
+  <text x="75" y="132.15" font-size="19" font-weight="600" text-anchor="middle" fill="#173353">文字</text>
+  <rect x="40" y="146" width="70" height="33" rx="10" fill="#edf4fb" stroke="none" stroke-width="1"/>
+  <text x="75" y="169.15" font-size="19" font-weight="600" text-anchor="middle" fill="#173353">图像</text>
+  <rect x="40" y="183" width="70" height="33" rx="10" fill="#edf4fb" stroke="none" stroke-width="1"/>
+  <text x="75" y="206.15" font-size="19" font-weight="600" text-anchor="middle" fill="#173353">音频</text>
+  <rect x="40" y="220" width="70" height="33" rx="10" fill="#edf4fb" stroke="none" stroke-width="1"/>
+  <text x="75" y="243.15" font-size="19" font-weight="600" text-anchor="middle" fill="#173353">视频</text>
+  <path d="M117 183L148 183" fill="none" stroke="#496782" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr3)"/>
+  <rect x="154" y="127" width="142" height="122" rx="13" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="225" y="164" font-size="26" font-weight="700" text-anchor="middle" fill="#245cc1">Thinker</text>
+  <text x="225" y="198" font-size="21" font-weight="600" text-anchor="middle" fill="#173353">理解输入</text>
+  <text x="225" y="227" font-size="21" font-weight="600" text-anchor="middle" fill="#173353">组织回答</text>
+  <path d="M296 185H320V140H397" fill="none" stroke="#245cc1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr0)"/>
+  <rect x="407" y="117" width="147" height="46" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="480.5" y="147.35" font-size="21" font-weight="700" text-anchor="middle" fill="#245cc1">文字回答</text>
+  <path d="M320 185V233H397" fill="none" stroke="#007765" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr1)"/>
+  <text x="356" y="203" font-size="19" font-weight="700" text-anchor="middle" fill="#007765">表征</text>
+  <rect x="407" y="186" width="147" height="80" rx="12" fill="#dcf6ef" stroke="none" stroke-width="1"/>
+  <text x="480" y="217" font-size="24" font-weight="700" text-anchor="middle" fill="#007765">Talker</text>
+  <text x="480" y="249" font-size="20" font-weight="600" text-anchor="middle" fill="#173353">生成语音码</text>
+  <path d="M562 225L605 225" fill="none" stroke="#007765" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr1)"/>
+  <text x="586" y="211" font-size="18" font-weight="600" text-anchor="middle" fill="#007765">解码</text>
+  <path d="M620 215L620 235" fill="none" stroke="#007765" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M629 197L629 253" fill="none" stroke="#007765" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M638 211L638 239" fill="none" stroke="#007765" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M647 201L647 249" fill="none" stroke="#007765" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M656 219L656 231" fill="none" stroke="#007765" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M665 207L665 243" fill="none" stroke="#007765" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M674 217L674 233" fill="none" stroke="#007765" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="22" y="294" width="676" height="139" rx="17" fill="#fff" stroke="#c9deed" stroke-width="1"/>
+  <text x="42" y="324" font-size="20" font-weight="700" text-anchor="start" fill="#173353">假设每秒播放 50 组，每组 4 个码，逐个生成</text>
+  <text x="42" y="363" font-size="20" font-weight="600" text-anchor="start" fill="#173353">播放需要</text>
+  <rect x="146" y="338" width="39" height="32" rx="5" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="189" y="338" width="39" height="32" rx="5" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="232" y="338" width="39" height="32" rx="5" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="275" y="338" width="39" height="32" rx="5" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="318" y="338" width="39" height="32" rx="5" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="361" y="338" width="39" height="32" rx="5" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="404" y="338" width="39" height="32" rx="5" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="447" y="338" width="39" height="32" rx="5" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="490" y="338" width="39" height="32" rx="5" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="533" y="338" width="39" height="32" rx="5" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <text x="672" y="362" font-size="20" font-weight="700" text-anchor="end" fill="#245cc1">200 个码</text>
+  <text x="42" y="407" font-size="20" font-weight="600" text-anchor="start" fill="#173353">实际生成</text>
+  <rect x="146" y="382" width="39" height="32" rx="5" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="189" y="382" width="39" height="32" rx="5" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="232" y="382" width="39" height="32" rx="5" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="275" y="382" width="39" height="32" rx="5" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="318" y="382" width="39" height="32" rx="5" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="361" y="382" width="39" height="32" rx="5" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="404" y="382" width="39" height="32" rx="5" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="447" y="382" width="39" height="32" rx="5" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="490" y="382" width="39" height="32" rx="5" fill="#ffefd8" stroke="none" stroke-width="1"/>
+  <rect x="533" y="382" width="39" height="32" rx="5" fill="#ffefd8" stroke="none" stroke-width="1"/>
+  <rect x="490" y="382" width="82" height="32" rx="10" fill="#ffefd8" stroke="none" stroke-width="1"/>
+  <text x="531" y="404.65" font-size="19" font-weight="700" text-anchor="middle" fill="#ad4908">差 40</text>
+  <text x="672" y="406" font-size="20" font-weight="700" text-anchor="end" fill="#007765">160 个码</text>
+  <rect x="22" y="447" width="676" height="74" rx="14" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="360" y="477" font-size="22" font-weight="700" text-anchor="middle" fill="#173353">生成 1 秒的声音要花 200 ÷ 160 = 1.25 秒</text>
+  <text x="360" y="506" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">一旦播完缓冲区里的声音，就得等下一段。码率采用教学假设。</text>
+</svg>

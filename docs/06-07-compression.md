@@ -107,4 +107,4 @@ $$
 - [SmoothQuant](https://arxiv.org/abs/2211.10438) 对照 W8A8 的缩放路径。
 - [Fast Inference from Transformers via Speculative Decoding](https://arxiv.org/abs/2211.17192) 阅读拒绝采样的正确性证明。
 
-**AIinfra 工程衔接**　权重从 32 位降到 4 位，文件为何只缩小约 6.48 倍？沿[第 5 周的观察器源码](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/05.md#L254-L265)找到逐通道的比例，再按[量化格式导读](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/ptq.md#L71-L88)逐项算入文件头、比例和偏置。用[量化实验](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/labs/ptq.py#L69-L128)的 `pack` 与 `unpack` 核对逐行量化后的 2972 字节能否还原出预期权重。
+**AIinfra 工程衔接**　权重从 32 位降到 4 位，文件为何只缩小约 6.48 倍？沿[第 5 周的观察器源码](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/05.md#L270-L281)查找逐通道统计的入口，再按[量化格式导读](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/ptq.md#L79-L95)逐项算入文件头、比例和偏置。用[量化实验](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/labs/ptq.py#L69-L128)的 `pack` 与 `unpack` 核对逐行量化后的 2972 字节能否还原出预期权重。

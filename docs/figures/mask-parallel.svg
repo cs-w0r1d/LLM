@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">两个空格一起填，为什么一半会填错？</title>
+  <desc id="desc">目标只有等概率的 AA 和 BB。两个掩码同时独立采样，四种组合概率各为四分之一，AB 和 BA 都不合要求。先抽第一个，再用正确条件概率抽第二个，只会得到 AA 或 BB。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#edf3ff"/><stop offset="1" stop-color="#dcf6f0"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#436a97"/></marker>
+    <style>
+      text{font:500 22px "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#173552}
+      .heading{font-size:30px;font-weight:700}.b{font-weight:700}.note{font-size:20px;fill:#3f5974}
+      .blue{fill:#195eae}.teal{fill:#006a61}.orange{fill:#a23f05}.large{font-size:26px}
+      .mid{text-anchor:middle}.arrow{stroke:#436a97;stroke-width:3;fill:none;stroke-linejoin:round;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="720" height="540" rx="24" fill="url(#bg)"/>
+  <text x="28" y="48" class="heading">两个空格一起填，为什么一半会填错？</text>
+  <text x="28" y="84" class="note">只允许 AA 和 BB，两者各占一半。假设模型学到的概率完全正确。</text>
+  <rect x="22" y="110" width="330" height="338" rx="17" fill="#fff"/>
+  <rect x="368" y="110" width="330" height="338" rx="17" fill="#fff"/>
+  <text x="187" y="150" class="mid blue b">同一轮独立抽两格</text>
+  <text x="533" y="150" class="mid teal b">先抽左格，再重算右格</text>
+  <text x="187" y="185" class="mid note">两格各有一半概率抽到 A</text>
+  <text x="533" y="185" class="mid note">右格能看到左格的结果</text>
+  <rect x="44" y="208" width="137" height="80" rx="11" fill="#d8f5ee"/>
+  <text x="112.5" y="242" class="mid large b teal">AA</text>
+  <text x="112.5" y="273" class="mid note">25%</text>
+  <rect x="192" y="208" width="137" height="80" rx="11" fill="#ffead7"/>
+  <text x="260.5" y="242" class="mid large b orange">AB</text>
+  <text x="260.5" y="273" class="mid note">25%</text>
+  <rect x="44" y="298" width="137" height="80" rx="11" fill="#ffead7"/>
+  <text x="112.5" y="332" class="mid large b orange">BA</text>
+  <text x="112.5" y="363" class="mid note">25%</text>
+  <rect x="192" y="298" width="137" height="80" rx="11" fill="#d8f5ee"/>
+  <text x="260.5" y="332" class="mid large b teal">BB</text>
+  <text x="260.5" y="363" class="mid note">25%</text>
+  <rect x="389" y="221" width="45" height="55" rx="9" fill="#d8f5ee"/>
+  <text x="411.5" y="258" class="mid large b teal">A</text>
+  <rect x="439" y="221" width="45" height="55" rx="9" fill="#f0f4f9" stroke="#7894b1" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="461.5" y="258" class="mid large b">?</text>
+  <path class="arrow" d="M492 248.5H525"/>
+  <rect x="533" y="221" width="45" height="55" rx="9" fill="#d8f5ee"/>
+  <text x="555.5" y="258" class="mid large b teal">A</text>
+  <rect x="583" y="221" width="45" height="55" rx="9" fill="#d8f5ee"/>
+  <text x="605.5" y="258" class="mid large b teal">A</text>
+  <text x="660" y="256" class="mid note">50%</text>
+  <rect x="389" y="311" width="45" height="55" rx="9" fill="#d8f5ee"/>
+  <text x="411.5" y="348" class="mid large b teal">B</text>
+  <rect x="439" y="311" width="45" height="55" rx="9" fill="#f0f4f9" stroke="#7894b1" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="461.5" y="348" class="mid large b">?</text>
+  <path class="arrow" d="M492 338.5H525"/>
+  <rect x="533" y="311" width="45" height="55" rx="9" fill="#d8f5ee"/>
+  <text x="555.5" y="348" class="mid large b teal">B</text>
+  <rect x="583" y="311" width="45" height="55" rx="9" fill="#d8f5ee"/>
+  <text x="605.5" y="348" class="mid large b teal">B</text>
+  <text x="660" y="346" class="mid note">50%</text>
+  <text x="187" y="423" class="mid b orange">不合要求  50%</text>
+  <text x="533" y="423" class="mid b teal">不合要求  0%</text>
+  <text x="30" y="484" class="b">AB 和 BA 各占 25%，加起来正好一半。</text>
+  <text x="30" y="519" class="note">先填一格再重算，就能让两格保持一致。</text>
+</svg>

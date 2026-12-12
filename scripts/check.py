@@ -33,17 +33,17 @@ class Links(HTMLParser):
 
 def check_reading(docs, parsed):
     prereqs = {}
-    readme = (root / 'README.md').read_text()
+    readme = (root / 'README.md').read_text(encoding="utf-8")
     for doc in docs:
         assert f'](docs/{doc.name})' in readme, doc
-        src = doc.read_text()
+        src = doc.read_text(encoding="utf-8")
         intro = src.split('```mermaid')[0]
         for label in ['30 秒直觉', '核心问题', '先修']:
             assert intro.count(f'> **{label}**') == 1, doc
         prior = intro.split('> **先修**')[1]
         prereqs[doc.name] = re.findall(r'\]\(([\w-]+\.md)\)', prior)
         assert doc.name.startswith('00-01-') or prereqs[doc.name], doc
-        html = (site / (doc.stem + '.html')).read_text()
+        html = (site / (doc.stem + '.html')).read_text(encoding="utf-8")
         assert html.count('class="intuition"') == 1, doc
         assert 'data-limit="1"' in html and 'data-limit="3"' in html, doc
         assert 'data-depth="1"' in html, doc
@@ -61,7 +61,7 @@ def check_reading(docs, parsed):
 
 
 def check_packs(docs, parsed):
-    exercises = json.loads((root / 'challenges/catalog.json').read_text())
+    exercises = json.loads((root / 'challenges/catalog.json').read_text(encoding="utf-8"))
     assert {q['lesson'][:2] for q in exercises} == {doc.name[:2] for doc in docs}
     for item in exercises:
         anchor = 'drill-' + item['id']
@@ -85,7 +85,7 @@ def check_site():
     assert docs
     parsed = {}
     for page in site.glob("*.html"):
-        html = page.read_text()
+        html = page.read_text(encoding="utf-8")
         parser = Links()
         parser.feed(html)
         parsed[page.name] = parser
@@ -96,11 +96,11 @@ def check_site():
     check_packs(docs, parsed)
     basic = sorted(d for d in docs if not d.name.startswith("09-"))
     exercises = [q for file in sorted((root / "scripts").glob("practice-*.json"))
-                 for q in json.loads(file.read_text())]
+                 for q in json.loads(file.read_text(encoding="utf-8"))]
     assert [q["id"] for q in exercises] == [d.stem for d in basic]
     units = sorted(d for d in docs if d.name.startswith("09-"))
     questions = [q for file in sorted((root / "scripts").glob("quiz-*.json"))
-                 for q in json.loads(file.read_text())]
+                 for q in json.loads(file.read_text(encoding="utf-8"))]
     assert len(questions) == len(units) > 0
     assert len({q["prompt"] for q in exercises + questions}) == len(docs)
     for doc, question in zip(basic + units, exercises + questions):
@@ -111,23 +111,30 @@ def check_site():
         assert doc.stem + ".html#quiz" in parsed["practice.html"].links, doc
     for unit in units:
         lab = unit.stem[:5].replace("-", "_") + "_"
-        assert f"../examples/{lab}" in unit.read_text(), unit
+        assert f"../examples/{lab}" in unit.read_text(encoding="utf-8"), unit
         assert unit.stem + ".html#quiz" in parsed["research.html"].links
     print(f"Verified {len(docs)} quizzes, including {len(units)} guided studies")
     figures = [item for item in (site / "figures").iterdir() if item.is_file()]
     gallery = parsed["figures.html"]
     assert figures and "LLM-Atlas.pdf" in gallery.links
-    with (site / "LLM-Atlas.pdf").open("rb") as pdf:
-        assert pdf.read(5) == b"%PDF-"
+    # The Chromium handbook exports one literal lesson URI per illustration.
+    # Test the URLs, so a stale PDF cannot pass just because it opens.
+    pdf = (site / "LLM-Atlas.pdf").read_bytes()
+    assert pdf.startswith(b"%PDF-")
+    pdf_links = re.findall(rb'/URI\s*\(https://cs-w0r1d\.github\.io/LLM/([^)]*#img-[^)]*)\)', pdf)
+    lessons = [link for link in gallery.links if '.html#img-' in link]
+    assert len(figures) == len(lessons)
+    assert [link.decode('ascii') for link in pdf_links] == lessons, "Rebuild the handbook with scripts/handbook.py"
     for item in figures:
         assert item.relative_to(site).as_posix() in gallery.links, item
         assert "fig-" + item.stem in gallery.ids, item
         assert any(link.endswith(".html#img-" + item.stem) for link in gallery.links), item
-    print(f"Verified {len(figures)} illustrations, lesson links and PDF availability")
+    illustrated = {link.split('#')[0] for link in lessons}
+    print(f"Verified {len(figures)} illustrations and PDF links across {len(illustrated)} lessons")
     linked_labs = set()
     for doc in docs:
         assert doc.stem + ".html" in parsed
-        body = doc.read_text()
+        body = doc.read_text(encoding="utf-8")
         related = set(re.findall(r"\]\(\.\./examples/([\w-]+\.py)\)", body))
         assert related, f"No CPU experiment linked from {doc}"
         linked_labs.update(related)

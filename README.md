@@ -2,9 +2,9 @@
 
 从读懂一张成绩表，走到模型的训练与上线。全中文讲义，配套公式推导、论文导读、Mermaid 流程图与独立的 Python 数值实验。
 
-**10 个模块 · 85 篇讲义 · 85 道互动自测 · 42 张图解 · 355 个讲义资料链接 · 84 个 CPU 实验**
+**10 个模块 · 85 篇讲义 · 85 道互动自测 · 52 张图解 · 362 个讲义资料链接 · 84 个 CPU 实验**
 
-**[看图入门](https://cs-w0r1d.github.io/LLM/figures.html)** · [下载 42 页图解手册 PDF](https://cs-w0r1d.github.io/LLM/LLM-Atlas.pdf) · [查看原图](docs/figures/)
+**[看图入门](https://cs-w0r1d.github.io/LLM/figures.html)** · [下载 52 页图解手册 PDF](https://cs-w0r1d.github.io/LLM/LLM-Atlas.pdf) · [查看原图](docs/figures/)
 
 **[在线阅读 LLM Atlas](https://cs-w0r1d.github.io/LLM/)** · [论文精读与实验](https://cs-w0r1d.github.io/LLM/research.html) · [论文索引](https://cs-w0r1d.github.io/LLM/papers.html) · [代码实验](https://cs-w0r1d.github.io/LLM/labs.html) · [学习路线](https://cs-w0r1d.github.io/LLM/path.html)
 
@@ -15,8 +15,8 @@
 - **第一次接触张量**　从[一份成绩单](docs/00-01-tensors.md)学会读形状，用[概率与信息量](docs/00-03-probability.md)理解模型为什么会因猜错一个词受到不同程度的惩罚。
 - **按层次阅读**　每篇开头有生活类比、核心问题和先修清单。网页版选“只看直觉”先读主干，选“加入推导”展开数学与源码，选“完整讲义”再看工程反例和排障。浏览器会记住选择。图册链接会自动展开对应讲解。
 - **边写边验证**　[算法填空](challenges/README.md)覆盖 00–09 模块，从 BPE、RoPE、GQA 写到在线 softmax 和分页分配器。每题有模板、提示、单元测试与独立参考解。可在[网页下载整包](https://cs-w0r1d.github.io/LLM/challenges.html)。
-- **准备做项目**　[GPU 选修实验](gpu_labs/README.md)介绍 Triton 与 Nsight、双卡 FSDP2 与 Kineto、vLLM 开环压测及检索、QLoRA 微调与 GRPO、量化前后的任务评测。选修依赖单独安装。当前验证范围见实验说明，未报告 GPU 性能数据。
-- **两库联学**　按[十二周路线](guides/route.md)在 LLM 学原理，在 [AIinfra](https://github.com/cs-w0r1d/AIinfra) 追源码与工程问题。对不上数字时先查[术语与符号表](guides/glossary.md)，特别留意张量轴、GB 与 GiB、GRPO 方差分母。
+- **准备做项目**　[GPU 选修实验](gpu_labs/README.md)介绍 Triton 分块矩阵乘法与 Nsight、双卡 FSDP2 与 Kineto、vLLM 开环压测及检索、QLoRA 微调与 GRPO、量化前后的任务评测。选修依赖单独安装。当前验证范围见实验说明，未报告 GPU 性能数据。
+- **两库联学**　按[与 AIinfra 第六版对齐的十二周路线](guides/route.md)在 LLM 学原理，在 [AIinfra](https://github.com/cs-w0r1d/AIinfra) 追源码与工程问题。对不上数字时先查[术语与符号表](guides/glossary.md)，特别留意张量轴、GB 与 GiB、GRPO 方差分母。
 
 ## 怎样把一篇讲义学透？
 
@@ -40,6 +40,12 @@
 2. [怎样接下一个词？](https://cs-w0r1d.github.io/LLM/figures.html#fig-transformer) 从“我爱”出发，看看为什么“茶”和“猫”都有可能被选中。
 3. [现在拿一分，还是等一步？](https://cs-w0r1d.github.io/LLM/figures.html#fig-rl-choice) 跟小机器人走到岔路口，算算未来的三分今天值多少。
 4. [噪声里怎么长出一艘船？](https://cs-w0r1d.github.io/LLM/figures.html#fig-ddpm-steps) 观察帆船从随机色点中逐渐成形的四个时刻。
+
+看完这四张，再挑一个问题动手算。
+
+- [预测偏了会多花多少比特？](https://cs-w0r1d.github.io/LLM/figures.html#fig-entropy-bits) 比较两根平均码长条形图，找出 KL 散度。
+- [同一段视频怎样变成网格？](https://cs-w0r1d.github.io/LLM/figures.html#fig-mrope-grid) 先追踪小球的时空坐标，再看 [DiT 怎样把四帧切成八块](https://cs-w0r1d.github.io/LLM/figures.html#fig-dit-patches)。
+- [读到“加蓝色标签”就能修改笔记吗？](https://cs-w0r1d.github.io/LLM/figures.html#fig-trust-boundary) 区分资料内容、用户授权和实际操作。
 
 点击图片可以放大、翻页或保存原图。每张图配一道小题，先想一想，再展开参考答案。点击“阅读讲义”能回到图中的例子，继续看推导和代码。
 
@@ -218,7 +224,7 @@ flowchart TD
 
 ## 本地构建、测试与发布
 
-安装 Node.js 20+ 和 Python 依赖，在仓库根目录执行以下命令。
+安装 Node.js 20+ 和 Python 依赖，在仓库根目录执行以下命令。Windows 下的 npm 命令会优先使用已激活的 Python 虚拟环境，否则尝试 `py -3` 或 `python`，并为子进程启用 UTF-8。单独运行示例时可将 `python3` 换成 `python -X utf8`。选修 GPU 实验按 Linux 环境编写。
 
 ```bash
 npm ci

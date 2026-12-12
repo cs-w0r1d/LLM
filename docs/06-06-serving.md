@@ -105,4 +105,6 @@ while queued or running:
 - [DistServe](https://arxiv.org/abs/2401.09670) 估算分离部署的通信与服务目标。
 - [FlashInfer](https://arxiv.org/abs/2501.01005) 观察缓存布局如何影响注意力内核的负载均衡。
 
-**AIinfra 工程衔接**　相同的 8 个词元恰好装满两页，为什么只能复用一页？从[第 4 周的分页与缓存管理器源码](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/04.md#L106-L225)找到最后一个位置的计算要求，对照[请求轨迹导读](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/trace.md#L23-L32)的连续命中规则。跟着[页池实验](https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/labs/w04.py#L95-L110)的 `self_test`，核对页长为 4 时，重复 8 个词元与末尾再加 1 个词元各能跳过多少计算。
+**AIinfra 工程衔接**　相同的 8 个词元恰好装满两页，为什么只能复用一页？从[第 4 周的缓存管理器源码](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/04.md#L241-L248)找到最后一个位置的计算要求，对照[请求轨迹导读](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/trace.md#L29-L38)的连续命中规则。跟着[页池实验](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/labs/w04.py#L95-L110)的 `self_test`，核对页长为 4 时，重复 8 个词元与末尾再加 1 个词元各能跳过多少计算。
+
+**对照两个服务版本**　本库[实验 3](../gpu_labs/README.md#lab-3)用 vLLM 0.10.2 的 V0 路径切换分块开关。[AIinfra 的四组服务](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/serving.md#L34-L81)用 0.35.0，保持分块开启并交叉改变预算和前缀缓存。两边的组名 A–D 含义不同，比较前先写出每组实际配置。
