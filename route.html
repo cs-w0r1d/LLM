@@ -9,9 +9,9 @@
   <a href="challenges.html">算法填空</a>
   <a href="gpu.html">GPU 选修</a>
 </div><article class="guide"><div class="kicker">LLM ATLAS　/　route</div><h1>LLM 与 AIinfra 的十二周联学路线</h1><p>LLM 讲模型原理、推导和小实验，AIinfra 侧重系统源码、测量和故障定位。每天约 60 到 90 分钟时，可以选下面的主线。学过相应内容就直接做验收题，卡住再读原理。两库可共用这份<a href="glossary.html">术语与符号表</a>。</p>
-<p>这份计划与 <a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/joint.md">AIinfra 第六版联学课表</a>按周对应。两份课表任选一份跟读。这里从模型端提出问题，AIinfra 给出系统端的命令和验收步骤。下文的 AIinfra 链接固定到第六版，便于复核实验和代码行号。</p>
+<p>这份计划与 <a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/joint.md">AIinfra 联学课表</a>按周对应。两份课表任选一份跟读。这里从模型端提出问题，AIinfra 给出系统端的命令和验收步骤。下文的 AIinfra 链接固定到第六版，便于复核实验和代码行号。</p>
 <h2>第一阶段 · 第 1 到 2 周，建立直觉</h2>
-<p>先浏览 <a href="https://cs-w0r1d.github.io/LLM/figures.html">LLM 图解集</a>和 <a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/pictures.md">AIinfra 图解</a>。打开网页讲义，选择“只看直觉”。读到公式卡住时，先回到最小的例子。</p>
+<p>先浏览 <a href="https://cs-w0r1d.github.io/LLM/figures.html">LLM 的 52 张图</a>和 <a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/pictures.md">AIinfra 的 12 张图</a>。打开网页讲义，选择“只看直觉”。读到公式卡住时，先回到最小的例子。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -23,7 +23,7 @@
 <tbody>
 <tr>
 <td>1</td>
-<td>形状生疏时先读<a href="00-01-tensors.html">张量</a>，接着读<a href="01-02-transformer.html">解码器</a>、<a href="01-03-attention.html">因果注意力</a>、<a href="02-01-tokenization.html">分词</a></td>
+<td>按需查<a href="00-01-tensors.html">张量与广播</a>、<a href="00-02-calculus.html">矩阵求导</a>、<a href="00-03-probability.html">概率与信息量</a>和<a href="00-04-geometry.html">矩阵几何</a>。再读<a href="01-02-transformer.html">解码器</a>、<a href="01-03-attention.html">因果注意力</a>、<a href="02-01-tokenization.html">分词</a></td>
 <td>画出三个位置各自能看到什么，完成 <a href="challenges.html">BPE 与 RoPE 填空</a></td>
 </tr>
 <tr>
@@ -79,7 +79,8 @@
 </table></div>
 <p>从<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/joint.md#L45-L53">工程方向表</a>选一个方向，按需用两到三个<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/reproduce.md">工程实验</a>和四到六篇<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/research.md">论文课</a>替换拓展阅读。</p>
 <h2>第三阶段 · 第 9 到 12 周，带着模型问题做实验</h2>
-<p>每周先做左侧任务。有对应设备再选右侧实验。两个仓库的命令、版本和虚拟环境各自独立。记录日志时要写清仓库、版本和启动参数。</p>
+<p>每周先做左侧任务。有对应设备再选右侧实验。记录日志时写清仓库、版本和启动参数。</p>
+<p><strong>同一主题只选一套实验，两个仓库的依赖不要装进同一个虚拟环境。</strong> 想轻量试跑、用 <code>lm-eval</code> 做 ARC-Easy 标准评测，选 <a href="gpu.html">LLM 的 GPU 实验</a>。想追踪通信开销、对照 FP8 配方或用 BBH 做配对评测，选 <a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/gpu.md">AIinfra 的 GPU 实验</a>。两边的算子环境分别用 PyTorch 2.8.0 / Triton 3.4.0 和 PyTorch 2.9.0 / Triton 3.5.0。服务实验另建环境，分别用 vLLM 0.10.2 和 0.35.0。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -101,7 +102,7 @@
 </tr>
 <tr>
 <td>11</td>
-<td>在<a href="07-09-context.html">上下文预算</a>内完成<a href="07-12-advanced-rag.html">表格检索</a>，用<a href="07-11-safety.html">安全评测</a>检查工具边界</td>
+<td>在<a href="07-09-context.html">上下文预算</a>内完成<a href="07-12-advanced-rag.html">表格检索</a>，用<a href="07-10-orchestration.html">多智能体编排</a>说明谁核对证据，再用<a href="07-11-safety.html">安全评测</a>检查工具边界</td>
 <td>做 <a href="gpu.html#lab-3">vLLM 压测</a>，核对长短请求的首段时延与迟发。对照<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/serving.md#L34-L81">另一版服务实验</a>时先核实分块设置</td>
 </tr>
 <tr>
