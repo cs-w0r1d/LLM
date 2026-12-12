@@ -96,7 +96,7 @@ for(const pre of all('pre')){
   pre.append(btn)
 }
 
-if($('.calc')){
+if($('#estimates')){
   const sliders=all('.calc input')
   const compute=()=>{
     const [n,d,gpu,mfu,kv,len,batch]=sliders.map(el=>+el.value)
@@ -110,4 +110,57 @@ if($('.calc')){
   sliders.forEach(el=>el.oninput=compute)
   $('.calc button').onclick=()=>{sliders.forEach(el=>el.value=el.defaultValue);compute()}
   compute()
+}
+
+// Quiz state is independent of the article's read marker.
+const quiz=$('.quiz')
+const passed=new Set()
+try { for(const id of JSON.parse(localStorage.getItem('atlas-quiz')||'[]')) passed.add(id) }catch{}
+if(quiz){
+  const options=all('.quiz button')
+  const key=Number(quiz.dataset.answer)
+  const message=$('.quiz p')
+  const explanation=message.textContent
+  options.forEach((btn,i)=>btn.onclick=()=>{
+    const right=i===key
+    for(const b of options)b.classList.remove('right','wrong')
+    btn.classList.add(right?'right':'wrong')
+    message.hidden=false
+    message.textContent=(right?'答对了。':'再想一想。')+explanation
+    if(right)passed.add(quiz.dataset.id)
+    else passed.delete(quiz.dataset.id)
+    try { localStorage.setItem('atlas-quiz',JSON.stringify([...passed])) }
+    catch { message.textContent+=' 本次记录只在当前页面有效。' }
+  })
+}
+if($('#review')){
+  let pendingOnly=false
+  function refresh(){
+    let total=0
+    const checks=all('[data-check]')
+    for(const link of checks){
+      const ok=passed.has(link.dataset.check)
+      link.textContent=ok?'✓ 已答对 · 再练一次':'挑战自测 →'
+      link.closest('.research').hidden=ok&&pendingOnly
+      if(ok)total++
+    }
+    for(const track of all('.track'))track.hidden=!track.querySelector('.research:not([hidden])')
+    $('#checked').textContent='已答对 '+total+' / '+checks.length+' 题'
+    $('#test-progress').value=total
+    $('#review').textContent=pendingOnly?'显示全部专题':total===checks.length?'全部答对，重新练习':'只看待练习'
+  }
+  $('#review').onclick=()=>{
+    if(!pendingOnly&&passed.size===all('[data-check]').length){
+      location.href=$('[data-check]').href
+      return
+    }
+    pendingOnly=!pendingOnly
+    refresh()
+  }
+  addEventListener('pageshow',()=>{try{
+    const ids=JSON.parse(localStorage.getItem('atlas-quiz')||'[]')
+    passed.clear()
+    for(const id of ids)passed.add(id)
+  }catch{} refresh()})
+  refresh()
 }

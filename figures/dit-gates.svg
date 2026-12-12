@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="570" viewBox="0 0 620 570" role="img" aria-labelledby="title desc">
+  <title id="title">条件门和输出层从零开始时的梯度顺序</title>
+  <desc id="desc">标量模型初始输入为二，分支经权重后得到一，经过零门后为零。残差相加结果仍为二，输出为零。损失的梯度首次到达输出权重、门和分支权重的时间依次是第一、二、三次反向传播。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#ecf3ff"/><stop offset="1" stop-color="#e1faf6"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#4265b5"/>
+    </marker>
+    <g id="active">
+      <rect width="128" height="44" rx="10" fill="#cdf3eb" stroke="#68cdbb"/>
+      <path d="M18 22l6 6 11-13" stroke="#047663" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="80" y="30" fill="#096358">非零</text>
+    </g>
+    <g id="inactive">
+      <rect width="128" height="44" rx="10" fill="#eef2f8"/>
+      <text x="64" y="30" fill="#596d88">0</text>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="618" height="568" rx="24" fill="url(#bg)" stroke="#c7deee" stroke-width="2"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" fill="#173451" text-anchor="middle">
+    <text x="28" y="44" font-weight="700" text-anchor="start" font-size="28">第一步，信号能走多远？</text>
+    <text x="590" y="43" text-anchor="end" fill="#375da4" font-size="22">ŷ = a (x + gwx)</text>
+    <rect x="20" y="66" width="580" height="191" rx="16" fill="#fff" fill-opacity=".93"/>
+    <g fill="none" stroke="#4265b5" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M109 136H361"/>
+      <path d="M127 136V206H151"/>
+      <path d="M241 206H266"/>
+      <path d="M351 206H386V161"/>
+      <path d="M410 136H443"/>
+      <path d="M527 136H576"/>
+    </g>
+    <circle cx="127" cy="136" r="5" fill="#4265b5"/>
+    <rect x="34" y="111" width="76" height="50" rx="10" fill="#dceaff"/>
+    <text x="72" y="144">x = 2</text>
+    <text x="222" y="116" fill="#3059a0">恒等通路 · 2</text>
+    <circle cx="386" cy="136" r="22" fill="#e3eeff" stroke="#6991da" stroke-width="2"/>
+    <text x="386" y="145" font-size="29">+</text>
+    <text x="386" y="100" fill="#3059a0">h = 2</text>
+    <rect x="445" y="111" width="82" height="50" rx="10" fill="#dceaff"/>
+    <text x="486" y="144">a = 0</text>
+    <text x="553" y="113" fill="#3059a0">ŷ = 0</text>
+    <text x="196" y="171" fill="#475f81" font-size="20">分支</text>
+    <rect x="151" y="182" width="90" height="48" rx="10" fill="#d9f5f0"/>
+    <text x="196" y="214" font-size="20">w = 0.5</text>
+    <text x="309" y="171" fill="#475f81" font-size="20">条件门</text>
+    <rect x="267" y="182" width="84" height="48" rx="10" fill="#dceaff"/>
+    <text x="309" y="214">g = 0</text>
+    <text x="406" y="214" text-anchor="start" font-size="20" fill="#476084">分支贡献为 0</text>
+    <text x="28" y="301" font-weight="700" text-anchor="start" font-size="24">每步更新后，梯度逐层出现</text>
+    <g font-size="21" font-weight="600">
+      <text x="90" y="345">反向传播</text>
+      <text x="232" y="345">输出层 a</text>
+      <text x="378" y="345">条件门 g</text>
+      <text x="524" y="345">分支 w</text>
+    </g>
+    <text x="90" y="390">第 1 次</text>
+    <text x="90" y="445">第 2 次</text>
+    <text x="90" y="500">第 3 次</text>
+    <use href="#active" x="168" y="359"/>
+    <use href="#inactive" x="314" y="359"/>
+    <use href="#inactive" x="460" y="359"/>
+    <use href="#active" x="168" y="414"/>
+    <use href="#active" x="314" y="414"/>
+    <use href="#inactive" x="460" y="414"/>
+    <use href="#active" x="168" y="469"/>
+    <use href="#active" x="314" y="469"/>
+    <use href="#active" x="460" y="469"/>
+    <text x="310" y="549" fill="#3e607d" font-size="20">每次反向后更新一次参数，目标值 1，学习率 0.1</text>
+  </g>
+</svg>

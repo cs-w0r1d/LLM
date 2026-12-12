@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 512" role="img" aria-labelledby="title desc">
+  <title id="title">分块残差如何给历史深度分配权重</title>
+  <desc id="desc">在第七个子层计算前，将层一与二、三与四、五与六分别相加，连同嵌入共形成四个来源。对示例分数归一化后分别按百分之十、四十、二十和三十相加。块内各层共享权重。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#edf4ff"/><stop offset="1" stop-color="#e8faf6"/>
+    </linearGradient>
+    <marker id="arr" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5">
+      <path d="M0 0L7 3.5L0 7Z" fill="#607d9d"/>
+    </marker>
+    <style>
+      text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;font-size:22px;fill:#153553;font-weight:600}
+      .head{font-size:27px;font-weight:700}.note{font-size:19px;font-weight:500;fill:#435d79}
+      .wire,.arrow{stroke:#607d9d;stroke-width:2.6;fill:none;stroke-linejoin:round}
+      .arrow{marker-end:url(#arr)}
+      .src{fill:#fff;stroke:#b4cce7;stroke-width:1.5}
+      .value{font-weight:700;fill:#fff}
+    </style>
+  </defs>
+  <rect width="720" height="512" rx="22" fill="url(#bg)"/>
+  <text class="head" x="360" y="42">第 7 个子层可以读到哪些来源？</text>
+  <text class="note" x="360" y="79">固定一个词元位置，每 2 个子层组成一个块</text>
+  <g class="src">
+    <rect x="37" y="104" width="106" height="48" rx="10"/>
+    <rect x="187" y="104" width="67" height="48" rx="10"/>
+    <rect x="286" y="104" width="67" height="48" rx="10"/>
+    <rect x="361" y="104" width="67" height="48" rx="10"/>
+    <rect x="460" y="104" width="67" height="48" rx="10"/>
+    <rect x="535" y="104" width="67" height="48" rx="10"/>
+    <rect x="634" y="104" width="67" height="48" rx="10"/>
+  </g>
+  <text x="90" y="136">嵌入</text>
+  <text x="220" y="136">层 1</text><text x="270" y="136">+</text><text x="319" y="136">层 2</text>
+  <text x="394" y="136">层 3</text><text x="444" y="136">+</text><text x="493" y="136">层 4</text>
+  <text x="568" y="136">层 5</text><text x="618" y="136">+</text><text x="667" y="136">层 6</text>
+  <path class="wire" d="M220 153V174H319V153 M394 153V174H493V153 M568 153V174H667V153"/>
+  <path class="arrow" d="M90 153V196"/><path class="arrow" d="M270 174V196"/>
+  <path class="arrow" d="M444 174V196"/><path class="arrow" d="M618 174V196"/>
+  <rect x="18" y="201" width="144" height="49" rx="10" fill="#e0ebfc" stroke="#7da4dc"/>
+  <rect x="198" y="201" width="144" height="49" rx="10" fill="#c3dafd" stroke="#4980cc"/>
+  <rect x="372" y="201" width="144" height="49" rx="10" fill="#c7ebf6" stroke="#4397ae"/>
+  <rect x="546" y="201" width="144" height="49" rx="10" fill="#c2f2e8" stroke="#369b8f"/>
+  <text x="90" y="233">嵌入</text><text x="270" y="233">块 1 的和</text>
+  <text x="444" y="233">块 2 的和</text><text x="618" y="233">块 3 的和</text>
+  <path class="wire" d="M90 250V269H618V250 M270 250V269 M444 250V269"/>
+  <path class="arrow" d="M360 269V292"/>
+  <text x="360" y="321">对四个来源的分数做 softmax</text>
+  <clipPath id="bar"><rect x="30" y="343" width="660" height="48" rx="9"/></clipPath>
+  <g clip-path="url(#bar)">
+    <path d="M30 343H96V391H30Z" fill="#526c92"/>
+    <path d="M96 343H360V391H96Z" fill="#285bb7"/>
+    <path d="M360 343H492V391H360Z" fill="#217796"/>
+    <path d="M492 343H690V391H492Z" fill="#007d70"/>
+  </g>
+  <text class="value" x="63" y="375">10%</text><text class="value" x="228" y="375">40%</text>
+  <text class="value" x="426" y="375">20%</text><text class="value" x="591" y="375">30%</text>
+  <text class="note" x="63" y="418">嵌入</text><text class="note" x="228" y="418">块 1</text>
+  <text class="note" x="426" y="418">块 2</text><text class="note" x="591" y="418">块 3</text>
+  <text x="360" y="458">按示例权重相加，得到第 7 个子层的输入</text>
+  <text class="note" x="360" y="490">层 1 和层 2 共用同一个系数，无法单独调整彼此的占比。</text>
+</svg>

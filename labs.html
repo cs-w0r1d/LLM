@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>代码实验 · LLM Atlas</title>
 <link rel="icon" href="logo.svg"><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="code.css"><link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="app.js"></script></head>
-<body><header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.svg" width="34" alt="">LLM Atlas</a><nav><a class="" href="index.html">知识地图</a><a class="" href="papers.html">论文索引</a><a class="active" href="labs.html">代码实验</a><a class="" href="path.html">学习路线</a></nav>
+<body><header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.svg" width="34" alt="">LLM Atlas</a><nav><a class="" href="index.html">知识地图</a><a class="" href="papers.html">论文索引</a><a class="active" href="labs.html">代码实验</a><a class="" href="path.html">学习路线</a><a class="" href="research.html">论文精读</a></nav>
 <button id="search" aria-label="搜索知识库"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>搜索知识库</span><kbd>/</kbd></button><a class="gh" aria-label="GitHub 仓库" href="https://github.com/cs-w0r1d/LLM"><svg width="23" height="23" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.21-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
-</div></header><main class="wrap"><section class="intro"><div class="kicker">LABORATORY</div><h1>代码实验</h1><p>32 个可在 CPU 上独立运行的实验。安装 NumPy 后，在仓库根目录执行对应命令，或下载单个脚本。</p></section><div class="filters"><input id="filter" type="search" aria-label="筛选资源" placeholder="输入关键词筛选…"><select aria-label="按章节筛选"><option value="">全部章节</option><option value="0">模型基础与架构</option><option value="1">预训练</option><option value="2">后训练与强化学习</option><option value="3">视觉与多模态</option><option value="4">扩散与生成模型</option><option value="5">大模型系统</option><option value="6">应用、评测与前沿</option><option value="7">课程与综合实践</option></select><span id="count"></span></div><section class="entry" id="01_decode.py" data-ch="0"><small>01_decode.py</small><h3>比较 Top-p、贪心和有限集合的语法约束。依赖 NumPy。</h3><div class="tags"><a href="01-09-decoding.html"><small>01.09</small>从温度采样到结构化输出</a></div><pre><code>python3 examples/01_decode.py</code></pre><a class="download" href="examples/01_decode.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;比较 Top-p、贪心和有限集合的语法约束。依赖 NumPy。&quot;&quot;&quot;</span>
+</div></header><main class="wrap"><section class="intro"><div class="kicker">LABORATORY</div><h1>代码实验</h1><p>48 个可在 CPU 上独立运行的实验。安装 NumPy 后，在仓库根目录执行对应命令，或下载单个脚本。</p></section><div class="filters"><input id="filter" type="search" aria-label="筛选资源" placeholder="输入关键词筛选…"><select aria-label="按章节筛选"><option value="">全部章节</option><option value="0">模型基础与架构</option><option value="1">预训练</option><option value="2">后训练与强化学习</option><option value="3">视觉与多模态</option><option value="4">扩散与生成模型</option><option value="5">大模型系统</option><option value="6">应用、评测与前沿</option><option value="7">课程与综合实践</option><option value="8">论文精读与实验</option></select><span id="count"></span></div><section class="entry" id="01_decode.py" data-ch="0"><small>01_decode.py</small><h3>比较 Top-p、贪心和有限集合的语法约束。依赖 NumPy。</h3><div class="tags"><a href="01-09-decoding.html"><small>01.09</small>从温度采样到结构化输出</a></div><pre><code>python3 examples/01_decode.py</code></pre><a class="download" href="examples/01_decode.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;比较 Top-p、贪心和有限集合的语法约束。依赖 NumPy。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> json
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -1688,6 +1688,785 @@ w = <span class="hljs-built_in">dict</span>(emb=weight(V, D), pos=weight(T, D), 
 
 <span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&#x27;__main__&#x27;</span>:
     main()
+
+</code></pre>
+</details></section><section class="entry" id="09_01_engram.py" data-ch="8"><small>09_01_engram.py</small><h3>Engram 教学验证：固定近似参数预算，观察多头寻址碰撞和两种门控公式。</h3><div class="tags"><a href="09-01-engram.html"><small>09.01</small>Engram 条件记忆：把常见词组交给查表</a></div><pre><code>python3 examples/09_01_engram.py</code></pre><a class="download" href="examples/09_01_engram.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;Engram 教学验证：固定近似参数预算，观察多头寻址碰撞和两种门控公式。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">addresses</span>(<span class="hljs-params">pairs, sizes</span>):
+    <span class="hljs-comment"># 每行由前一个和当前 token 组成。常数为本实验自选，不依赖官方权重。</span>
+    prev, current = pairs.T
+    mixed = np.bitwise_xor(prev * <span class="hljs-number">2654435761</span>, current * <span class="hljs-number">2246822519</span>)
+    <span class="hljs-keyword">return</span> mixed[:, <span class="hljs-literal">None</span>] % np.asarray(sizes)[<span class="hljs-literal">None</span>, :]
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">collision_counts</span>(<span class="hljs-params">indices</span>):
+    _, counts = np.unique(indices, axis=<span class="hljs-number">0</span>, return_counts=<span class="hljs-literal">True</span>)
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">int</span>(np.<span class="hljs-built_in">sum</span>(counts * (counts - <span class="hljs-number">1</span>) // <span class="hljs-number">2</span>)), <span class="hljs-built_in">int</span>(counts.<span class="hljs-built_in">max</span>())
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">gate</span>(<span class="hljs-params">hidden, key, demo=<span class="hljs-literal">False</span></span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">norm</span>(<span class="hljs-params">x</span>):
+        <span class="hljs-keyword">return</span> x / np.sqrt((x * x).mean(-<span class="hljs-number">1</span>, keepdims=<span class="hljs-literal">True</span>) + <span class="hljs-number">1e-6</span>)
+
+    logits = np.<span class="hljs-built_in">sum</span>(norm(hidden) * norm(key), axis=-<span class="hljs-number">1</span>) / np.sqrt(key.shape[-<span class="hljs-number">1</span>])
+    <span class="hljs-keyword">if</span> demo:  <span class="hljs-comment"># 官方演示代码增加带符号的平方根</span>
+        logits = np.sign(logits) * np.sqrt(np.maximum(np.<span class="hljs-built_in">abs</span>(logits), <span class="hljs-number">1e-6</span>))
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> / (<span class="hljs-number">1</span> + np.exp(-logits))
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    pairs = np.indices((<span class="hljs-number">64</span>, <span class="hljs-number">64</span>)).reshape(<span class="hljs-number">2</span>, -<span class="hljs-number">1</span>).T.astype(np.int64)
+    single = addresses(pairs, [<span class="hljs-number">1013</span>])
+    multi = addresses(pairs, [<span class="hljs-number">1009</span>, <span class="hljs-number">1019</span>])
+    <span class="hljs-comment"># 单头每行 2 维，双头每行各 1 维。比较的是完整地址相同的无序输入对。</span>
+    <span class="hljs-keyword">for</span> label, index, params <span class="hljs-keyword">in</span> [(<span class="hljs-string">&quot;one&quot;</span>, single, <span class="hljs-number">1013</span> * <span class="hljs-number">2</span>), (<span class="hljs-string">&quot;two&quot;</span>, multi, <span class="hljs-number">1009</span> + <span class="hljs-number">1019</span>)]:
+        n, maximum = collision_counts(index)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{label}</span>: parameters=<span class="hljs-subst">{params}</span>, pairs_colliding=<span class="hljs-subst">{n}</span>, max_bucket=<span class="hljs-subst">{maximum}</span>&quot;</span>)
+    <span class="hljs-keyword">assert</span> collision_counts(multi)[<span class="hljs-number">0</span>] &lt; collision_counts(single)[<span class="hljs-number">0</span>]
+    <span class="hljs-keyword">assert</span> collision_counts(multi[:, :<span class="hljs-number">1</span>])[<span class="hljs-number">0</span>] &gt; <span class="hljs-number">0</span>
+    <span class="hljs-comment"># 改写未来 token，已经完成的二元组地址不变。</span>
+    original = np.array([<span class="hljs-number">3</span>, <span class="hljs-number">7</span>, <span class="hljs-number">2</span>, <span class="hljs-number">9</span>])
+    altered = np.array([<span class="hljs-number">3</span>, <span class="hljs-number">7</span>, <span class="hljs-number">2</span>, <span class="hljs-number">6</span>])
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">lookup</span>(<span class="hljs-params">sequence</span>):
+        <span class="hljs-keyword">return</span> addresses(np.column_stack((sequence[:-<span class="hljs-number">1</span>], sequence[<span class="hljs-number">1</span>:])), [<span class="hljs-number">1009</span>, <span class="hljs-number">1019</span>])
+
+    np.testing.assert_array_equal(lookup(original)[:<span class="hljs-number">2</span>], lookup(altered)[:<span class="hljs-number">2</span>])
+    key = np.ones(<span class="hljs-number">16</span>)
+    hidden = np.stack([key, np.tile([<span class="hljs-number">1.</span>, -<span class="hljs-number">1.</span>], <span class="hljs-number">8</span>), -key])
+    <span class="hljs-keyword">for</span> label, demo <span class="hljs-keyword">in</span> [(<span class="hljs-string">&quot;paper&quot;</span>, <span class="hljs-literal">False</span>), (<span class="hljs-string">&quot;demo&quot;</span>, <span class="hljs-literal">True</span>)]:
+        alpha = gate(hidden, key, demo)
+        np.testing.assert_allclose(alpha[<span class="hljs-number">0</span>] + alpha[-<span class="hljs-number">1</span>], <span class="hljs-number">1</span>)
+        <span class="hljs-keyword">assert</span> alpha[<span class="hljs-number">0</span>] &gt; alpha[<span class="hljs-number">1</span>] == <span class="hljs-number">0.5</span> &gt; alpha[<span class="hljs-number">2</span>]
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{label}</span>: <span class="hljs-subst">{np.<span class="hljs-built_in">round</span>(alpha, <span class="hljs-number">4</span>)}</span>&quot;</span>)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+</details></section><section class="entry" id="09_02_attnres.py" data-ch="8"><small>09_02_attnres.py</small><h3>AttnRes 教学验证：比较分块和逐层读取，再验证两阶段 softmax 的等价性。</h3><div class="tags"><a href="09-02-attnres.html"><small>09.02</small>Attention Residuals：让每一层选择要读取的深度</a></div><pre><code>python3 examples/09_02_attnres.py</code></pre><a class="download" href="examples/09_02_attnres.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;AttnRes 教学验证：比较分块和逐层读取，再验证两阶段 softmax 的等价性。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">read</span>(<span class="hljs-params">sources, query</span>):
+    <span class="hljs-comment"># 轴依次为来源、词元、特征。值保留原始尺度。</span>
+    keys = sources / np.sqrt(np.mean(sources**<span class="hljs-number">2</span>, axis=-<span class="hljs-number">1</span>, keepdims=<span class="hljs-literal">True</span>) + <span class="hljs-number">1e-6</span>)
+    scores = keys @ query
+    largest = scores.<span class="hljs-built_in">max</span>(axis=<span class="hljs-number">0</span>, keepdims=<span class="hljs-literal">True</span>)
+    weights = np.exp(scores - largest)
+    denom = weights.<span class="hljs-built_in">sum</span>(axis=<span class="hljs-number">0</span>, keepdims=<span class="hljs-literal">True</span>)
+    summary = np.einsum(<span class="hljs-string">&quot;nt,ntd-&gt;td&quot;</span>, weights / denom, sources)
+    <span class="hljs-keyword">return</span> summary, (largest + np.log(denom)).T
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">merge</span>(<span class="hljs-params">left, right</span>):
+    <span class="hljs-comment"># 用各组的对数归一化常数合并，不直接平均两组输出。</span>
+    u, a = left
+    v, b = right
+    z = np.logaddexp(a, b)
+    <span class="hljs-keyword">return</span> np.exp(a - z) * u + np.exp(b - z) * v
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    rng = np.random.default_rng(<span class="hljs-number">336</span>)
+    sources = rng.normal(size=(<span class="hljs-number">17</span>, <span class="hljs-number">32</span>, <span class="hljs-number">16</span>))
+    q = rng.normal(size=<span class="hljs-number">16</span>)
+    full, _ = read(sources, q)
+    uniform, _ = read(sources, np.zeros_like(q))
+    np.testing.assert_allclose(uniform, sources.mean(axis=<span class="hljs-number">0</span>), atol=<span class="hljs-number">1e-12</span>)
+
+    <span class="hljs-keyword">for</span> width <span class="hljs-keyword">in</span> (<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">4</span>, <span class="hljs-number">8</span>):
+        <span class="hljs-comment"># 首个来源为嵌入，其余 16 个为预先固定的子层输出。</span>
+        summed = sources[<span class="hljs-number">1</span>:].reshape(-<span class="hljs-number">1</span>, width, <span class="hljs-number">32</span>, <span class="hljs-number">16</span>).<span class="hljs-built_in">sum</span>(axis=<span class="hljs-number">1</span>)
+        blocks = np.concatenate([sources[:<span class="hljs-number">1</span>], summed])
+        ref, _ = read(blocks, q)
+        history, partial = read(blocks[:-<span class="hljs-number">1</span>], q), read(blocks[-<span class="hljs-number">1</span>:], q)
+        fused = merge(history, partial)
+        naive = (history[<span class="hljs-number">0</span>] + partial[<span class="hljs-number">0</span>]) / <span class="hljs-number">2</span>
+        np.testing.assert_allclose(fused, ref, atol=<span class="hljs-number">1e-12</span>, rtol=<span class="hljs-number">0</span>)
+        delta = np.sqrt(np.mean((ref - full) ** <span class="hljs-number">2</span>))
+        naive_err = np.sqrt(np.mean((naive - ref) ** <span class="hljs-number">2</span>))
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;width=<span class="hljs-subst">{width}</span>, sources=<span class="hljs-subst">{<span class="hljs-built_in">len</span>(blocks)}</span>, vs_full=<span class="hljs-subst">{delta:<span class="hljs-number">.5</span>f}</span>, &quot;</span>
+              <span class="hljs-string">f&quot;naive_rmse=<span class="hljs-subst">{naive_err:<span class="hljs-number">.5</span>f}</span>, merge_max=<span class="hljs-subst">{np.<span class="hljs-built_in">max</span>(np.<span class="hljs-built_in">abs</span>(fused - ref)):<span class="hljs-number">.2</span>e}</span>&quot;</span>)
+        <span class="hljs-keyword">if</span> width == <span class="hljs-number">1</span>:
+            np.testing.assert_allclose(ref, full, atol=<span class="hljs-number">1e-12</span>)
+        <span class="hljs-keyword">else</span>:
+            <span class="hljs-keyword">assert</span> delta &gt; <span class="hljs-number">0</span>
+        <span class="hljs-keyword">assert</span> naive_err &gt; <span class="hljs-number">0</span>
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+</details></section><section class="entry" id="09_03_curation.py" data-ch="8"><small>09_03_curation.py</small><h3>等预算语料筛选。比较随机抽样、全局高分和分域高分的下一词预测误差。</h3><div class="tags"><a href="09-03-curation.html"><small>09.03</small>等预算预训练，如何判断一次语料筛选值不值</a></div><pre><code>python3 examples/09_03_curation.py</code></pre><a class="download" href="examples/09_03_curation.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;等预算语料筛选。比较随机抽样、全局高分和分域高分的下一词预测误差。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">trial</span>(<span class="hljs-params">seed</span>):
+    <span class="hljs-string">&quot;&quot;&quot;两个领域，每条记录都是一个上下文和一个目标，测试分布已知。&quot;&quot;&quot;</span>
+    rng = np.random.default_rng(seed)
+    domain = np.repeat([<span class="hljs-number">0</span>, <span class="hljs-number">1</span>], <span class="hljs-number">4000</span>)
+    context = rng.integers(<span class="hljs-number">0</span>, <span class="hljs-number">20</span>, size=<span class="hljs-built_in">len</span>(domain))
+    clean = rng.random(<span class="hljs-built_in">len</span>(domain)) &lt; <span class="hljs-number">0.60</span>
+    <span class="hljs-comment"># 可用样本中，每个上下文都有一个不同的高概率词。</span>
+    modes = (context + <span class="hljs-number">3</span> * domain) % <span class="hljs-number">5</span>
+    signal = clean &amp; (rng.random(<span class="hljs-built_in">len</span>(domain)) &lt; <span class="hljs-number">0.75</span>)
+    tokens = np.where(signal, modes, rng.integers(<span class="hljs-number">0</span>, <span class="hljs-number">5</span>, <span class="hljs-built_in">len</span>(domain)))
+    <span class="hljs-comment"># 模拟偏向 A 域的质量分类器。选择阶段只使用分数，不访问 clean 标签。</span>
+    scores = clean.astype(<span class="hljs-built_in">float</span>) + <span class="hljs-number">1.4</span> * (domain == <span class="hljs-number">0</span>) + rng.normal(<span class="hljs-number">0</span>, <span class="hljs-number">0.6</span>, <span class="hljs-built_in">len</span>(domain))
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">top</span>(<span class="hljs-params">ids, k</span>):
+        <span class="hljs-keyword">return</span> ids[np.argsort(scores[ids])[-k:]]
+
+    all_ids = np.arange(<span class="hljs-built_in">len</span>(domain))
+    plans = [rng.choice(all_ids, <span class="hljs-number">1200</span>, replace=<span class="hljs-literal">False</span>),
+             top(all_ids, <span class="hljs-number">1200</span>),
+             np.concatenate([top(all_ids[domain == d], <span class="hljs-number">600</span>) <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> (<span class="hljs-number">0</span>, <span class="hljs-number">1</span>)])]
+    preferred = (np.arange(<span class="hljs-number">20</span>)[<span class="hljs-literal">None</span>, :] + <span class="hljs-number">3</span> * np.arange(<span class="hljs-number">2</span>)[:, <span class="hljs-literal">None</span>]) % <span class="hljs-number">5</span>
+    target = <span class="hljs-number">0.05</span> + <span class="hljs-number">0.75</span> * np.eye(<span class="hljs-number">5</span>)[preferred]
+    results = []
+    <span class="hljs-keyword">for</span> ids <span class="hljs-keyword">in</span> plans:
+        <span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(np.unique(ids)) == <span class="hljs-number">1200</span>
+        counts = np.ones((<span class="hljs-number">2</span>, <span class="hljs-number">20</span>, <span class="hljs-number">5</span>))  <span class="hljs-comment"># Laplace 平滑</span>
+        np.add.at(counts, (domain[ids], context[ids], tokens[ids]), <span class="hljs-number">1</span>)
+        p = counts / counts.<span class="hljs-built_in">sum</span>(axis=-<span class="hljs-number">1</span>, keepdims=<span class="hljs-literal">True</span>)
+        nll = -(target * np.log(p)).<span class="hljs-built_in">sum</span>(axis=-<span class="hljs-number">1</span>).mean(axis=-<span class="hljs-number">1</span>)
+        results.append([clean[ids].mean(), domain[ids].mean(), *nll, nll.mean()])
+    <span class="hljs-keyword">return</span> np.array(results)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    runs = np.array([trial(i) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">64</span>)])
+    avg = runs.mean(axis=<span class="hljs-number">0</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;plan      clean  B_share  NLL_A  NLL_B  macro_NLL  sd_over_seeds&quot;</span>)
+    <span class="hljs-keyword">for</span> name, row, std <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>((<span class="hljs-string">&quot;random&quot;</span>, <span class="hljs-string">&quot;global&quot;</span>, <span class="hljs-string">&quot;strata&quot;</span>), avg, runs[:, :, -<span class="hljs-number">1</span>].std(axis=<span class="hljs-number">0</span>)):
+        <span class="hljs-built_in">print</span>(name, *[<span class="hljs-string">f&quot;<span class="hljs-subst">{x:<span class="hljs-number">.4</span>f}</span>&quot;</span> <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> [*row, std]])
+    <span class="hljs-keyword">assert</span> avg[<span class="hljs-number">1</span>, <span class="hljs-number">0</span>] &gt; avg[<span class="hljs-number">0</span>, <span class="hljs-number">0</span>] <span class="hljs-keyword">and</span> avg[<span class="hljs-number">1</span>, <span class="hljs-number">1</span>] &lt; <span class="hljs-number">0.1</span>
+    <span class="hljs-keyword">assert</span> np.isclose(avg[<span class="hljs-number">2</span>, <span class="hljs-number">1</span>], <span class="hljs-number">0.5</span>)
+    <span class="hljs-keyword">assert</span> avg[<span class="hljs-number">1</span>, <span class="hljs-number">3</span>] &gt; avg[<span class="hljs-number">0</span>, <span class="hljs-number">3</span>] &gt; avg[<span class="hljs-number">2</span>, <span class="hljs-number">3</span>]
+    <span class="hljs-keyword">assert</span> avg[<span class="hljs-number">2</span>, -<span class="hljs-number">1</span>] &lt; avg[<span class="hljs-number">0</span>, -<span class="hljs-number">1</span>]
+    scores = np.array([<span class="hljs-number">0.70</span>, <span class="hljs-number">0.65</span>])
+    baselines = np.array([<span class="hljs-number">0.5</span>, <span class="hljs-number">0.25</span>])
+    centered = (scores - baselines) / (<span class="hljs-number">1.0</span> - baselines)
+    np.testing.assert_allclose(centered, [<span class="hljs-number">0.4</span>, <span class="hljs-number">8</span> / <span class="hljs-number">15</span>])
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;two-task centered mean:&quot;</span>, <span class="hljs-built_in">round</span>(centered.mean(), <span class="hljs-number">4</span>))
+
+</code></pre>
+</details></section><section class="entry" id="09_04_muon.py" data-ch="8"><small>09_04_muon.py</small><h3>Muon 更新方向的谱实验。对照精确极分解、五次多项式和归一化动量。</h3><div class="tags"><a href="09-04-muon.html"><small>09.04</small>Muon 怎样改变矩阵更新，训练日志又能证明什么</a></div><pre><code>python3 examples/09_04_muon.py</code></pre><a class="download" href="examples/09_04_muon.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;Muon 更新方向的谱实验。对照精确极分解、五次多项式和归一化动量。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">orthogonalize</span>(<span class="hljs-params">g, steps</span>):
+    x = g.T <span class="hljs-keyword">if</span> g.shape[<span class="hljs-number">0</span>] &gt; g.shape[<span class="hljs-number">1</span>] <span class="hljs-keyword">else</span> g
+    x = x / (np.linalg.norm(x) + <span class="hljs-number">1e-7</span>)
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(steps):
+        a = x @ x.T
+        x = <span class="hljs-number">3.4445</span> * x + (-<span class="hljs-number">4.7750</span> * a + <span class="hljs-number">2.0315</span> * a @ a) @ x
+    <span class="hljs-keyword">return</span> x.T <span class="hljs-keyword">if</span> g.shape[<span class="hljs-number">0</span>] &gt; g.shape[<span class="hljs-number">1</span>] <span class="hljs-keyword">else</span> x
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">singular_values</span>(<span class="hljs-params">matrix</span>):
+    <span class="hljs-keyword">return</span> np.linalg.svd(matrix, compute_uv=<span class="hljs-literal">False</span>)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">stats</span>(<span class="hljs-params">g, step</span>):
+    s = singular_values(step)
+    <span class="hljs-comment"># 在相同谱范数下比较一阶目标下降，不改变上面记录的原始奇异值</span>
+    gain = (g * (step / s[<span class="hljs-number">0</span>])).<span class="hljs-built_in">sum</span>()
+    <span class="hljs-keyword">return</span> np.linalg.norm(s - <span class="hljs-number">1</span>), gain
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    rng = np.random.default_rng(<span class="hljs-number">336</span>)
+    left = np.linalg.qr(rng.normal(size=(<span class="hljs-number">7</span>, <span class="hljs-number">4</span>)))[<span class="hljs-number">0</span>]
+    right = np.linalg.qr(rng.normal(size=(<span class="hljs-number">4</span>, <span class="hljs-number">4</span>)))[<span class="hljs-number">0</span>]
+    g = left @ np.diag([<span class="hljs-number">20.0</span>, <span class="hljs-number">3.0</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.0002</span>]) @ right.T
+    u, sigma, vt = np.linalg.svd(g, full_matrices=<span class="hljs-literal">False</span>)
+    polar = u @ vt
+    np.testing.assert_allclose(polar.T @ polar, np.eye(<span class="hljs-number">4</span>), atol=<span class="hljs-number">1e-12</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;method     singular values (sorted)    distance_to_polar  unit_norm_gain&quot;</span>)
+    <span class="hljs-keyword">for</span> name, x <span class="hljs-keyword">in</span> [(<span class="hljs-string">&quot;unit&quot;</span>, g / sigma[<span class="hljs-number">0</span>]), (<span class="hljs-string">&quot;NS1&quot;</span>, orthogonalize(g, <span class="hljs-number">1</span>)),
+                    (<span class="hljs-string">&quot;NS3&quot;</span>, orthogonalize(g, <span class="hljs-number">3</span>)), (<span class="hljs-string">&quot;NS5&quot;</span>, orthogonalize(g, <span class="hljs-number">5</span>)),
+                    (<span class="hljs-string">&quot;polar&quot;</span>, polar)]:
+        dist, gain = stats(g, x)
+        <span class="hljs-keyword">assert</span> gain &lt;= sigma.<span class="hljs-built_in">sum</span>() + <span class="hljs-number">1e-9</span>
+        <span class="hljs-built_in">print</span>(name, np.<span class="hljs-built_in">round</span>(singular_values(x), <span class="hljs-number">6</span>), <span class="hljs-string">f&quot;<span class="hljs-subst">{dist:<span class="hljs-number">.4</span>f}</span>&quot;</span>, <span class="hljs-string">f&quot;<span class="hljs-subst">{gain:<span class="hljs-number">.4</span>f}</span>&quot;</span>)
+    x = orthogonalize(g, <span class="hljs-number">5</span>)
+    np.testing.assert_allclose(x, orthogonalize(g.T, <span class="hljs-number">5</span>).T, atol=<span class="hljs-number">1e-12</span>)
+    np.testing.assert_allclose(stats(g, x)[<span class="hljs-number">0</span>], np.linalg.norm(x - polar), atol=<span class="hljs-number">1e-10</span>)
+    np.testing.assert_allclose(stats(g, polar)[<span class="hljs-number">1</span>], sigma.<span class="hljs-built_in">sum</span>())
+    <span class="hljs-keyword">assert</span> singular_values(x)[-<span class="hljs-number">1</span>] &lt; <span class="hljs-number">0.01</span>
+    <span class="hljs-keyword">assert</span> stats(g, x)[<span class="hljs-number">0</span>] &lt; stats(g, g / sigma[<span class="hljs-number">0</span>])[<span class="hljs-number">0</span>]
+    <span class="hljs-keyword">assert</span> <span class="hljs-keyword">not</span> orthogonalize(np.zeros_like(g), <span class="hljs-number">5</span>).<span class="hljs-built_in">any</span>()
+
+</code></pre>
+</details></section><section class="entry" id="09_05_feedback.py" data-ch="8"><small>09_05_feedback.py</small><h3>在二元策略上分离候选来源与更新规则，计算一次梯度更新的精确期望。</h3><div class="tags"><a href="09-05-distill.html"><small>09.05</small>DeepSeek-R1：32B 模型该向老师学，还是自己探索？</a></div><pre><code>python3 examples/09_05_feedback.py</code></pre><a class="download" href="examples/09_05_feedback.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;在二元策略上分离候选来源与更新规则，计算一次梯度更新的精确期望。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> comb
+
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">study</span>(<span class="hljs-params">p, q, group=<span class="hljs-number">8</span></span>):
+    <span class="hljs-string">&quot;&quot;&quot;学生成功率 p，教师成功率 q，组大小 group。对各成功次数精确加权。&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> <span class="hljs-number">0</span> &lt; p &lt; <span class="hljs-number">1</span> <span class="hljs-keyword">or</span> <span class="hljs-keyword">not</span> <span class="hljs-number">0</span> &lt; q &lt; <span class="hljs-number">1</span> <span class="hljs-keyword">or</span> group &lt; <span class="hljs-number">2</span>:
+        <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;概率必须在开区间 (0,1)，组大小至少为 2&quot;</span>)
+    k = np.arange(group + <span class="hljs-number">1</span>)
+    coefficient = np.array([comb(group, i) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> k])
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">mass</span>(<span class="hljs-params">rate</span>):
+        weights = coefficient * rate**k * (<span class="hljs-number">1</span> - rate)**(group - k)
+        <span class="hljs-keyword">assert</span> np.isclose(weights.<span class="hljs-built_in">sum</span>(), <span class="hljs-number">1</span>)
+        <span class="hljs-keyword">return</span> weights
+
+    student, teacher = mass(p), mass(q)
+    signal = (k &gt; <span class="hljs-number">0</span>) &amp; (k &lt; group)
+    <span class="hljs-keyword">assert</span> np.isclose(student[signal].<span class="hljs-built_in">sum</span>(), <span class="hljs-number">1</span> - (<span class="hljs-number">1</span>-p)**group - p**group)
+    <span class="hljs-comment"># 对每个成功次数 k，显式构造一行成功/失败动作，算组内标准化优势。</span>
+    actions = (np.arange(group)[<span class="hljs-literal">None</span>, :] &lt; k[:, <span class="hljs-literal">None</span>]).astype(<span class="hljs-built_in">float</span>)
+    centered = actions - actions.mean(axis=<span class="hljs-number">1</span>, keepdims=<span class="hljs-literal">True</span>)
+    advantages = centered / np.maximum(actions.std(axis=<span class="hljs-number">1</span>, keepdims=<span class="hljs-literal">True</span>), <span class="hljs-number">1e-8</span>)
+    grad_rl = (advantages * (actions - p)).mean(axis=<span class="hljs-number">1</span>)
+    <span class="hljs-keyword">assert</span> np.allclose(grad_rl, np.sqrt((k/group) * (<span class="hljs-number">1</span>-k/group)))
+    <span class="hljs-comment"># 两个 SFT 分支均为每题至多保留一个成功动作，没有则跳过。</span>
+    grad_sft = (k &gt; <span class="hljs-number">0</span>) * (<span class="hljs-number">1</span> - p)
+    active = np.array([student[signal].<span class="hljs-built_in">sum</span>(), student[<span class="hljs-number">1</span>:].<span class="hljs-built_in">sum</span>(), teacher[<span class="hljs-number">1</span>:].<span class="hljs-built_in">sum</span>()])
+    gradient = np.array([student @ grad_rl, student @ grad_sft, teacher @ grad_sft])
+    <span class="hljs-keyword">assert</span> np.allclose(gradient[<span class="hljs-number">1</span>:], active[<span class="hljs-number">1</span>:] * (<span class="hljs-number">1</span> - p))
+    <span class="hljs-keyword">return</span> active, gradient
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;三列依次为学生组内 RL、学生筛选 SFT、教师筛选 SFT&quot;</span>)
+    <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> (<span class="hljs-number">0.01</span>, <span class="hljs-number">0.1</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.95</span>):
+        active, gradient = study(p, q=<span class="hljs-number">0.60</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;p=<span class="hljs-subst">{p:<span class="hljs-number">.2</span>f}</span> 有信号比例 <span class="hljs-subst">{active.<span class="hljs-built_in">round</span>(<span class="hljs-number">5</span>)}</span> 期望梯度 <span class="hljs-subst">{gradient.<span class="hljs-built_in">round</span>(<span class="hljs-number">5</span>)}</span>&quot;</span>)
+    same, same_grad = study(<span class="hljs-number">0.1</span>, <span class="hljs-number">0.1</span>)
+    <span class="hljs-keyword">assert</span> np.isclose(same_grad[<span class="hljs-number">1</span>], same_grad[<span class="hljs-number">2</span>])
+    <span class="hljs-keyword">assert</span> study(<span class="hljs-number">0.01</span>, <span class="hljs-number">0.6</span>)[<span class="hljs-number">1</span>][<span class="hljs-number">2</span>] &gt; study(<span class="hljs-number">0.01</span>, <span class="hljs-number">0.6</span>)[<span class="hljs-number">1</span>][<span class="hljs-number">0</span>]
+    <span class="hljs-keyword">assert</span> study(<span class="hljs-number">0.95</span>, <span class="hljs-number">0.6</span>)[<span class="hljs-number">1</span>][<span class="hljs-number">2</span>] &lt; study(<span class="hljs-number">0.95</span>, <span class="hljs-number">0.6</span>)[<span class="hljs-number">1</span>][<span class="hljs-number">0</span>]
+
+</code></pre>
+</details></section><section class="entry" id="09_06_verifier.py" data-ch="8"><small>09_06_verifier.py</small><h3>模拟证明审查的漏检、误报和共享盲点，比较单次检查、重复检查和元验证。</h3><div class="tags"><a href="09-06-verification.html"><small>09.06</small>DeepSeekMath-V2：怎样训练模型检查自己的证明？</a></div><pre><code>python3 examples/09_06_verifier.py</code></pre><a class="download" href="examples/09_06_verifier.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;模拟证明审查的漏检、误报和共享盲点，比较单次检查、重复检查和元验证。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> comb
+
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">binomial_tail</span>(<span class="hljs-params">n, p, k</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(comb(n, i) * p**i * (<span class="hljs-number">1</span>-p)**(n-i) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(k, n+<span class="hljs-number">1</span>))
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">simulate</span>(<span class="hljs-params">n, m, k, blind, seed=<span class="hljs-number">17</span>, count=<span class="hljs-number">40000</span></span>):
+    <span class="hljs-string">&quot;&quot;&quot;n 次查错，m 次复核，至少 k 条通过复核的意见才判错。&quot;&quot;&quot;</span>
+    rng = np.random.default_rng(seed)
+    rates = []
+    costs = []
+    <span class="hljs-keyword">for</span> flawed <span class="hljs-keyword">in</span> (<span class="hljs-literal">True</span>, <span class="hljs-literal">False</span>):
+        <span class="hljs-comment"># 有错证明被指出的概率为 0.35，正确证明被误报的概率为 0.04。</span>
+        find = <span class="hljs-number">0.35</span> <span class="hljs-keyword">if</span> flawed <span class="hljs-keyword">else</span> <span class="hljs-number">0.04</span>
+        confirm = <span class="hljs-number">0.85</span> <span class="hljs-keyword">if</span> flawed <span class="hljs-keyword">else</span> <span class="hljs-number">0.10</span>
+        shared = blind <span class="hljs-keyword">if</span> flawed <span class="hljs-keyword">else</span> <span class="hljs-number">0.0</span>
+        hits = rng.binomial(n, find, size=count)
+        hits[rng.random(count) &lt; shared] = <span class="hljs-number">0</span>
+        <span class="hljs-comment"># 每条意见独立复核 m 次，严格过半通过。m=0 表示直接采信。</span>
+        accept = binomial_tail(m, confirm, m // <span class="hljs-number">2</span> + <span class="hljs-number">1</span>) <span class="hljs-keyword">if</span> m <span class="hljs-keyword">else</span> <span class="hljs-number">1.0</span>
+        supported = rng.binomial(hits, accept)
+        alarm = (supported &gt;= k).mean()
+        expected = (<span class="hljs-number">1</span> - shared) * binomial_tail(n, find * accept, k)
+        <span class="hljs-keyword">assert</span> <span class="hljs-built_in">abs</span>(alarm - expected) &lt; <span class="hljs-number">0.01</span>
+        rates.append(<span class="hljs-number">1</span> - alarm <span class="hljs-keyword">if</span> flawed <span class="hljs-keyword">else</span> alarm)
+        costs.append(n + m * hits.mean())
+    <span class="hljs-keyword">return</span> rates[<span class="hljs-number">0</span>], rates[<span class="hljs-number">1</span>], np.mean(costs)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    configs = [(<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">8</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">8</span>, <span class="hljs-number">3</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>),
+               (<span class="hljs-number">8</span>, <span class="hljs-number">3</span>, <span class="hljs-number">2</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">32</span>, <span class="hljs-number">3</span>, <span class="hljs-number">2</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">32</span>, <span class="hljs-number">3</span>, <span class="hljs-number">2</span>, <span class="hljs-number">0.2</span>)]
+    results = []
+    <span class="hljs-keyword">for</span> cfg <span class="hljs-keyword">in</span> configs:
+        miss, false_alarm, cost = simulate(*cfg)
+        results.append((miss, false_alarm, cost))
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{cfg}</span> 漏检 <span class="hljs-subst">{miss:<span class="hljs-number">.3</span>%}</span> 误报 <span class="hljs-subst">{false_alarm:<span class="hljs-number">.3</span>%}</span> 平均调用 <span class="hljs-subst">{cost:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+    <span class="hljs-keyword">assert</span> results[<span class="hljs-number">1</span>][<span class="hljs-number">1</span>] &gt; results[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>] &gt; results[<span class="hljs-number">2</span>][<span class="hljs-number">1</span>] &gt; results[<span class="hljs-number">3</span>][<span class="hljs-number">1</span>]
+    <span class="hljs-keyword">assert</span> results[<span class="hljs-number">3</span>][<span class="hljs-number">0</span>] &gt; results[<span class="hljs-number">2</span>][<span class="hljs-number">0</span>]
+    <span class="hljs-keyword">assert</span> results[<span class="hljs-number">5</span>][<span class="hljs-number">0</span>] &gt; <span class="hljs-number">0.18</span> <span class="hljs-keyword">and</span> results[<span class="hljs-number">4</span>][<span class="hljs-number">0</span>] &lt; <span class="hljs-number">0.01</span>
+
+</code></pre>
+</details></section><section class="entry" id="09_07_mae.py" data-ch="8"><small>09_07_mae.py</small><h3>MAE 掩码消融。对同一批平滑信号比较空间恢复、错位和损失归约。</h3><div class="tags"><a href="09-07-mae.html"><small>09.07</small>MAE 精读：为什么故意让图像更难补全</a></div><pre><code>python3 examples/09_07_mae.py</code></pre><a class="download" href="examples/09_07_mae.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;MAE 掩码消融。对同一批平滑信号比较空间恢复、错位和损失归约。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">compare</span>():
+    rng = np.random.default_rng(<span class="hljs-number">73</span>)
+    batch, side = <span class="hljs-number">128</span>, <span class="hljs-number">8</span>
+    count = side ** <span class="hljs-number">2</span>
+    ij = np.indices((side, side)).reshape(<span class="hljs-number">2</span>, count).T
+    dist2 = ((ij[:, <span class="hljs-literal">None</span>] - ij[<span class="hljs-literal">None</span>, :]) ** <span class="hljs-number">2</span>).<span class="hljs-built_in">sum</span>(-<span class="hljs-number">1</span>)
+    <span class="hljs-comment"># 一块用一个标量代表。固定低频图像与乱序，嵌套选择可见位置。</span>
+    waves = np.sin((ij @ rng.normal(size=(<span class="hljs-number">2</span>, batch))) * <span class="hljs-number">0.5</span>).T
+    perm = rng.random((batch, count)).argsort(axis=<span class="hljs-number">1</span>)
+    undo = perm.argsort(axis=<span class="hljs-number">1</span>)
+    row = np.arange(batch)[:, <span class="hljs-literal">None</span>]
+    <span class="hljs-keyword">assert</span> np.<span class="hljs-built_in">all</span>(perm[row, undo] == np.arange(count))
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;mask   visible   MSE(masked)   MSE(all)   MSE(wrong-position)&quot;</span>)
+    rows = []
+    <span class="hljs-keyword">for</span> ratio <span class="hljs-keyword">in</span> (<span class="hljs-number">.25</span>, <span class="hljs-number">.5</span>, <span class="hljs-number">.75</span>, <span class="hljs-number">.875</span>):
+        keep = <span class="hljs-built_in">int</span>(count * (<span class="hljs-number">1</span> - ratio))
+        slots = perm[:, :keep]
+        hidden = undo &gt;= keep
+        <span class="hljs-keyword">assert</span> np.<span class="hljs-built_in">all</span>(hidden.<span class="hljs-built_in">sum</span>(axis=<span class="hljs-number">1</span>) == count - keep)
+        visible = waves[row, slots]
+
+        <span class="hljs-keyword">def</span> <span class="hljs-title function_">restore</span>(<span class="hljs-params">values</span>):
+            <span class="hljs-comment"># 解码器用核回归插值。没有访问隐藏块的目标值。</span>
+            weights = np.exp(-dist2[slots, :] / <span class="hljs-number">2</span>)
+            interp = (values[:, :, <span class="hljs-literal">None</span>] * weights).<span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span>) / weights.<span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span>)
+            <span class="hljs-keyword">return</span> np.where(hidden, interp, waves)
+
+        pred = restore(visible)
+        wrong = restore(np.roll(visible, shift=<span class="hljs-number">1</span>, axis=<span class="hljs-number">1</span>))
+        err = (pred - waves) ** <span class="hljs-number">2</span>
+        masked = err[hidden].mean()
+        diluted = err.mean()
+        shifted = ((wrong - waves) ** <span class="hljs-number">2</span>)[hidden].mean()
+        np.testing.assert_allclose(diluted, ratio * masked)
+        <span class="hljs-keyword">assert</span> shifted &gt; masked
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{ratio:<span class="hljs-number">5.3</span>f}</span> <span class="hljs-subst">{keep:6d}</span> <span class="hljs-subst">{masked:<span class="hljs-number">13.5</span>f}</span> <span class="hljs-subst">{diluted:<span class="hljs-number">11.5</span>f}</span> <span class="hljs-subst">{shifted:<span class="hljs-number">17.5</span>f}</span>&quot;</span>)
+        rows.append(masked)
+    <span class="hljs-keyword">assert</span> np.<span class="hljs-built_in">all</span>(np.diff(rows) &gt; <span class="hljs-number">0</span>)  <span class="hljs-comment"># 仅限本组固定合成样本</span>
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    compare()
+
+</code></pre>
+</details></section><section class="entry" id="09_08_ocr.py" data-ch="8"><small>09_08_ocr.py</small><h3>DeepEncoder V2 的信息流实验。只使用合成向量，不涉及实际 OCR 识别。</h3><div class="tags"><a href="09-08-ocr.html"><small>09.08</small>DeepSeek-OCR 2 精读：让图块学会阅读顺序</a></div><pre><code>python3 examples/09_08_ocr.py</code></pre><a class="download" href="examples/09_08_ocr.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;DeepEncoder V2 的信息流实验。只使用合成向量，不涉及实际 OCR 识别。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">pattern</span>(<span class="hljs-params">n</span>):
+    yes = np.ones((n, n), dtype=<span class="hljs-built_in">bool</span>)
+    no = np.zeros_like(yes)
+    <span class="hljs-keyword">return</span> np.block([[yes, no], [yes, np.tril(yes)]])
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">apply</span>(<span class="hljs-params">x, mask, layers=<span class="hljs-number">2</span></span>):
+    <span class="hljs-string">&quot;&quot;&quot;无投影的缩放点积自注意力，加入残差。&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(layers):
+        scores = (x @ x.T) / np.sqrt(x.shape[<span class="hljs-number">1</span>])
+        scores = np.where(mask, scores, -np.inf)
+        weights = np.exp(scores - scores.<span class="hljs-built_in">max</span>(<span class="hljs-number">1</span>, keepdims=<span class="hljs-literal">True</span>))
+        weights /= weights.<span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span>, keepdims=<span class="hljs-literal">True</span>)
+        np.testing.assert_allclose(weights.<span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span>), <span class="hljs-number">1</span>)
+        <span class="hljs-keyword">assert</span> <span class="hljs-keyword">not</span> weights[~mask].<span class="hljs-built_in">any</span>()
+        x = x + weights @ x
+    <span class="hljs-keyword">return</span> x
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    n = <span class="hljs-number">4</span>
+    x = np.random.default_rng(<span class="hljs-number">19</span>).normal(size=(<span class="hljs-number">2</span>*n, <span class="hljs-number">8</span>)) / <span class="hljs-number">3</span>
+    masks = {<span class="hljs-string">&quot;full&quot;</span>: np.ones((<span class="hljs-number">2</span>*n, <span class="hljs-number">2</span>*n), dtype=<span class="hljs-built_in">bool</span>),
+             <span class="hljs-string">&quot;causal&quot;</span>: np.tri(<span class="hljs-number">2</span>*n, dtype=<span class="hljs-built_in">bool</span>),
+             <span class="hljs-string">&quot;prefix&quot;</span>: pattern(n)}
+    <span class="hljs-keyword">assert</span> masks[<span class="hljs-string">&quot;prefix&quot;</span>].<span class="hljs-built_in">sum</span>() == <span class="hljs-number">2</span>*n*n + n*(n+<span class="hljs-number">1</span>)//<span class="hljs-number">2</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;mask   edges   V4→V1    Q4→Q1    V4→Q1    Q4→V1&quot;</span>)
+    <span class="hljs-keyword">for</span> name, mask <span class="hljs-keyword">in</span> masks.items():
+        y = apply(x, mask)
+
+        <span class="hljs-keyword">def</span> <span class="hljs-title function_">impact</span>(<span class="hljs-params">source, destination</span>):
+            altered = x.copy()
+            altered[source, <span class="hljs-number">0</span>] += <span class="hljs-number">2</span>
+            delta = apply(altered, mask) - y
+            <span class="hljs-keyword">return</span> np.linalg.norm(delta[destination])
+
+        effects = np.array([impact(n-<span class="hljs-number">1</span>, <span class="hljs-number">0</span>), impact(-<span class="hljs-number">1</span>, n),
+                            impact(n-<span class="hljs-number">1</span>, n), impact(-<span class="hljs-number">1</span>, <span class="hljs-number">0</span>)])
+        expected = {<span class="hljs-string">&quot;full&quot;</span>: [<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>], <span class="hljs-string">&quot;causal&quot;</span>: [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>],
+                    <span class="hljs-string">&quot;prefix&quot;</span>: [<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>]}
+        np.testing.assert_array_equal(effects &gt; <span class="hljs-number">1e-10</span>, expected[name])
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{name:&lt;<span class="hljs-number">7</span>}</span> <span class="hljs-subst">{mask.<span class="hljs-built_in">sum</span>():4d}</span>&quot;</span>, *(<span class="hljs-string">f&quot;<span class="hljs-subst">{v:<span class="hljs-number">8.5</span>f}</span>&quot;</span> <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> effects))
+    <span class="hljs-comment"># 只遮右下角会留下 Q4 → V1 → Q1 的两层间接通路。</span>
+    leaky = masks[<span class="hljs-string">&quot;prefix&quot;</span>].copy()
+    leaky[:n, n:] = <span class="hljs-literal">True</span>
+    perturb = x.copy()
+    perturb[-<span class="hljs-number">1</span>, <span class="hljs-number">0</span>] += <span class="hljs-number">2</span>
+    <span class="hljs-keyword">for</span> depth <span class="hljs-keyword">in</span> (<span class="hljs-number">1</span>, <span class="hljs-number">2</span>):
+        a = apply(x, leaky, depth)
+        b = apply(perturb, leaky, depth)
+        drift = np.linalg.norm(a[n] - b[n])
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;leaky layers=<span class="hljs-subst">{depth}</span>: Q4→Q1 <span class="hljs-subst">{drift:<span class="hljs-number">.5</span>f}</span>&quot;</span>)
+        <span class="hljs-keyword">assert</span> (drift &gt; <span class="hljs-number">1e-10</span>) == (depth == <span class="hljs-number">2</span>)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+</details></section><section class="entry" id="09_09_dit_gate.py" data-ch="8"><small>09_09_dit_gate.py</small><h3>DiT 零初始化对照，追踪输出层、条件门与残差权重的梯度。</h3><div class="tags"><a href="09-09-dit-gates.html"><small>09.09</small>精读 DiT：零初始化为何不会锁死扩散 Transformer</a></div><pre><code>python3 examples/09_09_dit_gate.py</code></pre><a class="download" href="examples/09_09_dit_gate.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;DiT 零初始化对照，追踪输出层、条件门与残差权重的梯度。&quot;&quot;&quot;</span>
+
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">objective</span>(<span class="hljs-params">params, x, c, target</span>):
+    <span class="hljs-string">&quot;&quot;&quot;在单残差教学模型上，手写一次均方误差的前后向。&quot;&quot;&quot;</span>
+    out, gate, branch = params
+    g = c @ gate
+    f = np.tanh(x @ branch)
+    h = x + g * f
+    error = h @ out - target
+    dh = error @ out.T / <span class="hljs-built_in">len</span>(x)
+    grads = (
+        h.T @ error / <span class="hljs-built_in">len</span>(x),
+        c.T @ (dh * f),
+        x.T @ (dh * g * (<span class="hljs-number">1</span> - f**<span class="hljs-number">2</span>)),
+    )
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0.5</span> * np.<span class="hljs-built_in">sum</span>(error**<span class="hljs-number">2</span>) / <span class="hljs-built_in">len</span>(x), grads
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">check_derivatives</span>(<span class="hljs-params">params, batch</span>):
+    <span class="hljs-string">&quot;&quot;&quot;用中心差分验证所有矩阵的每个元素，避免误把漏传梯度当成零门控。&quot;&quot;&quot;</span>
+    _, grads = objective(params, *batch)
+    step = <span class="hljs-number">1e-5</span>
+    <span class="hljs-keyword">for</span> matrix, grad <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(params, grads):
+        approx = np.empty_like(matrix)
+        <span class="hljs-keyword">for</span> index <span class="hljs-keyword">in</span> np.ndindex(matrix.shape):
+            saved = matrix[index]
+            matrix[index] = saved + step
+            plus = objective(params, *batch)[<span class="hljs-number">0</span>]
+            matrix[index] = saved - step
+            minus = objective(params, *batch)[<span class="hljs-number">0</span>]
+            matrix[index] = saved
+            approx[index] = (plus - minus) / (<span class="hljs-number">2</span> * step)
+        np.testing.assert_allclose(approx, grad, rtol=<span class="hljs-number">1e-6</span>, atol=<span class="hljs-number">1e-9</span>)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    rng = np.random.default_rng(<span class="hljs-number">909</span>)
+    batch = (rng.normal(size=(<span class="hljs-number">16</span>, <span class="hljs-number">4</span>)), rng.normal(size=(<span class="hljs-number">16</span>, <span class="hljs-number">3</span>)), rng.normal(size=(<span class="hljs-number">16</span>, <span class="hljs-number">2</span>)))
+    base = [rng.normal(<span class="hljs-number">0</span>, <span class="hljs-number">0.3</span>, shape) <span class="hljs-keyword">for</span> shape <span class="hljs-keyword">in</span> [(<span class="hljs-number">4</span>, <span class="hljs-number">2</span>), (<span class="hljs-number">3</span>, <span class="hljs-number">4</span>), (<span class="hljs-number">4</span>, <span class="hljs-number">4</span>)]]
+    <span class="hljs-keyword">for</span> name, zero_out, zero_gate, expected <span class="hljs-keyword">in</span> [
+        (<span class="hljs-string">&quot;输出与门全零&quot;</span>, <span class="hljs-literal">True</span>, <span class="hljs-literal">True</span>, [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>]),
+        (<span class="hljs-string">&quot;仅门全零&quot;</span>, <span class="hljs-literal">False</span>, <span class="hljs-literal">True</span>, [<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>]),
+        (<span class="hljs-string">&quot;均随机&quot;</span>, <span class="hljs-literal">False</span>, <span class="hljs-literal">False</span>, [<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>]),
+    ]:
+        params = [p.copy() <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> base]
+        <span class="hljs-keyword">if</span> zero_out:
+            params[<span class="hljs-number">0</span>].fill(<span class="hljs-number">0.0</span>)
+        <span class="hljs-keyword">if</span> zero_gate:
+            params[<span class="hljs-number">1</span>].fill(<span class="hljs-number">0.0</span>)
+        norms = []
+        <span class="hljs-built_in">print</span>(name, <span class="hljs-string">&quot;步次、损失、梯度范数（输出层、条件门、残差分支）&quot;</span>)
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>):
+            check_derivatives(params, batch)
+            loss, grads = objective(params, *batch)
+            norms.append([np.linalg.norm(g) <span class="hljs-keyword">for</span> g <span class="hljs-keyword">in</span> grads])
+            <span class="hljs-built_in">print</span>(i + <span class="hljs-number">1</span>, <span class="hljs-string">f&quot;<span class="hljs-subst">{loss:<span class="hljs-number">.6</span>f}</span>&quot;</span>, *(<span class="hljs-string">f&quot;<span class="hljs-subst">{n:<span class="hljs-number">.8</span>f}</span>&quot;</span> <span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> norms[-<span class="hljs-number">1</span>]))
+            <span class="hljs-keyword">for</span> p, g <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(params, grads):
+                p -= <span class="hljs-number">0.1</span> * g
+        active = np.array(norms) &gt; <span class="hljs-number">1e-10</span>
+        <span class="hljs-keyword">assert</span> active.<span class="hljs-built_in">any</span>(axis=<span class="hljs-number">0</span>).<span class="hljs-built_in">all</span>()
+        np.testing.assert_array_equal(active.argmax(axis=<span class="hljs-number">0</span>) + <span class="hljs-number">1</span>, expected)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+</details></section><section class="entry" id="09_10_rae_noise.py" data-ch="8"><small>09_10_rae_noise.py</small><h3>RAE 解码器的噪声增强消融，比较干净输入和偏移输入的重建误差。</h3><div class="tags"><a href="09-10-rae.html"><small>09.10</small>精读 RAE：重建更准，为什么生成反而更差</a></div><pre><code>python3 examples/09_10_rae_noise.py</code></pre><a class="download" href="examples/09_10_rae_noise.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;RAE 解码器的噪声增强消融，比较干净输入和偏移输入的重建误差。&quot;&quot;&quot;</span>
+
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    rng = np.random.default_rng(<span class="hljs-number">910</span>)
+    n = <span class="hljs-number">32768</span>
+    scales = np.array([<span class="hljs-number">1.0</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.1</span>])
+    tau = <span class="hljs-number">0.4</span>
+    clean = rng.normal(size=(n, <span class="hljs-built_in">len</span>(scales)))
+    latent = clean * scales
+    perturbation = rng.normal(size=latent.shape)
+    test = rng.normal(size=clean.shape)
+    z = test * scales
+    noisy_z = z + <span class="hljs-number">0.2</span> * rng.normal(size=z.shape)
+    settings = [
+        (<span class="hljs-string">&quot;干净&quot;</span>, np.zeros((n, <span class="hljs-number">1</span>)), <span class="hljs-number">0.0</span>),
+        (<span class="hljs-string">&quot;均匀&quot;</span>, rng.uniform(<span class="hljs-number">0</span>, tau, (n, <span class="hljs-number">1</span>)), tau**<span class="hljs-number">2</span> / <span class="hljs-number">3</span>),
+        (<span class="hljs-string">&quot;半正态&quot;</span>, np.<span class="hljs-built_in">abs</span>(rng.normal(<span class="hljs-number">0</span>, tau, (n, <span class="hljs-number">1</span>))), tau**<span class="hljs-number">2</span>),
+    ]
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;增强分布、噪声二阶矩、最弱维度增益、干净 MSE、带噪 MSE&quot;</span>)
+    scores = []
+    <span class="hljs-keyword">for</span> name, amplitude, variance <span class="hljs-keyword">in</span> settings:
+        corrupted = latent + amplitude * perturbation
+        decoder = np.linalg.lstsq(corrupted, clean, rcond=<span class="hljs-literal">None</span>)[<span class="hljs-number">0</span>]
+        gain = scales / (scales**<span class="hljs-number">2</span> + variance)
+        empirical = np.array([np.mean((v @ decoder - test)**<span class="hljs-number">2</span>) <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> (z, noisy_z)])
+        theory = np.array([
+            np.mean((scales * gain - <span class="hljs-number">1</span>)**<span class="hljs-number">2</span> + test_std**<span class="hljs-number">2</span> * gain**<span class="hljs-number">2</span>)
+            <span class="hljs-keyword">for</span> test_std <span class="hljs-keyword">in</span> (<span class="hljs-number">0</span>, <span class="hljs-number">0.2</span>)
+        ])
+        np.testing.assert_allclose(empirical, theory, atol=<span class="hljs-number">0.025</span>)
+        np.testing.assert_allclose(amplitude.var() + amplitude.mean()**<span class="hljs-number">2</span>, variance, atol=<span class="hljs-number">0.004</span>)
+        np.testing.assert_allclose(np.diag(decoder), gain, atol=<span class="hljs-number">0.04</span>)
+        scores.append(empirical)
+        <span class="hljs-built_in">print</span>(name, *(<span class="hljs-string">f&quot;<span class="hljs-subst">{v:<span class="hljs-number">.5</span>f}</span>&quot;</span> <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> (np.mean(amplitude**<span class="hljs-number">2</span>), decoder[-<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>], *empirical)))
+    <span class="hljs-keyword">assert</span> scores[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>] &lt; scores[<span class="hljs-number">1</span>][<span class="hljs-number">0</span>] &lt; scores[<span class="hljs-number">2</span>][<span class="hljs-number">0</span>]
+    <span class="hljs-keyword">assert</span> scores[<span class="hljs-number">1</span>][<span class="hljs-number">1</span>] &lt; scores[<span class="hljs-number">2</span>][<span class="hljs-number">1</span>] &lt; scores[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>]
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+</details></section><section class="entry" id="09_11_mega_moe.py" data-ch="8"><small>09_11_mega_moe.py</small><h3>专家并行消融：相同路由，更换专家放置，比较最忙进程与分块开销。</h3><div class="tags"><a href="09-11-mega-moe.html"><small>09.11</small>DeepGEMM 的 Mega MoE 如何重叠通信与计算</a></div><pre><code>python3 examples/09_11_mega_moe.py</code></pre><a class="download" href="examples/09_11_mega_moe.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;专家并行消融：相同路由，更换专家放置，比较最忙进程与分块开销。&quot;&quot;&quot;</span>
+
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">report</span>(<span class="hljs-params">name, choices, owners, tile=<span class="hljs-number">128</span></span>):
+    experts, ranks = <span class="hljs-built_in">len</span>(owners), <span class="hljs-built_in">int</span>(owners.<span class="hljs-built_in">max</span>()) + <span class="hljs-number">1</span>
+    counts = np.bincount(choices.ravel(), minlength=experts)
+    tiles = (counts + tile - <span class="hljs-number">1</span>) // tile
+    loads = np.bincount(owners, weights=counts, minlength=ranks)
+    padded = np.bincount(owners, weights=tiles * tile, minlength=ranks)
+    <span class="hljs-keyword">assert</span> loads.<span class="hljs-built_in">sum</span>() == choices.size <span class="hljs-keyword">and</span> np.<span class="hljs-built_in">all</span>(padded &gt;= loads)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{name}</span> | 平均 <span class="hljs-subst">{loads.mean():<span class="hljs-number">.0</span>f}</span> | 峰值 <span class="hljs-subst">{loads.<span class="hljs-built_in">max</span>():<span class="hljs-number">.0</span>f}</span> | &quot;</span>
+          <span class="hljs-string">f&quot;峰均比 <span class="hljs-subst">{loads.<span class="hljs-built_in">max</span>()/loads.mean():<span class="hljs-number">.3</span>f}</span> | &quot;</span>
+          <span class="hljs-string">f&quot;对齐后峰值 <span class="hljs-subst">{padded.<span class="hljs-built_in">max</span>():<span class="hljs-number">.0</span>f}</span> | 总填充比例 <span class="hljs-subst">{<span class="hljs-number">1</span>-loads.<span class="hljs-built_in">sum</span>()/padded.<span class="hljs-built_in">sum</span>():<span class="hljs-number">.2</span>%}</span>&quot;</span>)
+    <span class="hljs-keyword">return</span> loads, counts, padded
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    rng = np.random.default_rng(<span class="hljs-number">336</span>)
+    ranks, batch, experts, k = <span class="hljs-number">8</span>, <span class="hljs-number">512</span>, <span class="hljs-number">256</span>, <span class="hljs-number">6</span>
+    scores = rng.standard_normal((ranks * batch, experts))
+    contiguous = np.arange(experts) // (experts // ranks)
+    striped = np.arange(experts) % ranks
+    topk = np.argpartition(scores, -k, axis=<span class="hljs-number">1</span>)[:, -k:]
+    uniform, _, _ = report(<span class="hljs-string">&quot;均匀分数，连续放置&quot;</span>, topk, contiguous)
+    scores[:, :<span class="hljs-number">8</span>] += <span class="hljs-number">2</span>
+    hot = np.argpartition(scores, -k, axis=<span class="hljs-number">1</span>)[:, -k:]
+    a, c, p = report(<span class="hljs-string">&quot;热点分数，连续放置&quot;</span>, hot, contiguous)
+    b, d, q = report(<span class="hljs-string">&quot;热点分数，轮转放置&quot;</span>, hot, striped)
+    np.testing.assert_array_equal(c, d)
+    <span class="hljs-keyword">assert</span> p.<span class="hljs-built_in">sum</span>() == q.<span class="hljs-built_in">sum</span>()
+    <span class="hljs-keyword">assert</span> a.<span class="hljs-built_in">max</span>() &gt; b.<span class="hljs-built_in">max</span>() <span class="hljs-keyword">and</span> a.<span class="hljs-built_in">max</span>() &gt; uniform.<span class="hljs-built_in">max</span>() <span class="hljs-keyword">and</span> p.<span class="hljs-built_in">max</span>() &gt; q.<span class="hljs-built_in">max</span>()
+    <span class="hljs-comment"># 对同一组输入，只改变执行顺序并按 token 编号归并。</span>
+    x = rng.normal(size=(<span class="hljs-built_in">len</span>(hot), <span class="hljs-number">4</span>))
+    weight = rng.normal(size=(experts, <span class="hljs-number">4</span>, <span class="hljs-number">4</span>))
+    row = np.repeat(np.arange(<span class="hljs-built_in">len</span>(hot)), k)
+    expert = hot.ravel()
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">execute</span>(<span class="hljs-params">owners</span>):
+        order = np.argsort(owners[expert], kind=<span class="hljs-string">&quot;stable&quot;</span>)
+        out = np.zeros_like(x)
+        y = np.einsum(<span class="hljs-string">&quot;nd,ndf-&gt;nf&quot;</span>, x[row[order]], weight[expert[order]])
+        np.add.at(out, row[order], y / k)
+        <span class="hljs-keyword">return</span> out
+
+    np.testing.assert_allclose(execute(contiguous), execute(striped), atol=<span class="hljs-number">1e-12</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;参考计算量（每进程 GFLOPs）&quot;</span>, <span class="hljs-number">6</span> * batch * k * <span class="hljs-number">4096</span> * <span class="hljs-number">2048</span> / <span class="hljs-number">1e9</span>)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+</details></section><section class="entry" id="09_12_draft_tree.py" data-ch="8"><small>09_12_draft_tree.py</small><h3>固定节点预算，比较草稿链、均衡树、按前缀概率展开的树。</h3><div class="tags"><a href="09-12-eagle.html"><small>09.12</small>EAGLE-3 的多步草稿训练与候选树</a></div><pre><code>python3 examples/09_12_draft_tree.py</code></pre><a class="download" href="examples/09_12_draft_tree.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;固定节点预算，比较草稿链、均衡树、按前缀概率展开的树。&quot;&quot;&quot;</span>
+
+<span class="hljs-keyword">from</span> heapq <span class="hljs-keyword">import</span> heappop, heappush
+
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">build</span>(<span class="hljs-params">budget, mode, prob</span>):
+    <span class="hljs-comment"># 字符串表示前缀。0 是草稿最倾向的下一词，1 是另一个候选。</span>
+    <span class="hljs-keyword">if</span> mode == <span class="hljs-string">&quot;chain&quot;</span>:
+        <span class="hljs-keyword">return</span> {<span class="hljs-string">&quot;0&quot;</span> * i <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, budget + <span class="hljs-number">1</span>)}
+    tree = <span class="hljs-built_in">set</span>()
+    heap = [(-prob, <span class="hljs-string">&quot;0&quot;</span>), (prob - <span class="hljs-number">1</span>, <span class="hljs-string">&quot;1&quot;</span>)]
+    <span class="hljs-keyword">while</span> <span class="hljs-built_in">len</span>(tree) &lt; budget:
+        neg, path = heappop(heap)
+        tree.add(path)
+        heappush(heap, (neg * prob, path + <span class="hljs-string">&quot;0&quot;</span>))
+        heappush(heap, (neg * (<span class="hljs-number">1</span> - prob), path + <span class="hljs-string">&quot;1&quot;</span>))
+    <span class="hljs-keyword">return</span> tree
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">evaluate</span>(<span class="hljs-params">paths, tree, p</span>):
+    accepted = np.zeros(<span class="hljs-built_in">len</span>(paths), dtype=<span class="hljs-built_in">int</span>)
+    seen = np.zeros_like(paths, dtype=<span class="hljs-built_in">bool</span>)
+    expectation = <span class="hljs-number">1.0</span>
+    <span class="hljs-keyword">for</span> path <span class="hljs-keyword">in</span> tree:
+        <span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(path) == <span class="hljs-number">1</span> <span class="hljs-keyword">or</span> path[:-<span class="hljs-number">1</span>] <span class="hljs-keyword">in</span> tree
+        depth = <span class="hljs-built_in">len</span>(path)
+        hit = (paths[:, :depth] == np.array(<span class="hljs-built_in">list</span>(path), dtype=<span class="hljs-built_in">int</span>)).<span class="hljs-built_in">all</span>(axis=<span class="hljs-number">1</span>)
+        accepted += hit
+        seen[hit, depth - <span class="hljs-number">1</span>] = <span class="hljs-literal">True</span>
+        expectation += p ** path.count(<span class="hljs-string">&quot;0&quot;</span>) * (<span class="hljs-number">1</span> - p) ** path.count(<span class="hljs-string">&quot;1&quot;</span>)
+    <span class="hljs-comment"># 路径命中只能构成连续前缀；加一为目标模型确定的额外词。</span>
+    <span class="hljs-keyword">assert</span> np.<span class="hljs-built_in">all</span>(seen == (np.arange(paths.shape[<span class="hljs-number">1</span>]) &lt; accepted[:, <span class="hljs-literal">None</span>]))
+    observed = accepted.mean() + <span class="hljs-number">1</span>
+    <span class="hljs-keyword">assert</span> <span class="hljs-built_in">abs</span>(observed - expectation) &lt; <span class="hljs-number">0.025</span>
+    <span class="hljs-keyword">return</span> observed, expectation
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    rng = np.random.default_rng(<span class="hljs-number">336</span>)
+    budget = <span class="hljs-number">8</span>
+    <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> (<span class="hljs-number">0.80</span>, <span class="hljs-number">0.50</span>):
+        paths = (rng.random((<span class="hljs-number">100_000</span>, budget)) &gt;= p).astype(np.int8)
+        result = {}
+        <span class="hljs-keyword">for</span> mode, estimated <span class="hljs-keyword">in</span> ((<span class="hljs-string">&quot;chain&quot;</span>, <span class="hljs-number">0.8</span>), (<span class="hljs-string">&quot;balanced&quot;</span>, <span class="hljs-number">0.5</span>), (<span class="hljs-string">&quot;confidence&quot;</span>, <span class="hljs-number">0.8</span>)):
+            tree = build(budget, mode, estimated)
+            obs, exact = evaluate(paths, tree, p)
+            result[mode] = exact
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;真实 p=<span class="hljs-subst">{p:<span class="hljs-number">.2</span>f}</span> | <span class="hljs-subst">{mode:<span class="hljs-number">10</span>}</span> | 提交均值 <span class="hljs-subst">{obs:<span class="hljs-number">.4</span>f}</span> | &quot;</span>
+                  <span class="hljs-string">f&quot;理论 <span class="hljs-subst">{exact:<span class="hljs-number">.4</span>f}</span> | 最大深度 <span class="hljs-subst">{<span class="hljs-built_in">max</span>(<span class="hljs-built_in">map</span>(<span class="hljs-built_in">len</span>, tree))}</span>&quot;</span>)
+        best = <span class="hljs-string">&quot;confidence&quot;</span> <span class="hljs-keyword">if</span> p == <span class="hljs-number">0.8</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;balanced&quot;</span>
+        <span class="hljs-keyword">assert</span> result[best] == <span class="hljs-built_in">max</span>(result.values())
+        <span class="hljs-keyword">assert</span> result[best] &gt; result[<span class="hljs-string">&quot;chain&quot;</span>]
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+</details></section><section class="entry" id="09_13_gate.py" data-ch="8"><small>09_13_gate.py</small><h3>后置门控与注意力权重，隔离一次前向传播中的两个不同作用。</h3><div class="tags"><a href="09-13-gated-attention.html"><small>09.13</small>门控注意力：读到了，为什么还要关掉？</a></div><pre><code>python3 examples/09_13_gate.py</code></pre><a class="download" href="examples/09_13_gate.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;后置门控与注意力权重，隔离一次前向传播中的两个不同作用。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+<span class="hljs-comment"># 序列中有两种任务，第一种应当传递第 2 个值，第二种应当忽略该头。</span>
+<span class="hljs-comment"># 刻意固定 QK 产生的分数，使两种任务共享同一份注意力。</span>
+scores = np.log([<span class="hljs-number">1.0</span>, <span class="hljs-number">9.0</span>])
+a = np.exp(scores - scores.<span class="hljs-built_in">max</span>())
+a /= a.<span class="hljs-built_in">sum</span>()
+sign = np.array([<span class="hljs-number">1.</span>, -<span class="hljs-number">1.</span>])
+values = np.array([[<span class="hljs-number">0.</span>, <span class="hljs-number">0.</span>], [<span class="hljs-number">1.</span>, <span class="hljs-number">2.</span>]])
+readout = np.stack([a @ values] * <span class="hljs-number">2</span>)
+target = np.array([[<span class="hljs-number">.9</span>, <span class="hljs-number">1.8</span>], [<span class="hljs-number">0.</span>, <span class="hljs-number">0.</span>]])
+before = np.mean((readout - target)**<span class="hljs-number">2</span>)
+
+<span class="hljs-comment"># 只训练一个标量。第一个查询使用 +w，第二个使用 -w。</span>
+w = <span class="hljs-number">0.</span>
+<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">300</span>):
+    gate = <span class="hljs-number">1</span> / (<span class="hljs-number">1</span> + np.exp(-w * sign[:, <span class="hljs-literal">None</span>]))
+    error = readout * gate - target
+    grad = <span class="hljs-number">2</span> * (error * readout * gate * (<span class="hljs-number">1</span> - gate) * sign[:, <span class="hljs-literal">None</span>]).mean()
+    w -= grad
+gate = <span class="hljs-number">1</span> / (<span class="hljs-number">1</span> + np.exp(-w * sign[:, <span class="hljs-literal">None</span>]))
+after = np.mean((readout * gate - target)**<span class="hljs-number">2</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;attention=<span class="hljs-subst">{a}</span>, gates=<span class="hljs-subst">{gate.ravel()}</span>, MSE=<span class="hljs-subst">{before:<span class="hljs-number">.6</span>f}</span> -&gt; <span class="hljs-subst">{after:<span class="hljs-number">.6</span>f}</span>&quot;</span>)
+np.testing.assert_allclose(a, [<span class="hljs-number">.1</span>, <span class="hljs-number">.9</span>])
+<span class="hljs-keyword">assert</span> after &lt; before / <span class="hljs-number">100</span>
+<span class="hljs-comment"># 反例：即便注意力全压到首词，事后乘门也没有改变该分布。</span>
+sink = np.array([<span class="hljs-number">.999</span>, <span class="hljs-number">.001</span>])
+<span class="hljs-keyword">assert</span> sink[<span class="hljs-number">0</span>] == <span class="hljs-number">.999</span> <span class="hljs-keyword">and</span> np.linalg.norm((sink @ values) * gate[<span class="hljs-number">1</span>]) &lt; <span class="hljs-number">.001</span>
+
+</code></pre>
+</details></section><section class="entry" id="09_14_awq.py" data-ch="8"><small>09_14_awq.py</small><h3>AWQ 风格的缩放搜索。比较同分布输入与发生偏移的输入。</h3><div class="tags"><a href="09-14-awq.html"><small>09.14</small>AWQ：为什么相同的四位权重，输出误差差几十倍？</a></div><pre><code>python3 examples/09_14_awq.py</code></pre><a class="download" href="examples/09_14_awq.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;AWQ 风格的缩放搜索。比较同分布输入与发生偏移的输入。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+rng = np.random.default_rng(<span class="hljs-number">336</span>)
+weight = rng.normal(size=(<span class="hljs-number">16</span>, <span class="hljs-number">8</span>))
+weight[:<span class="hljs-number">2</span>] *= <span class="hljs-number">.15</span>
+scale = np.ones(<span class="hljs-number">16</span>)
+scale[:<span class="hljs-number">2</span>] = <span class="hljs-number">20</span>
+calibration = rng.normal(size=(<span class="hljs-number">512</span>, <span class="hljs-number">16</span>)) * scale
+test = rng.normal(size=(<span class="hljs-number">1024</span>, <span class="hljs-number">16</span>)) * scale
+shifted = rng.normal(size=(<span class="hljs-number">1024</span>, <span class="hljs-number">16</span>)) * np.roll(scale, <span class="hljs-number">2</span>)
+other_group = rng.normal(size=(<span class="hljs-number">1024</span>, <span class="hljs-number">16</span>)) * scale[::-<span class="hljs-number">1</span>]
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">quantize</span>(<span class="hljs-params">w</span>):
+    <span class="hljs-comment"># 每 8 个输入通道一组，各输出列分开定标，取对称整数 -7 到 7。</span>
+    groups = w.reshape(<span class="hljs-number">2</span>, <span class="hljs-number">8</span>, -<span class="hljs-number">1</span>)
+    step = np.maximum(np.<span class="hljs-built_in">abs</span>(groups).<span class="hljs-built_in">max</span>(<span class="hljs-number">1</span>, keepdims=<span class="hljs-literal">True</span>), <span class="hljs-number">1e-12</span>) / <span class="hljs-number">7</span>
+    <span class="hljs-keyword">return</span> (np.<span class="hljs-built_in">round</span>(groups / step).clip(-<span class="hljs-number">7</span>, <span class="hljs-number">7</span>) * step).reshape(w.shape)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">error</span>(<span class="hljs-params">x, alpha</span>):
+    <span class="hljs-comment"># 只允许查看校准样本来决定缩放向量。</span>
+    s = np.mean(<span class="hljs-built_in">abs</span>(calibration), axis=<span class="hljs-number">0</span>)**alpha
+    transformed = weight * s[:, <span class="hljs-literal">None</span>]
+    np.testing.assert_allclose((x/s) @ transformed, x @ weight, atol=<span class="hljs-number">1e-11</span>)
+    <span class="hljs-keyword">return</span> np.mean(((x/s) @ quantize(transformed) - x @ weight)**<span class="hljs-number">2</span>)
+
+
+grid = np.arange(<span class="hljs-number">20</span>)/<span class="hljs-number">20</span>
+best = <span class="hljs-built_in">min</span>(grid, key=<span class="hljs-keyword">lambda</span> a: error(calibration, a))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;alpha=<span class="hljs-subst">{best:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+<span class="hljs-keyword">for</span> name, x <span class="hljs-keyword">in</span> [(<span class="hljs-string">&#x27;calibration&#x27;</span>, calibration), (<span class="hljs-string">&#x27;test&#x27;</span>, test), (<span class="hljs-string">&#x27;shifted&#x27;</span>, shifted), (<span class="hljs-string">&#x27;other group&#x27;</span>, other_group)]:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{name}</span>: MSE <span class="hljs-subst">{error(x, <span class="hljs-number">0</span>):<span class="hljs-number">.4</span>f}</span> -&gt; <span class="hljs-subst">{error(x, best):<span class="hljs-number">.4</span>f}</span>&quot;</span>)
+<span class="hljs-keyword">assert</span> error(test, best) &lt; error(test, <span class="hljs-number">0</span>)
+<span class="hljs-keyword">assert</span> error(shifted, best) &gt; error(shifted, <span class="hljs-number">0</span>)
+
+</code></pre>
+</details></section><section class="entry" id="09_15_var.py" data-ch="8"><small>09_15_var.py</small><h3>用分块平均和残差量化，观察粗到细的重建与尺度掩码。</h3><div class="tags"><a href="09-15-var.html"><small>09.15</small>VAR：下一步生成一整张更细的图</a></div><pre><code>python3 examples/09_15_var.py</code></pre><a class="download" href="examples/09_15_var.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用分块平均和残差量化，观察粗到细的重建与尺度掩码。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+y, x = np.indices((<span class="hljs-number">16</span>, <span class="hljs-number">16</span>))
+image = (x + <span class="hljs-number">2</span>*y) / <span class="hljs-number">45</span> + <span class="hljs-number">.05</span> * (-<span class="hljs-number">1.</span>)**(x+y)
+recon = np.zeros_like(image)
+errors = []
+<span class="hljs-keyword">for</span> size <span class="hljs-keyword">in</span> (<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">4</span>, <span class="hljs-number">8</span>, <span class="hljs-number">16</span>):
+    block = <span class="hljs-number">16</span> // size
+    residual = (image - recon).reshape(size, block, size, block).mean((<span class="hljs-number">1</span>, <span class="hljs-number">3</span>))
+    <span class="hljs-comment"># 教学用有限标量码本，真实 VAR 使用学习得到的向量码本。</span>
+    codes = np.<span class="hljs-built_in">round</span>(residual * <span class="hljs-number">32</span>).clip(-<span class="hljs-number">32</span>, <span class="hljs-number">32</span>) / <span class="hljs-number">32</span>
+    recon += codes.repeat(block, <span class="hljs-number">0</span>).repeat(block, <span class="hljs-number">1</span>)
+    errors.append(np.mean((image-recon)**<span class="hljs-number">2</span>))
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{size:2d}</span> x <span class="hljs-subst">{size:2d}</span>: MSE <span class="hljs-subst">{errors[-<span class="hljs-number">1</span>]:<span class="hljs-number">.6</span>f}</span>&quot;</span>)
+
+sizes = np.array([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>, <span class="hljs-number">8</span>, <span class="hljs-number">10</span>, <span class="hljs-number">13</span>, <span class="hljs-number">16</span>])
+level = np.repeat(np.arange(<span class="hljs-built_in">len</span>(sizes)), sizes**<span class="hljs-number">2</span>)
+visible = level[:, <span class="hljs-literal">None</span>] &gt;= level[<span class="hljs-literal">None</span>, :]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;levels=<span class="hljs-subst">{<span class="hljs-built_in">len</span>(sizes)}</span>, total sites=<span class="hljs-subst">{<span class="hljs-built_in">len</span>(level)}</span>, visible pairs=<span class="hljs-subst">{visible.<span class="hljs-built_in">sum</span>()}</span>&quot;</span>)
+<span class="hljs-keyword">assert</span> visible[<span class="hljs-number">1</span>, <span class="hljs-number">4</span>] <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> visible[<span class="hljs-number">1</span>, <span class="hljs-number">5</span>] <span class="hljs-keyword">and</span> visible[<span class="hljs-number">5</span>, <span class="hljs-number">1</span>]
+<span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(level) == <span class="hljs-number">680</span> <span class="hljs-keyword">and</span> np.<span class="hljs-built_in">all</span>(np.diff(errors) &lt; <span class="hljs-number">0</span>)
+<span class="hljs-comment"># 将两张细纹相反的图像降为 8x8，粗表示发生碰撞。</span>
+other = (x + <span class="hljs-number">2</span>*y) / <span class="hljs-number">45</span> - <span class="hljs-number">.05</span> * (-<span class="hljs-number">1.</span>)**(x+y)
+<span class="hljs-keyword">assert</span> <span class="hljs-keyword">not</span> np.allclose(other, image)
+np.testing.assert_allclose((image-other).reshape(<span class="hljs-number">8</span>, <span class="hljs-number">2</span>, <span class="hljs-number">8</span>, <span class="hljs-number">2</span>).mean((<span class="hljs-number">1</span>, <span class="hljs-number">3</span>)), <span class="hljs-number">0</span>, atol=<span class="hljs-number">1e-12</span>)
+
+</code></pre>
+</details></section><section class="entry" id="09_16_dialog.py" data-ch="8"><small>09_16_dialog.py</small><h3>复算 Lost in Conversation 表 1 的汇总口径，随后做状态管理对照。</h3><div class="tags"><a href="09-16-dialog.html"><small>09.16</small>多轮对话：同一个任务，分几次说为什么做不好？</a></div><pre><code>python3 examples/09_16_dialog.py</code></pre><a class="download" href="examples/09_16_dialog.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;复算 Lost in Conversation 表 1 的汇总口径，随后做状态管理对照。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> permutations
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+<span class="hljs-comment"># 原表 DeepSeek-R1，按 Code / Database / Actions / Data-to-text / Math / Summary 排列。</span>
+full = np.array([<span class="hljs-number">99.4</span>, <span class="hljs-number">92.1</span>, <span class="hljs-number">97.0</span>, <span class="hljs-number">27.0</span>, <span class="hljs-number">95.5</span>, <span class="hljs-number">26.1</span>])
+concat = np.array([<span class="hljs-number">97.1</span>, <span class="hljs-number">89.9</span>, <span class="hljs-number">97.0</span>, <span class="hljs-number">36.7</span>, <span class="hljs-number">92.9</span>, <span class="hljs-number">24.4</span>])
+sharded = np.array([<span class="hljs-number">70.9</span>, <span class="hljs-number">31.5</span>, <span class="hljs-number">47.5</span>, <span class="hljs-number">20.0</span>, <span class="hljs-number">67.3</span>, <span class="hljs-number">17.2</span>])
+<span class="hljs-keyword">for</span> mode, values <span class="hljs-keyword">in</span> [(<span class="hljs-string">&#x27;concat&#x27;</span>, concat), (<span class="hljs-string">&#x27;sharded&#x27;</span>, sharded)]:
+    retention = np.mean(values/full)
+    ratio_of_means = values.mean()/full.mean()
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{mode}</span>: mean of ratios=<span class="hljs-subst">{retention:<span class="hljs-number">.2</span>%}</span>, ratio of means=<span class="hljs-subst">{ratio_of_means:<span class="hljs-number">.2</span>%}</span>&quot;</span>)
+    <span class="hljs-keyword">assert</span> <span class="hljs-keyword">not</span> np.isclose(retention, ratio_of_means)
+
+<span class="hljs-comment"># 合成约束满足问题。每个片段确定一位，默认猜 0。</span>
+<span class="hljs-comment"># 为了隔离锁定假设这个因素，故意令旧策略不覆盖已经填入的猜测。</span>
+facts = [(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>), (<span class="hljs-number">1</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">2</span>, <span class="hljs-number">1</span>), (<span class="hljs-number">3</span>, <span class="hljs-number">0</span>)]
+<span class="hljs-keyword">for</span> locked <span class="hljs-keyword">in</span> (<span class="hljs-literal">True</span>, <span class="hljs-literal">False</span>):
+    correct = <span class="hljs-number">0</span>
+    fields = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> order <span class="hljs-keyword">in</span> permutations(facts):
+        state = {}
+        <span class="hljs-keyword">for</span> i, bit <span class="hljs-keyword">in</span> order:
+            <span class="hljs-keyword">if</span> locked:
+                state.setdefault(i, bit)
+                <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">4</span>):
+                    state.setdefault(j, <span class="hljs-number">0</span>)
+            <span class="hljs-keyword">else</span>:
+                state[i] = bit
+        correct += <span class="hljs-built_in">int</span>(state == <span class="hljs-built_in">dict</span>(facts))
+        fields += <span class="hljs-built_in">sum</span>(state[j] == bit <span class="hljs-keyword">for</span> j, bit <span class="hljs-keyword">in</span> facts)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;locked=<span class="hljs-subst">{locked}</span>: exact=<span class="hljs-subst">{correct}</span>/24 fields=<span class="hljs-subst">{fields}</span>/96&quot;</span>)
+    <span class="hljs-keyword">assert</span> correct == (<span class="hljs-number">0</span> <span class="hljs-keyword">if</span> locked <span class="hljs-keyword">else</span> <span class="hljs-number">24</span>)
+    <span class="hljs-keyword">assert</span> fields == (<span class="hljs-number">60</span> <span class="hljs-keyword">if</span> locked <span class="hljs-keyword">else</span> <span class="hljs-number">96</span>)
 
 </code></pre>
 </details></section></main>

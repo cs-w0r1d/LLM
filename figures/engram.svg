@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 478" role="img" aria-labelledby="title desc">
+  <title id="title">两个哈希头如何区分同一行上的词组</title>
+  <desc id="desc">将混合值 17 和 22 分别除以 5，余数同为 2。再分别除以 7 得 3 和 1。两个输入共享第一段向量，却有不同的完整地址。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#edf4ff"/><stop offset="1" stop-color="#e9faf7"/>
+    </linearGradient>
+    <marker id="blue" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5">
+      <path d="M0 0L7 3.5L0 7Z" fill="#2e60c7"/>
+    </marker>
+    <marker id="teal" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5">
+      <path d="M0 0L7 3.5L0 7Z" fill="#008475"/>
+    </marker>
+    <style>
+      text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#183350;text-anchor:middle;font-weight:600;font-size:22px}
+      .heading{font-size:27px;font-weight:700}.a{fill:#2450ac}.b{fill:#006d62}.hint{font-size:19px;fill:#455b72;font-weight:500}
+      .lineA,.lineB{fill:none;stroke-width:3;stroke-linecap:round}
+      .lineA{stroke:#2e60c7;marker-end:url(#blue)}.lineB{stroke:#008475;marker-end:url(#teal)}
+    </style>
+  </defs>
+  <rect width="720" height="478" rx="22" fill="url(#bg)"/>
+  <text class="heading" x="360" y="44">第一张表发生碰撞，第二张表仍可区分</text>
+  <rect x="18" y="68" width="310" height="272" rx="17" fill="white" stroke="#c6d8ef"/>
+  <rect x="343" y="68" width="359" height="272" rx="17" fill="white" stroke="#c6d8ef"/>
+  <text x="173" y="105">头 1 · 除以 5 取余</text>
+  <text x="522" y="105">头 2 · 除以 7 取余</text>
+  <g fill="#f2f6fc" stroke="#cbd9ed" stroke-width="1.5">
+    <rect x="48" y="185" width="250" height="53" rx="9"/>
+    <rect x="365" y="185" width="315" height="53" rx="9"/>
+    <path d="M98 185v53 M248 185v53 M590 185v53 M635 185v53"/>
+  </g>
+  <rect x="148" y="185" width="50" height="53" rx="6" fill="#dcdff9" stroke="#6773af" stroke-width="2"/>
+  <rect x="410" y="185" width="45" height="53" rx="6" fill="#c8f3eb" stroke="#008475" stroke-width="2"/>
+  <rect x="500" y="185" width="45" height="53" rx="6" fill="#d8e7ff" stroke="#2e60c7" stroke-width="2"/>
+  <text x="73" y="219">0</text><text x="123" y="219">1</text><text x="173" y="219">2</text>
+  <text x="223" y="219">3</text><text x="273" y="219">4</text>
+  <text x="387" y="219">0</text><text class="b" x="432" y="219">1</text><text x="477" y="219">2</text>
+  <text class="a" x="522" y="219">3</text><text x="567" y="219">4</text><text x="612" y="219">5</text><text x="657" y="219">6</text>
+  <text class="a" x="105" y="152">甲 · 17</text>
+  <text class="a" x="454" y="152">甲 · 17</text>
+  <path class="lineA" d="M149 145 Q173 145 173 178"/>
+  <path class="lineA" d="M498 145 Q522 145 522 178"/>
+  <text class="b" x="241" y="287">乙 · 22</text>
+  <text class="b" x="500" y="287">乙 · 22</text>
+  <path class="lineB" d="M197 280 Q173 280 173 245"/>
+  <path class="lineB" d="M456 280 Q432 280 432 245"/>
+  <text class="hint" x="173" y="321">两者都读第 2 行</text>
+  <text class="hint" x="522" y="321">甲读第 3 行，乙读第 1 行</text>
+  <text class="a" x="173" y="389">甲的地址　( 2, 3 )</text>
+  <text class="b" x="522" y="389">乙的地址　( 2, 1 )</text>
+  <rect x="49" y="407" width="124" height="18" rx="4" fill="#a2a9dc"/>
+  <rect x="177" y="407" width="120" height="18" rx="4" fill="#5786de"/>
+  <rect x="398" y="407" width="124" height="18" rx="4" fill="#a2a9dc"/>
+  <rect x="526" y="407" width="120" height="18" rx="4" fill="#2caf9c"/>
+  <text class="hint" x="360" y="457">行号从 0 开始。拼接后，两个词组只共享第一段向量。</text>
+</svg>

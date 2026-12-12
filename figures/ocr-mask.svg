@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 616" role="img" aria-labelledby="title desc">
+  <title id="title">DeepEncoder V2 的分区注意力</title>
+  <desc id="desc">八行八列的矩阵，四个视觉位置 V1 至 V4 可以读取全部视觉位置，不能读取任何查询。四个查询 Q1 至 Q4 可以读取全部视觉位置、自己及更早的查询。举例，Q2 可读全部四个视觉位置及前两个查询。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#eff8ff"/><stop offset="1" stop-color="#e1f8f4"/>
+    </linearGradient>
+    <style>
+      text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#123e59}
+      .label{font-size:29px;font-weight:700}
+      .note{font-size:24px;fill:#325772}
+      .num{font:700 23px Arial,sans-serif;text-anchor:middle}
+      .vis{color:#1767a5}
+      .query{color:#057971}
+    </style>
+    <g id="on">
+      <rect x="-20" y="-20" width="40" height="40" rx="7" fill="currentColor"/>
+      <text class="num" y="8" style="fill:#fff">1</text>
+    </g>
+    <g id="off">
+      <rect x="-20" y="-20" width="40" height="40" rx="7" fill="#dbe8ee"/>
+      <text class="num" y="8" style="fill:#4d6a80">0</text>
+    </g>
+    <g id="onRow">
+      <use xlink:href="#on"/><use xlink:href="#on" x="44"/><use xlink:href="#on" x="88"/><use xlink:href="#on" x="132"/>
+    </g>
+    <g id="offRow">
+      <use xlink:href="#off"/><use xlink:href="#off" x="44"/><use xlink:href="#off" x="88"/><use xlink:href="#off" x="132"/>
+    </g>
+  </defs>
+  <rect width="720" height="616" rx="20" fill="url(#bg)"/>
+  <text x="32" y="49" class="label">谁能读取谁？</text>
+  <text x="682" y="48" class="note" text-anchor="end">行发起读取，列提供信息</text>
+  <path d="M32 69H688" stroke="#b7dadd" stroke-width="2"/>
+  <g class="num">
+    <text x="96" y="111">V1</text><text x="140" y="111">V2</text><text x="184" y="111">V3</text><text x="228" y="111">V4</text>
+    <text x="282" y="111">Q1</text><text x="326" y="111">Q2</text><text x="370" y="111">Q3</text><text x="414" y="111">Q4</text>
+    <text x="40" y="154">V1</text><text x="40" y="198">V2</text><text x="40" y="242">V3</text><text x="40" y="286">V4</text>
+    <text x="40" y="340">Q1</text><text x="40" y="384">Q2</text><text x="40" y="428">Q3</text><text x="40" y="472">Q4</text>
+  </g>
+  <g class="vis" transform="translate(96 146)">
+    <use xlink:href="#onRow"/><use xlink:href="#onRow" y="44"/><use xlink:href="#onRow" y="88"/><use xlink:href="#onRow" y="132"/>
+  </g>
+  <g transform="translate(282 146)">
+    <use xlink:href="#offRow"/><use xlink:href="#offRow" y="44"/><use xlink:href="#offRow" y="88"/><use xlink:href="#offRow" y="132"/>
+  </g>
+  <g class="query" transform="translate(96 332)">
+    <use xlink:href="#onRow"/><use xlink:href="#onRow" y="44"/><use xlink:href="#onRow" y="88"/><use xlink:href="#onRow" y="132"/>
+  </g>
+  <g class="query" transform="translate(282 332)">
+    <use xlink:href="#on"/><use xlink:href="#off" x="44"/><use xlink:href="#off" x="88"/><use xlink:href="#off" x="132"/>
+    <use xlink:href="#on" y="44"/><use xlink:href="#on" x="44" y="44"/><use xlink:href="#off" x="88" y="44"/><use xlink:href="#off" x="132" y="44"/>
+    <use xlink:href="#on" y="88"/><use xlink:href="#on" x="44" y="88"/><use xlink:href="#on" x="88" y="88"/><use xlink:href="#off" x="132" y="88"/>
+    <use xlink:href="#onRow" y="132"/>
+  </g>
+  <rect x="12" y="354" width="429" height="44" rx="10" fill="none" stroke="#bc6700" stroke-width="3"/>
+  <g transform="translate(465 0)">
+    <text class="label" y="135" style="fill:#1767a5">视觉位置 V</text>
+    <text class="note" y="174">能看全部图块</text>
+    <text class="note" y="208">不能读取查询</text>
+    <text class="label" y="273" style="fill:#057971">查询位置 Q</text>
+    <text class="note" y="310">能看全部图块</text>
+    <text class="note" y="344">还能读自己</text>
+    <text class="note" y="378">及更早的查询</text>
+    <path d="M0 407H219" stroke="#b7dadd" stroke-width="2"/>
+    <text class="note" y="458">1 可读　0 屏蔽</text>
+  </g>
+  <rect x="23" y="506" width="674" height="90" rx="16" fill="#fff"/>
+  <text x="44" y="559" class="label" style="fill:#995208">看 Q2</text>
+  <path d="M153 522V580" stroke="#d7e6e8" stroke-width="2"/>
+  <text x="177" y="542" class="note">这一行有 6 个 1，能读 V1 到 V4、Q1 和 Q2。</text>
+  <text x="177" y="578" class="note">Q3 和 Q4 位于它之后，因此被屏蔽。</text>
+</svg>
