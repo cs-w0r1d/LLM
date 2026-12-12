@@ -1,0 +1,13 @@
+<section class="calc">
+  <div class="kicker">INTERACTIVE LAB　/　预算计算器</div>
+  <p>拖动滑块调整假设。训练按稠密模型、每卡 312 TFLOP/s 估算。缓存固定为 32 层、128 头宽、BF16。</p>
+  <label>参数量 <output></output><input type="range" min="1" max="100" value="7"></label>
+  <label>训练 token 数 <output></output><input type="range" min="10" step="10" max="3000" value="140"></label>
+  <label>GPU 数量 <output></output><input type="range" min="0" max="10" value="3"></label>
+  <label>利用率 <output></output><input type="range" min="1" max="100" value="40"></label>
+  <label>KV 头数 <output></output><input type="range" min="0" max="5" value="3"></label>
+  <label>每条序列长度 <output></output><input type="range" min="8" max="17" value="13"></label>
+  <label>并发序列 <output></output><input type="range" min="1" max="64" value="16"></label>
+  <div id="estimates" aria-live="polite"></div>
+  <button type="button">恢复默认值</button>
+</section>
