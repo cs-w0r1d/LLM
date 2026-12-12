@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">GRPO 如何比较同一道题的四个答案</title>
+  <desc id="desc">计算七乘八。四个回答依次是五十六、五十四、四十八、六十四。只有第一个回答正确，奖励依次为一、零、零、零。组内平均奖励为零点二五。标准化后，正确答案的优势约为正一点七三二，三个错误答案的优势均约为负零点五七七。全对或全错时优势都是零。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#edf4ff"/><stop offset="1" stop-color="#def7f2"/>
+    </linearGradient>
+    <path id="bubble" d="M0 0a10 10 0 0 1 10-10h75a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10H27L14 41v-9h-4A10 10 0 0 1 0 22Z"/>
+    <g id="cross" fill="none" stroke="#b54d0e" stroke-width="3.5" stroke-linecap="round">
+      <path d="M-6-6L6 6M6-6L-6 6"/>
+    </g>
+    <g id="loss">
+      <use href="#bubble" x="43" y="-11" fill="#fff0df"/>
+      <use href="#cross" x="116"/>
+      <text x="204" y="8" class="mid bold">0</text>
+      <path d="M429-8H387V-16L369 0L387 16V8H429Z" fill="#da6b21"/>
+      <text x="357" y="8" text-anchor="end" class="bold down">−0.577</text>
+    </g>
+    <style>
+      text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:22px;fill:#163552;font-weight:500}
+      .title{font-size:30px;font-weight:700}
+      .bold{font-weight:700}
+      .mid{text-anchor:middle}
+      .down{fill:#ac4506}
+      .up{fill:#006c61}
+      .label{fill:#435f80}
+      .answer{font-size:25px;font-weight:700;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="720" height="540" rx="24" fill="url(#bg)"/>
+  <text x="28" y="44" class="title">GRPO 如何比较同一道题的四个答案</text>
+  <rect x="28" y="63" width="171" height="47" rx="13" fill="#1d4d83"/>
+  <text x="114" y="96" class="mid bold" style="fill:#fff;font-size:26px">7 × 8 = ?</text>
+  <text x="226" y="94" class="label">答对得 1 分，答错得 0 分。平均得分 0.25。</text>
+  <rect x="22" y="126" width="676" height="307" fill="#fff" rx="18"/>
+  <g class="mid bold">
+    <text x="90" y="161">回答</text>
+    <text x="204" y="161">奖励</text>
+    <text x="334" y="161" class="down">降低概率</text>
+    <text x="429" y="161" class="label">0</text>
+    <text x="548" y="161" class="up">提高概率</text>
+  </g>
+  <path d="M40 176H680M40 239H680M40 301H680M40 363H680" stroke="#e2ebf3" stroke-width="1.5"/>
+  <path d="M429 168V418" stroke="#49647f" stroke-width="2.5"/>
+  <g transform="translate(0 206)">
+    <use href="#bubble" x="43" y="-11" fill="#cdf4eb"/>
+    <path d="M108 0L114 6L124-7" fill="none" stroke="#00766a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="204" y="8" class="mid bold">1</text>
+    <path d="M429-8H591V-16L609 0L591 16V8H429Z" fill="#0b9083"/>
+    <text x="617" y="8" class="bold up">+1.732</text>
+  </g>
+  <use href="#loss" y="268"/>
+  <use href="#loss" y="330"/>
+  <use href="#loss" y="392"/>
+  <g class="answer">
+    <text x="76" y="215" class="answer">56</text>
+    <text x="76" y="277" class="answer">54</text>
+    <text x="76" y="339" class="answer">48</text>
+    <text x="76" y="401" class="answer">64</text>
+  </g>
+  <text x="30" y="473" class="label">箭头长度表示组内优势的大小，方向表示学习倾向。</text>
+  <text x="30" y="512" class="bold">如果四次全对或全错，四条回答的优势都是 0。</text>
+</svg>

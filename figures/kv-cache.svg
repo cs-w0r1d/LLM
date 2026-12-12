@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">处理新词时复用前三个位置的键和值</title>
+  <desc id="desc">第一步把“我、爱、喝”三个位置的键和值写入缓存，预测“茶”。下一步仅为“茶”追加一对键值。它的查询读取四个位置，预测句号。两步累计计算四对键值，全前缀重复计算则需要七对。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#ebf3ff"/><stop offset="1" stop-color="#e3f8f5"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" orient="auto" markerWidth="6" markerHeight="6">
+      <path fill="#377973" d="M0 0L8 4L0 8Z"/>
+    </marker>
+    <marker id="next" viewBox="0 0 8 8" refX="7" refY="4" orient="auto" markerWidth="6" markerHeight="6">
+      <path fill="#c76217" d="M0 0L8 4L0 8Z"/>
+    </marker>
+    <g id="slot">
+      <rect width="96" height="77" rx="10" fill="#edf4ff" stroke="#85a8df" stroke-width="1.5"/>
+      <path d="M0 38.5H96" stroke="#b9cde8" stroke-width="1.5"/>
+    </g>
+    <g id="cached">
+      <rect width="96" height="77" rx="10" fill="#ddf6f0" stroke="#65bcae" stroke-width="1.5"/>
+      <path d="M0 38.5H96" stroke="#9bd5c6" stroke-width="1.5"/>
+    </g>
+    <style>
+      text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;font-size:22px;font-weight:500;fill:#173353}
+      .heading{font-size:30px;font-weight:700}.strong{font-size:24px;font-weight:700}
+      .blue{fill:#2358b8}.green{fill:#006c60}.orange{fill:#a34405}
+      .reuse{stroke:#377973;stroke-width:2.8;fill:none;marker-end:url(#arrow)}
+      .predict{stroke:#c76217;stroke-width:2.8;fill:none;marker-end:url(#next)}
+    </style>
+  </defs>
+  <rect width="720" height="540" rx="23" fill="url(#bg)"/>
+  <text class="heading" x="360" y="45">逐词生成时，哪些计算能省下来？</text>
+  <text x="360" y="82">只看一层，每列保存一个词元的键 K 和值 V</text>
+  <rect x="20" y="101" width="680" height="301" rx="18" fill="#fff" stroke="#c9deeb"/>
+  <text class="strong" x="237" y="138">我</text><text class="strong" x="348" y="138">爱</text>
+  <text class="strong" x="459" y="138">喝</text>
+  <text class="strong" x="103" y="175">预填充</text>
+  <text class="blue" x="103" y="212">计算 3 对</text>
+  <use href="#slot" x="189" y="151"/><use href="#slot" x="300" y="151"/><use href="#slot" x="411" y="151"/>
+  <text class="blue" x="237" y="178">K₁</text><text class="blue" x="237" y="217">V₁</text>
+  <text class="blue" x="348" y="178">K₂</text><text class="blue" x="348" y="217">V₂</text>
+  <text class="blue" x="459" y="178">K₃</text><text class="blue" x="459" y="217">V₃</text>
+  <path class="predict" d="M516 190H545"/>
+  <text class="orange" x="609" y="163">预测</text>
+  <circle cx="609" cy="202" r="27" fill="#ffedd7"/>
+  <text class="strong orange" x="609" y="211">茶</text>
+  <path class="predict" d="M609 233V247Q609 254 599 254H580Q570 254 570 264V278"/>
+  <path class="reuse" d="M237 231V279"/><path class="reuse" d="M348 231V279"/><path class="reuse" d="M459 231V279"/>
+  <text class="green" x="103" y="264">复用 3 对</text>
+  <text class="strong" x="103" y="317">解码</text>
+  <text class="orange" x="103" y="352">新增 1 对</text>
+  <use href="#cached" x="189" y="285"/><use href="#cached" x="300" y="285"/><use href="#cached" x="411" y="285"/>
+  <text class="green" x="237" y="312">K₁</text><text class="green" x="237" y="351">V₁</text>
+  <text class="green" x="348" y="312">K₂</text><text class="green" x="348" y="351">V₂</text>
+  <text class="green" x="459" y="312">K₃</text><text class="green" x="459" y="351">V₃</text>
+  <rect x="522" y="285" width="96" height="77" rx="10" fill="#fff1de" stroke="#e99c58" stroke-width="1.5"/>
+  <path d="M522 323.5H618" stroke="#ebc59d" stroke-width="1.5"/>
+  <text class="orange" x="570" y="312">K₄</text><text class="orange" x="570" y="351">V₄</text>
+  <path d="M189 370V380H618V370" fill="none" stroke="#536d8a" stroke-width="2.5"/>
+  <text class="strong" x="360" y="441">“茶”的查询仍要读取 4 对键值，再预测下一个词</text>
+  <rect x="22" y="463" width="328" height="58" rx="12" fill="#ffffff"/>
+  <rect x="370" y="463" width="328" height="58" rx="12" fill="#ccf0e6"/>
+  <text x="186" y="500">全量重算　3 + 4 = 7 对</text>
+  <text class="green" x="534" y="500">使用缓存　3 + 1 = 4 对</text>
+</svg>

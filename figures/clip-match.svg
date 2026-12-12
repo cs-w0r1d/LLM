@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">CLIP 如何给图片配文字？</title>
+  <desc id="desc">三张插画分别为橘猫、帆船和仙人掌。横向比较同一行里的文字，纵向比较同一列里的图片。按实验中的手工向量计算，三个对角线分数分别为 9.806、9.950 和 9.950，都是所在行与列的最高分。</desc>
+  <defs>
+    <linearGradient id="page" x2="1" y2="1">
+      <stop stop-color="#eff7ff"/><stop offset="1" stop-color="#dff7f2"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#a8dfff"/><stop offset=".7" stop-color="#e6faf4"/><stop offset=".7" stop-color="#47b8c6"/><stop offset="1" stop-color="#208ba7"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".7" y2="1">
+      <stop stop-color="#ffc463"/><stop offset="1" stop-color="#fa8f36"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2="1" y2="0">
+      <stop stop-color="#41b985"/><stop offset="1" stop-color="#138674"/>
+    </linearGradient>
+    <style>
+      text{fill:#153e59;font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+      .heading{font-size:30px;font-weight:700}
+      .sub{font-size:23px;fill:#386479}
+      .name{font-size:26px;font-weight:700;text-anchor:middle}
+      .num{font:600 32px Arial,sans-serif;text-anchor:middle;fill:#30566e}
+      .win{font-weight:700;fill:white}
+      .guide{font-size:24px;font-weight:500}
+    </style>
+  </defs>
+  <rect width="720" height="540" rx="20" fill="url(#page)"/>
+  <text x="30" y="46" class="heading">CLIP 如何给图片配文字？</text>
+  <text x="688" y="45" text-anchor="end" class="sub">示例分数越大，越匹配</text>
+  <path d="M30 65H690" stroke="#bedee2" stroke-width="2"/>
+  <g class="name">
+    <text x="99" y="104" style="fill:#41718a">图片</text>
+    <text x="268" y="104">橘猫</text><text x="436" y="104">帆船</text><text x="604" y="104">仙人掌</text>
+  </g>
+  <!-- Row 1: an orange tabby. -->
+  <g transform="translate(31 120)">
+    <rect width="136" height="90" rx="15" fill="#ffedcd"/>
+    <ellipse cx="68" cy="79" rx="43" ry="5" fill="#ebcf9d"/>
+    <path fill="url(#gold)" d="M29 45Q22-4 36 9L54 22Q68 17 82 22L102 9Q113 0 107 45C119 93 17 93 29 45Z"/>
+    <path fill="#cc5829" d="M35 35 34 17 47 27ZM101 35 102 17 89 27ZM53 22Q58 20 62 20L62 33ZM65 19H72L68 36ZM75 20L84 22 75 33Z"/>
+    <path fill="#fff3dd" d="M46 62Q45 47 60 49L68 52 76 49Q92 47 90 62C86 82 50 82 46 62Z"/>
+    <g fill="#173950"><ellipse cx="49" cy="45" rx="4" ry="5"/><ellipse cx="87" cy="45" rx="4" ry="5"/><path d="m61 53 14 0-7 6Z"/></g>
+    <g fill="none" stroke="#483a37" stroke-width="2.3" stroke-linecap="round">
+      <path d="M68 58Q64 67 58 61M68 58Q72 67 78 61M41 55 17 51M42 60 19 65M95 55 119 51M94 60 117 65"/>
+    </g>
+  </g>
+  <!-- Row 2: a sailboat with two sails and a flag. -->
+  <g transform="translate(31 224)">
+    <rect width="136" height="90" rx="15" fill="url(#sea)"/>
+    <circle cx="105" cy="22" r="12" fill="#ffbd53"/>
+    <path d="M14 31Q24 24 28 30Q35 18 46 30H14Z" fill="#fff" opacity=".9"/>
+    <path d="M66 11V65" stroke="#184b6b" stroke-width="3"/>
+    <path d="M68 10V21L85 16Z" fill="#e86928"/>
+    <path d="M61 17 30 56H61Z" fill="white" stroke="#7cb6ce" stroke-width="1.5"/>
+    <path d="M71 25V56H97Z" fill="#fa963c"/>
+    <path d="M30 60H107L94 74H44Z" fill="#155578"/>
+    <path d="M36 65H101" stroke="#ffda84" stroke-width="3"/>
+    <g fill="none" stroke="#ceffff" stroke-width="2.5" stroke-linecap="round">
+      <path d="M11 72H28M62 82H91M108 77H125M29 80H42"/>
+    </g>
+  </g>
+  <!-- Row 3: a flowering cactus. -->
+  <g transform="translate(31 328)">
+    <rect width="136" height="90" rx="15" fill="#c9efe3"/>
+    <ellipse cx="69" cy="81" rx="39" ry="4" fill="#98d4c4"/>
+    <path fill="url(#leaf)" d="M56 60V49Q29 50 29 32V27A7 7 0 0 1 43 27V33Q43 40 56 38V22A12 12 0 0 1 80 22V43Q93 44 93 35V29A7 7 0 0 1 107 29V35Q107 55 80 54V61Z"/>
+    <g stroke="#a5e6a6" stroke-width="2" stroke-linecap="round" fill="none"><path d="M63 21V56M72 21V56M36 27V33M100 29V36" stroke-dasharray="3 5"/></g>
+    <path d="M68 16C54 15 54 3 64 9Q69-4 73 9C84 4 81 17 68 16Z" fill="#ed6c4d"/>
+    <path d="M43 63 50 81H87L94 63Z" fill="#d46b3c"/>
+    <rect x="40" y="57" width="57" height="10" rx="3" fill="#ffa152"/>
+    <path d="M52 72 58 77 65 72 72 77 79 72 85 77" stroke="#ffd696" stroke-width="2" fill="none"/>
+  </g>
+  <g fill="#fff">
+    <rect x="190" y="120" width="156" height="90" rx="13" fill="#08796f"/>
+    <rect x="358" y="120" width="156" height="90" rx="13"/>
+    <rect x="526" y="120" width="156" height="90" rx="13" fill="#d3e9f4"/>
+    <rect x="190" y="224" width="156" height="90" rx="13" fill="#bcdceb"/>
+    <rect x="358" y="224" width="156" height="90" rx="13" fill="#08796f"/>
+    <rect x="526" y="224" width="156" height="90" rx="13"/>
+    <rect x="190" y="328" width="156" height="90" rx="13"/>
+    <rect x="358" y="328" width="156" height="90" rx="13" fill="#d3e9f4"/>
+    <rect x="526" y="328" width="156" height="90" rx="13" fill="#08796f"/>
+  </g>
+  <g class="num">
+    <text class="win" x="268" y="176">9.806</text><text x="436" y="176">0</text><text x="604" y="176">0.995</text>
+    <text x="268" y="280">1.961</text><text class="win" x="436" y="280">9.950</text><text x="604" y="280">0</text>
+    <text x="268" y="384">0</text><text x="436" y="384">0.995</text><text class="win" x="604" y="384">9.950</text>
+  </g>
+  <path d="M30 439H690" stroke="#b7dadd" stroke-width="2"/>
+  <g fill="none" stroke="#ce640e" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+    <path d="M36 470H65m-9-9 9 9-9 9M50 490V518m-9-9 9 9 9-9"/>
+  </g>
+  <g class="guide">
+    <text x="85" y="478">横看第二行，帆船图与「帆船」最匹配，得 9.950 分。</text>
+    <text x="85" y="515">竖看第一列，「橘猫」与第一张图最匹配，得 9.806 分。</text>
+  </g>
+</svg>

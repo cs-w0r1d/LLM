@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="540" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">DDPM 生成示意：从随机噪声到海上帆船</title>
+  <desc id="desc">从左到右有四个手绘示意时刻。最初是杂乱的色点，随后大致分出海面和天空，接着逐渐看清船身和帆，最后呈现一艘白帆小船。这是从随机起点生成新图的示意，并非从噪声还原某张原图。</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="#edf3ff"/><stop offset="1" stop-color="#e2f9f5"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#66bce6"/><stop offset=".68" stop-color="#dbf4f5"/><stop offset="1" stop-color="#ffe4b4"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2=".3" y2="1">
+      <stop stop-color="#32babc"/><stop offset="1" stop-color="#1257a3"/>
+    </linearGradient>
+    <linearGradient id="timeline">
+      <stop stop-color="#4267d9"/><stop offset="1" stop-color="#088c84"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <rect width="148" height="188" rx="15"/>
+    </clipPath>
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".415" numOctaves="2" seed="46"/>
+      <feColorMatrix values="1.65 .32 .12 0 -.58   .99 1.03 .15 0 -.5   1.01 .46 .69 0 -.39   0 0 0 0 1"/>
+    </filter>
+    <filter id="rough"><feGaussianBlur stdDeviation="4.8"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <g id="boat" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="-16" y="-16" width="180" height="145" fill="url(#sky)"/>
+      <circle cx="108" cy="44" r="24" fill="#fff3c4" opacity=".35"/>
+      <circle cx="108" cy="44" r="17" fill="#ffad59"/>
+      <path d="M-12 103Q25 70 42 91L66 115H-12Z" fill="#7fbac3"/>
+      <path d="M-14 103L18 94L45 112L65 118H-14Z" fill="#407fa2"/>
+      <path d="M86 117L121 95Q130 88 145 97L162 102V121Z" fill="#63aeb9"/>
+      <path d="M110 117L151 99V120Z" fill="#357c96"/>
+      <path d="M-16 114Q32 110 70 115T164 112V204H-16Z" fill="url(#sea)"/>
+      <path d="M91 118h35M108 123h32M107 132h14M35 125H-3M14 119h20M11 146h17M42 164h36M127 148h22M88 173h42M4 178h16"
+            fill="none" stroke="#ace5eb" stroke-width="2.5" opacity=".74"/>
+      <path d="M47 147Q81 153 107 144L115 149Q84 160 34 152Z" fill="#155d91" opacity=".75"/>
+      <path d="M75 38V137" stroke="#133662" stroke-width="4"/>
+      <path d="M75 36L44 42L75 49Z" fill="#ff7347" stroke="#ce4d29" stroke-width="1.5"/>
+      <path d="M70 53Q33 86 26 122L70 115Z" fill="#fffefa" stroke="#204679" stroke-width="2.7"/>
+      <path d="M69 62Q52 88 55 116L69 114Z" fill="#d1e7fd"/>
+      <path d="M81 66Q108 92 120 123L81 116Z" fill="#fff9eb" stroke="#204679" stroke-width="2.7"/>
+      <path d="M82 90L111 106L117 120L82 104Z" fill="#ff9554"/>
+      <path d="M48 134L55 124H90L99 135Z" stroke="#163d6d" stroke-width="2.6" fill="#cadff5"/>
+      <path d="M26 131L126 129L107 147H42Z" fill="#183d73" stroke="#153566" stroke-width="2.5"/>
+      <path d="M33 135L118 133L112 139H38Z" fill="#ff9564"/>
+      <path d="M22 149Q39 146 57 150T84 150M102 148L124 144" stroke="#e2ffff" stroke-width="3" fill="none"/>
+      <path d="M10 65q6-4 11 2q3-8 9-6M26 31q6-6 12 1q4-8 11-5M116 79q4-4 9 1q3-6 8-5" stroke="#254a76" stroke-width="2.2" fill="none"/>
+    </g>
+    <g id="chevron" fill="none" stroke="#496985" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-5 -9L4 0L-5 9"/>
+    </g>
+    <pattern id="ticks" x="96" y="0" width="22" height="12" patternUnits="userSpaceOnUse">
+      <path d="M11 0V12" stroke="#eef8ff" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="718" height="538" rx="24" fill="url(#paper)" stroke="#c7dfee" stroke-width="2"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#142f55" font-size="22">
+    <text x="26" y="47" font-size="30" font-weight="700">一团随机噪声，怎样变成一艘船？</text>
+    <text x="27" y="87" fill="#415f80">DDPM 手绘示意 · 从许多次更新中选取四个时刻</text>
+    <g transform="translate(22 114)" clip-path="url(#frame)">
+      <rect width="148" height="188" filter="url(#grain)"/>
+    </g>
+    <g transform="translate(198 114)" clip-path="url(#frame)">
+      <use href="#boat" filter="url(#rough)"/>
+      <rect x="-15" y="-38" width="185" height="246" filter="url(#grain)" opacity=".54"/>
+    </g>
+    <g transform="translate(374 114)" clip-path="url(#frame)">
+      <use href="#boat" filter="url(#soft)"/>
+      <rect x="-43" y="-7" width="205" height="225" filter="url(#grain)" opacity=".23"/>
+    </g>
+    <g transform="translate(550 114)" clip-path="url(#frame)">
+      <use href="#boat"/>
+    </g>
+    <use href="#chevron" x="184" y="208"/>
+    <use href="#chevron" x="360" y="208"/>
+    <use href="#chevron" x="536" y="208"/>
+    <g text-anchor="middle" font-size="23" font-weight="700">
+      <text x="96" y="341">随机色点</text>
+      <text x="272" y="341">隐约有轮廓</text>
+      <text x="448" y="341">船帆成形</text>
+      <text x="624" y="341">细节清晰</text>
+    </g>
+    <rect x="96" y="371" width="528" height="8" fill="url(#timeline)"/>
+    <rect x="96" y="371" width="528" height="8" fill="url(#ticks)"/>
+    <g stroke="white" stroke-width="3.5">
+      <circle cx="96" cy="375" r="11" fill="#4267d9"/>
+      <circle cx="272" cy="375" r="11" fill="#2e74bc"/>
+      <circle cx="448" cy="375" r="11" fill="#18809f"/>
+      <circle cx="624" cy="375" r="11" fill="#088c84"/>
+    </g>
+    <g text-anchor="middle" fill="#365b80">
+      <text x="96" y="419" font-weight="700">t = T</text>
+      <text x="360" y="419">逐步去噪，时间编号减小</text>
+      <text x="624" y="419" font-weight="700">t = 0</text>
+    </g>
+    <rect x="22" y="448" width="676" height="68" rx="16" fill="#fff" opacity=".92"/>
+    <circle cx="50" cy="482" r="8" fill="#fa8a44"/>
+    <text x="74" y="490" fill="#214a6b" font-size="23">每次从随机起点生成新图，换个起点可能画出另一艘船。</text>
+  </g>
+</svg>
