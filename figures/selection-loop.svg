@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 720 540">
+  <title id="title">筛选两轮，难题占比还剩多少？</title>
+  <desc id="desc">从 500 道易题和 500 道难题出发。每轮保留 80% 的易题和 40% 的难题，两轮后剩 320 道易题、80 道难题。难题占比从一半降至五分之一。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eef4ff"/><stop offset="1" stop-color="#ddf6f2"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4268a6"/></marker>
+    <style>
+      text{font:500 22px "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#173552}
+      .h{font-size:30px;font-weight:700}.b{font-weight:700}.note{font-size:20px;fill:#3f5974}.mid{text-anchor:middle}
+      .a{stroke:#4268a6;stroke-width:3;fill:none;marker-end:url(#arrow)}
+      .teal{fill:#006a61}.orange{fill:#aa4408}.blue{fill:#195eae}
+    </style>
+  </defs>
+  <rect width="720" height="540" rx="24" fill="url(#bg)"/>
+  <text class="h" x="28" y="48">筛选两轮，难题占比还剩多少？</text>
+  <text class="note" x="28" y="90">每道题生成一条候选。只把通过的题留给下一轮。</text>
+  <rect x="22" y="112" width="676" height="318" rx="18" fill="#fff"/>
+  <rect x="43" y="136" width="22" height="22" rx="5" fill="#2864b2"/><text x="77" y="155" class="blue b">易题 · 每轮保留 80%</text>
+  <rect x="328" y="136" width="22" height="22" rx="5" fill="#b54910"/><text x="362" y="155" class="orange b">难题 · 每轮保留 40%</text>
+  <text x="650" y="198" class="note mid">难题占比</text>
+  <path d="M124 179V407" stroke="#dce6f2" stroke-width="2"/>
+  <g class="mid">
+    <text x="77" y="238" class="b">初始</text>
+    <rect x="124" y="206" width="230" height="48" fill="#2864b2"/>
+    <rect x="354" y="206" width="230" height="48" fill="#b54910"/>
+    <text x="239" y="238" style="fill:#fff">500</text>
+    <text x="469" y="238" style="fill:#fff">500</text>
+    <text x="650" y="238" class="orange b">50%</text>
+    <text x="77" y="312" class="b">第一轮</text>
+    <rect x="124" y="280" width="184" height="48" fill="#2864b2"/>
+    <rect x="308" y="280" width="92" height="48" fill="#b54910"/>
+    <text x="216" y="312" style="fill:#fff">400</text>
+    <text x="354" y="312" style="fill:#fff">200</text>
+    <text x="650" y="312" class="orange b">33.3%</text>
+    <text x="77" y="386" class="b">第二轮</text>
+    <rect x="124" y="354" width="147.2" height="48" fill="#2864b2"/>
+    <rect x="271.2" y="354" width="36.8" height="48" fill="#b54910"/>
+    <text x="197.6" y="386" style="fill:#fff">320</text>
+    <text x="289.6" y="386" style="fill:#fff">80</text>
+    <text x="650" y="386" class="orange b">20%</text>
+  </g>
+  <text x="30" y="472" class="b">难题每轮的保留率只有易题的一半。</text>
+  <text x="30" y="510" class="note">两轮后，难题与易题的数量比从 1∶1 变成了 1∶4。</text>
+</svg>

@@ -1,0 +1,165 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>进阶 RAG：从表格切分到多步检索与 GraphRAG · LLM Atlas</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="code.css"><link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.svg" width="34" alt="">LLM Atlas</a><nav><a class="active" href="index.html">知识地图</a><a class="" href="papers.html">论文索引</a><a class="" href="labs.html">代码实验</a><a class="" href="path.html">学习路线</a><a class="" href="research.html">论文精读</a><a class="" href="figures.html">图解</a></nav>
+<button id="search" aria-label="搜索知识库"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>搜索知识库</span><kbd>/</kbd></button><a class="gh" aria-label="GitHub 仓库" href="https://github.com/cs-w0r1d/LLM"><svg width="23" height="23" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.21-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
+</div></header><main class="wrap"><div class="reader"><aside><details class="side" open><summary>章节目录</summary><details ><summary>00　数学与张量编程</summary><a href="00-01-tensors.html"><small>00.01</small>张量编程入门：给每个轴起个名字</a><a href="00-02-calculus.html"><small>00.02</small>反向传播之前：从一条斜率读到矩阵梯度</a><a href="00-03-probability.html"><small>00.03</small>概率与信息量：猜对一个词到底省了多少</a><a href="00-04-geometry.html"><small>00.04</small>几何速查：从矩阵拉伸到概率流</a></details><details ><summary>01　模型基础与架构</summary><a href="01-01-gradients.html"><small>01.01</small>从交叉熵到反向传播</a><a href="01-02-transformer.html"><small>01.02</small>从零搭建 Transformer 解码器</a><a href="01-03-attention.html"><small>01.03</small>因果注意力与掩码的边界条件</a><a href="01-04-residual.html"><small>01.04</small>残差流、归一化与门控前馈网络</a><a href="01-05-position.html"><small>01.05</small>RoPE 位置编码与长上下文外推</a><a href="01-06-kv.html"><small>01.06</small>KV 缓存、GQA 与 MLA 的显存账本</a><a href="01-07-moe.html"><small>01.07</small>混合专家 MoE 的路由与负载均衡</a><a href="01-08-ssm.html"><small>01.08</small>从线性递推到选择性状态空间模型</a><a href="01-09-decoding.html"><small>01.09</small>从温度采样到结构化输出</a><a href="01-10-long-context.html"><small>01.10</small>长上下文，能装下的资料有多少真的用上了</a></details><details ><summary>02　预训练</summary><a href="02-01-tokenization.html"><small>02.01</small>分词器如何分配模型的阅读预算</a><a href="02-02-corpus.html"><small>02.02</small>预训练语料的清洗、去重与配比</a><a href="02-03-objectives.html"><small>02.03</small>训练目标与样本拼接的边界条件</a><a href="02-04-scaling.html"><small>02.04</small>Scaling Laws 与训练预算的反推</a><a href="02-05-optimization.html"><small>02.05</small>从 AdamW 到学习率调度</a><a href="02-06-debugging.html"><small>02.06</small>训练稳定性与故障回放</a><a href="02-07-evaluation.html"><small>02.07</small>评估预训练与领域继续训练</a><a href="02-08-evolution.html"><small>02.08</small>从 BERT、GPT 到 Llama，怎样读懂预训练路线</a></details><details ><summary>03　后训练与强化学习</summary><a href="03-01-sft.html"><small>03.01</small>监督微调：对话模板与损失掩码</a><a href="03-02-lora.html"><small>03.02</small>参数高效微调：LoRA 与 QLoRA</a><a href="03-03-reward.html"><small>03.03</small>奖励模型：把人类比较转成学习信号</a><a href="03-04-mdp.html"><small>03.04</small>从 MDP 到策略梯度与 GAE</a><a href="03-05-ppo.html"><small>03.05</small>RLHF 与 PPO：从采样到受约束更新</a><a href="03-06-dpo.html"><small>03.06</small>DPO 与离线偏好优化</a><a href="03-07-grpo.html"><small>03.07</small>GRPO、可验证奖励与 DeepSeek-R1</a><a href="03-08-distillation.html"><small>03.08</small>推理蒸馏与测试时计算</a><a href="03-09-rewards.html"><small>03.09</small>结果奖励、过程监督与开放任务评分</a><a href="03-10-synthetic.html"><small>03.10</small>合成数据的自我改进与盲区审计</a></details><details ><summary>04　视觉与多模态</summary><a href="04-01-vit.html"><small>04.01</small>ViT 与 Swin：把像素变成序列</a><a href="04-02-self-supervision.html"><small>04.02</small>MAE 与 DINO：没有标签时学什么</a><a href="04-03-clip.html"><small>04.03</small>CLIP 与 SigLIP：图文对齐的两种损失</a><a href="04-04-vlm.html"><small>04.04</small>从 BLIP-2 到 LLaVA：视觉特征如何进入语言模型</a><a href="04-05-grounding.html"><small>04.05</small>Qwen2.5-VL：动态分辨率、文档定位与视频时间</a><a href="04-06-omni.html"><small>04.06</small>从语音识别到 Qwen2.5-Omni 全模态对话</a><a href="04-07-vla.html"><small>04.07</small>具身智能：视觉语言动作模型与世界模型</a></details><details ><summary>05　扩散与生成模型</summary><a href="05-01-generative.html"><small>05.01</small>生成建模的起点：从似然到 VAE 与 GAN</a><a href="05-02-ddpm.html"><small>05.02</small>DDPM：把逐步生成变成一次随机去噪训练</a><a href="05-03-sampling.html"><small>05.03</small>从分数函数到 DDIM：采样为什么可以加速</a><a href="05-04-latent.html"><small>05.04</small>潜空间扩散：文本条件、CFG 与 ControlNet</a><a href="05-05-dit-video.html"><small>05.05</small>DiT 与视频生成：从图像块到时空序列</a><a href="05-06-flow.html"><small>05.06</small>Flow Matching 与 Rectified Flow：学习概率流的速度</a><a href="05-07-discrete.html"><small>05.07</small>离散扩散语言模型：从掩码恢复到并行解码</a></details><details ><summary>06　大模型系统</summary><a href="06-01-roofline.html"><small>06.01</small>GPU 性能与混合精度：用 Roofline 找瓶颈</a><a href="06-02-flash-attention.html"><small>06.02</small>FlashAttention 与 Triton：让注意力分块计算</a><a href="06-03-sharding.html"><small>06.03</small>数据并行与 ZeRO、FSDP：算清每卡显存</a><a href="06-04-parallelism.html"><small>06.04</small>张量、流水、上下文与专家并行</a><a href="06-05-recovery.html"><small>06.05</small>多机训练与容错：让断点恢复可验证</a><a href="06-06-serving.html"><small>06.06</small>vLLM 与 PagedAttention：管理 KV 缓存和请求队列</a><a href="06-07-compression.html"><small>06.07</small>量化与推测解码：少搬权重，少等串行步骤</a><a href="06-08-slo.html"><small>06.08</small>在线压测与 SLO：找出可承诺的服务容量</a></details><details open><summary>07　应用、评测与前沿</summary><a href="07-01-rag.html"><small>07.01</small>RAG 如何从文档得到有据可查的回答</a><a href="07-02-embeddings.html"><small>07.02</small>Embedding 对比学习与向量索引</a><a href="07-03-agents.html"><small>07.03</small>智能体：ReAct、函数调用与 MCP</a><a href="07-04-evaluation.html"><small>07.04</small>大模型评测：基准、裁判与统计判断</a><a href="07-05-interpretability.html"><small>07.05</small>机制可解释性与因果干预</a><a href="07-06-trust.html"><small>07.06</small>幻觉、概率校准与安全评测</a><a href="07-07-qwen.html"><small>07.07</small>通义千问案例：从模型报告到推理配置</a><a href="07-08-sparsity.html"><small>07.08</small>前沿精读：稀疏计算、稀疏注意力与条件记忆</a><a href="07-09-context.html"><small>07.09</small>上下文工程：怎样在有限窗口里保留有效信息</a><a href="07-10-orchestration.html"><small>07.10</small>多智能体编排：谁做决定，谁交接，谁核验</a><a href="07-11-safety.html"><small>07.11</small>智能体安全：从指令来源到可复核的行为评测</a><a href="07-12-advanced-rag.html"><small>07.12</small>进阶 RAG：从表格切分到多步检索与 GraphRAG</a></details><details ><summary>08　课程与综合实践</summary><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a><a href="08-02-training.html"><small>08.02</small>综合实验：从零训练微型 Transformer</a><a href="08-03-budget.html"><small>08.03</small>实战设计：从七十亿参数到服务预算</a></details><details ><summary>09　论文精读与实验</summary><a href="09-01-engram.html"><small>09.01</small>Engram 条件记忆：把常见词组交给查表</a><a href="09-02-attnres.html"><small>09.02</small>Attention Residuals：让每一层选择要读取的深度</a><a href="09-03-curation.html"><small>09.03</small>等预算预训练，如何判断一次语料筛选值不值</a><a href="09-04-muon.html"><small>09.04</small>Muon 怎样改变矩阵更新，训练日志又能证明什么</a><a href="09-05-distill.html"><small>09.05</small>DeepSeek-R1：32B 模型该向老师学，还是自己探索？</a><a href="09-06-verification.html"><small>09.06</small>DeepSeekMath-V2：怎样训练模型检查自己的证明？</a><a href="09-07-mae.html"><small>09.07</small>MAE 精读：为什么故意让图像更难补全</a><a href="09-08-ocr.html"><small>09.08</small>DeepSeek-OCR 2 精读：让图块学会阅读顺序</a><a href="09-09-dit-gates.html"><small>09.09</small>精读 DiT：零初始化为何不会锁死扩散 Transformer</a><a href="09-10-rae.html"><small>09.10</small>精读 RAE：重建更准，为什么生成反而更差</a><a href="09-11-mega-moe.html"><small>09.11</small>DeepGEMM 的 Mega MoE 如何重叠通信与计算</a><a href="09-12-eagle.html"><small>09.12</small>EAGLE-3 的多步草稿训练与候选树</a><a href="09-13-gated-attention.html"><small>09.13</small>门控注意力：读到了，为什么还要关掉？</a><a href="09-14-awq.html"><small>09.14</small>AWQ：为什么相同的四位权重，输出误差差几十倍？</a><a href="09-15-var.html"><small>09.15</small>VAR：下一步生成一整张更细的图</a><a href="09-16-dialog.html"><small>09.16</small>多轮对话：同一个任务，分几次说为什么做不好？</a></details></details></aside>
+    <article><div class="kicker">07.12　/　应用、评测与前沿</div><h1>进阶 RAG：从表格切分到多步检索与 GraphRAG</h1><div class="lesson-text"><p>一张跨页表里，北店旁边有个 26。要把它写成“2025 年第二季度销售额 26 万元，含线上渠道”，需要找齐哪些材料？先查切块和版面，再决定是否值得让模型继续检索或建图。</p>
+<blockquote class="intuition">
+<p><strong>30 秒直觉</strong>　复印一张报表时剪掉列名和脚注，数值还在，含义却变了。</p>
+<p><strong>核心问题</strong>　怎样选切块与检索方式，才能让表格和跨文档证据保持完整？</p>
+<p><strong>先修</strong>　<a href="07-01-rag.html">07.01 检索增强生成</a> · <a href="07-02-embeddings.html">07.02 向量索引</a></p>
+</blockquote><div class="study-tools">
+    <div class="depth-controls" role="group" aria-label="选择阅读层次" hidden>
+      <button data-limit="1">只看直觉</button><button data-limit="2">加入推导</button><button data-limit="3" aria-pressed="true">完整讲义</button>
+    </div>
+    <div class="unit-actions"><a href="#quiz">随堂自测 ↓</a><a href="practice.html#module-7">本章练习</a>
+    <a href="#img-table-chunks">看图 ↓</a>
+    
+    <a href="glossary.html">查符号</a></div></div>
+<figure class="flow"><figcaption>PROCESS　/　流程图</figcaption><ol><li><b>01</b>还原表格结构</li><li><b>02</b>比较切块策略</li><li><b>03</b>检查证据缺口</li><li><b>04</b>按需继续检索</li><li><b>05</b>判断是否建图</li><li><b>06</b>核对原始出处</li></ol></figure><h2 data-depth="1" id="s1"><span class="badge">核心直觉</span>先把“搜到”分成三件事</h2>
+<p><a href="07-01-rag.html">基础检索章节</a>介绍了关键词、向量和重排。现在暂时固定这些环节，只问切块之后还能否把结论所需的东西一起取出来。用一张合成的门店销售表作例子。</p>
+<p><a class="enlarge" id="img-table-chunks" href="figures/table-chunks.svg" aria-label="放大查看：找到一个数字，怎样知道它的含义？"><img src="figures/table-chunks.svg" alt="北店行包含 12 和 26，只有补回年份、万元、季度列头和星号注释，才能解释第二季度的 26 代表什么。"></a><span class="img-actions"><a href="figures.html#fig-table-chunks">图解集 ↗</a><a href="figures/table-chunks.svg" download>下载原图 ↓</a></span></p>
+<p>假设三个查询分别要求完整报告东店、西店和北店的两个季度销售额以及门店性质，说明适用的统计口径。给每条检索结果设三道检查。</p>
+<ol>
+<li><strong>门店命中。</strong> 结果中存在所问的名称。考察查询能否把目标行附近的材料带回来。</li>
+<li><strong>整行保留。</strong> 名称、两季数值和性质四个单元都在。考察切分是否破坏了行内关系。</li>
+<li><strong>完整引用。</strong> 整行、年份、单位和列名都在，带星号的门店还必须能追溯到这条脚注。考察材料是否足以支撑带条件的结论。</li>
+</ol>
+<p>如果只衡量第一项，把文档切得很碎也可能拿到满分。第二项仍看不出数值有没有单位。第三项只判断取回的证据是否齐全，最终回答还可能把数据抄错，需另行核对。</p>
+<h2 data-depth="1" id="s2"><span class="badge">核心直觉</span>在相同检索预算下比较三种切分</h2>
+<p>运行<a href="examples/07_chunks.py">表格切块实验</a>。为了能在纸上复算，把每个短字段看成一个教学单位。列名合成一个单位，四个单元组成一行，共计 16 个位置，编号从零开始。它们不是实际分词器的计费长度。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0、1、2</td>
+<td>2025 年、万元、门店与一季二季及性质的列名</td>
+</tr>
+<tr>
+<td>3、4、5、6</td>
+<td>东店、16、20、直营＊</td>
+</tr>
+<tr>
+<td>7、8、9、10</td>
+<td>西店、10、18、加盟</td>
+</tr>
+<tr>
+<td>11、12、13、14</td>
+<td>北店、12、26、直营＊</td>
+</tr>
+<tr>
+<td>15</td>
+<td>＊直营数据含线上渠道</td>
+</tr>
+</tbody>
+</table></div>
+<p>每次只返回一块，上限为 8 个单位。假定表内门店名唯一，从所有包含门店名的块中，选择该名称后面还能读到最多单元的一块。这个规则故意简单，便于隔离切块造成的差异。先算北店这条查询。</p>
+<p><strong>固定块长 6，步幅 6。</strong> 三块分别是 0 到 5、6 到 11、12 到 15。门店名位于第 11 格，落在第二块末尾，两个数值都在下一块。若直接拿同块的 18 作答案，就把西店的第二季度业绩错给北店。</p>
+<p><strong>块长 6，步幅 3。</strong> 块起点是 0、3、6、9、12。北店同时落在从 6 和从 9 开始的两块，后者能看到完整一行。可是它只覆盖 9 到 14，缺少年份、单位、列名和脚注。恢复行内邻接关系，仍不能恢复文档层次。</p>
+<p><strong>按行组织并补全依赖。</strong> 每一行都附上 0、1、2，另外给带星号的行附上 15。东店和北店各需 8 格，西店需 7 格。若在原库中只存一份公共表头和脚注，在生成时按引用展开，还要分别统计索引长度、展开后的实际输入长度和额外访问次数。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>策略</th>
+<th style="text-align:right">展开后全部块的格数总和</th>
+<th style="text-align:right">门店命中</th>
+<th style="text-align:right">整行保留</th>
+<th style="text-align:right">完整引用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定窗口</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">3/3</td>
+<td style="text-align:right">1/3</td>
+<td style="text-align:right">0/3</td>
+</tr>
+<tr>
+<td>重叠窗口</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">3/3</td>
+<td style="text-align:right">3/3</td>
+<td style="text-align:right">0/3</td>
+</tr>
+<tr>
+<td>按行补上下文</td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">3/3</td>
+<td style="text-align:right">3/3</td>
+<td style="text-align:right">3/3</td>
+</tr>
+</tbody>
+</table></div>
+<p>重叠窗口多存了 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>28</mn><mi mathvariant="normal">/</mi><mn>16</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>75</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">28/16-1=75\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">28/16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">75%</span></span></span></span> 的格子。按行切分收益来自对结构的了解，也用到了更长的单块。这个对照固定了允许的最大预算和返回块数，没有固定实际输入长度，不能把全部收益归到结构本身。严谨的第二轮应补上固定长度 8 的窗口、带邻块扩展的窗口，以及长度相同但把表头换成无关文字的对照。换成真实文档，还要测分词长度、缺列率、首字延迟和每个正确回答的开销。</p>
+<h3 data-depth="3"><span class="badge">工程反例</span>一条容易被“多取几块”掩盖的边界</h3>
+<p>若切分器保留了原始格号，相邻块可以按来源与位置合并。若只存了一串没有边界的数字，重排器很难判断 18 究竟属于哪一行。在重复表头的长表中，单靠词面重叠拼接还可能把两张月份不同的报表接起来。每个块要带表编号、分区、版本与行列范围，合并前先核实它们是否属于同一张逻辑表。</p>
+<h2 data-depth="2" id="s3"><span class="badge">源码机制</span>从扫描件还原可引用的单元格</h2>
+<p>对带文本层的 PDF，先抽取字符及坐标，检查阅读顺序。对扫描页，用文字识别与版面分析定位文本框、行、列和表头层级。一个跨列的“2025 年”要传播到它覆盖的列，一个合并的“北区”只能传播到它实际覆盖的行。若下一页出现了相同列名，仍要核对页码连续性、表题以及“续表”标记。可结合<a href="09-08-ocr.html">双栏文档阅读顺序</a>理解按坐标排序何时会混读。</p>
+<p>文档中有些语义只存在于颜色、图例和标线里。若红色数字表示更正值，单独取文字会丢失状态。可以同时索引规范化后的表格行与页图裁片。前者支持精确筛选和运算，后者保留合并单元格、下划线和图例，交给视觉模型或人工复核。两条路径共用原始文档版本、页码和边界框，方便读者回查。下面是一条教学记录，边界框是假设的归一化坐标。</p>
+<pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;document&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;sales-2025-v2&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;page&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;table&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;quarterly-sales&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;row_key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;北店&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;column_path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;2025年&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;二季度&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;销售额&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;raw&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;26&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;unit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;万元&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;amount_yuan&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">260000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;footnote_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;channel-scope&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;box_xyxy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">0.55</span><span class="hljs-punctuation">,</span> <span class="hljs-number">0.42</span><span class="hljs-punctuation">,</span> <span class="hljs-number">0.62</span><span class="hljs-punctuation">,</span> <span class="hljs-number">0.46</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<p>若文本层读成 26，图像识别读成 2.6，先查小数点、列对齐和原始图块，再决定是否可用。用合计行做一致性检查时，允许四舍五入误差并核对是否排除某些分项。空白、横线和数值零要分开表示。跨表求和前统一单位、期间和币种，不能靠模型“顺手补齐”。</p>
+<h2 data-depth="1" id="s4"><span class="badge">核心直觉</span>Agentic RAG 何时值得再查一次</h2>
+<p>把提问换成“两个直营门店第二季度比第一季度合计多卖了多少？能否说明线下增长？”先取门店清单确定范围，再取两行报表，检查星号，然后决定是否继续查渠道明细。Agentic RAG 让后续动作依赖当前的证据缺口。若字段和表结构固定，一个确定性的查询计划通常更容易验证。</p>
+<p>已知东店增加 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>−</mo><mn>16</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">20-16=4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span> 万元，北店增加 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>26</mn><mo>−</mo><mn>12</mn><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">26-12=14</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">26</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">12</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">14</span></span></span></span> 万元，合计增加 18 万元。直营数含线上渠道，只能断言两渠道合计增长。举两个都符合总额的分解。若线上增长 6 万元，线下增长 12 万元。若线上增长 22 万元，线下反而减少 4 万元。要判定符号，下一步应查两期同口径的线上差值。重复搜索“直营店增长”却总返回合计，并没有缩小这个不确定性。</p>
+<pre><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">gather</span>(<span class="hljs-params">required_facts, permitted_sources, max_rounds, remaining_tokens</span>):
+    verified_facts = <span class="hljs-built_in">set</span>()
+    <span class="hljs-comment"># 伪代码。限定查询次数、授权范围和累计材料长度。</span>
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(max_rounds):
+        missing = required_facts - verified_facts
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> missing <span class="hljs-keyword">or</span> remaining_tokens &lt;= <span class="hljs-number">0</span>:
+            <span class="hljs-keyword">break</span>
+        candidates = retrieve(plan_query(missing), permitted_sources, remaining_tokens)
+        remaining_tokens -= rendered_length(candidates)
+        fresh = verify_against_original(candidates, missing)
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> fresh:
+            <span class="hljs-keyword">break</span>
+        verified_facts.update(fresh)
+    <span class="hljs-keyword">return</span> answer_with_sources(verified_facts, required_facts - verified_facts)
+</code></pre>
+<p>假设 100 个问题中有 30 个仍缺关键证据，追加检索能让其中 12 个获得正确回答。若只对这 30 个追加，每次花 0.02 元，额外费用为 0.60 元，每新增一个正确回答平均 0.05 元。若不知道哪些题仍缺证据，就要估计触发器的漏检与误报，并计入触发器本身的代价。还要检查本来正确的题是否被新证据扰乱，不能只数修复成功的题。</p>
+<h2 data-depth="2" id="s5"><span class="badge">源码机制</span>GraphRAG 适合哪一种问题</h2>
+<p>当问题开始跨文档询问“哪些直营门店受到同一供应商延迟影响，相关工单集中在什么原因”，可以把门店、供应商、工单抽取为节点，将供货、关联、发生日期表示为关系。实体消歧时核对门店编码与有效期，防止同名门店合并。每条边都保存证据与来源，查询时要让节点、边与派生摘要继承可见范围。</p>
+<p>沿实体逐跳检索，适合已知起点和具体关系的追问。另一类全局查询会先把图划成社区，为每个社区整理带来源的报告，再合并不同社区对一个问题的回答。后者在 Microsoft GraphRAG 的全局检索思路中有代表性。社区摘要能帮助发现反复出现的主题，不能直接替代去重后的计数。一个工单可能关联两家门店，在两个社区报告中被重复提及。要回答“究竟几单”必须回到唯一工单号。</p>
+<p>建图也有成本。假设一个更新周期内，抽取、消歧、重新生成摘要一共花 600 元。每次使用图检索比逐轮全文追问少花 0.03 元，质量与延迟都达到相同要求。收支平衡需要 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>600</mn><mi mathvariant="normal">/</mi><mn>0.03</mn><mo>=</mo><mn>20,000</mn></mrow><annotation encoding="application/x-tex">600/0.03=20{,}000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">600/0.03</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">20</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">000</span></span></span></span> 次适用查询。若同期只有一千次跨文档关系查询，剩下全是门店编号精确查询，不能把所有流量都算进分母。若图检索每次也更贵，它需要用可测的质量收益证明价值。</p>
+<h2 data-depth="3" id="s6"><span class="badge">工程反例</span>迁移练习 · 两跳都很准，为什么整条路径经常断</h2>
+<p>已知找到正确门店的概率为 90%，在门店已经找对的条件下，找到适用供应商合同的概率为 80%。最终结论必须沿这条路径核对两份来源。能否保证 80% 的问题具有完整路径？</p>
+<p><strong>解答。</strong> 两跳都成功的概率为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.9</mn><mo>×</mo><mn>0.8</mn><mo>=</mo><mn>0.72</mn></mrow><annotation encoding="application/x-tex">0.9\times0.8=0.72</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.9</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.72</span></span></span></span>，这里使用条件概率乘法，不需要独立假设。即使有了完整路径，生成还可能误读合同日期。若第二个 80% 来自另一个只给标准门店编号的干净测试集，第一跳实际成功的样本分布可能不同，原乘法中的条件概率就没有测到。应在同一批查询上跟踪候选、路径、证据和答案，逐步寻找丢失的位置。</p>
+<h2 data-depth="0" id="s7">延伸阅读</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2109.00122">FinQA</a> 检查表格与正文证据怎样共同支持数值推导。</li>
+<li><a href="https://arxiv.org/abs/2407.01449">ColPali</a> 了解直接检索页面视觉表示的思路及其评测方式。</li>
+<li><a href="https://arxiv.org/abs/2212.10509">IRCoT</a> 分析多步问题中检索与中间结论怎样互相影响。</li>
+<li><a href="https://arxiv.org/abs/2404.16130">From Local to Global</a> 阅读社区报告在查询导向摘要中的作用。</li>
+<li><a href="https://github.com/microsoft/graphrag">Microsoft GraphRAG</a> 对照索引构建、本地检索与全局检索的实际接口。</li>
+</ul>
+</div>
+    <section class="quiz" id="quiz" data-id="07-12-advanced-rag" data-answer="1">
+        <div class="kicker">QUICK CHECK　/　换个条件试试</div>
+        <h3>一张表有 6 行，每行 4 格。按行切块，每块重复 3 格公共表头，只有其中 2 行还各自需要 1 格脚注。按展开后的格数总和计量，共需存入多少格？</h3>
+        <button type="button"><b>A</b>29 格</button><button type="button"><b>B</b>44 格</button><button type="button"><b>C</b>48 格</button>
+        <div aria-live="polite"><p hidden>6 行原文共 24 格，重复表头共 6×3＝18 格，两个适用行再各加一格脚注，总计 44 格。只存公共引用的方案需要另计展开开销。</p></div>
+        <a href="practice.html#module-7">逐章自测</a>
+        
+        <a href="08-01-cs336.html#quiz">下一题 · 08.01 →</a>
+        </section><button id="finish" data-id="07-12-advanced-rag">标记已读</button><div class="pager"><a href="07-11-safety.html"><small>← 上一篇 · 07.11</small>智能体安全：从指令来源到可复核的行为评测</a><a href="08-01-cs336.html"><small>下一篇 → · 08.01</small>按 CS336 的五类作业规划学习</a></div></article>
+    <aside class="outline"><b>本页内容</b><a href="#s1" data-nav-depth="1">先把“搜到”分成三件事</a><a href="#s2" data-nav-depth="1">在相同检索预算下比较三种切分</a><a href="#s3" data-nav-depth="2">从扫描件还原可引用的单元格</a><a href="#s4" data-nav-depth="1">Agentic RAG 何时值得再查一次</a><a href="#s5" data-nav-depth="2">GraphRAG 适合哪一种问题</a><a href="#s6" data-nav-depth="3">迁移练习 · 两跳都很准，为什么整条路径经常断</a><a href="#s7" data-nav-depth="0">延伸阅读</a><a href="#quiz">随堂自测</a><a href="https://github.com/cs-w0r1d/LLM/blob/main/docs/07-12-advanced-rag.md">查看原文 ↗</a></aside></div></main>
+<footer class="wrap"><b>LLM Atlas</b> · 开放的大模型学习笔记<a href="https://github.com/cs-w0r1d/LLM">GitHub ↗</a></footer>
+<dialog><form method="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input id="query" placeholder="搜索全文、论文或实验，如 RoPE" aria-label="搜索内容"><button>关闭</button></form><section id="results"></section></dialog></body></html>

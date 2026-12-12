@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">四次更新，怎样分成两段算？</title>
+  <desc id="desc">标量状态初值为四。四步先后得到四、三、三点七五、三。第一段函数是零点二五乘旧状态加二，第二段是零点二乘旧状态加二点四，合成得到零点零五乘旧状态加二点八。</desc>
+  <defs>
+    <style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#e7faf5"/>
+    </linearGradient>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#245cc1" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#007765" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ad4908" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#496782" d="M0 0L10 5L0 10Z"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="540" rx="22" fill="url(#bg)" stroke="none" stroke-width="1"/>
+  <text x="26" y="45" font-size="30" font-weight="700" text-anchor="start" fill="#173353">四次更新，怎样分成两段算？</text>
+  <text x="26" y="81" font-size="21" font-weight="500" text-anchor="start" fill="#496782">每步先把旧状态乘以保留系数，再加上本步写入量。</text>
+  <rect x="601" y="17" width="93" height="39" rx="16" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="647.5" y="43" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">Mamba</text>
+  <rect x="22" y="100" width="676" height="164" rx="17" fill="#fff" stroke="#c9deed" stroke-width="1"/>
+  <text x="42" y="136" font-size="23" font-weight="700" text-anchor="start" fill="#173353">逐步走</text>
+  <text x="675" y="136" font-size="19" font-weight="500" text-anchor="end" fill="#496782">输入不同，保留与写入也可以不同</text>
+  <circle cx="69" cy="203" r="32" fill="#eef3f9" stroke="none" stroke-width="1"/>
+  <text x="69" y="211" font-size="26" font-weight="700" text-anchor="middle" fill="#173353">4</text>
+  <path d="M104 203L176 203" fill="none" stroke="#245cc1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr0)"/>
+  <text x="142" y="188" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">× 0.5</text>
+  <text x="142" y="231" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">+ 2</text>
+  <circle cx="214.5" cy="203" r="32" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="214.5" y="211" font-size="26" font-weight="700" text-anchor="middle" fill="#245cc1">4</text>
+  <path d="M249.5 203L321.5 203" fill="none" stroke="#245cc1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr0)"/>
+  <text x="287.5" y="188" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">× 0.5</text>
+  <text x="287.5" y="231" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">+ 1</text>
+  <circle cx="360" cy="203" r="32" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="360" y="211" font-size="26" font-weight="700" text-anchor="middle" fill="#245cc1">3</text>
+  <path d="M395 203L467 203" fill="none" stroke="#007765" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr1)"/>
+  <text x="433" y="188" font-size="20" font-weight="700" text-anchor="middle" fill="#007765">× 0.25</text>
+  <text x="433" y="231" font-size="20" font-weight="700" text-anchor="middle" fill="#007765">+ 3</text>
+  <circle cx="505.5" cy="203" r="32" fill="#dcf6ef" stroke="none" stroke-width="1"/>
+  <text x="505.5" y="211" font-size="22" font-weight="700" text-anchor="middle" fill="#007765">3.75</text>
+  <path d="M540.5 203L612.5 203" fill="none" stroke="#007765" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr1)"/>
+  <text x="578.5" y="188" font-size="20" font-weight="700" text-anchor="middle" fill="#007765">× 0.8</text>
+  <text x="578.5" y="231" font-size="20" font-weight="700" text-anchor="middle" fill="#007765">+ 0</text>
+  <circle cx="651" cy="203" r="32" fill="#dcf6ef" stroke="none" stroke-width="1"/>
+  <text x="651" y="211" font-size="26" font-weight="700" text-anchor="middle" fill="#007765">3</text>
+  <rect x="22" y="280" width="330" height="104" rx="14" fill="#e9f1ff" stroke="#afc9f5" stroke-width="1"/>
+  <text x="187" y="317" font-size="22" font-weight="700" text-anchor="middle" fill="#245cc1">第 1、2 步合成</text>
+  <text x="187" y="360" font-size="25" font-weight="600" text-anchor="middle" fill="#173353">F(h) = 0.25h + 2</text>
+  <rect x="368" y="280" width="330" height="104" rx="14" fill="#dcf6ef" stroke="#9bd8cd" stroke-width="1"/>
+  <text x="533" y="317" font-size="22" font-weight="700" text-anchor="middle" fill="#007765">第 3、4 步合成</text>
+  <text x="533" y="360" font-size="25" font-weight="600" text-anchor="middle" fill="#173353">G(h) = 0.2h + 2.4</text>
+  <path d="M187 385L284 436" fill="none" stroke="#245cc1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr0)"/>
+  <path d="M533 385L436 436" fill="none" stroke="#007765" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr1)"/>
+  <text x="360" y="415" font-size="20" font-weight="700" text-anchor="middle" fill="#496782">按原顺序合并</text>
+  <rect x="22" y="447" width="676" height="74" rx="14" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="360" y="477" font-size="22" font-weight="700" text-anchor="middle" fill="#173353">G(F(h)) = 0.05h + 2.8　　代入 h = 4，结果仍是 3</text>
+  <text x="360" y="506" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">先并行算两个函数，拿到前一段的末状态后，再传给后一段。</text>
+</svg>

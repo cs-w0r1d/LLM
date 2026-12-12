@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">找到了 26，能直接引用吗？</title>
+  <desc id="desc">北店第二季度的 26 需要关联 2025 年、单位万元、列标题与直营脚注。重叠窗口含有北店整行，但遗漏表头和注释。按行切块补回必要上下文。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#ecf4ff"/><stop offset="1" stop-color="#dcf7f1"/></linearGradient>
+    <style>
+      text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:22px;fill:#193957}
+      .title{font-size:30px;font-weight:700}.line{font-weight:700;font-size:24px}
+      .mid{text-anchor:middle}.unit{fill:#12409d}.value{fill:#046454;font-weight:700}
+      .info{fill:#773b8b}.light{fill:#a43f18}.small{font-size:20px}
+    </style>
+  </defs>
+  <rect width="720" height="540" rx="22" fill="url(#bg)"/>
+  <text class="title" x="28" y="47">找到了 26，能直接引用吗？</text>
+  <rect x="28" y="66" width="664" height="241" rx="14" fill="white"/>
+  <text class="unit line" x="56" y="101">2025 年门店销售额</text><text class="unit" x="520" y="101">单位　万元</text>
+  <rect x="49" y="115" width="622" height="36" rx="5" fill="#e4edff"/>
+  <path d="M49 192H671" stroke="#c9dbe5" stroke-width="1.5"/>
+  <rect x="49" y="227" width="622" height="36" rx="5" fill="#d4f3e7"/>
+  <rect x="381" y="227" width="100" height="36" rx="5" fill="#077362"/>
+  <g class="mid">
+    <text x="121" y="141" class="unit">门店</text><text x="275" y="141" class="unit">一季度</text>
+    <text x="431" y="141" class="unit">二季度</text><text x="590" y="141" class="unit">性质</text>
+    <text x="121" y="179">东店</text><text x="275" y="179">16</text><text x="431" y="179">20</text><text x="590" y="179">直营＊</text>
+    <text x="121" y="217">西店</text><text x="275" y="217">10</text><text x="431" y="217">18</text><text x="590" y="217">加盟</text>
+    <text x="121" y="253" class="value">北店</text><text x="275" y="253" class="value">12</text><text x="431" y="253" style="fill:white;font-weight:700">26</text><text x="590" y="253" class="value">直营＊</text>
+  </g>
+  <text x="54" y="292" class="info">＊直营数据含线上渠道</text>
+  <rect x="28" y="323" width="320" height="196" rx="13" fill="#fff"/>
+  <text x="47" y="357" class="line light">重叠窗口</text>
+  <text x="47" y="393" class="small">18　加盟</text>
+  <text x="47" y="426" class="value">北店　12　26　直营＊</text>
+  <path d="M47 443H328" stroke="#ddd" stroke-width="1.5"/>
+  <text x="47" y="471" class="small light">缺少年份、单位、列名</text>
+  <text x="47" y="501" class="small light">与星号含义。</text>
+  <rect x="365" y="323" width="327" height="196" rx="13" fill="#fff"/>
+  <text x="384" y="357" class="line value">按行补回上下文</text>
+  <text x="384" y="392" class="small unit">2025 年 · 万元 · 一季 / 二季</text>
+  <text x="384" y="426" class="value">北店　12　26　直营＊</text>
+  <text x="384" y="458" class="small info">＊直营数据含线上渠道</text>
+  <path d="M384 474H672" stroke="#ddd" stroke-width="1.5"/>
+  <text x="384" y="502" class="small value">可引用二季度的 26 万元。</text>
+</svg>

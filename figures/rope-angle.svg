@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">两根指针一起转，夹角会变吗？</title>
+  <desc id="desc">两根单位向量分别在位置一、三以及三、五，两次都相隔两步，夹角均为六十度，点积都是二分之一。</desc>
+  <defs>
+    <style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#e7faf5"/>
+    </linearGradient>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#245cc1" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#007765" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ad4908" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#496782" d="M0 0L10 5L0 10Z"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="540" rx="22" fill="url(#bg)" stroke="none" stroke-width="1"/>
+  <text x="26" y="45" font-size="30" font-weight="700" text-anchor="start" fill="#173353">两根指针一起转，夹角会变吗？</text>
+  <text x="26" y="81" font-size="21" font-weight="500" text-anchor="start" fill="#496782">先让查询与键都指向正右方，每前进一格逆时针转 30°。</text>
+  <rect x="614" y="17" width="80" height="39" rx="16" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="654" y="43" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">RoPE</text>
+  <rect x="21" y="100" width="328" height="333" rx="17" fill="#fff" stroke="#c9deed" stroke-width="1"/>
+  <text x="185" y="138" font-size="24" font-weight="700" text-anchor="middle" fill="#173353">原来的位置</text>
+  <circle cx="185" cy="277" r="99" fill="#fff" stroke="#cdddea" stroke-width="2"/>
+  <path d="M277.0 277.0L284.0 277.0" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M264.7 231.0L270.7 227.5" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M231.0 197.3L234.5 191.3" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M185.0 185.0L185.0 178.0" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M139.0 197.3L135.5 191.3" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M105.3 231.0L99.3 227.5" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M93.0 277.0L86.0 277.0" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M105.3 323.0L99.3 326.5" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M139.0 356.7L135.5 362.7" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M185.0 369.0L185.0 376.0" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M231.0 356.7L234.5 362.7" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M264.7 323.0L270.7 326.5" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M77 277L295 277" fill="none" stroke="#9bb6cd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M185 170L185 382" fill="none" stroke="#9bb6cd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M185 277L224.84 254A46 46 0 0 0 185 231Z" fill="#ffefd8" stroke="#ad4908" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M185 277L270.74 227.5" fill="none" stroke="#245cc1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr0)"/>
+  <path d="M185 277L185 178" fill="none" stroke="#007765" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr1)"/>
+  <circle cx="185" cy="277" r="4" fill="#173353" stroke="none" stroke-width="1"/>
+  <text x="220" y="221" font-size="21" font-weight="700" text-anchor="middle" fill="#ad4908">60°</text>
+  <text x="297" y="218" font-size="22" font-weight="700" text-anchor="middle" fill="#245cc1">K</text>
+  <text x="185" y="168" font-size="22" font-weight="700" text-anchor="middle" fill="#007765">Q</text>
+  <text x="113" y="413" font-size="21" font-weight="700" text-anchor="middle" fill="#245cc1">键 K · 1</text>
+  <text x="250" y="413" font-size="21" font-weight="700" text-anchor="middle" fill="#007765">查询 Q · 3</text>
+  <rect x="371" y="100" width="328" height="333" rx="17" fill="#fff" stroke="#c9deed" stroke-width="1"/>
+  <text x="535" y="138" font-size="24" font-weight="700" text-anchor="middle" fill="#173353">两个编号都加 2</text>
+  <circle cx="535" cy="277" r="99" fill="#fff" stroke="#cdddea" stroke-width="2"/>
+  <path d="M627.0 277.0L634.0 277.0" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M614.7 231.0L620.7 227.5" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M581.0 197.3L584.5 191.3" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M535.0 185.0L535.0 178.0" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M489.0 197.3L485.5 191.3" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M455.3 231.0L449.3 227.5" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M443.0 277.0L436.0 277.0" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M455.3 323.0L449.3 326.5" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M489.0 356.7L485.5 362.7" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M535.0 369.0L535.0 376.0" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M581.0 356.7L584.5 362.7" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M614.7 323.0L620.7 326.5" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M427 277L645 277" fill="none" stroke="#9bb6cd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M535 170L535 382" fill="none" stroke="#9bb6cd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M535 277V231A46 46 0 0 0 495.16 254Z" fill="#ffefd8" stroke="#ad4908" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M535 277L535 178" fill="none" stroke="#245cc1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr0)"/>
+  <path d="M535 277L449.26 227.5" fill="none" stroke="#007765" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr1)"/>
+  <circle cx="535" cy="277" r="4" fill="#173353" stroke="none" stroke-width="1"/>
+  <text x="500" y="221" font-size="21" font-weight="700" text-anchor="middle" fill="#ad4908">60°</text>
+  <text x="535" y="168" font-size="22" font-weight="700" text-anchor="middle" fill="#245cc1">K</text>
+  <text x="423" y="218" font-size="22" font-weight="700" text-anchor="middle" fill="#007765">Q</text>
+  <text x="463" y="413" font-size="21" font-weight="700" text-anchor="middle" fill="#245cc1">键 K · 3</text>
+  <text x="600" y="413" font-size="21" font-weight="700" text-anchor="middle" fill="#007765">查询 Q · 5</text>
+  <rect x="22" y="447" width="676" height="74" rx="14" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="360" y="477" font-size="22" font-weight="700" text-anchor="middle" fill="#173353">同一平面上都相隔 2 步，点积都是 cos 60° = 0.5</text>
+  <text x="360" y="506" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">这里只移动编号。内容不变时，两个单位向量的相对角度也不变。</text>
+</svg>

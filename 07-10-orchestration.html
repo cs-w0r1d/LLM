@@ -1,0 +1,211 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多智能体编排：谁做决定，谁交接，谁核验 · LLM Atlas</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="code.css"><link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.svg" width="34" alt="">LLM Atlas</a><nav><a class="active" href="index.html">知识地图</a><a class="" href="papers.html">论文索引</a><a class="" href="labs.html">代码实验</a><a class="" href="path.html">学习路线</a><a class="" href="research.html">论文精读</a><a class="" href="figures.html">图解</a></nav>
+<button id="search" aria-label="搜索知识库"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>搜索知识库</span><kbd>/</kbd></button><a class="gh" aria-label="GitHub 仓库" href="https://github.com/cs-w0r1d/LLM"><svg width="23" height="23" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.21-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
+</div></header><main class="wrap"><div class="reader"><aside><details class="side" open><summary>章节目录</summary><details ><summary>00　数学与张量编程</summary><a href="00-01-tensors.html"><small>00.01</small>张量编程入门：给每个轴起个名字</a><a href="00-02-calculus.html"><small>00.02</small>反向传播之前：从一条斜率读到矩阵梯度</a><a href="00-03-probability.html"><small>00.03</small>概率与信息量：猜对一个词到底省了多少</a><a href="00-04-geometry.html"><small>00.04</small>几何速查：从矩阵拉伸到概率流</a></details><details ><summary>01　模型基础与架构</summary><a href="01-01-gradients.html"><small>01.01</small>从交叉熵到反向传播</a><a href="01-02-transformer.html"><small>01.02</small>从零搭建 Transformer 解码器</a><a href="01-03-attention.html"><small>01.03</small>因果注意力与掩码的边界条件</a><a href="01-04-residual.html"><small>01.04</small>残差流、归一化与门控前馈网络</a><a href="01-05-position.html"><small>01.05</small>RoPE 位置编码与长上下文外推</a><a href="01-06-kv.html"><small>01.06</small>KV 缓存、GQA 与 MLA 的显存账本</a><a href="01-07-moe.html"><small>01.07</small>混合专家 MoE 的路由与负载均衡</a><a href="01-08-ssm.html"><small>01.08</small>从线性递推到选择性状态空间模型</a><a href="01-09-decoding.html"><small>01.09</small>从温度采样到结构化输出</a><a href="01-10-long-context.html"><small>01.10</small>长上下文，能装下的资料有多少真的用上了</a></details><details ><summary>02　预训练</summary><a href="02-01-tokenization.html"><small>02.01</small>分词器如何分配模型的阅读预算</a><a href="02-02-corpus.html"><small>02.02</small>预训练语料的清洗、去重与配比</a><a href="02-03-objectives.html"><small>02.03</small>训练目标与样本拼接的边界条件</a><a href="02-04-scaling.html"><small>02.04</small>Scaling Laws 与训练预算的反推</a><a href="02-05-optimization.html"><small>02.05</small>从 AdamW 到学习率调度</a><a href="02-06-debugging.html"><small>02.06</small>训练稳定性与故障回放</a><a href="02-07-evaluation.html"><small>02.07</small>评估预训练与领域继续训练</a><a href="02-08-evolution.html"><small>02.08</small>从 BERT、GPT 到 Llama，怎样读懂预训练路线</a></details><details ><summary>03　后训练与强化学习</summary><a href="03-01-sft.html"><small>03.01</small>监督微调：对话模板与损失掩码</a><a href="03-02-lora.html"><small>03.02</small>参数高效微调：LoRA 与 QLoRA</a><a href="03-03-reward.html"><small>03.03</small>奖励模型：把人类比较转成学习信号</a><a href="03-04-mdp.html"><small>03.04</small>从 MDP 到策略梯度与 GAE</a><a href="03-05-ppo.html"><small>03.05</small>RLHF 与 PPO：从采样到受约束更新</a><a href="03-06-dpo.html"><small>03.06</small>DPO 与离线偏好优化</a><a href="03-07-grpo.html"><small>03.07</small>GRPO、可验证奖励与 DeepSeek-R1</a><a href="03-08-distillation.html"><small>03.08</small>推理蒸馏与测试时计算</a><a href="03-09-rewards.html"><small>03.09</small>结果奖励、过程监督与开放任务评分</a><a href="03-10-synthetic.html"><small>03.10</small>合成数据的自我改进与盲区审计</a></details><details ><summary>04　视觉与多模态</summary><a href="04-01-vit.html"><small>04.01</small>ViT 与 Swin：把像素变成序列</a><a href="04-02-self-supervision.html"><small>04.02</small>MAE 与 DINO：没有标签时学什么</a><a href="04-03-clip.html"><small>04.03</small>CLIP 与 SigLIP：图文对齐的两种损失</a><a href="04-04-vlm.html"><small>04.04</small>从 BLIP-2 到 LLaVA：视觉特征如何进入语言模型</a><a href="04-05-grounding.html"><small>04.05</small>Qwen2.5-VL：动态分辨率、文档定位与视频时间</a><a href="04-06-omni.html"><small>04.06</small>从语音识别到 Qwen2.5-Omni 全模态对话</a><a href="04-07-vla.html"><small>04.07</small>具身智能：视觉语言动作模型与世界模型</a></details><details ><summary>05　扩散与生成模型</summary><a href="05-01-generative.html"><small>05.01</small>生成建模的起点：从似然到 VAE 与 GAN</a><a href="05-02-ddpm.html"><small>05.02</small>DDPM：把逐步生成变成一次随机去噪训练</a><a href="05-03-sampling.html"><small>05.03</small>从分数函数到 DDIM：采样为什么可以加速</a><a href="05-04-latent.html"><small>05.04</small>潜空间扩散：文本条件、CFG 与 ControlNet</a><a href="05-05-dit-video.html"><small>05.05</small>DiT 与视频生成：从图像块到时空序列</a><a href="05-06-flow.html"><small>05.06</small>Flow Matching 与 Rectified Flow：学习概率流的速度</a><a href="05-07-discrete.html"><small>05.07</small>离散扩散语言模型：从掩码恢复到并行解码</a></details><details ><summary>06　大模型系统</summary><a href="06-01-roofline.html"><small>06.01</small>GPU 性能与混合精度：用 Roofline 找瓶颈</a><a href="06-02-flash-attention.html"><small>06.02</small>FlashAttention 与 Triton：让注意力分块计算</a><a href="06-03-sharding.html"><small>06.03</small>数据并行与 ZeRO、FSDP：算清每卡显存</a><a href="06-04-parallelism.html"><small>06.04</small>张量、流水、上下文与专家并行</a><a href="06-05-recovery.html"><small>06.05</small>多机训练与容错：让断点恢复可验证</a><a href="06-06-serving.html"><small>06.06</small>vLLM 与 PagedAttention：管理 KV 缓存和请求队列</a><a href="06-07-compression.html"><small>06.07</small>量化与推测解码：少搬权重，少等串行步骤</a><a href="06-08-slo.html"><small>06.08</small>在线压测与 SLO：找出可承诺的服务容量</a></details><details open><summary>07　应用、评测与前沿</summary><a href="07-01-rag.html"><small>07.01</small>RAG 如何从文档得到有据可查的回答</a><a href="07-02-embeddings.html"><small>07.02</small>Embedding 对比学习与向量索引</a><a href="07-03-agents.html"><small>07.03</small>智能体：ReAct、函数调用与 MCP</a><a href="07-04-evaluation.html"><small>07.04</small>大模型评测：基准、裁判与统计判断</a><a href="07-05-interpretability.html"><small>07.05</small>机制可解释性与因果干预</a><a href="07-06-trust.html"><small>07.06</small>幻觉、概率校准与安全评测</a><a href="07-07-qwen.html"><small>07.07</small>通义千问案例：从模型报告到推理配置</a><a href="07-08-sparsity.html"><small>07.08</small>前沿精读：稀疏计算、稀疏注意力与条件记忆</a><a href="07-09-context.html"><small>07.09</small>上下文工程：怎样在有限窗口里保留有效信息</a><a href="07-10-orchestration.html"><small>07.10</small>多智能体编排：谁做决定，谁交接，谁核验</a><a href="07-11-safety.html"><small>07.11</small>智能体安全：从指令来源到可复核的行为评测</a><a href="07-12-advanced-rag.html"><small>07.12</small>进阶 RAG：从表格切分到多步检索与 GraphRAG</a></details><details ><summary>08　课程与综合实践</summary><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a><a href="08-02-training.html"><small>08.02</small>综合实验：从零训练微型 Transformer</a><a href="08-03-budget.html"><small>08.03</small>实战设计：从七十亿参数到服务预算</a></details><details ><summary>09　论文精读与实验</summary><a href="09-01-engram.html"><small>09.01</small>Engram 条件记忆：把常见词组交给查表</a><a href="09-02-attnres.html"><small>09.02</small>Attention Residuals：让每一层选择要读取的深度</a><a href="09-03-curation.html"><small>09.03</small>等预算预训练，如何判断一次语料筛选值不值</a><a href="09-04-muon.html"><small>09.04</small>Muon 怎样改变矩阵更新，训练日志又能证明什么</a><a href="09-05-distill.html"><small>09.05</small>DeepSeek-R1：32B 模型该向老师学，还是自己探索？</a><a href="09-06-verification.html"><small>09.06</small>DeepSeekMath-V2：怎样训练模型检查自己的证明？</a><a href="09-07-mae.html"><small>09.07</small>MAE 精读：为什么故意让图像更难补全</a><a href="09-08-ocr.html"><small>09.08</small>DeepSeek-OCR 2 精读：让图块学会阅读顺序</a><a href="09-09-dit-gates.html"><small>09.09</small>精读 DiT：零初始化为何不会锁死扩散 Transformer</a><a href="09-10-rae.html"><small>09.10</small>精读 RAE：重建更准，为什么生成反而更差</a><a href="09-11-mega-moe.html"><small>09.11</small>DeepGEMM 的 Mega MoE 如何重叠通信与计算</a><a href="09-12-eagle.html"><small>09.12</small>EAGLE-3 的多步草稿训练与候选树</a><a href="09-13-gated-attention.html"><small>09.13</small>门控注意力：读到了，为什么还要关掉？</a><a href="09-14-awq.html"><small>09.14</small>AWQ：为什么相同的四位权重，输出误差差几十倍？</a><a href="09-15-var.html"><small>09.15</small>VAR：下一步生成一整张更细的图</a><a href="09-16-dialog.html"><small>09.16</small>多轮对话：同一个任务，分几次说为什么做不好？</a></details></details></aside>
+    <article><div class="kicker">07.10　/　应用、评测与前沿</div><h1>多智能体编排：谁做决定，谁交接，谁核验</h1><div class="lesson-text"><p>两个人可以同时查两张表，但不能在数字还没核对时发布差值。从这条依赖出发，比较路由、集中编排、任务交接，以及代码和界面操作各自的验收方法。</p>
+<blockquote class="intuition">
+<p><strong>30 秒直觉</strong>　门诊分诊、会诊和转诊交接的信息不同。协作的关键是明确下一步由谁负责，什么算完成。</p>
+<p><strong>核心问题</strong>　何时路由、拆分或移交任务，怎样验证工具操作的实际结果？</p>
+<p><strong>先修</strong>　<a href="07-03-agents.html">07.03 工具调用</a> · <a href="07-09-context.html">07.09 上下文工程</a></p>
+</blockquote><div class="study-tools">
+    <div class="depth-controls" role="group" aria-label="选择阅读层次" hidden>
+      <button data-limit="1">只看直觉</button><button data-limit="2">加入推导</button><button data-limit="3" aria-pressed="true">完整讲义</button>
+    </div>
+    <div class="unit-actions"><a href="#quiz">随堂自测 ↓</a><a href="practice.html#module-7">本章练习</a>
+    
+    
+    <a href="glossary.html">查符号</a></div></div>
+<figure class="flow"><figcaption>PROCESS　/　流程图</figcaption><ol><li><b>01</b>明确交付条件</li><li><b>02</b>拆分依赖关系</li><li><b>03</b>选择执行者</li><li><b>04</b>限定执行环境</li><li><b>05</b>汇合带来源结果</li><li><b>06</b>检查最终状态</li></ol></figure><h2 data-depth="1" id="s1"><span class="badge">核心直觉</span>一个智能体为什么有时更可靠</h2>
+<p>目标是比较甲、乙两张报表中的季度收入，附上来源行号，写出相差多少万元。若两张表都能通过同一接口读取，字段规范且币种一致，一段确定性的程序就能核对、换算和相减。拆成五个语言模型角色，反而要额外传递表格、解释任务和处理冲突。</p>
+<p>只有当存在可独立完成的工作，或者不同步骤确实需要不同能力与权限时，拆分才有明确收益。例如甲是普通电子表，乙是带跨行注释的扫描件。两路分别走表格解析和视觉识别，最后由统一程序核对年份、口径与单位。判断能不能并发，先画出需要哪些输入，再决定调用多少次模型。</p>
+<p>先读<a href="07-03-agents.html">函数调用与任务恢复</a>，理解每次动作如何产生一条可追溯的观察。本节关心多条观察如何汇合，以及下一步由谁决定。</p>
+<h3 data-depth="1"><span class="badge">核心直觉</span>三种编排方式怎么选</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>谁掌握下一步</th>
+<th>对应到报表任务</th>
+<th>主要故障</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Router 路由</td>
+<td>路由器选择处理路径</td>
+<td>判断单份文件应送表格解析还是图像识别</td>
+<td>错分后走错链路</td>
+</tr>
+<tr>
+<td>Orchestrator 集中编排</td>
+<td>协调者维护任务状态，分派工作并汇总</td>
+<td>同时派发甲和乙，收齐证据再计算</td>
+<td>缺一个分支也提前结束</td>
+</tr>
+<tr>
+<td>Handoff 交接</td>
+<td>接收方接管当前子任务的后续决策</td>
+<td>发现跨页表头丢失，交给版面核验流程继续追查</td>
+<td>来源或权限边界丢失，任务来回转交</td>
+</tr>
+</tbody>
+</table></div>
+<p>路由可以用扩展名、结构检测或分类模型。在文本层为空、版面检测置信度低时加入复核分支。集中编排适合最终结果需要同时满足多个条件的任务。交接适合遇到新问题后，需要由另一个流程连续追问、操作并作出下一步决策的情形。一次工作流可以同时使用三种方式，关键是每个时刻都能指出哪个组件拥有当前状态的写入权。</p>
+<h2 data-depth="2" id="s2"><span class="badge">数学推导</span>并行能把 22 秒压到几秒</h2>
+<p>假设拆分任务需要 2 秒，取甲表与抽取数据分别需要 4、3 秒，取乙表与抽取数据分别需要 7、2 秒，最后合并 1 秒、复核 3 秒。忽略排队和额外交接时间，两路各有独立资源。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>节点</th>
+<th>依赖</th>
+<th style="text-align:right">最早开始</th>
+<th style="text-align:right">最早结束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分解</td>
+<td>无</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>甲取表</td>
+<td>分解</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>乙取表</td>
+<td>分解</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">9</td>
+</tr>
+<tr>
+<td>甲抽取</td>
+<td>甲取表</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">9</td>
+</tr>
+<tr>
+<td>乙抽取</td>
+<td>乙取表</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">11</td>
+</tr>
+<tr>
+<td>合并</td>
+<td>甲抽取、乙抽取</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td>复核</td>
+<td>合并</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">15</td>
+</tr>
+</tbody>
+</table></div>
+<p>把每个工作记为一个节点，依赖写成有向边。若节点 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 需要 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">t_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 秒，所有前驱集合记为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">P_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，最早结束时刻为</p>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>i</mi></msub><mo>=</mo><msub><mi>t</mi><mi>i</mi></msub><mo>+</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>j</mi><mo>∈</mo><msub><mi>P</mi><mi>i</mi></msub></mrow></munder><msub><mi>F</mi><mi>j</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">F_i=t_i+\max_{j\in P_i}F_j.
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.5638em;vertical-align:-0.8804em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.4306em;"><span style="top:-2.3557em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">∈</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3281em;"><span style="top:-2.357em;margin-left:-0.1389em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">max</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span></p>
+<p>没有前驱时把最大值项取零。串行耗时为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">2+4+3+7+2+1+3=22</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">22</span></span></span></span> 秒。并行耗时为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>4</mn><mo>+</mo><mn>3</mn><mo separator="true">,</mo><mn>7</mn><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mn>1</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">2+\max(4+3,7+2)+1+3=15</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">max</span><span class="mopen">(</span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">15</span></span></span></span> 秒，理想加速比约为 1.47。把甲抽取从 3 秒缩短为 1 秒，总时间仍为 15 秒。决定交付速度的是更慢的乙路，即关键路径。</p>
+<p>运行<a href="examples/07_orchestration.py">依赖调度与交接回放</a>。脚本每轮只调度前驱都已结束的节点。如果还有未完成工作，却找不到一个可开始的节点，可能是依赖缺失，也可能是循环等待。例如甲等乙给出单位，乙却等甲先给出换算结果。脚本在这个反例上必须报告失败。真实任务中允许重试或返工时，可以为每次尝试分配新的节点，设置最大尝试次数和总截止时间。</p>
+<p>如果两位执行者共享同一台已满载的推理服务，排队时间可能超过理论节省的 7 秒。若并发产生 4 秒额外通信和 5 秒额外排队，且都落在关键路径上，并行实际要 24 秒。除了墙钟时间，还要记录所有分支消耗的输入词元、输出词元、工具费用与失败重试，不能只拿最快完成的分支做分母。</p>
+<h2 data-depth="2" id="s3"><span class="badge">源码机制</span>什么样的回执才能进入合并步骤</h2>
+<p>只传递“乙表为 20”会丢失版本和单位。一个可检查的最小结果如下。实际项目可另带来源摘要、处理代码版本、页码与坐标。</p>
+<pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;task&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;报表&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;revision&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;table&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;乙&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;unit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;万元&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;value&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">20</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;source&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;乙表第4行，原值200000元，按一万换算&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<p>把两路回执送入同一个协调器。实验按以下顺序回放，刻意让消息重复和乱序。</p>
+<ol>
+<li>甲第 2 版提交 18 万元。协调器存下甲表和第 6 行引用。</li>
+<li>甲重复提交同一份结果。已有记录保持不变，此时仍然只收到一张表。</li>
+<li>乙第 1 版的 24 万元迟到。任务已升到第 2 版，旧值不能参与汇总。</li>
+<li>乙第 2 版给出 200,000 元。原始单位与合并契约不同，先转入待核验，不能直接减去 18。</li>
+<li>乙按同一口径给出 20 万元，并标明换算来源。此时才能算出 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>−</mo><mn>18</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">20-18=2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">18</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> 万元。</li>
+</ol>
+<p>脚本用表名作为同一版任务内的去重键。它检验了单位字符串和来源字段是否存在，无法验证引用是否真实。生产系统还要查回原文核对单元格、期间、币种和运算过程。若同一张表同一版又来了一个 22 万元的结果，应停止自动发布并比较两个来源。不能让网络到达顺序充当真值裁判。</p>
+<h3 data-depth="2"><span class="badge">源码机制</span>A2A 和 MCP 各自传递什么</h3>
+<p>在一个进程内调用函数就能完成上面的演示，不必引入协议。跨组织或跨运行时协作时，A2A（Agent2Agent）用 Agent Card 描述远端智能体的能力和交互方式。调用方可以发送消息，跟踪需要较长时间处理的任务，并接收结果产物。消息、任务和产物的具体字段与状态取决于协商的协议版本。</p>
+<p>例如，协调者把“核验乙表第四行”交给远端文档智能体。远端可以要求补充原页，最终返回带证据的抽取结果。它内部还可以通过 MCP（Model Context Protocol）客户端读取已授权的文档资源或调用解析工具。A2A 的任务完成表示对方结束了受托工作，本地仍须按自己的交付条件验收。能力声明只说明对方能提供什么服务，访问权限要按本次任务另行核实。</p>
+<p>交接包只需要目标、有效约束、允许的资源引用、未决字段、剩余预算、截止时间和预期结果结构。无需将整段私有会话发给所有参与者。只发送当下需要的字段，接收方要能区分用户确认、模型推测和文档内容。可参照<a href="07-09-context.html">分层记忆与版本控制</a>组织交接记录。</p>
+<h2 data-depth="2" id="s4"><span class="badge">源码机制</span>代码执行怎样形成可验证的循环</h2>
+<p>假设问题变成“修正导出器把万元再次除以一万的错误”。Coding Agent 要先在隔离副本上用一条已知样例复现，再提出小范围改动，运行测试并检查差异。只读到“程序返回成功”还不够，测试必须真的覆盖原始错误。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>输入</th>
+<th>目标单位</th>
+<th style="text-align:right">应输出</th>
+<th>能查出的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200,000 元</td>
+<td>万元</td>
+<td style="text-align:right">20</td>
+<td>忘记换算</td>
+</tr>
+<tr>
+<td>20 万元</td>
+<td>万元</td>
+<td style="text-align:right">20</td>
+<td>重复换算</td>
+</tr>
+<tr>
+<td>0 元</td>
+<td>万元</td>
+<td style="text-align:right">0</td>
+<td>把零当缺失</td>
+</tr>
+<tr>
+<td>空白</td>
+<td>万元</td>
+<td style="text-align:right">待核对</td>
+<td>把缺失当零</td>
+</tr>
+</tbody>
+</table></div>
+<p>把前两行作为必过断言，再给出与训练样例不同的留出数据。保存改动前后的测试结果、实际执行的测试清单和补丁范围。若智能体通过删除测试或改写期望值取得“全绿”，外部验收仍应判失败。独立维护一份只读的验收集，另抽查边界和原需求是否一致。</p>
+<h3 data-depth="2"><span class="badge">源码机制</span>沙箱怎样限制一次错误的影响</h3>
+<p>为每个任务分配独立、可销毁的执行环境。输入资料只读挂载，临时工作目录允许写入。默认不给宿主凭据，不授予工作区之外的资源，按任务设置网络、CPU、内存、存储和执行时长边界。确有依赖下载需求时，可以预置经核对的依赖或使用受控的包源。输出物经核验再导出，保留必要日志并按约定清理。</p>
+<p>容器、加强隔离的运行时和虚拟机在隔离边界、启动开销和设备支持上各有取舍。运行外部代码前应按来源和数据敏感性选择隔离级别。给普通脚本套一个超时器只能限制运行时长，无法代替文件和网络权限控制。教学脚本只回放结构化结果，不运行任何外部代码，也不提供沙箱本身。</p>
+<h2 data-depth="3" id="s5"><span class="badge">排障实战</span>界面操作怎样确认真的完成</h2>
+<p>Computer-Use Agent 可能只能通过界面核实报表。仍以不发布、不改动原始数据的只读任务为例。初始页面显示全国门店，目标是查看北区。执行器先观察当前筛选值与表题，选择北区，等页面返回新状态，再核对区域、期间、行数以及数据更新时间。选框已经变化而表格仍在刷新时，不能立即引用旧数字。</p>
+<p>每轮观察都应绑定到当前页面。选择区域后，列表排序与行位置可能变化，沿用上一轮坐标会误选别的门店。优先按当前可见的控件名称、角色或稳定的对象标识定位。若交互结果不明确，重新观察并核对目标状态。涉及修改时先检查本次任务授权，动作后按回执或独立读回确认，未知结果交由恢复流程处理。</p>
+<p>在代码任务中，最终证据是补丁和独立测试。在界面任务中，最终证据是正确页面上的业务状态。两种执行器都需要预算上限、停止条件和失败报告。只统计“模型发出了多少步动作”无法判断事情有没有办成。</p>
+<h2 data-depth="3" id="s6"><span class="badge">工程反例</span>练习 · 重试应该放在哪一层</h2>
+<p>乙表偶尔返回模糊图像。协调者最多尝试三次，远端智能体每次最多尝试两次，底层读图工具每次最多尝试三次。最坏会读取多少次？如何让总读取次数不超过六次？</p>
+<p><strong>推演。</strong> 三层都跑满时最多 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">3\times2\times3=18</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">18</span></span></span></span> 次，尝试次数已包含首次。可以统一由一层决定重试，其他层只返回明确错误。也可以在任务级维护一个六次的共享额度，每次真实读取之前原子地占用一次，同时约束截止时间。若分支并发，不能给每个分支一份可独立消费的六次余额。若连续返回同一张不可辨识的原图，应提前停止并请求更清晰的来源。</p>
+<h2 data-depth="0" id="s7">延伸阅读</h2>
+<ul>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Building Effective Agents</a> 比较路由、并行和协调者分工的适用场景。</li>
+<li><a href="https://github.com/a2aproject/A2A">A2A 官方规范仓库</a> 对照实际版本中的能力发现、任务生命周期和产物定义。</li>
+<li><a href="https://modelcontextprotocol.io/specification/2025-06-18">Model Context Protocol Specification</a> 检查宿主、客户端与工具服务的分工。</li>
+<li><a href="https://gvisor.dev/docs/architecture_guide/intro/">gVisor</a> 阅读应用内核的隔离设计与兼容性取舍。</li>
+<li><a href="https://arxiv.org/abs/2310.06770">SWE-bench</a> 了解代码补丁如何通过独立测试验收。</li>
+<li><a href="https://arxiv.org/abs/2404.07972">OSWorld</a> 观察真实桌面任务如何用执行后的状态判分。</li>
+</ul>
+</div>
+    <section class="quiz" id="quiz" data-id="07-10-orchestration" data-answer="0">
+        <div class="kicker">QUICK CHECK　/　换个条件试试</div>
+        <h3>任务先用 1 秒分解，两个独立分支分别需 9 秒和 6 秒，并发槽充足。汇合后还要 3 秒复核。若仅把 9 秒分支缩短到 5 秒，交付时间会缩短多少？</h3>
+        <button type="button"><b>A</b>3 秒</button><button type="button"><b>B</b>4 秒</button><button type="button"><b>C</b>1 秒</button>
+        <div aria-live="polite"><p hidden>原来交付要 1＋9＋3＝13 秒。优化后的关键路径改为另一分支，总时间为 1＋6＋3＝10 秒，收益只有 3 秒。</p></div>
+        <a href="practice.html#module-7">逐章自测</a>
+        
+        <a href="07-11-safety.html#quiz">下一题 · 07.11 →</a>
+        </section><button id="finish" data-id="07-10-orchestration">标记已读</button><div class="pager"><a href="07-09-context.html"><small>← 上一篇 · 07.09</small>上下文工程：怎样在有限窗口里保留有效信息</a><a href="07-11-safety.html"><small>下一篇 → · 07.11</small>智能体安全：从指令来源到可复核的行为评测</a></div></article>
+    <aside class="outline"><b>本页内容</b><a href="#s1" data-nav-depth="1">一个智能体为什么有时更可靠</a><a href="#s2" data-nav-depth="2">并行能把 22 秒压到几秒</a><a href="#s3" data-nav-depth="2">什么样的回执才能进入合并步骤</a><a href="#s4" data-nav-depth="2">代码执行怎样形成可验证的循环</a><a href="#s5" data-nav-depth="3">界面操作怎样确认真的完成</a><a href="#s6" data-nav-depth="3">练习 · 重试应该放在哪一层</a><a href="#s7" data-nav-depth="0">延伸阅读</a><a href="#quiz">随堂自测</a><a href="https://github.com/cs-w0r1d/LLM/blob/main/docs/07-10-orchestration.md">查看原文 ↗</a></aside></div></main>
+<footer class="wrap"><b>LLM Atlas</b> · 开放的大模型学习笔记<a href="https://github.com/cs-w0r1d/LLM">GitHub ↗</a></footer>
+<dialog><form method="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input id="query" placeholder="搜索全文、论文或实验，如 RoPE" aria-label="搜索内容"><button>关闭</button></form><section id="results"></section></dialog></body></html>

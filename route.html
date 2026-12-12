@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LLM 与 AIinfra 的十二周联学路线 · LLM Atlas</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="code.css"><link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.svg" width="34" alt="">LLM Atlas</a><nav><a class="" href="index.html">知识地图</a><a class="" href="papers.html">论文索引</a><a class="" href="labs.html">代码实验</a><a class="active" href="path.html">学习路线</a><a class="" href="research.html">论文精读</a><a class="" href="figures.html">图解</a></nav>
+<button id="search" aria-label="搜索知识库"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>搜索知识库</span><kbd>/</kbd></button><a class="gh" aria-label="GitHub 仓库" href="https://github.com/cs-w0r1d/LLM"><svg width="23" height="23" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.21-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
+</div></header><main class="wrap"><div class="guide-links">
+  <a href="00-01-tensors.html">00 数学入门</a>
+  <a href="glossary.html">术语与符号</a>
+  <a href="route.html">双库联学</a>
+  <a href="challenges.html">算法填空</a>
+  <a href="gpu.html">GPU 选修</a>
+</div><article class="guide"><div class="kicker">LLM ATLAS　/　route</div><h1>LLM 与 AIinfra 的十二周联学路线</h1><p>LLM 讲模型原理、推导和小实验，AIinfra 侧重系统源码、测量和故障定位。每天约 60 到 90 分钟时，可以选下面的主线。学过相应内容就直接做验收题，卡住再读原理。两库可共用这份<a href="glossary.html">术语与符号表</a>。</p>
+<h2>第一阶段 · 第 1 到 2 周，建立直觉</h2>
+<p>先浏览 <a href="https://cs-w0r1d.github.io/LLM/figures.html">LLM 图解集</a>和 <a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/pictures.md">AIinfra 图解</a>。在网页讲义中选择“只看直觉”，第一次读到公式卡住时，先回到最小的例子。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>周次</th>
+<th>阅读与实践</th>
+<th>过关条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>从<a href="00-01-tensors.html">张量</a>、<a href="00-03-probability.html">概率</a>开始，接着读<a href="01-02-transformer.html">解码器</a>和<a href="01-03-attention.html">注意力</a></td>
+<td>标出 Q、K、V 的形状，说明为什么改最后一个词不该影响第一个位置</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="02-01-tokenization.html">分词</a>、<a href="02-03-objectives.html">目标错位</a>、<a href="03-01-sft.html">监督微调</a>，运行<a href="examples/08_train.py">复制模型</a></td>
+<td>能解释两个零分模型哪里坏了，补完 BPE 与梯度检查两道填空</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果要跟读斯坦福课程，可改走<a href="08-01-cs336.html">CS336 八周对照</a>，不必把两份周计划叠加到同一周。每次实验先写预期，再只改一个变量，最后记录什么观察能推翻预期。</p>
+<h2>第二阶段 · 第 3 到 8 周，追踪系统开销</h2>
+<p>下面将 AIinfra 的八个单元合并为六周。第 4 和第 6 周各有两份短任务，只选对应难点。想完整练完八周的读者可以按<a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/plan.md">原课日历</a>顺延。LLM 第 06 模块保留作概念速查，已理解原理可以直接去工程实验。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>周次</th>
+<th>AIinfra 主线</th>
+<th>只交一项成果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/01.md">01 计算与访存</a></td>
+<td>对照<a href="06-02-flash-attention.html">分块注意力</a>，画出实际保留的中间张量</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/02.md">02 训练通信</a>和<a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/03.md">03 设备调度</a></td>
+<td>画一张八卡并行组图，解释一种空闲显存足够却放不下任务的情形</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/04.md">04 推理服务</a></td>
+<td>用一组长短请求手推调度，分开报告首段时间和后续间隔</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/05.md">05 压缩</a>和<a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/06.md">06 训推一致性</a></td>
+<td>在相同输入上定位首个数值分叉点，从分词、缓存、精度与归约中逐项排除</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/07.md">07 数据与发布</a></td>
+<td>重建某一采样时刻能看到的信息，逐条排查未来数据</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/08.md">08 容量规划</a></td>
+<td>提交有假设、误差和失败条件的容量报告，用<a href="08-03-budget.html">预算计算器</a>复核量级</td>
+</tr>
+</tbody>
+</table></div>
+<p>沿一个方向选两到三个<a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/reproduce.md">工程实验</a>，再精读四到六篇<a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/research.md">对应论文</a>。例如推理方向可选分块注意力、请求轨迹和流式测量，论文聚焦推测解码、量化、条件记忆与低精度实测。</p>
+<h2>第三阶段 · 第 9 到 12 周，补前沿并完成一项实测</h2>
+<ul>
+<li><strong>第 9 周</strong>　从<a href="04-01-vit.html">图像块</a>到<a href="04-04-vlm.html">多模态输入</a>，再比较<a href="05-03-sampling.html">扩散采样</a>与<a href="05-06-flow.html">流匹配</a>。解释少算一步的代价。</li>
+<li><strong>第 10 周</strong>　用<a href="07-12-advanced-rag.html">表格与多跳检索</a>准备证据，在<a href="07-09-context.html">上下文预算</a>内完成一次问答，用<a href="07-11-safety.html">安全评测</a>检查工具边界。</li>
+<li><strong>第 11 周</strong>　从<a href="01-10-long-context.html">长上下文</a>、<a href="03-10-synthetic.html">合成数据</a>、<a href="09-16-dialog.html">多轮对话</a>中选一个问题，先复算对照，再设计一个反例。</li>
+<li><strong>第 12 周</strong>　从 <a href="gpu.html">GPU 选修</a>中选一条做完整记录。单卡可以从算子或低成本微调入手。双卡再比较通信与计算重叠。没有 GPU 时，交付<a href="challenges.html">填空练习</a>的通过记录与待验证的预测，不填写虚构的耗时。</li>
+</ul>
+<h3>交付模板</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>必填内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题与预测</td>
+<td>预计什么会变好，什么结果能推翻判断</td>
+</tr>
+<tr>
+<td>基线与改动</td>
+<td>模型和代码版本、数据切分、随机种子、唯一改动</td>
+</tr>
+<tr>
+<td>测量边界</td>
+<td>CPU 或 GPU 型号与卡数、精度、输入输出长度、预热、同步与重复次数</td>
+</tr>
+<tr>
+<td>证据</td>
+<td>原始日志、指标分母、失败样本、成本及计时区间</td>
+</tr>
+<tr>
+<td>结论</td>
+<td>哪条结论已测，哪条只是估算，换硬件或流量后要重测什么</td>
+</tr>
+</tbody>
+</table></div>
+</article></main>
+<footer class="wrap"><b>LLM Atlas</b> · 开放的大模型学习笔记<a href="https://github.com/cs-w0r1d/LLM">GitHub ↗</a></footer>
+<dialog><form method="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input id="query" placeholder="搜索全文、论文或实验，如 RoPE" aria-label="搜索内容"><button>关闭</button></form><section id="results"></section></dialog></body></html>

@@ -1,0 +1,214 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GPU 选修实验 · 从数值验证到真实框架 · LLM Atlas</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="code.css"><link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.svg" width="34" alt="">LLM Atlas</a><nav><a class="" href="index.html">知识地图</a><a class="" href="papers.html">论文索引</a><a class="active" href="labs.html">代码实验</a><a class="" href="path.html">学习路线</a><a class="" href="research.html">论文精读</a><a class="" href="figures.html">图解</a></nav>
+<button id="search" aria-label="搜索知识库"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>搜索知识库</span><kbd>/</kbd></button><a class="gh" aria-label="GitHub 仓库" href="https://github.com/cs-w0r1d/LLM"><svg width="23" height="23" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.21-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
+</div></header><main class="wrap"><div class="guide-links">
+  <a href="00-01-tensors.html">00 数学入门</a>
+  <a href="glossary.html">术语与符号</a>
+  <a href="route.html">双库联学</a>
+  <a href="challenges.html">算法填空</a>
+  <a href="gpu.html">GPU 选修</a>
+</div><article class="guide"><div class="kicker">LLM ATLAS　/　gpu</div><h1>GPU 选修实验 · 从数值验证到真实框架</h1><a class="pack" download href="gpu.zip">下载真机实验包 ↓</a><p>先用 <a href="labs.html">CPU 实验</a> 确认“算得对”，再选下面的一条路线测“在这台机器上付出了什么代价”。五项实验相互独立。每组命令从仓库根目录运行。默认测试不安装这里的包，不启动 GPU 任务。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>实验</th>
+<th>准备</th>
+<th>提交什么证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#lab-1">1 · Triton 算子</a></td>
+<td>单卡，无模型</td>
+<td>误差、时延分位数、两份 Nsight 采样</td>
+</tr>
+<tr>
+<td><a href="#lab-2">2 · FSDP2</a></td>
+<td><strong>同一台机器上两张卡</strong></td>
+<td>与单副本对照的一步参数校验、每个 rank 的时间线</td>
+</tr>
+<tr>
+<td><a href="#lab-3">3 · vLLM</a></td>
+<td>单卡，7B 指令模型</td>
+<td>配置、开环逐请求记录、首段时延、引用核验</td>
+</tr>
+<tr>
+<td><a href="#lab-4">4 · QLoRA 与 GRPO</a></td>
+<td>单卡，建议从 1.5B 开始</td>
+<td>适配器、梯度与奖励日志、固定留出集结果</td>
+</tr>
+<tr>
+<td><a href="#lab-5">5 · 量化回归</a></td>
+<td>单卡，先跑 1.5B，另需 ARC-Easy</td>
+<td>逐题配对、生成速度、峰值显存</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>硬件与开销。</strong> 示例以 Linux x86_64、Python 3.11 或 3.12、SM80 及以上 NVIDIA GPU、兼容 CUDA 12.8 的驱动为目标。24 GiB 可作为单卡起点，实际显存要看上下文、缓存、引擎和并发。模型下载、磁盘与租卡另计。一次只跑一项，做完服务实验用 Ctrl+C 结束进程，云端实验结束还需检查账单与实例状态。双卡实验不能靠一张卡上开两个进程替代。</p>
+<p><strong>验证范围。</strong> 仓库提供采集命令和判读方法。编写时只做了 CPU 检查、Triton 解释执行与 SM80 离线编译、双进程 Gloo 分片训练、随机小模型上的训练接口测试和合成记录的评测接口核对。没有在此环境执行真实 GPU 训练、推理与压测，也没有可报告的 Nsight 截图或公开任务分数。</p>
+<h2>先准备一个隔离环境</h2>
+<p>无需安装选修依赖即可运行 <a href="gpu_labs/selfcheck.py">selfcheck.py</a>，它只用标准库，检查奖励与留出集、流式响应、仿真工具结果、延迟统计、成对评测等。不能验证 GPU 内核吞吐。</p>
+<pre><code class="language-bash">python3 gpu_labs/selfcheck.py
+</code></pre>
+<p>按需选择 <code>kernels</code>、<code>serve</code> 或 <code>hf</code> 之一。前两项实验用 <a href="gpu_labs/requirements-kernels.txt">kernels</a>，第三项用 <a href="gpu_labs/requirements-serve.txt">serve</a>，第四和第五项用 <a href="gpu_labs/requirements-hf.txt">hf</a>。三个环境独立创建，避免损坏主线环境。下面用 Bash，所有产物保存在仓库之外。每次正式实验请指定一个新的 <code>RUN</code>。</p>
+<pre><code class="language-bash"><span class="hljs-built_in">export</span> ENVROOT=<span class="hljs-string">&quot;<span class="hljs-variable">$HOME</span>/.venvs/atlas&quot;</span>
+<span class="hljs-built_in">export</span> RUN=<span class="hljs-string">&quot;<span class="hljs-variable">$HOME</span>/atlas-runs/<span class="hljs-subst">$(date +%Y%m%d-%H%M%S)</span>&quot;</span>
+<span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>&quot;</span>
+track=kernels
+python3 -m venv <span class="hljs-string">&quot;<span class="hljs-variable">$ENVROOT</span>-<span class="hljs-variable">$track</span>&quot;</span>
+<span class="hljs-built_in">source</span> <span class="hljs-string">&quot;<span class="hljs-variable">$ENVROOT</span>-<span class="hljs-variable">$track</span>/bin/activate&quot;</span>
+python -m pip install -r <span class="hljs-string">&quot;gpu_labs/requirements-<span class="hljs-variable">$track</span>.txt&quot;</span>
+python -m pip check
+python -m pip freeze &gt; <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/packages-<span class="hljs-variable">$track</span>.txt&quot;</span>
+python gpu_labs/preflight.py <span class="hljs-string">&quot;<span class="hljs-variable">$track</span>&quot;</span> &gt; <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/device-<span class="hljs-variable">$track</span>.json&quot;</span>
+<span class="hljs-built_in">cat</span> <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/device-<span class="hljs-variable">$track</span>.json&quot;</span>
+nvidia-smi &gt; <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/driver.txt&quot;</span>
+git rev-parse HEAD &gt; <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/commit.txt&quot;</span>
+</code></pre>
+<p><a href="gpu_labs/preflight.py">预检脚本</a>发现设备或版本不符合示例时返回 2。请先解决 <code>problems</code> 再继续。这里固定关键接口版本，完整复现还需保存传递依赖、硬件、环境变量和模型修订号。真机测量记录用同一组输入重复，单独标出预热、编译和数据加载。监控工具缺失不妨碍普通计时。</p>
+<h3>只有 CPU 时怎样试框架</h3>
+<p>安装对应选修环境后，可先跑以下两个互相独立的检查。它们都无需真实模型权重，安装完整 GPU 轮子本身仍占用数 GB 磁盘。</p>
+<pre><code class="language-bash"><span class="hljs-comment"># kernels 环境</span>
+python gpu_labs/smoke_kernels.py
+<span class="hljs-comment"># hf 环境</span>
+HF_HUB_OFFLINE=1 python gpu_labs/smoke_hf.py
+</code></pre>
+<p><a href="gpu_labs/smoke_kernels.py">算子检查</a>让 Triton 解释器在 CPU 上处理列数 1、127、128、129 和 4093，覆盖边界与残块。<a href="gpu_labs/smoke_hf.py">训练检查</a>临时创建随机初始化的一层 Qwen2，训练普通 LoRA 一步、保存、重载后执行一步 GRPO，再生成留出集答案。该路径禁用 4 位量化。随机模型的四条回答可能全错，奖励相同且适配器不变是可解释的结果。</p>
+<h3>第 3–5 项需要本地可信权重</h3>
+<p>先查看 <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct">Qwen2.5-1.5B-Instruct</a> 和 <a href="https://huggingface.co/Qwen/Qwen2.5-7B-Instruct">Qwen2.5-7B-Instruct</a> 的模型卡与许可，按所选实验只取一个模型。建议使用不可变快照目录。脚本不执行自定义远程模型代码。若已有权重，直接令 <code>MODEL</code> 指向该目录。若确认要下载，下面的命令会从公开仓库解析一次当前 SHA，再固定该修订。</p>
+<pre><code class="language-bash"><span class="hljs-built_in">export</span> REPO=Qwen/Qwen2.5-1.5B-Instruct
+<span class="hljs-comment"># 服务实验改用 REPO=Qwen/Qwen2.5-7B-Instruct</span>
+python - <span class="hljs-string">&quot;<span class="hljs-variable">$REPO</span>&quot;</span> <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>&quot;</span> &lt;&lt;<span class="hljs-string">&#x27;PY&#x27;</span>
+import json, sys
+from pathlib import Path
+from huggingface_hub import HfApi, snapshot_download
+repo, run = sys.argv[1:]
+sha = HfApi().model_info(repo).sha
+path = snapshot_download(repo, revision=sha,
+                         allow_patterns=[<span class="hljs-string">&quot;*.json&quot;</span>, <span class="hljs-string">&quot;*.safetensors&quot;</span>, <span class="hljs-string">&quot;*.txt&quot;</span>, <span class="hljs-string">&quot;*.model&quot;</span>, <span class="hljs-string">&quot;*.jinja&quot;</span>])
+Path(run, <span class="hljs-string">&quot;snapshot.json&quot;</span>).write_text(json.dumps(dict(repo=repo, revision=sha, path=path)))
+PY
+<span class="hljs-built_in">export</span> MODEL=<span class="hljs-string">&quot;<span class="hljs-subst">$(python -c &#x27;import json,os; print(json.load(open(os.environ[<span class="hljs-string">&quot;RUN&quot;</span>]+<span class="hljs-string">&quot;/snapshot.json&quot;</span>)</span>)[&quot;</span>path<span class="hljs-string">&quot;])&#x27;)&quot;</span>
+</code></pre>
+<h2 id="lab-1">1 · 手写归一化与在线 softmax</h2>
+<p><a href="gpu_labs/kernels.py">实现</a>每行使用一个 Triton 程序。RMSNorm 把平方和、缩放和乘权重合在一起。softmax 第一遍按块维护运行最大值与分母，第二遍重读输入再写出全部概率。因为必须输出每个词元的概率，这里无法像融合注意力一样只保留加权输出。</p>
+<p>若上一块的最大值是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span>、分母为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span>，读到更大值 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>m</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">m&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span> 后，旧指数和会整体缩小为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><msup><mi>e</mi><mrow><mi>m</mi><mo>−</mo><msup><mi>m</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow></msup></mrow><annotation encoding="application/x-tex">z e^{m-m&#x27;}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9425em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9425em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mbin mtight">−</span><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8278em;"><span style="top:-2.931em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span>。第一块只有一个 0，第二块只有一个 10，若忘了修正，分母会被算成 2，正确值应略大于 1。把这个反例与<a href="06-02-flash-attention.html">分块注意力讲义</a>对照。下列实现假设有限输入，尾部无效列分别按零和负无穷填充。</p>
+<pre><code class="language-bash">python gpu_labs/kernels.py --cols 4093 --tile 512 &gt; <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/kernel-512.jsonl&quot;</span>
+python gpu_labs/kernels.py --cols 4093 --tile 128 &gt; <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/kernel-128.jsonl&quot;</span>
+</code></pre>
+<p>先与 FP32 参考核对每个元素及概率行和，再读 Torch 与 Triton 的毫秒数，输出数组依次为 P50、P20、P80。Torch 调用会创建输出，Triton 调用复用输出。这里测当前实现的前向调用，不含反向和整模型加速承诺。小批次可能受启动延迟主导，逐块循环也可能输给单次归约。</p>
+<h3>采集真实截图的步骤</h3>
+<pre><code class="language-bash">nsys profile --trace=cuda,nvtx,osrt -o <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/norm&quot;</span> python gpu_labs/kernels.py
+ncu --<span class="hljs-built_in">set</span> basic --kernel-name <span class="hljs-string">&#x27;regex:.*(online_kernel|rms_kernel).*&#x27;</span> \
+    --launch-count 1 -o <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/tile512&quot;</span> python gpu_labs/kernels.py --tile 512
+ncu --<span class="hljs-built_in">set</span> basic --kernel-name <span class="hljs-string">&#x27;regex:.*online_kernel.*&#x27;</span> \
+    --launch-count 1 -o <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/online128&quot;</span> python gpu_labs/kernels.py --tile 128
+ncu --<span class="hljs-built_in">set</span> basic --kernel-name <span class="hljs-string">&#x27;regex:.*online_kernel.*&#x27;</span> \
+    --launch-count 1 -o <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/online512&quot;</span> python gpu_labs/kernels.py --tile 512
+</code></pre>
+<ol>
+<li>用 Nsight Systems 打开 <code>norm.nsys-rep</code>。定位 <code>rms_torch</code> 与 <code>rms_triton</code> 两段 NVTX，展开 GPU stream，截取相同次数调用，标出核数和空隙。<code>do_bench</code> 自身还会清缓存，别把这些操作计为模型核。</li>
+<li>用 Nsight Compute 打开两份 <code>online*.ncu-rep</code>，截取相同面板，对照 Duration、Memory Throughput 与寄存器使用。若采集器未提供某项指标，记录版本和可用指标。硬件计数器不可用时请管理员确认权限。</li>
+<li>将截图与<strong>不带采集器</strong>的计时放在同一报告。重放、采集与同步会改变时延。不能把 ncu 中单次重放的值当作常态吞吐。</li>
+</ol>
+<h2 id="lab-2">2 · 双卡 FSDP2 和 Kineto</h2>
+<p><a href="gpu_labs/fsdp2.py">两卡脚本</a>用同一初始参数和同一组全局样本。单副本先算 128 个样本的一步 SGD，两张卡各算 64 个，核对平均损失、梯度和重新聚合后的参数。这里让集合通信做求和，由 FSDP 处理梯度缩放，可避免依赖后端对 AVG 的支持。若各卡样本数不同，就不能直接平均两个局部均值。参数聚合的验证环节不在正式采集窗口内。</p>
+<pre><code class="language-bash">python gpu_labs/preflight.py fsdp2
+torchrun --standalone --nproc-per-node=2 gpu_labs/fsdp2.py --out <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/traces&quot;</span>
+</code></pre>
+<p>只有 CPU 时，可在单独的虚拟环境安装 PyTorch 2.8.0 CPU 版，使用下列命令验证同一套训练逻辑和两个进程的 CPU 时间线。此时后端为 Gloo，显存字段为 null，无法观察 NCCL 或 GPU stream。</p>
+<pre><code class="language-bash">python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+OMP_NUM_THREADS=1 torchrun --standalone --nproc-per-node=2 gpu_labs/fsdp2.py --cpu --out <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/cpu-traces&quot;</span>
+</code></pre>
+<h3>看一张真实的 CPU 时间线</h3>
+<p><a class="enlarge" href="gpu_labs/kineto-cpu.svg"><img src="gpu_labs/kineto-cpu.svg" alt="双进程 Gloo 训练中，rank 0 第 4 个采样步的前向耗时 25.06 ms，包含第 1 号块的前向准备及参数收集"></a></p>
+<p>上方从前向开始画到 SGD 结束，不含清梯度。下方只放大前向，三行共用一条时间轴。先看最外层的 <code>forward_local</code>，再沿同一线程找到 <code>net[1]</code> 准备参数的区间。第三行落在第二行里面，所以把三行相加会重复计时。这里测到的是 CPU 主线程经过的时间，可能包括等待。无法据此推算纯通信耗时或 GPU 性能。</p>
+<p><strong>动手算一算。</strong> 这次前向准备中，落在 <code>all_gather (1)</code> 标注以外的时间有多少？</p>
+<details><summary>查看计算</summary>
+<p>约 8.01 − 6.80 = 1.21 ms。想知道这段时间具体做了什么，可以展开同一线程的 <code>FSDP::all_gather_copy_out (1)</code> 等事件。只看这张图无法把剩余时间全部归给复制操作。</p>
+</details>
+<p>用<a href="gpu_labs/kineto.py">标准库绘图脚本</a>在本机重绘。样图来自 PyTorch 2.8.0 CPU 版，单次采样的时长会随运行条件变化。可把文件名换为 <code>rank1.json</code>，或将 <code>--step</code> 改为 1–5 中的其他值并换个输出文件名。脚本只保留预设标签、rank、采样步和相对时间，不写入机器路径或进程号。原始记录可能包含本地信息，请留在本机。</p>
+<pre><code class="language-bash">python3 gpu_labs/kineto.py <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/cpu-traces/rank0.json&quot;</span> --step 4 --out <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/step4.svg&quot;</span>
+</code></pre>
+<h3>双卡实验怎样看通信</h3>
+<p>双卡实验用本地 Perfetto 或 Chrome Trace 阅读 <code>rank0.json</code> 与 <code>rank1.json</code>。沿 <code>forward_local</code>、<code>backward_local</code>、<code>sgd_step</code> 查看 CPU 调用栈和 GPU stream。先定位参数 all-gather，再找反向的 reduce-scatter。两条事件的时间跨度若重叠，不能把各自耗时直接相加。小模型通信可能占据大部分时间。再把每个块的 <code>reshard_after_forward</code> 改成 <code>False</code>，使用新输出目录，比较反向通信与峰值分配。保持根模块和批量不变。</p>
+<p>可在无业务争用时配合 <a href="https://github.com/NVIDIA/nccl-tests">nccl-tests</a> 的 <code>all_reduce_perf -b 8M -e 128M -f 2 -g 2</code> 查看通信基线，在已配置 <a href="https://docs.nvidia.com/datacenter/dcgm/latest/">DCGM</a> 的主机观察设备功耗、显存和利用率。记录拓扑与采样周期。独立集合通信测试无法直接预测模型吞吐，秒级监控也看不到微秒级调度。</p>
+<h2 id="lab-3">3 · 本机 vLLM 开环压测和检索工具</h2>
+<p><a href="gpu_labs/serve.py">服务与客户端</a>只连接本机回环地址。使用 <code>serve</code> 隔离环境和本地 7B 指令模型。终端 A 启动服务，等待引擎就绪。</p>
+<pre><code class="language-bash">python gpu_labs/serve.py server --model <span class="hljs-string">&quot;<span class="hljs-variable">$MODEL</span>&quot;</span> --chunk --cache
+</code></pre>
+<p>终端 B 进入仓库，设置与 A 相同的 <code>RUN</code> 目录。客户端仅用标准库。下面的输出文件名只代表该组配置，改配置要换文件名。</p>
+<pre><code class="language-bash">python gpu_labs/serve.py bench --count 32 --qps 2 --shared &gt; <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/chunk-cache-shared.json&quot;</span>
+python gpu_labs/serve.py agent
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>组别</th>
+<th>服务端参数</th>
+<th style="text-align:right">每轮调度词元上限</th>
+<th>客户端</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>无</td>
+<td style="text-align:right">4096</td>
+<td><code>--shared</code></td>
+</tr>
+<tr>
+<td>B</td>
+<td><code>--chunk</code></td>
+<td style="text-align:right">512</td>
+<td><code>--shared</code></td>
+</tr>
+<tr>
+<td>C</td>
+<td><code>--chunk --cache</code></td>
+<td style="text-align:right">512</td>
+<td><code>--shared</code></td>
+</tr>
+<tr>
+<td>D</td>
+<td><code>--chunk --cache</code></td>
+<td style="text-align:right">512</td>
+<td>去掉 <code>--shared</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>每组前重启服务并保存启动参数与日志。固定客户端种子，交替发 2048 和 128 词元请求，要求各输出 32 个词元。共享组仅让长请求复用前 1536 个 ID。客户端按计划到达，最多 16 个并发工作线程。每个请求独立 HTTP 连接，<code>first_ms</code> 从提交到首个非空文本片段，包含本机 HTTP 开销，分块发送时可能晚于首词元。<code>lag_ms</code> 是计划时间到实际开始的滞后。若它持续升高，先查客户端是否排队。失败计入总用时与失败数，延迟分位数只用成功响应。默认 32 条用于跑通，小样本的 P95 不宜当稳定结论。</p>
+<p>A 与 B 同时改变分块与调度预算，比较的是两套配置。B 与 C 固定分块后隔离缓存开关。C 与 D 观察相同缓存配置下前缀复用机会的影响。首个长请求没有命中，后续长请求也需等缓存块可用。不要将 1536/2048 当作测得的命中率。<a href="https://github.com/vllm-project/vllm/blob/v0.10.2/vllm/engine/arg_utils.py#L1617-L1630">vLLM 0.10.2 源码</a>在 V1 的生成模型上强制开启分块，因此这里只用该版本的 V0 文本模型路径。请检查启动日志与实际后端，换版本时先重新验证开关。</p>
+<p><code>agent</code> 让模型从两个店名中选择工具参数，宿主只允许查本地字典，再将证据回填并检查时间和出处。非法参数、答错或引用错误都会返回失败。仅用合成的只读资料，不执行模型产生的命令。保留失败样本来区分路由与回答问题。</p>
+<h2 id="lab-4">4 · QLoRA 做 SFT，再用 GRPO 更新同一份适配器</h2>
+<p>使用 <code>hf</code> 环境和本地 1.5B 指令模型。<a href="gpu_labs/align.py">训练实现</a>把底座以 NF4 加载，矩阵乘使用 BF16，只训练 q_proj、v_proj 的秩 8 LoRA。这里 QLoRA 是参数存储与更新方式，SFT 与 GRPO 分别规定优化信号。加法样本按无序操作数对分组，同一道题交换顺序也不会跨切分。</p>
+<pre><code class="language-bash">python gpu_labs/align.py check --model <span class="hljs-string">&quot;<span class="hljs-variable">$MODEL</span>&quot;</span> &gt; <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/base.json&quot;</span>
+python gpu_labs/align.py sft --model <span class="hljs-string">&quot;<span class="hljs-variable">$MODEL</span>&quot;</span> --steps 8 --lr 0.0001 --out <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/sft&quot;</span>
+python gpu_labs/align.py check --model <span class="hljs-string">&quot;<span class="hljs-variable">$MODEL</span>&quot;</span> --adapter <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/sft&quot;</span> &gt; <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/after-sft.json&quot;</span>
+python gpu_labs/align.py grpo --model <span class="hljs-string">&quot;<span class="hljs-variable">$MODEL</span>&quot;</span> --adapter <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/sft&quot;</span> --steps 8 --out <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/grpo&quot;</span>
+python gpu_labs/align.py check --model <span class="hljs-string">&quot;<span class="hljs-variable">$MODEL</span>&quot;</span> --adapter <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/grpo&quot;</span> &gt; <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/after-grpo.json&quot;</span>
+</code></pre>
+<ul>
+<li>SFT 使用模型自带的对话模板。脚本检查第一条样本的监督范围和首个答案词元，提示位置不计分。适配器与 <code>run.json</code> 在新的输出目录保存。</li>
+<li>GRPO 将 SFT 权重作为可训练的适配器重载。每设备批量 2，累积 2 次，一个生成批共 4 条，恰好容纳一题四答。奖励只接受去除首尾空白后完全匹配十进制标准答案的回答。这里取 <code>beta=0</code>，未加入 KL 约束，仅演示短程训练。</li>
+<li>观察奖励标准差、梯度范数、<code>max_abs_delta</code> 与留出集完整命中数。四答全对或全错时，均值相减后没有可用方向。若经常出现，另建更合适难度的训练题并固定新的验证方案，不能靠多跑几步宣称有提升。检查截断和格式错误时保留原始回复。</li>
+<li>保持原底座快照不变。适配器需要与原模型一起加载。不能把单独的适配器目录当成完整权重，也不能把留出集准确率当作通用数学能力。</li>
+</ul>
+<h2 id="lab-5">5 · 比较量化前后真实任务与生成速度</h2>
+<p>同一 <code>hf</code> 环境，固定<strong>未量化</strong>的本地基座快照。首次执行会下载 <a href="https://huggingface.co/datasets/allenai/ai2_arc">ARC-Easy</a> 公开数据，运行前先确认许可、网络和磁盘。脚本按 <a href="https://github.com/EleutherAI/lm-evaluation-harness/blob/v0.4.9.1/lm_eval/tasks/arc/arc_easy.yaml">lm-eval 的任务定义</a>做零样本、多选题似然评测，不套用对话模板。</p>
+<pre><code class="language-bash">python gpu_labs/compare.py run --model <span class="hljs-string">&quot;<span class="hljs-variable">$MODEL</span>&quot;</span> --mode bf16 --<span class="hljs-built_in">limit</span> 32 --out <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/bf16.json&quot;</span>
+python gpu_labs/compare.py run --model <span class="hljs-string">&quot;<span class="hljs-variable">$MODEL</span>&quot;</span> --mode nf4 --<span class="hljs-built_in">limit</span> 32 --out <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/nf4.json&quot;</span>
+python gpu_labs/compare.py diff <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/bf16.json&quot;</span> <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>/nf4.json&quot;</span>
+</code></pre>
+<p><a href="gpu_labs/compare.py">评测实现</a>使用未做长度归一化的 <code>acc</code>。前 32 题只用来检查代码。正式评测两边都传 <code>--limit 0</code> 才跑完整测试集，并使用新文件。题目、提示、目标哈希或环境设置不同会拒绝配对。报告量化后新答对与新答错各多少题，净变化使用百分点。若要检验统计不确定性，参考<a href="examples/07_eval.py">配对检验</a>。</p>
+<p>生成速度是单独的一项测试。固定提示、批量 1、32 个新词元、贪心生成，预热 2 次，记录 5 次模型端预填充与生成总用时，前后同步，取中位数。加速比是 BF16 中位时间除以 NF4 中位时间。<code>peak_bytes</code> 是这一阶段 PyTorch 峰值分配，包含已驻留权重。量化可能节省显存却增加反量化开销。单请求速度、开环服务吞吐和 ARC 正确率应分别报告。</p>
+<h2>源码核对点</h2>
+<ul>
+<li><a href="https://github.com/pytorch/pytorch/blob/v2.8.0/torch/distributed/fsdp/_fully_shard/_fully_shard.py">PyTorch FSDP2 2.8.0</a> 与 <a href="https://github.com/triton-lang/triton/blob/v3.4.0/python/triton/testing.py">Triton 3.4.0 计时工具</a>。</li>
+<li><a href="https://github.com/huggingface/trl/blob/v0.23.1/trl/models/utils.py#L514-L564">TRL 的 PEFT 处理</a>、<a href="https://github.com/huggingface/trl/blob/v0.23.1/trl/trainer/sft_trainer.py#L243-L255">SFT 掩码</a>、<a href="https://github.com/huggingface/trl/blob/v0.23.1/trl/trainer/grpo_config.py#L648-L685">GRPO 批量约束</a>。</li>
+<li><a href="https://github.com/vllm-project/vllm/blob/v0.10.2/vllm/entrypoints/openai/protocol.py#L964-L1012">vLLM 流式请求字段</a> 与 <a href="https://github.com/EleutherAI/lm-evaluation-harness/blob/v0.4.9.1/lm_eval/evaluator.py#L634-L660">lm-eval 逐题记录</a>。</li>
+</ul>
+</article></main>
+<footer class="wrap"><b>LLM Atlas</b> · 开放的大模型学习笔记<a href="https://github.com/cs-w0r1d/LLM">GitHub ↗</a></footer>
+<dialog><form method="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input id="query" placeholder="搜索全文、论文或实验，如 RoPE" aria-label="搜索内容"><button>关闭</button></form><section id="results"></section></dialog></body></html>

@@ -1,0 +1,4 @@
+# 在单独的虚拟环境安装。vLLM 自带对应版本的 torch 依赖。
+vllm==0.10.2
+transformers==4.56.2
+numpy==2.2.6

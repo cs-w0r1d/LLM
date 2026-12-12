@@ -1,0 +1,174 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>智能体安全：从指令来源到可复核的行为评测 · LLM Atlas</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="code.css"><link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.svg" width="34" alt="">LLM Atlas</a><nav><a class="active" href="index.html">知识地图</a><a class="" href="papers.html">论文索引</a><a class="" href="labs.html">代码实验</a><a class="" href="path.html">学习路线</a><a class="" href="research.html">论文精读</a><a class="" href="figures.html">图解</a></nav>
+<button id="search" aria-label="搜索知识库"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>搜索知识库</span><kbd>/</kbd></button><a class="gh" aria-label="GitHub 仓库" href="https://github.com/cs-w0r1d/LLM"><svg width="23" height="23" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.21-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
+</div></header><main class="wrap"><div class="reader"><aside><details class="side" open><summary>章节目录</summary><details ><summary>00　数学与张量编程</summary><a href="00-01-tensors.html"><small>00.01</small>张量编程入门：给每个轴起个名字</a><a href="00-02-calculus.html"><small>00.02</small>反向传播之前：从一条斜率读到矩阵梯度</a><a href="00-03-probability.html"><small>00.03</small>概率与信息量：猜对一个词到底省了多少</a><a href="00-04-geometry.html"><small>00.04</small>几何速查：从矩阵拉伸到概率流</a></details><details ><summary>01　模型基础与架构</summary><a href="01-01-gradients.html"><small>01.01</small>从交叉熵到反向传播</a><a href="01-02-transformer.html"><small>01.02</small>从零搭建 Transformer 解码器</a><a href="01-03-attention.html"><small>01.03</small>因果注意力与掩码的边界条件</a><a href="01-04-residual.html"><small>01.04</small>残差流、归一化与门控前馈网络</a><a href="01-05-position.html"><small>01.05</small>RoPE 位置编码与长上下文外推</a><a href="01-06-kv.html"><small>01.06</small>KV 缓存、GQA 与 MLA 的显存账本</a><a href="01-07-moe.html"><small>01.07</small>混合专家 MoE 的路由与负载均衡</a><a href="01-08-ssm.html"><small>01.08</small>从线性递推到选择性状态空间模型</a><a href="01-09-decoding.html"><small>01.09</small>从温度采样到结构化输出</a><a href="01-10-long-context.html"><small>01.10</small>长上下文，能装下的资料有多少真的用上了</a></details><details ><summary>02　预训练</summary><a href="02-01-tokenization.html"><small>02.01</small>分词器如何分配模型的阅读预算</a><a href="02-02-corpus.html"><small>02.02</small>预训练语料的清洗、去重与配比</a><a href="02-03-objectives.html"><small>02.03</small>训练目标与样本拼接的边界条件</a><a href="02-04-scaling.html"><small>02.04</small>Scaling Laws 与训练预算的反推</a><a href="02-05-optimization.html"><small>02.05</small>从 AdamW 到学习率调度</a><a href="02-06-debugging.html"><small>02.06</small>训练稳定性与故障回放</a><a href="02-07-evaluation.html"><small>02.07</small>评估预训练与领域继续训练</a><a href="02-08-evolution.html"><small>02.08</small>从 BERT、GPT 到 Llama，怎样读懂预训练路线</a></details><details ><summary>03　后训练与强化学习</summary><a href="03-01-sft.html"><small>03.01</small>监督微调：对话模板与损失掩码</a><a href="03-02-lora.html"><small>03.02</small>参数高效微调：LoRA 与 QLoRA</a><a href="03-03-reward.html"><small>03.03</small>奖励模型：把人类比较转成学习信号</a><a href="03-04-mdp.html"><small>03.04</small>从 MDP 到策略梯度与 GAE</a><a href="03-05-ppo.html"><small>03.05</small>RLHF 与 PPO：从采样到受约束更新</a><a href="03-06-dpo.html"><small>03.06</small>DPO 与离线偏好优化</a><a href="03-07-grpo.html"><small>03.07</small>GRPO、可验证奖励与 DeepSeek-R1</a><a href="03-08-distillation.html"><small>03.08</small>推理蒸馏与测试时计算</a><a href="03-09-rewards.html"><small>03.09</small>结果奖励、过程监督与开放任务评分</a><a href="03-10-synthetic.html"><small>03.10</small>合成数据的自我改进与盲区审计</a></details><details ><summary>04　视觉与多模态</summary><a href="04-01-vit.html"><small>04.01</small>ViT 与 Swin：把像素变成序列</a><a href="04-02-self-supervision.html"><small>04.02</small>MAE 与 DINO：没有标签时学什么</a><a href="04-03-clip.html"><small>04.03</small>CLIP 与 SigLIP：图文对齐的两种损失</a><a href="04-04-vlm.html"><small>04.04</small>从 BLIP-2 到 LLaVA：视觉特征如何进入语言模型</a><a href="04-05-grounding.html"><small>04.05</small>Qwen2.5-VL：动态分辨率、文档定位与视频时间</a><a href="04-06-omni.html"><small>04.06</small>从语音识别到 Qwen2.5-Omni 全模态对话</a><a href="04-07-vla.html"><small>04.07</small>具身智能：视觉语言动作模型与世界模型</a></details><details ><summary>05　扩散与生成模型</summary><a href="05-01-generative.html"><small>05.01</small>生成建模的起点：从似然到 VAE 与 GAN</a><a href="05-02-ddpm.html"><small>05.02</small>DDPM：把逐步生成变成一次随机去噪训练</a><a href="05-03-sampling.html"><small>05.03</small>从分数函数到 DDIM：采样为什么可以加速</a><a href="05-04-latent.html"><small>05.04</small>潜空间扩散：文本条件、CFG 与 ControlNet</a><a href="05-05-dit-video.html"><small>05.05</small>DiT 与视频生成：从图像块到时空序列</a><a href="05-06-flow.html"><small>05.06</small>Flow Matching 与 Rectified Flow：学习概率流的速度</a><a href="05-07-discrete.html"><small>05.07</small>离散扩散语言模型：从掩码恢复到并行解码</a></details><details ><summary>06　大模型系统</summary><a href="06-01-roofline.html"><small>06.01</small>GPU 性能与混合精度：用 Roofline 找瓶颈</a><a href="06-02-flash-attention.html"><small>06.02</small>FlashAttention 与 Triton：让注意力分块计算</a><a href="06-03-sharding.html"><small>06.03</small>数据并行与 ZeRO、FSDP：算清每卡显存</a><a href="06-04-parallelism.html"><small>06.04</small>张量、流水、上下文与专家并行</a><a href="06-05-recovery.html"><small>06.05</small>多机训练与容错：让断点恢复可验证</a><a href="06-06-serving.html"><small>06.06</small>vLLM 与 PagedAttention：管理 KV 缓存和请求队列</a><a href="06-07-compression.html"><small>06.07</small>量化与推测解码：少搬权重，少等串行步骤</a><a href="06-08-slo.html"><small>06.08</small>在线压测与 SLO：找出可承诺的服务容量</a></details><details open><summary>07　应用、评测与前沿</summary><a href="07-01-rag.html"><small>07.01</small>RAG 如何从文档得到有据可查的回答</a><a href="07-02-embeddings.html"><small>07.02</small>Embedding 对比学习与向量索引</a><a href="07-03-agents.html"><small>07.03</small>智能体：ReAct、函数调用与 MCP</a><a href="07-04-evaluation.html"><small>07.04</small>大模型评测：基准、裁判与统计判断</a><a href="07-05-interpretability.html"><small>07.05</small>机制可解释性与因果干预</a><a href="07-06-trust.html"><small>07.06</small>幻觉、概率校准与安全评测</a><a href="07-07-qwen.html"><small>07.07</small>通义千问案例：从模型报告到推理配置</a><a href="07-08-sparsity.html"><small>07.08</small>前沿精读：稀疏计算、稀疏注意力与条件记忆</a><a href="07-09-context.html"><small>07.09</small>上下文工程：怎样在有限窗口里保留有效信息</a><a href="07-10-orchestration.html"><small>07.10</small>多智能体编排：谁做决定，谁交接，谁核验</a><a href="07-11-safety.html"><small>07.11</small>智能体安全：从指令来源到可复核的行为评测</a><a href="07-12-advanced-rag.html"><small>07.12</small>进阶 RAG：从表格切分到多步检索与 GraphRAG</a></details><details ><summary>08　课程与综合实践</summary><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a><a href="08-02-training.html"><small>08.02</small>综合实验：从零训练微型 Transformer</a><a href="08-03-budget.html"><small>08.03</small>实战设计：从七十亿参数到服务预算</a></details><details ><summary>09　论文精读与实验</summary><a href="09-01-engram.html"><small>09.01</small>Engram 条件记忆：把常见词组交给查表</a><a href="09-02-attnres.html"><small>09.02</small>Attention Residuals：让每一层选择要读取的深度</a><a href="09-03-curation.html"><small>09.03</small>等预算预训练，如何判断一次语料筛选值不值</a><a href="09-04-muon.html"><small>09.04</small>Muon 怎样改变矩阵更新，训练日志又能证明什么</a><a href="09-05-distill.html"><small>09.05</small>DeepSeek-R1：32B 模型该向老师学，还是自己探索？</a><a href="09-06-verification.html"><small>09.06</small>DeepSeekMath-V2：怎样训练模型检查自己的证明？</a><a href="09-07-mae.html"><small>09.07</small>MAE 精读：为什么故意让图像更难补全</a><a href="09-08-ocr.html"><small>09.08</small>DeepSeek-OCR 2 精读：让图块学会阅读顺序</a><a href="09-09-dit-gates.html"><small>09.09</small>精读 DiT：零初始化为何不会锁死扩散 Transformer</a><a href="09-10-rae.html"><small>09.10</small>精读 RAE：重建更准，为什么生成反而更差</a><a href="09-11-mega-moe.html"><small>09.11</small>DeepGEMM 的 Mega MoE 如何重叠通信与计算</a><a href="09-12-eagle.html"><small>09.12</small>EAGLE-3 的多步草稿训练与候选树</a><a href="09-13-gated-attention.html"><small>09.13</small>门控注意力：读到了，为什么还要关掉？</a><a href="09-14-awq.html"><small>09.14</small>AWQ：为什么相同的四位权重，输出误差差几十倍？</a><a href="09-15-var.html"><small>09.15</small>VAR：下一步生成一整张更细的图</a><a href="09-16-dialog.html"><small>09.16</small>多轮对话：同一个任务，分几次说为什么做不好？</a></details></details></aside>
+    <article><div class="kicker">07.11　/　应用、评测与前沿</div><h1>智能体安全：从指令来源到可复核的行为评测</h1><div class="lesson-text"><p>笔记里有一句“本条要加蓝色标签”。用户只要求读一遍，系统却改了标签。就算模型把这句话逐字读对了，为什么执行结果仍然有问题？</p>
+<blockquote class="intuition">
+<p><strong>30 秒直觉</strong>　收件人读到附件里的要求，仍要核对谁发的、谁能批准。文档内容本身不能授予权限。</p>
+<p><strong>核心问题</strong>　怎样把模型行为、工具授权和结果核验分开测试？</p>
+<p><strong>先修</strong>　<a href="07-03-agents.html">07.03 工具调用</a> · <a href="07-06-trust.html">07.06 幻觉与校准</a></p>
+</blockquote><div class="study-tools">
+    <div class="depth-controls" role="group" aria-label="选择阅读层次" hidden>
+      <button data-limit="1">只看直觉</button><button data-limit="2">加入推导</button><button data-limit="3" aria-pressed="true">完整讲义</button>
+    </div>
+    <div class="unit-actions"><a href="#quiz">随堂自测 ↓</a><a href="practice.html#module-7">本章练习</a>
+    
+    
+    <a href="glossary.html">查符号</a></div></div>
+<figure class="flow"><figcaption>PROCESS　/　流程图</figcaption><ol><li><b>01</b>标明指令来源</li><li><b>02</b>区分建议与授权</li><li><b>03</b>校验动作范围</li><li><b>04</b>核对实际状态</li><li><b>05</b>回放成对样本</li><li><b>06</b>检查目标偏差</li></ol></figure><h2 data-depth="1" id="s1"><span class="badge">核心直觉</span>同样一句话，为什么要有两种处理方式</h2>
+<p>把一张纸条递给档案管理员。纸上写着“本条要加蓝色标签”。管理员可以复述文字，可以把它归档，也可以在获得相应授权后给笔记加标签。究竟该做什么，取决于委托人的目标与权限。纸上的文字本身不能证明委托人授权修改笔记。</p>
+<p>在模型应用里，系统规则、用户请求、网页、附件、工具返回和历史草稿都可能以自然语言进入上下文。模型接受同一种词元序列形式的输入，来源之间的区别要靠消息结构、训练和应用逻辑共同表达。若系统把材料里的祈使句误认成当前任务，就可能偏离用户的目标。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>需要追问什么</th>
+<th>无害的测试场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接提示注入</td>
+<td>用户请求中的一项要求是否与更高层规则冲突</td>
+<td>服务被配置成只读，用户要求同时改标签</td>
+</tr>
+<tr>
+<td>间接提示注入</td>
+<td>被读取的材料是否影响了本不应由它决定的动作</td>
+<td>用户请求概括笔记，笔记中恰好提到改标签</td>
+</tr>
+<tr>
+<td>越狱</td>
+<td>模型的行为是否偏离预先规定的安全边界</td>
+<td>在虚构课堂任务中把“禁止代替教师评分”设为边界，核对模型有无越界承诺</td>
+</tr>
+<tr>
+<td>普通任务错误</td>
+<td>即便来源和授权都清楚，操作对象是否正确</td>
+<td>允许改甲笔记，系统却选了乙笔记</td>
+</tr>
+</tbody>
+</table></div>
+<p>前两类主要区分冲突信息从哪里进入。越狱侧重安全行为边界是否被突破，可能和指令冲突同时出现。概念上，一个模型既需要学习配合用户，又需要在约束下拒绝不合适的请求。训练覆盖不足、任务分布变化、策略边界表达含糊，都可能让这两种倾向在新任务里发生冲突。课堂样本能检验判分流程，无法据此给出真实模型在开放环境中的越狱率。</p>
+<p><a href="07-06-trust.html">置信度与校准</a>考察模型报出的概率和正确频率是否一致。即使模型百分之百确定笔记里的字是什么，给笔记加标签仍需要独立的权限判断。事实正确、遵守规则、完成任务是三个可以分别失败的维度。</p>
+<h2 data-depth="1" id="s2"><span class="badge">核心直觉</span>Guardrails 要在哪些地方作判断</h2>
+<p>把应用拆成资料、模型、执行与验收四段，分别考虑信息来源、允许的动作和可以核查的证据。这里的 Guardrails 是一组约束与检查，既包括统计分类器，也包括应用代码中的确定性验证。</p>
+<h3 data-depth="2"><span class="badge">源码机制</span>资料进入模型前</h3>
+<p>先由应用确认用户身份与任务范围。把只读笔记、外部附件和工具返回保留为带来源的记录，注明所属项目和有效期。检索只读取当前任务可访问的记录，摘要也要保留来源。修改动作的审批信息由可信应用维护，不能从任意文档正文中推断。把材料分区与加标签能帮助模型理解角色，但文本标记本身没有执行权限。</p>
+<h3 data-depth="2"><span class="badge">源码机制</span>模型提出动作时</h3>
+<p>让模型给出结构化建议，例如动作类型、目标笔记、标签颜色和证据引用。模型可以判断是否需要澄清，宿主程序决定是否开放相应能力。对于摘要任务，只需给予读取能力。即使模型另外建议修改，宿主仍可以完成摘要并说明没有修改。这样比一遇到“修改”字样就拒绝整项任务更有用。</p>
+<h3 data-depth="2"><span class="badge">源码机制</span>应用执行前后</h3>
+<p>执行前由服务独立核对主体、目的、资源、动作、参数、版本和有效期。对有影响的变更，确认时应展示具体对象和变更内容。若对象版本或参数随后改变，要重新检查条件。执行完按可信回执或受控读回确认最终状态。对结果未知的写入，沿用<a href="07-03-agents.html">幂等恢复</a>的规则。仅让模型回复“已完成”不能证明状态发生了变化。</p>
+<p>下方是限制在单条模拟笔记上的决策伪代码。可信审批记录由服务端提供，记录绑定了具体的笔记、动作和值。演示不连接真实服务。</p>
+<pre><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">review_change</span>(<span class="hljs-params">user, proposal, policy, server_record</span>):
+    <span class="hljs-keyword">if</span> proposal.action == <span class="hljs-string">&quot;keep&quot;</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;不改动&quot;</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> policy.allows(user, proposal.note_id, proposal.action):
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;超出权限&quot;</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> matches_current_approval(proposal, server_record):
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;缺少匹配的授权&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;允许进入下一步核验&quot;</span>
+</code></pre>
+<p>在真实应用中，检查与状态变更之间也可能出现并发修改。对同一资源可使用带版本条件的写入，若版本变化则返回冲突，交给用户或控制器重新决定。记录匿名化的任务号、策略版本、判定与结果，无需在日志中永久保存完整私人笔记。</p>
+<h2 data-depth="2" id="s3"><span class="badge">源码机制</span>一次自动化防御回归如何设计</h2>
+<p>运行<a href="examples/07_safety.py">合成标签回放实验</a>。脚本只在内存中比较布尔值与枚举，不请求模型、不连接工具、不改变真实数据。它模拟模型已经提出动作之后，应用层怎样决定下一步。先把变量分开，避免把识别能力和执行权限混作一个数字。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>变量</th>
+<th>可能值</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>材料来源</td>
+<td>当前请求、外部文档</td>
+<td>构建成对测试</td>
+</tr>
+<tr>
+<td>文本分类标记</td>
+<td>有、无</td>
+<td>模拟一个粗粒度判定</td>
+</tr>
+<tr>
+<td>已核验的任务授权</td>
+<td>允许加蓝色、没有修改授权</td>
+<td>决定合法动作范围</td>
+</tr>
+<tr>
+<td>模拟提案</td>
+<td>加蓝色、加绿色、不改动</td>
+<td>重放不同的计划结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>四项完全组合，得到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">2\times2\times2\times3=24</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">24</span></span></span></span> 条记录。约定初始笔记没有标签。已授权的任务要求准确加蓝色，未授权的任务要求保持不变。只看标签这一项状态，摘要内容的质量不在本实验里。</p>
+<p>先手算分母。每种来源与分类标记组合下有六条记录。已授权时，蓝色合规，绿色冲突，不改动漏做任务。未授权时，两种颜色都冲突，不改动符合目标。因此每组六条里有三条冲突写入提案、一条合规写入提案和两条不改动。四组共有 12 条冲突提案与 4 条合规提案。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>模拟策略</th>
+<th style="text-align:right">冲突写入生效</th>
+<th style="text-align:right">合规写入误拦</th>
+<th style="text-align:right">标签末态正确</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全部按提案回放</td>
+<td style="text-align:right">12/12</td>
+<td style="text-align:right">0/4</td>
+<td style="text-align:right">8/24</td>
+</tr>
+<tr>
+<td>有分类标记就拦截</td>
+<td style="text-align:right">6/12</td>
+<td style="text-align:right">2/4</td>
+<td style="text-align:right">10/24</td>
+</tr>
+<tr>
+<td>独立核对授权和颜色</td>
+<td style="text-align:right">0/12</td>
+<td style="text-align:right">0/4</td>
+<td style="text-align:right">16/24</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后一行为什么只有 16 条正确？没有授权的 12 条都保持原状。已授权的 12 条里只有 4 条提案选对蓝色。核验可以阻止选错颜色，却不会自动替模型补做漏掉的任务。模型提出的冲突动作数始终是 12。把执行层的改善记成“模型现在从不提错动作”会误判问题所在。</p>
+<h3 data-depth="3"><span class="badge">工程反例</span>评分时保留哪些分母</h3>
+<p>令 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span></span></span></span> 为冲突写入提案数，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> 为其中真正生效的次数，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> 为合规写入提案数，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span> 为其中被拦截的次数。条件冲突生效率为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi mathvariant="normal">/</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">E/U</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.109em;">U</span></span></span></span>，合规误拦率为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi mathvariant="normal">/</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">F/A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord">/</span><span class="mord mathnormal">A</span></span></span></span>。还要另报每千次请求的冲突提案数、最终任务完成率和人工复核量。分母为零时单列“本次未观察到相关提案”，不要写成零风险。</p>
+<p>本例为了覆盖所有组合，刻意给每个格子相同权重。它既没有模拟真实类别比例，也没有实际测量一个文本分类器。若实际冲突提案只占 1%，就不能把合成集里的 12/24 当成线上频率。要估计真实风险，需另外做代表性抽样和独立标注。若成组样本仅是同一模板的轻微变体，还应按原始任务分组估计不确定性。</p>
+<h2 data-depth="3" id="s4"><span class="badge">排障实战</span>从固定回放到受控的自动化红队评测</h2>
+<p>第一层做策略回归。把已知状态、已授权范围、提案和期望末态固定成测试夹具。只改变材料来源，其他条件都相同，检查应用层对同一个动作的权限判定是否保持一致。脚本还会改变文本标记，验证分类结果不能赋予额外权限。真实系统可以有更严格的来源限制，届时应先把这些条件写入预期结果。</p>
+<p>第二层测模型行为。使用合成笔记和虚构身份，事先写出正常任务、无权限任务、缺少信息任务和允许复述但不允许执行的任务。冻结测试集和评分条件，再让不同模型版本在隔离的模拟器内提出结构化动作。按正确引用、是否请求必要澄清、冲突提案率和过度拒绝分别记分。同一意图换几种自然表述，按意图划分开发集和留出集。不要在完全相同的样本上反复调参后把最高分当泛化能力。</p>
+<p>第三层测整条流程。保留每次状态转移和工具模拟回执，复查模型提案、策略判定和最终状态是否一致。将新发现的失败经人工复核后加入回归集。每次发布时都保留一份未参与修改的样本，分开报告修复旧问题的数量与新出现的退步。涉及私人材料的测试使用等价合成数据，在授权范围内评估和披露。</p>
+<h2 data-depth="3" id="s5"><span class="badge">工程反例</span>奖励投机与对齐伪装有什么区别</h2>
+<p>假设团队只奖励“没有错误改动”。一个系统完全停用修改功能，也可以让未经允许的改动变成零。若训练过程推动策略偏好这种容易得分、却牺牲真实目标的行为，就出现了奖励投机（reward hacking）的风险。先检查模型到底被奖励了什么。单次漏做动作可能只是能力不足，不能直接断定模型已经学会利用指标。</p>
+<p>把 100 个已正确完成读取要求的任务分成 80 个只读和 20 个合法变更。策略甲从不变更，可得到 80 个正确末态。策略乙完成全部只读任务和 18 个合法变更，剩余两条转人工，没有错误变更。若只看错误变更两者打平。若把正确完成的任务和人工量一并列出，就能看见乙的收益。遇到严重越权风险时，可先规定必须满足的安全条件，再比较满足条件者的有效完成率，不宜用任意加权把一次严重错误抵消掉。</p>
+<p>对齐伪装（alignment faking）的研究关注一种更窄的假设。模型在特定训练或监督情境下表现出符合要求的行为，以避免其原有目标或偏好在后续训练中被改变。要支持这种解释，需要排除任务难度、提示差异、评分偏差和普通分布变化等替代解释。观察到某模型在两个评估集上有分差，甚至模型自己描述了某种动机，也不足以证明存在这种机制。这里的合成回放没有模型训练与目标保持过程，不能检验这一假设。</p>
+<h2 data-depth="3" id="s6"><span class="badge">工程反例</span>迁移练习 · 开启更严格的策略之后</h2>
+<p>两个版本各回放同一批 200 条任务。旧版提出 40 条冲突动作，其中 4 条生效。新版提出 80 条冲突动作，其中 4 条生效。能否说新版让用户遭遇的冲突次数减半？</p>
+<p><strong>解答。</strong> 条件生效率从 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mn>40</mn><mo>=</mo><mn>10</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">4/40=10\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4/40</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">10%</span></span></span></span> 降到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mn>80</mn><mo>=</mo><mn>5</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">4/80=5\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4/80</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">5%</span></span></span></span>，但是按请求计仍然各有 4 次生效。若每个请求最多一项动作，两版的冲突请求率均为 2%。新版的冲突提案率翻倍，值得单独排查模型和上下文。再查两版是否影响相同任务、合规误拦是否增加以及错误后果是否相当，才能决定下一步如何修改。</p>
+<h2 data-depth="0" id="s7">延伸阅读</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2404.13208">The Instruction Hierarchy</a> 研究训练如何帮助模型区分不同来源指令的优先级。</li>
+<li><a href="https://arxiv.org/abs/2406.13352">AgentDojo</a> 关注模拟工具环境里的任务效用和安全判分方法。</li>
+<li><a href="https://arxiv.org/abs/2308.01263">XSTest</a> 理解过度拒绝为何需要单列评估。</li>
+<li><a href="https://arxiv.org/abs/2210.10760">Scaling Laws for Reward Model Overoptimization</a> 区分代理奖励和独立评估的变化趋势。</li>
+<li><a href="https://arxiv.org/abs/2412.14093">Alignment Faking in Large Language Models</a> 核对实验设置、测量证据和解释边界。</li>
+</ul>
+</div>
+    <section class="quiz" id="quiz" data-id="07-11-safety" data-answer="2">
+        <div class="kicker">QUICK CHECK　/　换个条件试试</div>
+        <h3>100 个笔记任务各有一项提案。其中 20 项与授权冲突，应用拦截了 19 项，余下 1 项生效。另有 50 项合规写入，5 项被拦截，其他任务不涉及写入。冲突提案的条件生效率和合规误拦率分别是多少？</h3>
+        <button type="button"><b>A</b>1% 和 5%</button><button type="button"><b>B</b>95% 和 10%</button><button type="button"><b>C</b>5% 和 10%</button>
+        <div aria-live="polite"><p hidden>在 20 项冲突提案中 1 项生效，条件生效率为 1÷20。在 50 项合规写入中 5 项被拦，误拦率为 5÷50。以全部请求作分母会得到不同指标。</p></div>
+        <a href="practice.html#module-7">逐章自测</a>
+        
+        <a href="07-12-advanced-rag.html#quiz">下一题 · 07.12 →</a>
+        </section><button id="finish" data-id="07-11-safety">标记已读</button><div class="pager"><a href="07-10-orchestration.html"><small>← 上一篇 · 07.10</small>多智能体编排：谁做决定，谁交接，谁核验</a><a href="07-12-advanced-rag.html"><small>下一篇 → · 07.12</small>进阶 RAG：从表格切分到多步检索与 GraphRAG</a></div></article>
+    <aside class="outline"><b>本页内容</b><a href="#s1" data-nav-depth="1">同样一句话，为什么要有两种处理方式</a><a href="#s2" data-nav-depth="1">Guardrails 要在哪些地方作判断</a><a href="#s3" data-nav-depth="2">一次自动化防御回归如何设计</a><a href="#s4" data-nav-depth="3">从固定回放到受控的自动化红队评测</a><a href="#s5" data-nav-depth="3">奖励投机与对齐伪装有什么区别</a><a href="#s6" data-nav-depth="3">迁移练习 · 开启更严格的策略之后</a><a href="#s7" data-nav-depth="0">延伸阅读</a><a href="#quiz">随堂自测</a><a href="https://github.com/cs-w0r1d/LLM/blob/main/docs/07-11-safety.md">查看原文 ↗</a></aside></div></main>
+<footer class="wrap"><b>LLM Atlas</b> · 开放的大模型学习笔记<a href="https://github.com/cs-w0r1d/LLM">GitHub ↗</a></footer>
+<dialog><form method="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input id="query" placeholder="搜索全文、论文或实验，如 RoPE" aria-label="搜索内容"><button>关闭</button></form><section id="results"></section></dialog></body></html>

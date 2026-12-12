@@ -50,6 +50,39 @@ if($('#filter')){
   $('#filter').oninput=$('select').onchange=update
   update()
 }
+const lesson=$('.lesson-text')
+if(lesson){
+  const buttons=all('[data-limit]')
+  const choose=limit=>{
+    let depth=0
+    for(const node of lesson.children){
+      if(node.hasAttribute('data-depth'))depth=Number(node.dataset.depth)
+      node.hidden=depth>limit
+    }
+    for(const a of all('[data-nav-depth]'))a.hidden=Number(a.dataset.navDepth)>limit
+    for(const button of buttons)button.setAttribute('aria-pressed',Number(button.dataset.limit)===limit)
+  }
+  // A deep link should always reveal its target without changing the reader's preference.
+  const target=()=>document.getElementById(location.hash.slice(1))
+  const reveal=()=>{
+    const el=target()
+    if(lesson.contains(el)&&el.closest('[hidden]')){
+      choose(3)
+      el.scrollIntoView()
+    }
+  }
+  for(const button of buttons)button.onclick=()=>{
+    choose(Number(button.dataset.limit))
+    if(target()?.closest('[hidden]'))history.replaceState(null,'',location.pathname+location.search)
+    try{localStorage.setItem('atlas-depth',button.dataset.limit)}catch{}
+  }
+  $('.depth-controls').hidden=false
+  let saved
+  try{saved=Number(localStorage.getItem('atlas-depth'))}catch{}
+  choose([1,2,3].includes(saved)?saved:3)
+  addEventListener('hashchange',reveal)
+  reveal()
+}
 if($('.side')){
   $('.side').open=innerWidth>850
   const active=all('.side a').find(a=>a.pathname===location.pathname)
@@ -57,7 +90,7 @@ if($('.side')){
   if(active&&innerWidth>850)$('aside').scrollTop=active.offsetTop-145
   const headings=all('article h2')
   const update=()=>{
-    const current=headings.filter(h=>h.getBoundingClientRect().top<160).pop()
+    const current=headings.filter(h=>!h.hidden&&h.getBoundingClientRect().top<160).pop()
     all('.outline a').forEach(a=>a.classList.toggle('active',!!current&&a.hash==='#'+current.id))
   }
   addEventListener('scroll',update,{passive:true})

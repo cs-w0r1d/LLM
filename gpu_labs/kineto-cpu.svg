@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590">
+<title>FSDP2 前向时间线，三层嵌套区间</title>
+<rect width="1120" height="590" rx="18" fill="#f7fafc"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<text x="44" y="48" fill="#132c42" font-size="33" font-weight="700" text-anchor="start">前向用了多久？先看最外层</text>
+<text x="1076" y="46" fill="#466078" font-size="20" font-weight="500" text-anchor="end">Kineto  ·  CPU 实测  ·  Gloo  ·  rank 0  ·  采样第 4 步</text>
+<rect x="44.00" y="84" width="18.00" height="18" rx="4" fill="#08776d"/>
+<text x="74" y="102" fill="#132c42" font-size="22" font-weight="600" text-anchor="start">前向   25.06 ms</text>
+<rect x="44.00" y="122" width="291.74" height="27" rx="2" fill="#08776d"/>
+<rect x="408.00" y="84" width="18.00" height="18" rx="4" fill="#4057a6"/>
+<text x="438" y="102" fill="#132c42" font-size="22" font-weight="600" text-anchor="start">反向   62.09 ms</text>
+<rect x="335.83" y="122" width="722.89" height="27" rx="2" fill="#4057a6"/>
+<rect x="772.00" y="84" width="18.00" height="18" rx="4" fill="#ba4b15"/>
+<text x="802" y="102" fill="#132c42" font-size="22" font-weight="600" text-anchor="start">SGD 更新   1.47 ms</text>
+<rect x="1058.88" y="122" width="17.12" height="27" rx="2" fill="#ba4b15"/>
+<text x="44" y="209" fill="#08776d" font-size="25" font-weight="700" text-anchor="start">放大前向区间</text>
+<text x="1076" y="208" fill="#466078" font-size="19" font-weight="500" text-anchor="end">同一主线程  ·  距前向开始的时间（ms）</text>
+<text x="302" y="252" fill="#466078" font-size="18" font-weight="500" text-anchor="middle">0.00</text>
+<rect x="302.00" y="263" width="1.50" height="214" rx="0" fill="#cedae4"/>
+<text x="426" y="252" fill="#466078" font-size="18" font-weight="500" text-anchor="middle">5.01</text>
+<rect x="426.00" y="263" width="1.50" height="214" rx="0" fill="#cedae4"/>
+<text x="550" y="252" fill="#466078" font-size="18" font-weight="500" text-anchor="middle">10.02</text>
+<rect x="550.00" y="263" width="1.50" height="214" rx="0" fill="#cedae4"/>
+<text x="674" y="252" fill="#466078" font-size="18" font-weight="500" text-anchor="middle">15.04</text>
+<rect x="674.00" y="263" width="1.50" height="214" rx="0" fill="#cedae4"/>
+<text x="798" y="252" fill="#466078" font-size="18" font-weight="500" text-anchor="middle">20.05</text>
+<rect x="798.00" y="263" width="1.50" height="214" rx="0" fill="#cedae4"/>
+<text x="922" y="252" fill="#466078" font-size="18" font-weight="500" text-anchor="middle">25.06</text>
+<rect x="922.00" y="263" width="1.50" height="214" rx="0" fill="#cedae4"/>
+<text x="44" y="295" fill="#132c42" font-size="21" font-weight="700" text-anchor="start">整个前向</text>
+<text x="44" y="320" fill="#466078" font-size="17" font-weight="500" text-anchor="start">forward_local</text>
+<rect x="302.00" y="283" width="620.00" height="32" rx="4" fill="#08776d"/>
+<text x="1076" y="307" fill="#08776d" font-size="23" font-weight="700" text-anchor="end">25.06 ms</text>
+<text x="44" y="371" fill="#132c42" font-size="21" font-weight="700" text-anchor="start">第 1 号块的前向准备</text>
+<text x="44" y="396" fill="#466078" font-size="17" font-weight="500" text-anchor="start">FSDP::pre_forward (1)</text>
+<rect x="499.90" y="359" width="198.13" height="32" rx="4" fill="#4057a6"/>
+<text x="1076" y="383" fill="#4057a6" font-size="23" font-weight="700" text-anchor="end">8.01 ms</text>
+<text x="44" y="447" fill="#132c42" font-size="21" font-weight="700" text-anchor="start">收集参数分片</text>
+<text x="44" y="472" fill="#466078" font-size="17" font-weight="500" text-anchor="start">FSDP::all_gather (1)</text>
+<rect x="500.22" y="435" width="168.19" height="32" rx="4" fill="#ba4b15"/>
+<text x="1076" y="459" fill="#ba4b15" font-size="23" font-weight="700" text-anchor="end">6.80 ms</text>
+<rect x="44.00" y="507" width="1032.00" height="59" rx="10" fill="#def1ec"/>
+<text x="560" y="545" fill="#145247" font-size="21" font-weight="600" text-anchor="middle">收集分片的 6.80 ms 已包含在准备阶段的 8.01 ms 内，两者都计入前向的 25.06 ms。</text>
+</g>
+</svg>

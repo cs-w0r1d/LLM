@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 720 540">
+  <title id="title">PPO、DPO、GRPO 从哪里得到梯度？</title>
+  <desc id="desc">蓝色框内为策略更新时保持不变的量，绿色框里的当前策略对数概率参与求导。PPO 通过价值估计构造优势，DPO 比较偏好对，GRPO 比较同题回答。只画策略主目标。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eef4ff"/><stop offset="1" stop-color="#ddf6f2"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4268a6"/></marker>
+    <style>
+      text{font:500 22px "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#173552}
+      .h{font-size:30px;font-weight:700}.b{font-weight:700}.note{font-size:20px;fill:#3f5974}.mid{text-anchor:middle}
+      .a{stroke:#4268a6;stroke-width:3;fill:none;marker-end:url(#arrow)}
+      .teal{fill:#006a61}.orange{fill:#aa4408}.blue{fill:#195eae}
+    </style>
+  </defs>
+  <rect width="720" height="540" rx="24" fill="url(#bg)"/>
+  <text class="h" x="28" y="48">PPO、DPO、GRPO 从哪里得到梯度？</text>
+  <text x="28" y="85" class="note">只看策略主目标，暂略 KL 附加项和价值网络自己的训练。</text>
+  <rect x="22" y="108" width="676" height="356" rx="17" fill="#fff"/>
+  <text x="202" y="146" class="mid blue b">固定的比较依据</text>
+  <text x="453" y="146" class="mid b">策略损失</text>
+  <text x="615" y="146" class="mid teal b">参与求导</text>
+  <rect x="552" y="165" width="125" height="278" rx="13" fill="#cff1e8"/>
+  <g class="mid">
+    <text x="614" y="281" class="teal b">当前策略</text>
+    <text x="614" y="317" class="teal b">对数概率</text>
+    <text x="614" y="353" class="teal b">log πθ</text>
+    <text x="74" y="213" class="b">PPO</text>
+    <rect x="126" y="165" width="202" height="80" rx="11" fill="#ebf2ff"/>
+    <text x="227" y="198" class="blue note">奖励与价值估计</text>
+    <text x="227" y="227" class="blue note">优势、旧策略概率</text>
+    <path class="a" d="M332 205h35"/>
+    <rect x="374" y="165" width="142" height="80" rx="11" fill="#f1f4f8"/>
+    <text x="445" y="198" class="note">按优势</text>
+    <text x="445" y="227" class="note">裁剪比值</text>
+    <path d="M518 205h23" stroke="#008875" stroke-width="3"/><path d="M536 199l12 6-12 6z" fill="#008875"/>
+    <text x="74" y="312" class="b">DPO</text>
+    <rect x="126" y="264" width="202" height="80" rx="11" fill="#ebf2ff"/>
+    <text x="227" y="297" class="blue note">偏好对与</text>
+    <text x="227" y="326" class="blue note">参考策略概率</text>
+    <path class="a" d="M332 304h35"/>
+    <rect x="374" y="264" width="142" height="80" rx="11" fill="#f1f4f8"/>
+    <text x="445" y="297" class="note">比较成对</text>
+    <text x="445" y="326" class="note">相对得分</text>
+    <path d="M518 304h23" stroke="#008875" stroke-width="3"/><path d="M536 298l12 6-12 6z" fill="#008875"/>
+    <text x="74" y="411" class="b">GRPO</text>
+    <rect x="126" y="363" width="202" height="80" rx="11" fill="#ebf2ff"/>
+    <text x="227" y="396" class="blue note">同题多次打分</text>
+    <text x="227" y="425" class="blue note">组内优势、旧概率</text>
+    <path class="a" d="M332 403h35"/>
+    <rect x="374" y="363" width="142" height="80" rx="11" fill="#f1f4f8"/>
+    <text x="445" y="396" class="note">按组内优势</text>
+    <text x="445" y="425" class="note">裁剪比值</text>
+    <path d="M518 403h23" stroke="#008875" stroke-width="3"/><path d="M536 397l12 6-12 6z" fill="#008875"/>
+  </g>
+  <path class="a" d="M37 502h36"/><text x="84" y="510" class="note">提供数值，停止梯度</text>
+  <path d="M349 502h29" stroke="#008875" stroke-width="3"/><path d="M373 496l12 6-12 6z" fill="#008875"/>
+  <text x="397" y="510" class="note">反向传播至当前策略</text>
+</svg>

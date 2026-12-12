@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">先展开历史，还是先变换查询？</title>
+  <desc id="desc">一个四行两列的历史矩阵、两行三列的投影矩阵和三维查询。先展开历史需要三十六次乘加，先变换查询需要十四次，两条路径都输出四个分数。</desc>
+  <defs>
+    <style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#e7faf5"/>
+    </linearGradient>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#245cc1" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#007765" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ad4908" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#496782" d="M0 0L10 5L0 10Z"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="540" rx="22" fill="url(#bg)" stroke="none" stroke-width="1"/>
+  <text x="26" y="45" font-size="30" font-weight="700" text-anchor="start" fill="#173353">先展开历史，还是先变换查询？</text>
+  <text x="26" y="81" font-size="21" font-weight="500" text-anchor="start" fill="#496782">只看单个头的内容分数。历史 C 有 4 行，每行只存 2 个数。</text>
+  <rect x="627" y="17" width="67" height="39" rx="16" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="660.5" y="43" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">MLA</text>
+  <rect x="22" y="102" width="676" height="157" rx="17" fill="#fff" stroke="#c9deed" stroke-width="1"/>
+  <text x="42" y="132" font-size="23" font-weight="700" text-anchor="start" fill="#173353">先把 4 行历史展开成键</text>
+  <text x="676" y="132" font-size="22" font-weight="700" text-anchor="end" fill="#ad4908">24 + 12 = 36 次乘加</text>
+  <rect x="36" y="145" width="220" height="108" rx="12" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <rect x="72" y="153" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="89" y="153" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="72" y="170" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="89" y="170" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="72" y="187" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="89" y="187" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="72" y="204" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="89" y="204" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <text x="88" y="244" font-size="18" font-weight="600" text-anchor="middle" fill="#173353">C  4×2</text>
+  <text x="146" y="194" font-size="24" font-weight="500" text-anchor="middle" fill="#496782">×</text>
+  <rect x="182.5" y="170" width="15" height="15" rx="3" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="199.5" y="170" width="15" height="15" rx="3" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="216.5" y="170" width="15" height="15" rx="3" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="182.5" y="187" width="15" height="15" rx="3" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="199.5" y="187" width="15" height="15" rx="3" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="216.5" y="187" width="15" height="15" rx="3" fill="#007765" stroke="none" stroke-width="1"/>
+  <text x="207" y="244" font-size="18" font-weight="600" text-anchor="middle" fill="#173353">W  2×3</text>
+  <text x="264" y="194" font-size="24" font-weight="500" text-anchor="middle" fill="#496782">×</text>
+  <rect x="317.5" y="161.5" width="15" height="15" rx="3" fill="#ad4908" stroke="none" stroke-width="1"/>
+  <rect x="317.5" y="178.5" width="15" height="15" rx="3" fill="#ad4908" stroke="none" stroke-width="1"/>
+  <rect x="317.5" y="195.5" width="15" height="15" rx="3" fill="#ad4908" stroke="none" stroke-width="1"/>
+  <text x="325" y="244" font-size="18" font-weight="600" text-anchor="middle" fill="#173353">q  3×1</text>
+  <path d="M367 186L404 186" fill="none" stroke="#496782" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr3)"/>
+  <rect x="428.5" y="153" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="445.5" y="153" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="462.5" y="153" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="428.5" y="170" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="445.5" y="170" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="462.5" y="170" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="428.5" y="187" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="445.5" y="187" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="462.5" y="187" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="428.5" y="204" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="445.5" y="204" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="462.5" y="204" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <text x="453" y="244" font-size="18" font-weight="600" text-anchor="middle" fill="#173353">键  4×3</text>
+  <text x="504" y="194" font-size="24" font-weight="500" text-anchor="middle" fill="#496782">×</text>
+  <rect x="544.5" y="161.5" width="15" height="15" rx="3" fill="#ad4908" stroke="none" stroke-width="1"/>
+  <rect x="544.5" y="178.5" width="15" height="15" rx="3" fill="#ad4908" stroke="none" stroke-width="1"/>
+  <rect x="544.5" y="195.5" width="15" height="15" rx="3" fill="#ad4908" stroke="none" stroke-width="1"/>
+  <text x="552" y="244" font-size="18" font-weight="600" text-anchor="middle" fill="#173353">q  3×1</text>
+  <text x="598" y="194" font-size="24" font-weight="500" text-anchor="middle" fill="#496782">=</text>
+  <rect x="637.5" y="153" width="15" height="15" rx="3" fill="#173353" stroke="none" stroke-width="1"/>
+  <rect x="637.5" y="170" width="15" height="15" rx="3" fill="#173353" stroke="none" stroke-width="1"/>
+  <rect x="637.5" y="187" width="15" height="15" rx="3" fill="#173353" stroke="none" stroke-width="1"/>
+  <rect x="637.5" y="204" width="15" height="15" rx="3" fill="#173353" stroke="none" stroke-width="1"/>
+  <text x="645" y="244" font-size="18" font-weight="600" text-anchor="middle" fill="#173353">4 个分数</text>
+  <rect x="22" y="272" width="676" height="157" rx="17" fill="#fff" stroke="#c9deed" stroke-width="1"/>
+  <text x="42" y="302" font-size="23" font-weight="700" text-anchor="start" fill="#173353">先把投影吸收到查询侧</text>
+  <text x="676" y="302" font-size="22" font-weight="700" text-anchor="end" fill="#ad4908">6 + 8 = 14 次乘加</text>
+  <rect x="155" y="315" width="220" height="108" rx="12" fill="#dcf6ef" stroke="none" stroke-width="1"/>
+  <rect x="72" y="323" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="89" y="323" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="72" y="340" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="89" y="340" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="72" y="357" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="89" y="357" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="72" y="374" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="89" y="374" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <text x="88" y="414" font-size="18" font-weight="600" text-anchor="middle" fill="#173353">C  4×2</text>
+  <text x="146" y="364" font-size="24" font-weight="500" text-anchor="middle" fill="#496782">×</text>
+  <rect x="182.5" y="340" width="15" height="15" rx="3" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="199.5" y="340" width="15" height="15" rx="3" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="216.5" y="340" width="15" height="15" rx="3" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="182.5" y="357" width="15" height="15" rx="3" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="199.5" y="357" width="15" height="15" rx="3" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="216.5" y="357" width="15" height="15" rx="3" fill="#007765" stroke="none" stroke-width="1"/>
+  <text x="207" y="414" font-size="18" font-weight="600" text-anchor="middle" fill="#173353">W  2×3</text>
+  <text x="264" y="364" font-size="24" font-weight="500" text-anchor="middle" fill="#496782">×</text>
+  <rect x="317.5" y="331.5" width="15" height="15" rx="3" fill="#ad4908" stroke="none" stroke-width="1"/>
+  <rect x="317.5" y="348.5" width="15" height="15" rx="3" fill="#ad4908" stroke="none" stroke-width="1"/>
+  <rect x="317.5" y="365.5" width="15" height="15" rx="3" fill="#ad4908" stroke="none" stroke-width="1"/>
+  <text x="325" y="414" font-size="18" font-weight="600" text-anchor="middle" fill="#173353">q  3×1</text>
+  <path d="M367 356L404 356" fill="none" stroke="#496782" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr3)"/>
+  <rect x="437" y="323" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="454" y="323" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="437" y="340" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="454" y="340" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="437" y="357" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="454" y="357" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="437" y="374" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <rect x="454" y="374" width="15" height="15" rx="3" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <text x="453" y="414" font-size="18" font-weight="600" text-anchor="middle" fill="#173353">C  4×2</text>
+  <text x="504" y="364" font-size="24" font-weight="500" text-anchor="middle" fill="#496782">×</text>
+  <rect x="544.5" y="340" width="15" height="15" rx="3" fill="#007765" stroke="none" stroke-width="1"/>
+  <rect x="544.5" y="357" width="15" height="15" rx="3" fill="#007765" stroke="none" stroke-width="1"/>
+  <text x="552" y="414" font-size="18" font-weight="600" text-anchor="middle" fill="#173353">Wq  2×1</text>
+  <text x="598" y="364" font-size="24" font-weight="500" text-anchor="middle" fill="#496782">=</text>
+  <rect x="637.5" y="323" width="15" height="15" rx="3" fill="#173353" stroke="none" stroke-width="1"/>
+  <rect x="637.5" y="340" width="15" height="15" rx="3" fill="#173353" stroke="none" stroke-width="1"/>
+  <rect x="637.5" y="357" width="15" height="15" rx="3" fill="#173353" stroke="none" stroke-width="1"/>
+  <rect x="637.5" y="374" width="15" height="15" rx="3" fill="#173353" stroke="none" stroke-width="1"/>
+  <text x="645" y="414" font-size="18" font-weight="600" text-anchor="middle" fill="#173353">4 个分数</text>
+  <rect x="22" y="447" width="676" height="74" rx="14" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="360" y="477" font-size="22" font-weight="700" text-anchor="middle" fill="#173353">同一组内容分数　 (CW)q = C(Wq)</text>
+  <text x="360" y="506" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">浅色框内先乘。这里 W 是键投影，随位置变化的旋转项另算。</text>
+</svg>

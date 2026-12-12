@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">如何在分层图里找到近邻？</title>
+  <desc id="desc">从高层入口八跳到七十，下降一层后找到八十一，再下降一层找到七十九，距离从七十依次降到八、三和一。这里只画了搜索路径与部分连接。</desc>
+  <defs>
+    <style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#e7faf5"/>
+    </linearGradient>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#245cc1" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#007765" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ad4908" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#496782" d="M0 0L10 5L0 10Z"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="540" rx="22" fill="url(#bg)" stroke="none" stroke-width="1"/>
+  <text x="26" y="45" font-size="30" font-weight="700" text-anchor="start" fill="#173353">如何在分层图里找到近邻？</text>
+  <text x="26" y="81" font-size="21" font-weight="500" text-anchor="start" fill="#496782">查询值是 78，距离按差的绝对值算。折线长短不代表距离。</text>
+  <rect x="614" y="17" width="80" height="39" rx="16" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="654" y="43" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">HNSW</text>
+  <rect x="22" y="102" width="676" height="334" rx="17" fill="#fff" stroke="#c9deed" stroke-width="1"/>
+  <text x="40" y="155" font-size="21" font-weight="700" text-anchor="start" fill="#496782">顶层</text>
+  <path d="M144 148L395 148" fill="none" stroke="#cdddea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M170 148L368 148" fill="none" stroke="#245cc1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr0)"/>
+  <circle cx="144" cy="148" r="24" fill="#245cc1" stroke="#245cc1" stroke-width="2"/>
+  <text x="144" y="156" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">8</text>
+  <circle cx="395" cy="148" r="24" fill="#245cc1" stroke="#245cc1" stroke-width="2"/>
+  <text x="395" y="156" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">70</text>
+  <text x="40" y="258" font-size="21" font-weight="700" text-anchor="start" fill="#496782">中层</text>
+  <path d="M144 251L642 251" fill="none" stroke="#cdddea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M421 251L615 251" fill="none" stroke="#245cc1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr0)"/>
+  <circle cx="144" cy="251" r="24" fill="#f5f9fc" stroke="#cdddea" stroke-width="2"/>
+  <text x="144" y="259" font-size="21" font-weight="700" text-anchor="middle" fill="#173353">8</text>
+  <circle cx="226" cy="251" r="24" fill="#f5f9fc" stroke="#cdddea" stroke-width="2"/>
+  <text x="226" y="259" font-size="21" font-weight="700" text-anchor="middle" fill="#173353">34</text>
+  <circle cx="395" cy="251" r="24" fill="#245cc1" stroke="#245cc1" stroke-width="2"/>
+  <text x="395" y="259" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">70</text>
+  <circle cx="642" cy="251" r="24" fill="#245cc1" stroke="#245cc1" stroke-width="2"/>
+  <text x="642" y="259" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">81</text>
+  <text x="40" y="361" font-size="21" font-weight="700" text-anchor="start" fill="#496782">底层</text>
+  <path d="M144 354L642 354" fill="none" stroke="#cdddea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M310 350Q395 263 478 350" fill="none" stroke="#cdddea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M478 350Q560 263 642 350" fill="none" stroke="#cdddea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M616 354L587 354" fill="none" stroke="#007765" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr1)"/>
+  <circle cx="144" cy="354" r="24" fill="#f5f9fc" stroke="#cdddea" stroke-width="2"/>
+  <text x="144" y="362" font-size="21" font-weight="700" text-anchor="middle" fill="#173353">8</text>
+  <circle cx="226" cy="354" r="24" fill="#f5f9fc" stroke="#cdddea" stroke-width="2"/>
+  <text x="226" y="362" font-size="21" font-weight="700" text-anchor="middle" fill="#173353">34</text>
+  <circle cx="310" cy="354" r="24" fill="#f5f9fc" stroke="#cdddea" stroke-width="2"/>
+  <text x="310" y="362" font-size="21" font-weight="700" text-anchor="middle" fill="#173353">58</text>
+  <circle cx="395" cy="354" r="24" fill="#f5f9fc" stroke="#cdddea" stroke-width="2"/>
+  <text x="395" y="362" font-size="21" font-weight="700" text-anchor="middle" fill="#173353">70</text>
+  <circle cx="478" cy="354" r="24" fill="#f5f9fc" stroke="#cdddea" stroke-width="2"/>
+  <text x="478" y="362" font-size="21" font-weight="700" text-anchor="middle" fill="#173353">73</text>
+  <circle cx="560" cy="354" r="24" fill="#007765" stroke="#007765" stroke-width="2"/>
+  <text x="560" y="362" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">79</text>
+  <circle cx="642" cy="354" r="24" fill="#245cc1" stroke="#245cc1" stroke-width="2"/>
+  <text x="642" y="362" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">81</text>
+  <path d="M395 175L395 223" fill="none" stroke="#ad4908" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr2)"/>
+  <path d="M642 278L642 326" fill="none" stroke="#ad4908" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr2)"/>
+  <text x="234" y="193" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">①　8 → 70</text>
+  <text x="505" y="220" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">②　70 → 81</text>
+  <text x="571" y="414" font-size="20" font-weight="700" text-anchor="middle" fill="#007765">③　81 → 79</text>
+  <text x="43" y="414" font-size="19" font-weight="500" text-anchor="start" fill="#496782">同一节点可在多层出现</text>
+  <rect x="22" y="447" width="676" height="74" rx="14" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="360" y="477" font-size="22" font-weight="700" text-anchor="middle" fill="#173353">到查询的距离　70 → 8 → 3 → 1</text>
+  <text x="360" y="506" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">上层跳得远，底层扩大候选范围。图中只画部分边，近似搜索也可能漏检。</text>
+</svg>

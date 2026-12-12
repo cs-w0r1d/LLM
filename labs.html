@@ -2,7 +2,234 @@
 <link rel="icon" href="logo.svg"><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="code.css"><link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="app.js"></script></head>
 <body><header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.svg" width="34" alt="">LLM Atlas</a><nav><a class="" href="index.html">知识地图</a><a class="" href="papers.html">论文索引</a><a class="active" href="labs.html">代码实验</a><a class="" href="path.html">学习路线</a><a class="" href="research.html">论文精读</a><a class="" href="figures.html">图解</a></nav>
 <button id="search" aria-label="搜索知识库"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>搜索知识库</span><kbd>/</kbd></button><a class="gh" aria-label="GitHub 仓库" href="https://github.com/cs-w0r1d/LLM"><svg width="23" height="23" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.21-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
-</div></header><main class="wrap"><section class="intro"><div class="kicker">LABORATORY</div><h1>代码实验</h1><p>73 个可在 CPU 上独立运行的实验。安装 NumPy 后，在仓库根目录执行对应命令，或下载单个脚本。</p></section><div class="filters"><input id="filter" type="search" aria-label="筛选资源" placeholder="输入关键词筛选…"><select aria-label="按章节筛选"><option value="">全部章节</option><option value="0">模型基础与架构</option><option value="1">预训练</option><option value="2">后训练与强化学习</option><option value="3">视觉与多模态</option><option value="4">扩散与生成模型</option><option value="5">大模型系统</option><option value="6">应用、评测与前沿</option><option value="7">课程与综合实践</option><option value="8">论文精读与实验</option></select><span id="count"></span></div><section class="entry" id="01_attention_backward.py" data-ch="0"><small>01_attention_backward.py</small><h3>手写单头因果注意力与 RMSNorm 的反向传播，用双精度中心差分逐项验算。</h3><div class="tags"><a href="01-03-attention.html"><small>01.03</small>因果注意力与掩码的边界条件</a><a href="01-04-residual.html"><small>01.04</small>残差流、归一化与门控前馈网络</a></div><pre><code>python3 examples/01_attention_backward.py</code></pre><a class="download" href="examples/01_attention_backward.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;手写单头因果注意力与 RMSNorm 的反向传播，用双精度中心差分逐项验算。&quot;&quot;&quot;</span>
+</div></header><main class="wrap"><section class="intro"><div class="kicker">LABORATORY</div><h1>代码实验</h1><p>84 个可在 CPU 上独立运行的实验。安装 NumPy 后，在仓库根目录执行对应命令，或下载单个脚本。</p></section><div class="guide-links">
+  <a href="00-01-tensors.html">00 数学入门</a>
+  <a href="glossary.html">术语与符号</a>
+  <a href="route.html">双库联学</a>
+  <a href="challenges.html">算法填空</a>
+  <a href="gpu.html">GPU 选修</a>
+</div><div class="filters"><input id="filter" type="search" aria-label="筛选资源" placeholder="输入关键词筛选…"><select aria-label="按章节筛选"><option value="">全部章节</option><option value="0">数学与张量编程</option><option value="1">模型基础与架构</option><option value="2">预训练</option><option value="3">后训练与强化学习</option><option value="4">视觉与多模态</option><option value="5">扩散与生成模型</option><option value="6">大模型系统</option><option value="7">应用、评测与前沿</option><option value="8">课程与综合实践</option><option value="9">论文精读与实验</option></select><span id="count"></span></div><section class="entry" id="00_calculus.py" data-ch="0"><small>00_calculus.py</small><h3>由雅可比矩阵算两种方向乘积，用中心差分检查线性层、共享偏置和梯度累加。</h3><div class="tags"><a href="00-02-calculus.html"><small>00.02</small>反向传播之前：从一条斜率读到矩阵梯度</a></div><pre><code>python3 examples/00_calculus.py</code></pre><a class="download" href="examples/00_calculus.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;由雅可比矩阵算两种方向乘积，用中心差分检查线性层、共享偏置和梯度累加。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">center</span>(<span class="hljs-params">fn, x, direction, h=<span class="hljs-number">1e-5</span></span>):
+    <span class="hljs-keyword">return</span> (fn(x + h * direction) - fn(x - h * direction)) / (<span class="hljs-number">2</span> * h)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">jacobian_demo</span>():
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">f</span>(<span class="hljs-params">p</span>):
+        x, y = p
+        <span class="hljs-keyword">return</span> np.array([x * y, x**<span class="hljs-number">2</span>, x + y])
+
+    point = np.array([<span class="hljs-number">2.</span>, <span class="hljs-number">3.</span>])
+    target = np.array([<span class="hljs-number">5.</span>, <span class="hljs-number">6.</span>, <span class="hljs-number">2.</span>])
+    delta = f(point) - target
+    jac = np.array([[<span class="hljs-number">3.</span>, <span class="hljs-number">2.</span>], [<span class="hljs-number">4.</span>, <span class="hljs-number">0.</span>], [<span class="hljs-number">1.</span>, <span class="hljs-number">1.</span>]])
+    direction = np.array([<span class="hljs-number">1.</span>, -<span class="hljs-number">1.</span>])
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">loss</span>(<span class="hljs-params">p</span>):
+        <span class="hljs-keyword">return</span> np.<span class="hljs-built_in">sum</span>((f(p) - target)**<span class="hljs-number">2</span>) / <span class="hljs-number">2</span>
+
+    jvp = jac @ direction
+    vjp = jac.T @ delta
+    np.testing.assert_allclose(center(f, point, direction), jvp, atol=<span class="hljs-number">1e-8</span>)
+    np.testing.assert_allclose(vjp, [-<span class="hljs-number">2.</span>, <span class="hljs-number">5.</span>])
+    <span class="hljs-keyword">assert</span> np.isclose(jvp @ delta, direction @ vjp)
+    <span class="hljs-keyword">assert</span> np.isclose(center(loss, point, direction), -<span class="hljs-number">7.</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;初始损失&quot;</span>, loss(point), <span class="hljs-string">&quot;Jv&quot;</span>, jvp, <span class="hljs-string">&quot;J 转置乘上游梯度&quot;</span>, vjp)
+    <span class="hljs-keyword">for</span> h <span class="hljs-keyword">in</span> (<span class="hljs-number">1e-1</span>, <span class="hljs-number">1e-3</span>, <span class="hljs-number">1e-5</span>, <span class="hljs-number">1e-12</span>):
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;h=<span class="hljs-subst">{h:g}</span> 方向导数估计 <span class="hljs-subst">{center(loss, point, direction, h):<span class="hljs-number">.10</span>f}</span>&quot;</span>)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">layer_demo</span>():
+    x = np.array([[<span class="hljs-number">1.</span>, <span class="hljs-number">2.</span>], [<span class="hljs-number">3.</span>, <span class="hljs-number">4.</span>]])
+    w = np.array([[<span class="hljs-number">1.</span>, -<span class="hljs-number">1.</span>], [<span class="hljs-number">2.</span>, <span class="hljs-number">0.</span>]])
+    b = np.array([<span class="hljs-number">1.</span>, <span class="hljs-number">2.</span>])
+    target = np.array([[<span class="hljs-number">5.</span>, <span class="hljs-number">3.</span>], [<span class="hljs-number">9.</span>, -<span class="hljs-number">5.</span>]])
+    grad = x @ w + b - target
+    dx, dw, db = grad @ w.T, x.T @ grad, grad.<span class="hljs-built_in">sum</span>(axis=<span class="hljs-number">0</span>)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">loss</span>(<span class="hljs-params">inputs, weight, bias</span>):
+        <span class="hljs-keyword">return</span> np.<span class="hljs-built_in">sum</span>((inputs @ weight + bias - target)**<span class="hljs-number">2</span>) / <span class="hljs-number">2</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">check</span>(<span class="hljs-params">fn, value, expected</span>):
+        result = np.empty_like(value)
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> np.ndindex(value.shape):
+            e = np.zeros_like(value)
+            e[i] = <span class="hljs-number">1</span>
+            result[i] = center(fn, value, e)
+        np.testing.assert_allclose(result, expected, rtol=<span class="hljs-number">1e-8</span>, atol=<span class="hljs-number">1e-8</span>)
+
+    check(<span class="hljs-keyword">lambda</span> z: loss(z, w, b), x, dx)
+    check(<span class="hljs-keyword">lambda</span> z: loss(x, z, b), w, dw)
+    check(<span class="hljs-keyword">lambda</span> z: loss(x, w, z), b, db)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;dX&quot;</span>, dx.tolist(), <span class="hljs-string">&quot;dW&quot;</span>, dw.tolist(), <span class="hljs-string">&quot;db&quot;</span>, db.tolist())
+    <span class="hljs-keyword">assert</span> (x @ grad).shape == dw.shape <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> np.allclose(x @ grad, dw)
+    <span class="hljs-keyword">assert</span> <span class="hljs-keyword">not</span> np.allclose(grad.mean(axis=<span class="hljs-number">0</span>), db)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    jacobian_demo()
+    layer_demo()
+
+</code></pre>
+</details></section><section class="entry" id="00_geometry.py" data-ch="0"><small>00_geometry.py</small><h3>从单位圆估计最大伸长率，比较两种矩阵更新，检验移动点云上的弱形式。</h3><div class="tags"><a href="00-04-geometry.html"><small>00.04</small>几何速查：从矩阵拉伸到概率流</a></div><pre><code>python3 examples/00_geometry.py</code></pre><a class="download" href="examples/00_geometry.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;从单位圆估计最大伸长率，比较两种矩阵更新，检验移动点云上的弱形式。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">stretch</span>():
+    a = np.diag([<span class="hljs-number">3.</span>, <span class="hljs-number">1.</span>])
+    angle = np.linspace(<span class="hljs-number">0</span>, <span class="hljs-number">2</span>*np.pi, <span class="hljs-number">360</span>, endpoint=<span class="hljs-literal">False</span>)
+    circle = np.stack([np.cos(angle), np.sin(angle)], axis=<span class="hljs-number">0</span>)
+    rot = np.array([[<span class="hljs-number">.6</span>, -<span class="hljs-number">.8</span>], [<span class="hljs-number">.8</span>, <span class="hljs-number">.6</span>]])
+    <span class="hljs-keyword">for</span> matrix <span class="hljs-keyword">in</span> (a, rot @ a):
+        u, sigma, vt = np.linalg.svd(matrix, full_matrices=<span class="hljs-literal">False</span>)
+        lengths = np.linalg.norm(matrix @ circle, axis=<span class="hljs-number">0</span>)
+        np.testing.assert_allclose((u * sigma) @ vt, matrix, atol=<span class="hljs-number">1e-12</span>)
+        np.testing.assert_allclose(sigma, [<span class="hljs-number">3.</span>, <span class="hljs-number">1.</span>])
+        np.testing.assert_allclose([lengths.<span class="hljs-built_in">max</span>(), lengths.<span class="hljs-built_in">min</span>()], sigma)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;奇异值&quot;</span>, sigma, <span class="hljs-string">&quot;谱范数&quot;</span>, np.linalg.norm(matrix, <span class="hljs-built_in">ord</span>=<span class="hljs-number">2</span>))
+        <span class="hljs-keyword">for</span> direction <span class="hljs-keyword">in</span> (matrix / sigma[<span class="hljs-number">0</span>], u @ vt):
+            <span class="hljs-keyword">assert</span> np.isclose(np.linalg.norm(direction, <span class="hljs-built_in">ord</span>=<span class="hljs-number">2</span>), <span class="hljs-number">1</span>)
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;一阶收益系数 <span class="hljs-subst">{np.<span class="hljs-built_in">sum</span>(matrix * direction):<span class="hljs-number">.6</span>f}</span>&quot;</span>)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">transport</span>():
+    <span class="hljs-comment"># 取四个等权重的粒子。每粒的速度就是初始坐标，随时间做匀速直线运动。</span>
+    z = np.array([-<span class="hljs-number">2.</span>, -<span class="hljs-number">1.</span>, <span class="hljs-number">1.</span>, <span class="hljs-number">2.</span>])
+    t, h = <span class="hljs-number">.5</span>, <span class="hljs-number">1e-5</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">at</span>(<span class="hljs-params">time</span>):
+        <span class="hljs-keyword">return</span> (<span class="hljs-number">1</span> + time) * z
+
+    x = at(t)
+    field = x / (<span class="hljs-number">1</span> + t)
+    np.testing.assert_array_equal(z, field)
+    <span class="hljs-keyword">for</span> label, phi, derivative <span class="hljs-keyword">in</span> [
+        (<span class="hljs-string">&quot;均值&quot;</span>, <span class="hljs-keyword">lambda</span> a: a, <span class="hljs-keyword">lambda</span> a: np.ones_like(a)),
+        (<span class="hljs-string">&quot;二阶矩&quot;</span>, <span class="hljs-keyword">lambda</span> a: a**<span class="hljs-number">2</span>, <span class="hljs-keyword">lambda</span> a: <span class="hljs-number">2</span>*a),
+        (<span class="hljs-string">&quot;平滑权重&quot;</span>, <span class="hljs-keyword">lambda</span> a: np.exp(-a**<span class="hljs-number">2</span>/<span class="hljs-number">2</span>), <span class="hljs-keyword">lambda</span> a: -a*np.exp(-a**<span class="hljs-number">2</span>/<span class="hljs-number">2</span>)),
+    ]:
+        left = (phi(at(t + h)).mean() - phi(at(t - h)).mean()) / (<span class="hljs-number">2</span>*h)
+        right = np.mean(derivative(x) * field)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{label}</span>的变化率  差分 <span class="hljs-subst">{left:<span class="hljs-number">.6</span>f}</span>  速度场 <span class="hljs-subst">{right:<span class="hljs-number">.6</span>f}</span>&quot;</span>)
+        <span class="hljs-keyword">assert</span> np.isclose(left, right, atol=<span class="hljs-number">1e-8</span>, rtol=<span class="hljs-number">1e-8</span>)
+    <span class="hljs-comment"># 错把全部速度设为零仍能通过均值测试，但会漏掉扩散。</span>
+    <span class="hljs-keyword">assert</span> np.isclose(field.mean(), <span class="hljs-number">0</span>)
+    <span class="hljs-keyword">assert</span> np.isclose(np.mean(<span class="hljs-number">2</span> * x * field), <span class="hljs-number">7.5</span>)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    stretch()
+    transport()
+
+</code></pre>
+</details></section><section class="entry" id="00_probability.py" data-ch="0"><small>00_probability.py</small><h3>比较两种分布的编码代价，用八条记录验证条件平均和平方误差分解。</h3><div class="tags"><a href="00-03-probability.html"><small>00.03</small>概率与信息量：猜对一个词到底省了多少</a></div><pre><code>python3 examples/00_probability.py</code></pre><a class="download" href="examples/00_probability.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;比较两种分布的编码代价，用八条记录验证条件平均和平方误差分解。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">bits</span>(<span class="hljs-params">p, q</span>):
+    <span class="hljs-string">&quot;&quot;&quot;离散交叉熵，采用以 2 为底的对数，显式处理不可能事件。&quot;&quot;&quot;</span>
+    p, q = np.asarray(p, dtype=<span class="hljs-built_in">float</span>), np.asarray(q, dtype=<span class="hljs-built_in">float</span>)
+    <span class="hljs-keyword">if</span> p.ndim != <span class="hljs-number">1</span> <span class="hljs-keyword">or</span> q.shape != p.shape:
+        <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;需要两条等长概率向量&quot;</span>)
+    <span class="hljs-keyword">for</span> a <span class="hljs-keyword">in</span> (p, q):
+        <span class="hljs-keyword">if</span> np.<span class="hljs-built_in">any</span>(a &lt; <span class="hljs-number">0</span>) <span class="hljs-keyword">or</span> <span class="hljs-keyword">not</span> np.isclose(a.<span class="hljs-built_in">sum</span>(), <span class="hljs-number">1</span>):
+            <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;分布必须非负且和为 1&quot;</span>)
+    used = p &gt; <span class="hljs-number">0</span>
+    <span class="hljs-keyword">if</span> np.<span class="hljs-built_in">any</span>(q[used] == <span class="hljs-number">0</span>):
+        <span class="hljs-keyword">return</span> np.inf
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">float</span>(-p[used] @ np.log2(q[used]))
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    p = np.array([<span class="hljs-number">.5</span>, <span class="hljs-number">.25</span>, <span class="hljs-number">.25</span>])
+    q = np.array([<span class="hljs-number">.5</span>, <span class="hljs-number">.375</span>, <span class="hljs-number">.125</span>])
+    entropy = bits(p, p)
+    cross = bits(p, q)
+    forward = cross - entropy
+    reverse = bits(q, p) - bits(q, q)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;H(P)=<span class="hljs-subst">{entropy:<span class="hljs-number">.6</span>f}</span>  H(P,Q)=<span class="hljs-subst">{cross:<span class="hljs-number">.6</span>f}</span>  KL(P‖Q)=<span class="hljs-subst">{forward:<span class="hljs-number">.6</span>f}</span>  KL(Q‖P)=<span class="hljs-subst">{reverse:<span class="hljs-number">.6</span>f}</span>&quot;</span>)
+    <span class="hljs-keyword">assert</span> np.isclose(entropy, <span class="hljs-number">1.5</span>) <span class="hljs-keyword">and</span> np.isclose(forward, <span class="hljs-number">.25</span> * np.log2(<span class="hljs-number">4</span> / <span class="hljs-number">3</span>))
+    <span class="hljs-keyword">assert</span> <span class="hljs-keyword">not</span> np.isclose(forward, reverse)
+    <span class="hljs-keyword">assert</span> bits([<span class="hljs-number">1</span>, <span class="hljs-number">0</span>], [<span class="hljs-number">1</span>, <span class="hljs-number">0</span>]) == <span class="hljs-number">0</span>
+    <span class="hljs-keyword">assert</span> np.isinf(bits([<span class="hljs-number">.5</span>, <span class="hljs-number">.5</span>], [<span class="hljs-number">1</span>, <span class="hljs-number">0</span>]))
+
+    <span class="hljs-comment"># 甲组和乙组分别有四条记录，1 表示当天发生了降雨。</span>
+    group = np.array([<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>])
+    y = np.array([<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>])
+    conditional = np.array([y[group == k].mean() <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> (<span class="hljs-number">0</span>, <span class="hljs-number">1</span>)])
+    prob = conditional[group]
+    <span class="hljs-keyword">assert</span> np.isclose(y.mean(), prob.mean())
+    residual = y - prob
+    irreducible = np.mean(residual**<span class="hljs-number">2</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;分组概率&quot;</span>, conditional, <span class="hljs-string">&quot;总体概率&quot;</span>, prob.mean())
+    <span class="hljs-keyword">for</span> estimate <span class="hljs-keyword">in</span> (np.array([<span class="hljs-number">.5</span>, <span class="hljs-number">.5</span>]), conditional, np.array([<span class="hljs-number">.9</span>, <span class="hljs-number">.1</span>])):
+        pred = estimate[group]
+        extra = np.mean((prob - pred)**<span class="hljs-number">2</span>)
+        <span class="hljs-keyword">assert</span> np.isclose(np.mean(residual * (prob - pred)), <span class="hljs-number">0</span>)
+        <span class="hljs-keyword">assert</span> np.isclose(np.mean((y - pred)**<span class="hljs-number">2</span>), irreducible + extra)
+        nll = -np.mean(np.log2(np.where(y, pred, <span class="hljs-number">1</span> - pred)))
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;预测 <span class="hljs-subst">{estimate}</span>  平方损失 <span class="hljs-subst">{irreducible:<span class="hljs-number">.4</span>f}</span> + <span class="hljs-subst">{extra:<span class="hljs-number">.4</span>f}</span>  交叉熵 <span class="hljs-subst">{nll:<span class="hljs-number">.6</span>f}</span> bit&quot;</span>)
+    <span class="hljs-keyword">assert</span> np.isclose(irreducible, <span class="hljs-number">3</span>/<span class="hljs-number">16</span>)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+</details></section><section class="entry" id="00_tensors.py" data-ch="0"><small>00_tensors.py</small><h3>用双循环验证 einsum，定位广播和多头重排中形状正确、内容错误的情形。</h3><div class="tags"><a href="00-01-tensors.html"><small>00.01</small>张量编程入门：给每个轴起个名字</a></div><pre><code>python3 examples/00_tensors.py</code></pre><a class="download" href="examples/00_tensors.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用双循环验证 einsum，定位广播和多头重排中形状正确、内容错误的情形。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    x = np.array([[<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>], [<span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>]])
+    w = np.array([[<span class="hljs-number">1</span>, <span class="hljs-number">2</span>], [<span class="hljs-number">1</span>, <span class="hljs-number">0</span>], [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>]])
+    y = np.einsum(<span class="hljs-string">&quot;td,do-&gt;to&quot;</span>, x, w)
+    np.testing.assert_array_equal(y, [[<span class="hljs-number">3</span>, <span class="hljs-number">5</span>], [<span class="hljs-number">9</span>, <span class="hljs-number">14</span>]])
+    np.testing.assert_array_equal(y, x @ w)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;逐位置投影&quot;</span>, y.tolist())
+
+    <span class="hljs-comment"># 恰好 B == D，少写两个单例轴也能运行。</span>
+    tokens = np.ones((<span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">2</span>))
+    gain = np.array([<span class="hljs-number">2</span>, <span class="hljs-number">5</span>])
+    by_batch = tokens * gain[:, <span class="hljs-literal">None</span>, <span class="hljs-literal">None</span>]
+    by_feature = tokens * gain
+    <span class="hljs-keyword">assert</span> by_batch.shape == by_feature.shape == tokens.shape
+    np.testing.assert_array_equal(by_batch[:, <span class="hljs-number">0</span>], [[<span class="hljs-number">2</span>, <span class="hljs-number">2</span>], [<span class="hljs-number">5</span>, <span class="hljs-number">5</span>]])
+    np.testing.assert_array_equal(by_feature[:, <span class="hljs-number">0</span>], [[<span class="hljs-number">2</span>, <span class="hljs-number">5</span>], [<span class="hljs-number">2</span>, <span class="hljs-number">5</span>]])
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;首个位置，按样本与按特征&quot;</span>, by_batch[:, <span class="hljs-number">0</span>].tolist(), by_feature[:, <span class="hljs-number">0</span>].tolist())
+
+    <span class="hljs-comment"># 每个位置四个数，拆成两个头，每个头两个数。</span>
+    packed = np.arange(<span class="hljs-number">12</span>).reshape(<span class="hljs-number">1</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>)
+    split = packed.reshape(<span class="hljs-number">1</span>, <span class="hljs-number">3</span>, <span class="hljs-number">2</span>, <span class="hljs-number">2</span>).transpose(<span class="hljs-number">0</span>, <span class="hljs-number">2</span>, <span class="hljs-number">1</span>, <span class="hljs-number">3</span>)
+    wrong = packed.reshape(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">2</span>)
+    <span class="hljs-keyword">assert</span> split.shape == wrong.shape
+    np.testing.assert_array_equal(split[<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>], [<span class="hljs-number">4</span>, <span class="hljs-number">5</span>])
+    np.testing.assert_array_equal(wrong[<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>], [<span class="hljs-number">2</span>, <span class="hljs-number">3</span>])
+    np.testing.assert_array_equal(split.transpose(<span class="hljs-number">0</span>, <span class="hljs-number">2</span>, <span class="hljs-number">1</span>, <span class="hljs-number">3</span>).reshape(packed.shape), packed)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;第一个头的第二个位置&quot;</span>, split[<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>], <span class="hljs-string">&quot;直接改形状得到&quot;</span>, wrong[<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>])
+
+    <span class="hljs-comment"># 故意让 B、H、T、S、d 互不相等，以便及早发现轴错位。</span>
+    rng = np.random.default_rng(<span class="hljs-number">336</span>)
+    b, h, t, s, d = <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>
+    q = rng.normal(size=(b, h, t, d))
+    k = rng.normal(size=(b, h, s, d))
+    scores = np.einsum(<span class="hljs-string">&quot;bhtd,bhsd-&gt;bhts&quot;</span>, q, k)
+    direct = np.empty((b, h, t, s))
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(t):
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(s):
+            direct[:, :, i, j] = (q[:, :, i] * k[:, :, j]).<span class="hljs-built_in">sum</span>(axis=-<span class="hljs-number">1</span>)
+    np.testing.assert_allclose(scores, direct, atol=<span class="hljs-number">1e-12</span>)
+    np.testing.assert_allclose(scores, q @ k.swapaxes(-<span class="hljs-number">2</span>, -<span class="hljs-number">1</span>), atol=<span class="hljs-number">1e-12</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;未缩放的注意力分数&quot;</span>, scores.shape, <span class="hljs-string">&quot;最大误差&quot;</span>, np.<span class="hljs-built_in">max</span>(np.<span class="hljs-built_in">abs</span>(scores - direct)))
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+</details></section><section class="entry" id="01_attention_backward.py" data-ch="1"><small>01_attention_backward.py</small><h3>手写单头因果注意力与 RMSNorm 的反向传播，用双精度中心差分逐项验算。</h3><div class="tags"><a href="01-03-attention.html"><small>01.03</small>因果注意力与掩码的边界条件</a><a href="01-04-residual.html"><small>01.04</small>残差流、归一化与门控前馈网络</a></div><pre><code>python3 examples/01_attention_backward.py</code></pre><a class="download" href="examples/01_attention_backward.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;手写单头因果注意力与 RMSNorm 的反向传播，用双精度中心差分逐项验算。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -77,7 +304,63 @@
     main()
 
 </code></pre>
-</details></section><section class="entry" id="01_decode.py" data-ch="0"><small>01_decode.py</small><h3>比较 Top-p、贪心和有限集合的语法约束。依赖 NumPy。</h3><div class="tags"><a href="01-09-decoding.html"><small>01.09</small>从温度采样到结构化输出</a></div><pre><code>python3 examples/01_decode.py</code></pre><a class="download" href="examples/01_decode.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;比较 Top-p、贪心和有限集合的语法约束。依赖 NumPy。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="01_context.py" data-ch="1"><small>01_context.py</small><h3>穷举多线索阅读的可见性上限，并用二维门控记忆做一次别名冲突实验。</h3><div class="tags"><a href="01-10-long-context.html"><small>01.10</small>长上下文，能装下的资料有多少真的用上了</a></div><pre><code>python3 examples/01_context.py</code></pre><a class="download" href="examples/01_context.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;穷举多线索阅读的可见性上限，并用二维门控记忆做一次别名冲突实验。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> combinations
+<span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> comb
+
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">coverage</span>(<span class="hljs-params">n, width, needles=<span class="hljs-number">3</span></span>):
+    <span class="hljs-string">&quot;&quot;&quot;阅读器只看最后 width 格，所有线索位置等可能，禁止凭空猜答案。&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> (<span class="hljs-number">1</span> &lt;= needles &lt;= n <span class="hljs-keyword">and</span> <span class="hljs-number">0</span> &lt;= width &lt;= n):
+        <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;线索数量或窗口宽度超出范围&quot;</span>)
+    positions = np.array(<span class="hljs-built_in">list</span>(combinations(<span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>), needles)))
+    visible = positions &gt; n - width
+    rates = np.array([visible.mean(), visible.<span class="hljs-built_in">any</span>(<span class="hljs-number">1</span>).mean(), visible.<span class="hljs-built_in">all</span>(<span class="hljs-number">1</span>).mean()])
+    exact = [width / n, <span class="hljs-number">1</span> - comb(n - width, needles) / comb(n, needles),
+             comb(width, needles) / comb(n, needles)]
+    np.testing.assert_allclose(rates, exact)
+    <span class="hljs-keyword">return</span> rates
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">write</span>(<span class="hljs-params">state, key, value, decay=<span class="hljs-number">1.</span>, strength=<span class="hljs-number">1.</span></span>):
+    <span class="hljs-string">&quot;&quot;&quot;S 的行对应值维度，列对应键维度。单头门控 delta 更新，键取单位向量。&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> np.isclose(key @ key, <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;本例要求单位键&quot;</span>)
+    faded = decay * state
+    <span class="hljs-keyword">return</span> faded + strength * np.outer(value - faded @ key, key)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    <span class="hljs-keyword">for</span> width <span class="hljs-keyword">in</span> (<span class="hljs-number">0</span>, <span class="hljs-number">2</span>, <span class="hljs-number">4</span>, <span class="hljs-number">8</span>, <span class="hljs-number">12</span>, <span class="hljs-number">16</span>):
+        per_fact, some, all_found = coverage(<span class="hljs-number">16</span>, width)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;末 <span class="hljs-subst">{width:2d}</span> 格  逐条 <span class="hljs-subst">{per_fact:<span class="hljs-number">.1</span>%}</span>  至少一条 <span class="hljs-subst">{some:<span class="hljs-number">.1</span>%}</span>  三条全有 <span class="hljs-subst">{all_found:<span class="hljs-number">.1</span>%}</span>&quot;</span>)
+    np.testing.assert_allclose(coverage(<span class="hljs-number">16</span>, <span class="hljs-number">8</span>), [<span class="hljs-number">.5</span>, <span class="hljs-number">.9</span>, <span class="hljs-number">.1</span>])
+
+    <span class="hljs-comment"># 将标量 7 写到键 e1，再把 3 写到另一个键。看原来的 7 是否仍可读出。</span>
+    e1, e2 = np.eye(<span class="hljs-number">2</span>)
+    state = write(np.zeros((<span class="hljs-number">1</span>, <span class="hljs-number">2</span>)), e1, np.array([<span class="hljs-number">7.</span>]))
+    <span class="hljs-keyword">for</span> name, key, decay, strength, expected <span class="hljs-keyword">in</span> [
+        (<span class="hljs-string">&quot;正交&quot;</span>, e2, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">7</span>),
+        (<span class="hljs-string">&quot;重叠&quot;</span>, (e1 + e2) / np.sqrt(<span class="hljs-number">2</span>), <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">3.5</span> + <span class="hljs-number">3</span> / np.sqrt(<span class="hljs-number">2</span>)),
+        (<span class="hljs-string">&quot;相同&quot;</span>, e1, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">3</span>),
+        (<span class="hljs-string">&quot;减半写入&quot;</span>, e1, <span class="hljs-number">1</span>, <span class="hljs-number">.5</span>, <span class="hljs-number">5</span>),
+        (<span class="hljs-string">&quot;正交但衰减&quot;</span>, e2, <span class="hljs-number">.9</span>, <span class="hljs-number">1</span>, <span class="hljs-number">6.3</span>),
+    ]:
+        updated = write(state, key, np.array([<span class="hljs-number">3.</span>]), decay, strength)
+        original = (updated @ e1).item()
+        np.testing.assert_allclose(original, expected)
+        <span class="hljs-keyword">if</span> strength == <span class="hljs-number">1</span>:
+            np.testing.assert_allclose(updated @ key, [<span class="hljs-number">3.</span>])
+        <span class="hljs-built_in">print</span>(name, <span class="hljs-string">f&quot;从第一个键读回 <span class="hljs-subst">{original:<span class="hljs-number">.4</span>f}</span>&quot;</span>)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+</details></section><section class="entry" id="01_decode.py" data-ch="1"><small>01_decode.py</small><h3>比较 Top-p、贪心和有限集合的语法约束。依赖 NumPy。</h3><div class="tags"><a href="01-09-decoding.html"><small>01.09</small>从温度采样到结构化输出</a></div><pre><code>python3 examples/01_decode.py</code></pre><a class="download" href="examples/01_decode.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;比较 Top-p、贪心和有限集合的语法约束。依赖 NumPy。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> json
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -136,7 +419,7 @@
     main()
 
 </code></pre>
-</details></section><section class="entry" id="01_decoder.py" data-ch="0"><small>01_decoder.py</small><h3>NumPy 单层 Pre-RMSNorm 解码器。核对批量计算与增量解码，无需下载权重。</h3><div class="tags"><a href="01-02-transformer.html"><small>01.02</small>从零搭建 Transformer 解码器</a><a href="01-03-attention.html"><small>01.03</small>因果注意力与掩码的边界条件</a><a href="01-04-residual.html"><small>01.04</small>残差流、归一化与门控前馈网络</a><a href="01-05-position.html"><small>01.05</small>RoPE 位置编码与长上下文外推</a><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a></div><pre><code>python3 examples/01_decoder.py</code></pre><a class="download" href="examples/01_decoder.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;NumPy 单层 Pre-RMSNorm 解码器。核对批量计算与增量解码，无需下载权重。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="01_decoder.py" data-ch="1"><small>01_decoder.py</small><h3>NumPy 单层 Pre-RMSNorm 解码器。核对批量计算与增量解码，无需下载权重。</h3><div class="tags"><a href="01-02-transformer.html"><small>01.02</small>从零搭建 Transformer 解码器</a><a href="01-03-attention.html"><small>01.03</small>因果注意力与掩码的边界条件</a><a href="01-04-residual.html"><small>01.04</small>残差流、归一化与门控前馈网络</a><a href="01-05-position.html"><small>01.05</small>RoPE 位置编码与长上下文外推</a><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a></div><pre><code>python3 examples/01_decoder.py</code></pre><a class="download" href="examples/01_decoder.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;NumPy 单层 Pre-RMSNorm 解码器。核对批量计算与增量解码，无需下载权重。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -213,7 +496,7 @@
     main()
 
 </code></pre>
-</details></section><section class="entry" id="01_gradients.py" data-ch="0"><small>01_gradients.py</small><h3>用中心差分验证语言模型输出层的梯度，依赖 NumPy。</h3><div class="tags"><a href="01-01-gradients.html"><small>01.01</small>从交叉熵到反向传播</a><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a></div><pre><code>python3 examples/01_gradients.py</code></pre><a class="download" href="examples/01_gradients.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用中心差分验证语言模型输出层的梯度，依赖 NumPy。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="01_gradients.py" data-ch="1"><small>01_gradients.py</small><h3>用中心差分验证语言模型输出层的梯度，依赖 NumPy。</h3><div class="tags"><a href="01-01-gradients.html"><small>01.01</small>从交叉熵到反向传播</a><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a></div><pre><code>python3 examples/01_gradients.py</code></pre><a class="download" href="examples/01_gradients.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用中心差分验证语言模型输出层的梯度，依赖 NumPy。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -258,7 +541,7 @@
     main()
 
 </code></pre>
-</details></section><section class="entry" id="01_kv.py" data-ch="0"><small>01_kv.py</small><h3>MLA 简化实验，证明投影吸收的等价性。仅含单头，不含偏置及归一化。</h3><div class="tags"><a href="01-06-kv.html"><small>01.06</small>KV 缓存、GQA 与 MLA 的显存账本</a></div><pre><code>python3 examples/01_kv.py</code></pre><a class="download" href="examples/01_kv.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;MLA 简化实验，证明投影吸收的等价性。仅含单头，不含偏置及归一化。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="01_kv.py" data-ch="1"><small>01_kv.py</small><h3>MLA 简化实验，证明投影吸收的等价性。仅含单头，不含偏置及归一化。</h3><div class="tags"><a href="01-06-kv.html"><small>01.06</small>KV 缓存、GQA 与 MLA 的显存账本</a></div><pre><code>python3 examples/01_kv.py</code></pre><a class="download" href="examples/01_kv.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;MLA 简化实验，证明投影吸收的等价性。仅含单头，不含偏置及归一化。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -296,7 +579,7 @@
     main()
 
 </code></pre>
-</details></section><section class="entry" id="01_moe.py" data-ch="0"><small>01_moe.py</small><h3>比较 MoE 两种路由梯度，核对按专家派发、按词元合并和容量溢出的影响。</h3><div class="tags"><a href="01-07-moe.html"><small>01.07</small>混合专家 MoE 的路由与负载均衡</a></div><pre><code>python3 examples/01_moe.py</code></pre><a class="download" href="examples/01_moe.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;比较 MoE 两种路由梯度，核对按专家派发、按词元合并和容量溢出的影响。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="01_moe.py" data-ch="1"><small>01_moe.py</small><h3>比较 MoE 两种路由梯度，核对按专家派发、按词元合并和容量溢出的影响。</h3><div class="tags"><a href="01-07-moe.html"><small>01.07</small>混合专家 MoE 的路由与负载均衡</a></div><pre><code>python3 examples/01_moe.py</code></pre><a class="download" href="examples/01_moe.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;比较 MoE 两种路由梯度，核对按专家派发、按词元合并和容量溢出的影响。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -375,7 +658,7 @@
     main()
 
 </code></pre>
-</details></section><section class="entry" id="01_rope_gqa.py" data-ch="0"><small>01_rope_gqa.py</small><h3>验证 RoPE 平移不变性、分组查询和滑动窗口解码的缓存重编号。</h3><div class="tags"><a href="01-05-position.html"><small>01.05</small>RoPE 位置编码与长上下文外推</a><a href="01-06-kv.html"><small>01.06</small>KV 缓存、GQA 与 MLA 的显存账本</a></div><pre><code>python3 examples/01_rope_gqa.py</code></pre><a class="download" href="examples/01_rope_gqa.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;验证 RoPE 平移不变性、分组查询和滑动窗口解码的缓存重编号。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="01_rope_gqa.py" data-ch="1"><small>01_rope_gqa.py</small><h3>验证 RoPE 平移不变性、分组查询和滑动窗口解码的缓存重编号。</h3><div class="tags"><a href="01-05-position.html"><small>01.05</small>RoPE 位置编码与长上下文外推</a><a href="01-06-kv.html"><small>01.06</small>KV 缓存、GQA 与 MLA 的显存账本</a></div><pre><code>python3 examples/01_rope_gqa.py</code></pre><a class="download" href="examples/01_rope_gqa.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;验证 RoPE 平移不变性、分组查询和滑动窗口解码的缓存重编号。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -457,7 +740,7 @@
     main()
 
 </code></pre>
-</details></section><section class="entry" id="01_ssm.py" data-ch="0"><small>01_ssm.py</small><h3>对比顺序递推、并行前缀扫描、平移不变卷积。仅需 NumPy。</h3><div class="tags"><a href="01-08-ssm.html"><small>01.08</small>从线性递推到选择性状态空间模型</a></div><pre><code>python3 examples/01_ssm.py</code></pre><a class="download" href="examples/01_ssm.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;对比顺序递推、并行前缀扫描、平移不变卷积。仅需 NumPy。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="01_ssm.py" data-ch="1"><small>01_ssm.py</small><h3>对比顺序递推、并行前缀扫描、平移不变卷积。仅需 NumPy。</h3><div class="tags"><a href="01-08-ssm.html"><small>01.08</small>从线性递推到选择性状态空间模型</a></div><pre><code>python3 examples/01_ssm.py</code></pre><a class="download" href="examples/01_ssm.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;对比顺序递推、并行前缀扫描、平移不变卷积。仅需 NumPy。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -505,7 +788,7 @@
     main()
 
 </code></pre>
-</details></section><section class="entry" id="02_adamw.py" data-ch="1"><small>02_adamw.py</small><h3>单参数的 AdamW 与 Adam + L2 对照。使用 Python 标准库。</h3><div class="tags"><a href="02-05-optimization.html"><small>02.05</small>从 AdamW 到学习率调度</a></div><pre><code>python3 examples/02_adamw.py</code></pre><a class="download" href="examples/02_adamw.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;单参数的 AdamW 与 Adam + L2 对照。使用 Python 标准库。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="02_adamw.py" data-ch="2"><small>02_adamw.py</small><h3>单参数的 AdamW 与 Adam + L2 对照。使用 Python 标准库。</h3><div class="tags"><a href="02-05-optimization.html"><small>02.05</small>从 AdamW 到学习率调度</a></div><pre><code>python3 examples/02_adamw.py</code></pre><a class="download" href="examples/02_adamw.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;单参数的 AdamW 与 Adam + L2 对照。使用 Python 标准库。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> isclose, sqrt
 
 
@@ -541,7 +824,7 @@
     <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Adam + L2:&quot;</span>, coupled)
 
 </code></pre>
-</details></section><section class="entry" id="02_bpe.py" data-ch="1"><small>02_bpe.py</small><h3>教学版 byte BPE。每条输入是一个训练单位，合并不跨单位，Python 3.9+。</h3><div class="tags"><a href="02-01-tokenization.html"><small>02.01</small>分词器如何分配模型的阅读预算</a><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a></div><pre><code>python3 examples/02_bpe.py</code></pre><a class="download" href="examples/02_bpe.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;教学版 byte BPE。每条输入是一个训练单位，合并不跨单位，Python 3.9+。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="02_bpe.py" data-ch="2"><small>02_bpe.py</small><h3>教学版 byte BPE。每条输入是一个训练单位，合并不跨单位，Python 3.9+。</h3><div class="tags"><a href="02-01-tokenization.html"><small>02.01</small>分词器如何分配模型的阅读预算</a><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a></div><pre><code>python3 examples/02_bpe.py</code></pre><a class="download" href="examples/02_bpe.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;教学版 byte BPE。每条输入是一个训练单位，合并不跨单位，Python 3.9+。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> Counter
 
 
@@ -602,7 +885,7 @@
                 <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;trained on&quot;</span>, training[<span class="hljs-number">0</span>], <span class="hljs-string">&quot;text&quot;</span>, text, <span class="hljs-string">&quot;tokens&quot;</span>, <span class="hljs-built_in">len</span>(ids))
 
 </code></pre>
-</details></section><section class="entry" id="02_budget.py" data-ch="1"><small>02_budget.py</small><h3>稠密模型的粗略训练预算，单位采用十进制 SI。无需第三方依赖。</h3><div class="tags"><a href="02-04-scaling.html"><small>02.04</small>Scaling Laws 与训练预算的反推</a></div><pre><code>python3 examples/02_budget.py</code></pre><a class="download" href="examples/02_budget.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;稠密模型的粗略训练预算，单位采用十进制 SI。无需第三方依赖。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="02_budget.py" data-ch="2"><small>02_budget.py</small><h3>稠密模型的粗略训练预算，单位采用十进制 SI。无需第三方依赖。</h3><div class="tags"><a href="02-04-scaling.html"><small>02.04</small>Scaling Laws 与训练预算的反推</a></div><pre><code>python3 examples/02_budget.py</code></pre><a class="download" href="examples/02_budget.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;稠密模型的粗略训练预算，单位采用十进制 SI。无需第三方依赖。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> isclose, sqrt
 
 
@@ -626,7 +909,7 @@
     <span class="hljs-keyword">assert</span> isclose(n1 / n2, sqrt(<span class="hljs-number">2</span>)) <span class="hljs-keyword">and</span> isclose(d1 / d2, sqrt(<span class="hljs-number">2</span>))
 
 </code></pre>
-</details></section><section class="entry" id="02_isoflops.py" data-ch="1"><small>02_isoflops.py</small><h3>IsoFLOPs 留出验证。用合成损失检查等算力曲线拟合、最优规模预测及边界拒绝。</h3><div class="tags"><a href="02-04-scaling.html"><small>02.04</small>Scaling Laws 与训练预算的反推</a><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a></div><pre><code>python3 examples/02_isoflops.py</code></pre><a class="download" href="examples/02_isoflops.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;IsoFLOPs 留出验证。用合成损失检查等算力曲线拟合、最优规模预测及边界拒绝。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="02_isoflops.py" data-ch="2"><small>02_isoflops.py</small><h3>IsoFLOPs 留出验证。用合成损失检查等算力曲线拟合、最优规模预测及边界拒绝。</h3><div class="tags"><a href="02-04-scaling.html"><small>02.04</small>Scaling Laws 与训练预算的反推</a><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a></div><pre><code>python3 examples/02_isoflops.py</code></pre><a class="download" href="examples/02_isoflops.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;IsoFLOPs 留出验证。用合成损失检查等算力曲线拟合、最优规模预测及边界拒绝。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 <span class="hljs-comment"># C 以 6e17 FLOPs 为单位，N 和 D 分别以 1e8 参数、1e9 token 为单位。</span>
@@ -683,7 +966,7 @@
         <span class="hljs-keyword">raise</span> AssertionError(<span class="hljs-string">&quot;单调下降曲线不应返回内部最优点&quot;</span>)
 
 </code></pre>
-</details></section><section class="entry" id="02_minhash.py" data-ch="1"><small>02_minhash.py</small><h3>MinHash 去重实验。对照真相似度、候选概率、精排结果和文档方向覆盖率。</h3><div class="tags"><a href="02-02-corpus.html"><small>02.02</small>预训练语料的清洗、去重与配比</a><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a></div><pre><code>python3 examples/02_minhash.py</code></pre><a class="download" href="examples/02_minhash.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;MinHash 去重实验。对照真相似度、候选概率、精排结果和文档方向覆盖率。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="02_minhash.py" data-ch="2"><small>02_minhash.py</small><h3>MinHash 去重实验。对照真相似度、候选概率、精排结果和文档方向覆盖率。</h3><div class="tags"><a href="02-02-corpus.html"><small>02.02</small>预训练语料的清洗、去重与配比</a><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a></div><pre><code>python3 examples/02_minhash.py</code></pre><a class="download" href="examples/02_minhash.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;MinHash 去重实验。对照真相似度、候选概率、精排结果和文档方向覆盖率。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> combinations
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -741,7 +1024,7 @@
     <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;short passage in page: J=0.01 coverage=1.00&quot;</span>)
 
 </code></pre>
-</details></section><section class="entry" id="02_packing.py" data-ch="1"><small>02_packing.py</small><h3>验证打包训练的损失、梯度和文档隔离。仅需 NumPy，使用单头因果注意力。</h3><div class="tags"><a href="02-03-objectives.html"><small>02.03</small>训练目标与样本拼接的边界条件</a><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a></div><pre><code>python3 examples/02_packing.py</code></pre><a class="download" href="examples/02_packing.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;验证打包训练的损失、梯度和文档隔离。仅需 NumPy，使用单头因果注意力。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="02_packing.py" data-ch="2"><small>02_packing.py</small><h3>验证打包训练的损失、梯度和文档隔离。仅需 NumPy，使用单头因果注意力。</h3><div class="tags"><a href="02-03-objectives.html"><small>02.03</small>训练目标与样本拼接的边界条件</a><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a></div><pre><code>python3 examples/02_packing.py</code></pre><a class="download" href="examples/02_packing.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;验证打包训练的损失、梯度和文档隔离。仅需 NumPy，使用单头因果注意力。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 rng = np.random.default_rng(<span class="hljs-number">7</span>)
@@ -790,7 +1073,7 @@ bos, eos = <span class="hljs-number">0</span>, <span class="hljs-number">1</span
     <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;without isolation, max |B loss change|:&quot;</span>, np.<span class="hljs-built_in">abs</span>(leaked[<span class="hljs-built_in">len</span>(la):] - lb).<span class="hljs-built_in">max</span>())
 
 </code></pre>
-</details></section><section class="entry" id="02_replay.py" data-ch="1"><small>02_replay.py</small><h3>断点回放实验。区分忘记恢复 AdamW 动量和忘记恢复采样随机状态的可见信号。</h3><div class="tags"><a href="02-06-debugging.html"><small>02.06</small>训练稳定性与故障回放</a></div><pre><code>python3 examples/02_replay.py</code></pre><a class="download" href="examples/02_replay.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;断点回放实验。区分忘记恢复 AdamW 动量和忘记恢复采样随机状态的可见信号。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="02_replay.py" data-ch="2"><small>02_replay.py</small><h3>断点回放实验。区分忘记恢复 AdamW 动量和忘记恢复采样随机状态的可见信号。</h3><div class="tags"><a href="02-06-debugging.html"><small>02.06</small>训练稳定性与故障回放</a></div><pre><code>python3 examples/02_replay.py</code></pre><a class="download" href="examples/02_replay.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;断点回放实验。区分忘记恢复 AdamW 动量和忘记恢复采样随机状态的可见信号。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">from</span> copy <span class="hljs-keyword">import</span> deepcopy
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -841,7 +1124,7 @@ bos, eos = <span class="hljs-number">0</span>, <span class="hljs-number">1</span
               <span class="hljs-string">f&#x27;loss17=<span class="hljs-subst">{replay[<span class="hljs-number">1</span>][<span class="hljs-string">&quot;loss&quot;</span>]:<span class="hljs-number">.6</span>f}</span>, max_weight_error16=<span class="hljs-subst">{diff:<span class="hljs-number">.6</span>f}</span>&#x27;</span>)
 
 </code></pre>
-</details></section><section class="entry" id="02_visibility.py" data-ch="1"><small>02_visibility.py</small><h3>可见范围实验。用计数模型量出左右文提供的信息，比较候选答案的两种排序。</h3><div class="tags"><a href="02-08-evolution.html"><small>02.08</small>从 BERT、GPT 到 Llama，怎样读懂预训练路线</a></div><pre><code>python3 examples/02_visibility.py</code></pre><a class="download" href="examples/02_visibility.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;可见范围实验。用计数模型量出左右文提供的信息，比较候选答案的两种排序。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="02_visibility.py" data-ch="2"><small>02_visibility.py</small><h3>可见范围实验。用计数模型量出左右文提供的信息，比较候选答案的两种排序。</h3><div class="tags"><a href="02-08-evolution.html"><small>02.08</small>从 BERT、GPT 到 Llama，怎样读懂预训练路线</a></div><pre><code>python3 examples/02_visibility.py</code></pre><a class="download" href="examples/02_visibility.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;可见范围实验。用计数模型量出左右文提供的信息，比较候选答案的两种排序。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> defaultdict
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -884,7 +1167,7 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;candidate sums:&quot;</span>, sums.<span class="hljs-built_in">round</span>(<span class="hljs-number">5</span>), <span class="hljs-string">&quot;means:&quot;</span>, means.<span class="hljs-built_in">round</span>(<span class="hljs-number">5</span>))
 
 </code></pre>
-</details></section><section class="entry" id="03_advantage.py" data-ch="2"><small>03_advantage.py</small><h3>验证 GAE 的终止处理、PPO 裁剪方向和单个提示下的组内优势。</h3><div class="tags"><a href="03-04-mdp.html"><small>03.04</small>从 MDP 到策略梯度与 GAE</a><a href="03-05-ppo.html"><small>03.05</small>RLHF 与 PPO：从采样到受约束更新</a><a href="03-07-grpo.html"><small>03.07</small>GRPO、可验证奖励与 DeepSeek-R1</a></div><pre><code>python3 examples/03_advantage.py</code></pre><a class="download" href="examples/03_advantage.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;验证 GAE 的终止处理、PPO 裁剪方向和单个提示下的组内优势。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="03_advantage.py" data-ch="3"><small>03_advantage.py</small><h3>验证 GAE 的终止处理、PPO 裁剪方向和单个提示下的组内优势。</h3><div class="tags"><a href="03-04-mdp.html"><small>03.04</small>从 MDP 到策略梯度与 GAE</a><a href="03-05-ppo.html"><small>03.05</small>RLHF 与 PPO：从采样到受约束更新</a><a href="03-07-grpo.html"><small>03.07</small>GRPO、可验证奖励与 DeepSeek-R1</a></div><pre><code>python3 examples/03_advantage.py</code></pre><a class="download" href="examples/03_advantage.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;验证 GAE 的终止处理、PPO 裁剪方向和单个提示下的组内优势。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -923,7 +1206,7 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;GAE&quot;</span>, a, <span class="hljs-string">&quot;裁剪目标&quot;</span>, terms, <span class="hljs-string">&quot;组内优势&quot;</span>, g.<span class="hljs-built_in">round</span>(<span class="hljs-number">4</span>))
 
 </code></pre>
-</details></section><section class="entry" id="03_lora.py" data-ch="2"><small>03_lora.py</small><h3>验证 LoRA 初始梯度、合并等价性与低秩拟合。</h3><div class="tags"><a href="03-02-lora.html"><small>03.02</small>参数高效微调：LoRA 与 QLoRA</a></div><pre><code>python3 examples/03_lora.py</code></pre><a class="download" href="examples/03_lora.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;验证 LoRA 初始梯度、合并等价性与低秩拟合。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="03_lora.py" data-ch="3"><small>03_lora.py</small><h3>验证 LoRA 初始梯度、合并等价性与低秩拟合。</h3><div class="tags"><a href="03-02-lora.html"><small>03.02</small>参数高效微调：LoRA 与 QLoRA</a></div><pre><code>python3 examples/03_lora.py</code></pre><a class="download" href="examples/03_lora.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;验证 LoRA 初始梯度、合并等价性与低秩拟合。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -970,7 +1253,7 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     main()
 
 </code></pre>
-</details></section><section class="entry" id="03_ppo_step.py" data-ch="2"><small>03_ppo_step.py</small><h3>跟踪 PPO 的两步生成样本，从参考惩罚到 GAE、策略裁剪与梯度检查。</h3><div class="tags"><a href="03-05-ppo.html"><small>03.05</small>RLHF 与 PPO：从采样到受约束更新</a></div><pre><code>python3 examples/03_ppo_step.py</code></pre><a class="download" href="examples/03_ppo_step.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;跟踪 PPO 的两步生成样本，从参考惩罚到 GAE、策略裁剪与梯度检查。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="03_ppo_step.py" data-ch="3"><small>03_ppo_step.py</small><h3>跟踪 PPO 的两步生成样本，从参考惩罚到 GAE、策略裁剪与梯度检查。</h3><div class="tags"><a href="03-05-ppo.html"><small>03.05</small>RLHF 与 PPO：从采样到受约束更新</a></div><pre><code>python3 examples/03_ppo_step.py</code></pre><a class="download" href="examples/03_ppo_step.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;跟踪 PPO 的两步生成样本，从参考惩罚到 GAE、策略裁剪与梯度检查。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -1027,7 +1310,7 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     main()
 
 </code></pre>
-</details></section><section class="entry" id="03_preference.py" data-ch="2"><small>03_preference.py</small><h3>一个提示、两条回答的 Bradley–Terry 拟合、KL 正则最优策略与 DPO 对照。</h3><div class="tags"><a href="03-03-reward.html"><small>03.03</small>奖励模型：把人类比较转成学习信号</a><a href="03-06-dpo.html"><small>03.06</small>DPO 与离线偏好优化</a><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a></div><pre><code>python3 examples/03_preference.py</code></pre><a class="download" href="examples/03_preference.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;一个提示、两条回答的 Bradley–Terry 拟合、KL 正则最优策略与 DPO 对照。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="03_preference.py" data-ch="3"><small>03_preference.py</small><h3>一个提示、两条回答的 Bradley–Terry 拟合、KL 正则最优策略与 DPO 对照。</h3><div class="tags"><a href="03-03-reward.html"><small>03.03</small>奖励模型：把人类比较转成学习信号</a><a href="03-06-dpo.html"><small>03.06</small>DPO 与离线偏好优化</a><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a></div><pre><code>python3 examples/03_preference.py</code></pre><a class="download" href="examples/03_preference.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;一个提示、两条回答的 Bradley–Terry 拟合、KL 正则最优策略与 DPO 对照。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -1060,7 +1343,60 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     <span class="hljs-keyword">assert</span> np.isclose(p2, <span class="hljs-number">4</span> / <span class="hljs-number">7</span>)
 
 </code></pre>
-</details></section><section class="entry" id="03_sampling.py" data-ch="2"><small>03_sampling.py</small><h3>独立二分类采样的精确概率。</h3><div class="tags"><a href="03-08-distillation.html"><small>03.08</small>推理蒸馏与测试时计算</a></div><pre><code>python3 examples/03_sampling.py</code></pre><a class="download" href="examples/03_sampling.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;独立二分类采样的精确概率。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="03_rewards.py" data-ch="3"><small>03_rewards.py</small><h3>固定候选不重新采样，检查步骤聚合与评分细则怎样改变偏好和策略梯度。</h3><div class="tags"><a href="03-09-rewards.html"><small>03.09</small>结果奖励、过程监督与开放任务评分</a></div><pre><code>python3 examples/03_rewards.py</code></pre><a class="download" href="examples/03_rewards.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;固定候选不重新采样，检查步骤聚合与评分细则怎样改变偏好和策略梯度。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">process_scores</span>(<span class="hljs-params">steps</span>):
+    <span class="hljs-string">&quot;&quot;&quot;输入都是各步骤在此前正确时仍正确的条件概率。&quot;&quot;&quot;</span>
+    p = np.asarray(steps, dtype=<span class="hljs-built_in">float</span>)
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> p.size <span class="hljs-keyword">or</span> np.<span class="hljs-built_in">any</span>((p &lt; <span class="hljs-number">0</span>) | (p &gt; <span class="hljs-number">1</span>)):
+        <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;至少需要一个合法概率&quot;</span>)
+    <span class="hljs-keyword">return</span> p.mean(), p.<span class="hljs-built_in">min</span>(), p.prod()
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">policy_effect</span>(<span class="hljs-params">rewards</span>):
+    <span class="hljs-comment"># 两个候选，均匀 softmax 策略。对期望奖励直接求导，用数值差分复核。</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">expected</span>(<span class="hljs-params">logits</span>):
+        p = np.exp(logits - logits.<span class="hljs-built_in">max</span>())
+        <span class="hljs-keyword">return</span> (p @ rewards) / p.<span class="hljs-built_in">sum</span>()
+    r = np.asarray(rewards, dtype=<span class="hljs-built_in">float</span>)
+    gradient = (r - r.mean()) / <span class="hljs-built_in">len</span>(r)
+    fd = np.array([(expected(d) - expected(-d)) / <span class="hljs-number">2e-6</span> <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> np.eye(<span class="hljs-built_in">len</span>(r)) * <span class="hljs-number">1e-6</span>])
+    np.testing.assert_allclose(fd, gradient, atol=<span class="hljs-number">1e-9</span>)
+    <span class="hljs-keyword">return</span> gradient
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    paths = {<span class="hljs-string">&quot;甲&quot;</span>: [<span class="hljs-number">.95</span>, <span class="hljs-number">.95</span>, <span class="hljs-number">.60</span>], <span class="hljs-string">&quot;乙&quot;</span>: [<span class="hljs-number">.82</span>, <span class="hljs-number">.82</span>, <span class="hljs-number">.82</span>], <span class="hljs-string">&quot;丙&quot;</span>: [<span class="hljs-number">.9</span>] * <span class="hljs-number">6</span>}
+    scores = np.array([process_scores(p) <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> paths.values()])
+    <span class="hljs-keyword">for</span> name, row <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(paths, scores):
+        <span class="hljs-built_in">print</span>(name, <span class="hljs-string">&quot;均值、最小、乘积&quot;</span>, row.<span class="hljs-built_in">round</span>(<span class="hljs-number">6</span>))
+    <span class="hljs-keyword">assert</span> scores.argmax(axis=<span class="hljs-number">0</span>).tolist() == [<span class="hljs-number">2</span>, <span class="hljs-number">2</span>, <span class="hljs-number">1</span>]
+    <span class="hljs-keyword">assert</span> scores[<span class="hljs-number">0</span>, <span class="hljs-number">0</span>] &gt; scores[<span class="hljs-number">1</span>, <span class="hljs-number">0</span>] <span class="hljs-keyword">and</span> scores[<span class="hljs-number">0</span>, <span class="hljs-number">2</span>] &lt; scores[<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]
+
+    <span class="hljs-comment"># 报告考查“数字正确、写出范围、标出来源、有对照表”。</span>
+    checks = np.array([[<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>], [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>]])
+    <span class="hljs-keyword">for</span> name, weights, must_be_correct, expected <span class="hljs-keyword">in</span> [
+        (<span class="hljs-string">&quot;只重呈现&quot;</span>, [<span class="hljs-number">.1</span>, <span class="hljs-number">.2</span>, <span class="hljs-number">.2</span>, <span class="hljs-number">.5</span>], <span class="hljs-literal">False</span>, [<span class="hljs-number">.5</span>, <span class="hljs-number">.9</span>]),
+        (<span class="hljs-string">&quot;调整权重&quot;</span>, [<span class="hljs-number">.5</span>, <span class="hljs-number">.2</span>, <span class="hljs-number">.2</span>, <span class="hljs-number">.1</span>], <span class="hljs-literal">False</span>, [<span class="hljs-number">.9</span>, <span class="hljs-number">.5</span>]),
+        (<span class="hljs-string">&quot;数字必过&quot;</span>, [<span class="hljs-number">.1</span>, <span class="hljs-number">.2</span>, <span class="hljs-number">.2</span>, <span class="hljs-number">.5</span>], <span class="hljs-literal">True</span>, [<span class="hljs-number">.5</span>, <span class="hljs-number">0</span>]),
+    ]:
+        reward = checks @ np.array(weights)
+        <span class="hljs-keyword">if</span> must_be_correct:
+            reward *= checks[:, <span class="hljs-number">0</span>]
+        np.testing.assert_allclose(reward, expected)
+        <span class="hljs-built_in">print</span>(name, <span class="hljs-string">&quot;奖励&quot;</span>, reward, <span class="hljs-string">&quot;期望奖励对两项 logit 的梯度&quot;</span>, policy_effect(reward))
+
+    <span class="hljs-comment"># 组内同时为零时，奖励没有方向。不能靠放大奖励恢复缺失的区别。</span>
+    np.testing.assert_allclose(policy_effect(np.zeros(<span class="hljs-number">2</span>)), [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>])
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+</details></section><section class="entry" id="03_sampling.py" data-ch="3"><small>03_sampling.py</small><h3>独立二分类采样的精确概率。</h3><div class="tags"><a href="03-08-distillation.html"><small>03.08</small>推理蒸馏与测试时计算</a></div><pre><code>python3 examples/03_sampling.py</code></pre><a class="download" href="examples/03_sampling.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;独立二分类采样的精确概率。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> comb, isclose
 
 
@@ -1083,7 +1419,7 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     <span class="hljs-keyword">assert</span> compare(<span class="hljs-number">0.4</span>, <span class="hljs-number">31</span>)[<span class="hljs-number">1</span>] &lt; <span class="hljs-number">0.4</span> &lt; <span class="hljs-number">0.6</span> &lt; compare(<span class="hljs-number">0.6</span>, <span class="hljs-number">31</span>)[<span class="hljs-number">1</span>]
 
 </code></pre>
-</details></section><section class="entry" id="03_sft.py" data-ch="2"><small>03_sft.py</small><h3>验证 SFT 标签右移、回答边界与 token 平均损失。</h3><div class="tags"><a href="03-01-sft.html"><small>03.01</small>监督微调：对话模板与损失掩码</a></div><pre><code>python3 examples/03_sft.py</code></pre><a class="download" href="examples/03_sft.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;验证 SFT 标签右移、回答边界与 token 平均损失。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="03_sft.py" data-ch="3"><small>03_sft.py</small><h3>验证 SFT 标签右移、回答边界与 token 平均损失。</h3><div class="tags"><a href="03-01-sft.html"><small>03.01</small>监督微调：对话模板与损失掩码</a></div><pre><code>python3 examples/03_sft.py</code></pre><a class="download" href="examples/03_sft.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;验证 SFT 标签右移、回答边界与 token 平均损失。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -1123,7 +1459,7 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     main()
 
 </code></pre>
-</details></section><section class="entry" id="03_sft_reduction.py" data-ch="2"><small>03_sft_reduction.py</small><h3>SFT 的分母会改变更新方向吗？用一个共享 logit 模拟两卡、两次梯度累积。</h3><div class="tags"><a href="03-01-sft.html"><small>03.01</small>监督微调：对话模板与损失掩码</a></div><pre><code>python3 examples/03_sft_reduction.py</code></pre><a class="download" href="examples/03_sft_reduction.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;SFT 的分母会改变更新方向吗？用一个共享 logit 模拟两卡、两次梯度累积。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="03_sft_reduction.py" data-ch="3"><small>03_sft_reduction.py</small><h3>SFT 的分母会改变更新方向吗？用一个共享 logit 模拟两卡、两次梯度累积。</h3><div class="tags"><a href="03-01-sft.html"><small>03.01</small>监督微调：对话模板与损失掩码</a></div><pre><code>python3 examples/03_sft_reduction.py</code></pre><a class="download" href="examples/03_sft_reduction.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;SFT 的分母会改变更新方向吗？用一个共享 logit 模拟两卡、两次梯度累积。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -1174,7 +1510,64 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     main()
 
 </code></pre>
-</details></section><section class="entry" id="03_temperature.py" data-ch="2"><small>03_temperature.py</small><h3>蒸馏温度与教师尾部概率。检查温度补偿梯度和合并尾部类别的 KL 下界。</h3><div class="tags"><a href="03-08-distillation.html"><small>03.08</small>推理蒸馏与测试时计算</a></div><pre><code>python3 examples/03_temperature.py</code></pre><a class="download" href="examples/03_temperature.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;蒸馏温度与教师尾部概率。检查温度补偿梯度和合并尾部类别的 KL 下界。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="03_synthetic.py" data-ch="3"><small>03_synthetic.py</small><h3>审计合成数据的谱系泄漏、筛选放大与定额采样，区分保留数量和原题覆盖。</h3><div class="tags"><a href="03-10-synthetic.html"><small>03.10</small>合成数据的自我改进与盲区审计</a></div><pre><code>python3 examples/03_synthetic.py</code></pre><a class="download" href="examples/03_synthetic.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;审计合成数据的谱系泄漏、筛选放大与定额采样，区分保留数量和原题覆盖。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">ancestry_split</span>():
+    roots = np.repeat(np.arange(<span class="hljs-number">100</span>), <span class="hljs-number">5</span>)  <span class="hljs-comment"># 每道种子生成五个改写，连续存储</span>
+    by_row = np.arange(<span class="hljs-built_in">len</span>(roots)) % <span class="hljs-number">5</span> == <span class="hljs-number">0</span>
+    by_root = roots % <span class="hljs-number">5</span> == <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> label, is_test, expected <span class="hljs-keyword">in</span> [(<span class="hljs-string">&quot;按行&quot;</span>, by_row, <span class="hljs-number">100</span>), (<span class="hljs-string">&quot;按原题&quot;</span>, by_root, <span class="hljs-number">0</span>)]:
+        train_roots = np.unique(roots[~is_test])
+        overlaps = np.isin(roots[is_test], train_roots).<span class="hljs-built_in">sum</span>()
+        <span class="hljs-built_in">print</span>(label, <span class="hljs-string">&quot;测试行数&quot;</span>, is_test.<span class="hljs-built_in">sum</span>(), <span class="hljs-string">&quot;其中训练见过原题&quot;</span>, overlaps)
+        <span class="hljs-keyword">assert</span> is_test.<span class="hljs-built_in">sum</span>() == <span class="hljs-number">100</span> <span class="hljs-keyword">and</span> overlaps == expected
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">retained_counts</span>(<span class="hljs-params">counts</span>):
+    <span class="hljs-comment"># 在两类中按固定的通过配额筛选。这是可手算的分布实验，未运行大模型。</span>
+    fractions = np.array([<span class="hljs-number">.8</span>, <span class="hljs-number">.4</span>])
+    <span class="hljs-keyword">return</span> counts * fractions
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    ancestry_split()
+    initial = np.array([<span class="hljs-number">500</span>, <span class="hljs-number">500</span>])
+    current = initial.copy()
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;初始&quot;</span>, current, <span class="hljs-string">f&quot;难题占比 <span class="hljs-subst">{current[<span class="hljs-number">1</span>] / current.<span class="hljs-built_in">sum</span>():<span class="hljs-number">.2</span>%}</span>&quot;</span>)
+    <span class="hljs-keyword">for</span> t, expected_pass <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>([<span class="hljs-number">.6</span>, <span class="hljs-number">2</span> / <span class="hljs-number">3</span>], start=<span class="hljs-number">1</span>):
+        submitted = current.<span class="hljs-built_in">sum</span>()
+        current = retained_counts(current)
+        pass_rate = current.<span class="hljs-built_in">sum</span>() / submitted
+        hard_share = current[<span class="hljs-number">1</span>] / current.<span class="hljs-built_in">sum</span>()
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;第&quot;</span>, t, <span class="hljs-string">&quot;轮&quot;</span>, current, <span class="hljs-string">f&quot;通过率 <span class="hljs-subst">{pass_rate:<span class="hljs-number">.2</span>%}</span>  难题占比 <span class="hljs-subst">{hard_share:<span class="hljs-number">.2</span>%}</span>&quot;</span>)
+        np.testing.assert_allclose(pass_rate, expected_pass)
+        np.testing.assert_allclose(hard_share, <span class="hljs-number">1</span> / (<span class="hljs-number">1</span> + <span class="hljs-number">2</span>**t))
+    two_rounds = current
+    <span class="hljs-keyword">assert</span> two_rounds.tolist() == [<span class="hljs-number">320</span>, <span class="hljs-number">80</span>]
+
+    <span class="hljs-comment"># 两轮后再从保留池采样，限制只保留相同数量或重采样补足缺额。</span>
+    unique = <span class="hljs-built_in">int</span>(<span class="hljs-built_in">min</span>(two_rounds))
+    weights = np.repeat([<span class="hljs-number">.5</span> / n <span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> two_rounds], two_rounds.astype(<span class="hljs-built_in">int</span>))
+    ess = <span class="hljs-number">1</span> / (weights @ weights)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;不重复均衡抽样至多 <span class="hljs-subst">{<span class="hljs-number">2</span> * unique}</span> 道，重加权的有效样本量 <span class="hljs-subst">{ess:<span class="hljs-number">.1</span>f}</span>&quot;</span>)
+    <span class="hljs-keyword">assert</span> np.isclose(ess, <span class="hljs-number">256</span>)
+    <span class="hljs-keyword">assert</span> np.isclose(weights[:<span class="hljs-number">320</span>].<span class="hljs-built_in">sum</span>(), <span class="hljs-number">.5</span>)
+
+    <span class="hljs-comment"># 验证器接受正确候选的概率为 0.9，接受错误候选的概率为 0.1。</span>
+    <span class="hljs-keyword">for</span> prior, expected <span class="hljs-keyword">in</span> [(<span class="hljs-number">.8</span>, <span class="hljs-number">36</span>/<span class="hljs-number">37</span>), (<span class="hljs-number">.2</span>, <span class="hljs-number">9</span>/<span class="hljs-number">13</span>)]:
+        true_kept, false_kept = <span class="hljs-number">.9</span> * prior, <span class="hljs-number">.1</span> * (<span class="hljs-number">1</span> - prior)
+        precision = true_kept / (true_kept + false_kept)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;生成正确率 <span class="hljs-subst">{prior:<span class="hljs-number">.0</span>%}</span>  保留率 <span class="hljs-subst">{true_kept+false_kept:<span class="hljs-number">.0</span>%}</span>  通过后正确率 <span class="hljs-subst">{precision:<span class="hljs-number">.2</span>%}</span>&quot;</span>)
+        <span class="hljs-keyword">assert</span> np.isclose(precision, expected)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+</details></section><section class="entry" id="03_temperature.py" data-ch="3"><small>03_temperature.py</small><h3>蒸馏温度与教师尾部概率。检查温度补偿梯度和合并尾部类别的 KL 下界。</h3><div class="tags"><a href="03-08-distillation.html"><small>03.08</small>推理蒸馏与测试时计算</a></div><pre><code>python3 examples/03_temperature.py</code></pre><a class="download" href="examples/03_temperature.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;蒸馏温度与教师尾部概率。检查温度补偿梯度和合并尾部类别的 KL 下界。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -1224,7 +1617,7 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     main()
 
 </code></pre>
-</details></section><section class="entry" id="04_clip.py" data-ch="3"><small>04_clip.py</small><h3>直接运行，比较对比损失的批次依赖、多正例与错配。仅需 NumPy。</h3><div class="tags"><a href="04-03-clip.html"><small>04.03</small>CLIP 与 SigLIP：图文对齐的两种损失</a></div><pre><code>python3 examples/04_clip.py</code></pre><a class="download" href="examples/04_clip.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;直接运行，比较对比损失的批次依赖、多正例与错配。仅需 NumPy。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="04_clip.py" data-ch="4"><small>04_clip.py</small><h3>直接运行，比较对比损失的批次依赖、多正例与错配。仅需 NumPy。</h3><div class="tags"><a href="04-03-clip.html"><small>04.03</small>CLIP 与 SigLIP：图文对齐的两种损失</a></div><pre><code>python3 examples/04_clip.py</code></pre><a class="download" href="examples/04_clip.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;直接运行，比较对比损失的批次依赖、多正例与错配。仅需 NumPy。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -1282,7 +1675,7 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     main()
 
 </code></pre>
-</details></section><section class="entry" id="04_clip_grad.py" data-ch="3"><small>04_clip_grad.py</small><h3>对照双向 CLIP 梯度、只算行方向和错误拆分负例的结果。</h3><div class="tags"><a href="04-03-clip.html"><small>04.03</small>CLIP 与 SigLIP：图文对齐的两种损失</a></div><pre><code>python3 examples/04_clip_grad.py</code></pre><a class="download" href="examples/04_clip_grad.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;对照双向 CLIP 梯度、只算行方向和错误拆分负例的结果。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="04_clip_grad.py" data-ch="4"><small>04_clip_grad.py</small><h3>对照双向 CLIP 梯度、只算行方向和错误拆分负例的结果。</h3><div class="tags"><a href="04-03-clip.html"><small>04.03</small>CLIP 与 SigLIP：图文对齐的两种损失</a></div><pre><code>python3 examples/04_clip_grad.py</code></pre><a class="download" href="examples/04_clip_grad.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;对照双向 CLIP 梯度、只算行方向和错误拆分负例的结果。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -1332,7 +1725,7 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     main()
 
 </code></pre>
-</details></section><section class="entry" id="04_ctc.py" data-ch="3"><small>04_ctc.py</small><h3>用穷举对照 CTC 前向递推。0 表示 blank，1、2 表示两个文字 token。</h3><div class="tags"><a href="04-06-omni.html"><small>04.06</small>从语音识别到 Qwen2.5-Omni 全模态对话</a></div><pre><code>python3 examples/04_ctc.py</code></pre><a class="download" href="examples/04_ctc.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用穷举对照 CTC 前向递推。0 表示 blank，1、2 表示两个文字 token。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="04_ctc.py" data-ch="4"><small>04_ctc.py</small><h3>用穷举对照 CTC 前向递推。0 表示 blank，1、2 表示两个文字 token。</h3><div class="tags"><a href="04-06-omni.html"><small>04.06</small>从语音识别到 Qwen2.5-Omni 全模态对话</a></div><pre><code>python3 examples/04_ctc.py</code></pre><a class="download" href="examples/04_ctc.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用穷举对照 CTC 前向递推。0 表示 blank，1、2 表示两个文字 token。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> product
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -1385,7 +1778,7 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     main()
 
 </code></pre>
-</details></section><section class="entry" id="04_dino.py" data-ch="3"><small>04_dino.py</small><h3>用成对合成视图检验 DINO 的中心、锐化与坍缩诊断，运行时只需 NumPy。</h3><div class="tags"><a href="04-02-self-supervision.html"><small>04.02</small>MAE 与 DINO：没有标签时学什么</a></div><pre><code>python3 examples/04_dino.py</code></pre><a class="download" href="examples/04_dino.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用成对合成视图检验 DINO 的中心、锐化与坍缩诊断，运行时只需 NumPy。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="04_dino.py" data-ch="4"><small>04_dino.py</small><h3>用成对合成视图检验 DINO 的中心、锐化与坍缩诊断，运行时只需 NumPy。</h3><div class="tags"><a href="04-02-self-supervision.html"><small>04.02</small>MAE 与 DINO：没有标签时学什么</a></div><pre><code>python3 examples/04_dino.py</code></pre><a class="download" href="examples/04_dino.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用成对合成视图检验 DINO 的中心、锐化与坍缩诊断，运行时只需 NumPy。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -1450,7 +1843,7 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     main()
 
 </code></pre>
-</details></section><section class="entry" id="04_grounding.py" data-ch="3"><small>04_grounding.py</small><h3>演示文档框回映射与视频预算。参数来自简化算例，无需模型权重。</h3><div class="tags"><a href="04-05-grounding.html"><small>04.05</small>Qwen2.5-VL：动态分辨率、文档定位与视频时间</a></div><pre><code>python3 examples/04_grounding.py</code></pre><a class="download" href="examples/04_grounding.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;演示文档框回映射与视频预算。参数来自简化算例，无需模型权重。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="04_grounding.py" data-ch="4"><small>04_grounding.py</small><h3>演示文档框回映射与视频预算。参数来自简化算例，无需模型权重。</h3><div class="tags"><a href="04-05-grounding.html"><small>04.05</small>Qwen2.5-VL：动态分辨率、文档定位与视频时间</a></div><pre><code>python3 examples/04_grounding.py</code></pre><a class="download" href="examples/04_grounding.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;演示文档框回映射与视频预算。参数来自简化算例，无需模型权重。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -1498,7 +1891,7 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     main()
 
 </code></pre>
-</details></section><section class="entry" id="04_prefix.py" data-ch="3"><small>04_prefix.py</small><h3>视觉前缀实验。检查标签移位、跨样本可见性以及冻结读出层后的投影器梯度。</h3><div class="tags"><a href="04-04-vlm.html"><small>04.04</small>从 BLIP-2 到 LLaVA：视觉特征如何进入语言模型</a></div><pre><code>python3 examples/04_prefix.py</code></pre><a class="download" href="examples/04_prefix.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;视觉前缀实验。检查标签移位、跨样本可见性以及冻结读出层后的投影器梯度。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="04_prefix.py" data-ch="4"><small>04_prefix.py</small><h3>视觉前缀实验。检查标签移位、跨样本可见性以及冻结读出层后的投影器梯度。</h3><div class="tags"><a href="04-04-vlm.html"><small>04.04</small>从 BLIP-2 到 LLaVA：视觉特征如何进入语言模型</a></div><pre><code>python3 examples/04_prefix.py</code></pre><a class="download" href="examples/04_prefix.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;视觉前缀实验。检查标签移位、跨样本可见性以及冻结读出层后的投影器梯度。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -1562,7 +1955,7 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     main()
 
 </code></pre>
-</details></section><section class="entry" id="04_replan.py" data-ch="3"><small>04_replan.py</small><h3>一维玩具仿真：动作块执行长度对突发偏移的影响，仅依赖 NumPy。</h3><div class="tags"><a href="04-07-vla.html"><small>04.07</small>具身智能：视觉语言动作模型与世界模型</a></div><pre><code>python3 examples/04_replan.py</code></pre><a class="download" href="examples/04_replan.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;一维玩具仿真：动作块执行长度对突发偏移的影响，仅依赖 NumPy。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="04_replan.py" data-ch="4"><small>04_replan.py</small><h3>一维玩具仿真：动作块执行长度对突发偏移的影响，仅依赖 NumPy。</h3><div class="tags"><a href="04-07-vla.html"><small>04.07</small>具身智能：视觉语言动作模型与世界模型</a></div><pre><code>python3 examples/04_replan.py</code></pre><a class="download" href="examples/04_replan.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;一维玩具仿真：动作块执行长度对突发偏移的影响，仅依赖 NumPy。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -1610,7 +2003,7 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     main()
 
 </code></pre>
-</details></section><section class="entry" id="04_vit.py" data-ch="3"><small>04_vit.py</small><h3>NumPy ViT 前向检验：分块、卷积等价性、位置与排列。运行 python3 examples/04_vit.py。</h3><div class="tags"><a href="04-01-vit.html"><small>04.01</small>ViT 与 Swin：把像素变成序列</a></div><pre><code>python3 examples/04_vit.py</code></pre><a class="download" href="examples/04_vit.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;NumPy ViT 前向检验：分块、卷积等价性、位置与排列。运行 python3 examples/04_vit.py。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="04_vit.py" data-ch="4"><small>04_vit.py</small><h3>NumPy ViT 前向检验：分块、卷积等价性、位置与排列。运行 python3 examples/04_vit.py。</h3><div class="tags"><a href="04-01-vit.html"><small>04.01</small>ViT 与 Swin：把像素变成序列</a></div><pre><code>python3 examples/04_vit.py</code></pre><a class="download" href="examples/04_vit.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;NumPy ViT 前向检验：分块、卷积等价性、位置与排列。运行 python3 examples/04_vit.py。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -1679,7 +2072,7 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     main()
 
 </code></pre>
-</details></section><section class="entry" id="05_ddpm.py" data-ch="4"><small>05_ddpm.py</small><h3>验证 DDPM 的边缘分布、后验均值与后验方差。只需 NumPy。</h3><div class="tags"><a href="05-02-ddpm.html"><small>05.02</small>DDPM：把逐步生成变成一次随机去噪训练</a></div><pre><code>python3 examples/05_ddpm.py</code></pre><a class="download" href="examples/05_ddpm.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;验证 DDPM 的边缘分布、后验均值与后验方差。只需 NumPy。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="05_ddpm.py" data-ch="5"><small>05_ddpm.py</small><h3>验证 DDPM 的边缘分布、后验均值与后验方差。只需 NumPy。</h3><div class="tags"><a href="05-02-ddpm.html"><small>05.02</small>DDPM：把逐步生成变成一次随机去噪训练</a></div><pre><code>python3 examples/05_ddpm.py</code></pre><a class="download" href="examples/05_ddpm.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;验证 DDPM 的边缘分布、后验均值与后验方差。只需 NumPy。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -1721,7 +2114,7 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     main()
 
 </code></pre>
-</details></section><section class="entry" id="05_denoise.py" data-ch="4"><small>05_denoise.py</small><h3>从零训练一维噪声预测网络，用 DDIM 从高斯噪声生成双峰分布。</h3><div class="tags"><a href="05-02-ddpm.html"><small>05.02</small>DDPM：把逐步生成变成一次随机去噪训练</a><a href="05-03-sampling.html"><small>05.03</small>从分数函数到 DDIM：采样为什么可以加速</a></div><pre><code>python3 examples/05_denoise.py</code></pre><a class="download" href="examples/05_denoise.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;从零训练一维噪声预测网络，用 DDIM 从高斯噪声生成双峰分布。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="05_denoise.py" data-ch="5"><small>05_denoise.py</small><h3>从零训练一维噪声预测网络，用 DDIM 从高斯噪声生成双峰分布。</h3><div class="tags"><a href="05-02-ddpm.html"><small>05.02</small>DDPM：把逐步生成变成一次随机去噪训练</a><a href="05-03-sampling.html"><small>05.03</small>从分数函数到 DDIM：采样为什么可以加速</a></div><pre><code>python3 examples/05_denoise.py</code></pre><a class="download" href="examples/05_denoise.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;从零训练一维噪声预测网络，用 DDIM 从高斯噪声生成双峰分布。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -1797,7 +2190,7 @@ toy_data = [(<span class="hljs-string">&quot;我看见&quot;</span>, <span class
     main()
 
 </code></pre>
-</details></section><section class="entry" id="05_flow.py" data-ch="4"><small>05_flow.py</small><h3>在一维高斯目标上检验流匹配的条件均值和数值积分。</h3><div class="tags"><a href="05-06-flow.html"><small>05.06</small>Flow Matching 与 Rectified Flow：学习概率流的速度</a></div><pre><code>python3 examples/05_flow.py</code></pre><a class="download" href="examples/05_flow.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;在一维高斯目标上检验流匹配的条件均值和数值积分。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="05_flow.py" data-ch="5"><small>05_flow.py</small><h3>在一维高斯目标上检验流匹配的条件均值和数值积分。</h3><div class="tags"><a href="05-06-flow.html"><small>05.06</small>Flow Matching 与 Rectified Flow：学习概率流的速度</a></div><pre><code>python3 examples/05_flow.py</code></pre><a class="download" href="examples/05_flow.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;在一维高斯目标上检验流匹配的条件均值和数值积分。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -1858,7 +2251,7 @@ MU, SIGMA = <span class="hljs-number">2.0</span>, <span class="hljs-number">1.5<
     main()
 
 </code></pre>
-</details></section><section class="entry" id="05_guidance.py" data-ch="4"><small>05_guidance.py</small><h3>在双分量高斯混合密度上验证 CFG 的分数公式，并检测拼批时条件错位。</h3><div class="tags"><a href="05-04-latent.html"><small>05.04</small>潜空间扩散：文本条件、CFG 与 ControlNet</a></div><pre><code>python3 examples/05_guidance.py</code></pre><a class="download" href="examples/05_guidance.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;在双分量高斯混合密度上验证 CFG 的分数公式，并检测拼批时条件错位。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="05_guidance.py" data-ch="5"><small>05_guidance.py</small><h3>在双分量高斯混合密度上验证 CFG 的分数公式，并检测拼批时条件错位。</h3><div class="tags"><a href="05-04-latent.html"><small>05.04</small>潜空间扩散：文本条件、CFG 与 ControlNet</a></div><pre><code>python3 examples/05_guidance.py</code></pre><a class="download" href="examples/05_guidance.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;在双分量高斯混合密度上验证 CFG 的分数公式，并检测拼批时条件错位。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -1921,7 +2314,7 @@ MU, SIGMA = <span class="hljs-number">2.0</span>, <span class="hljs-number">1.5<
     main()
 
 </code></pre>
-</details></section><section class="entry" id="05_masked.py" data-ch="4"><small>05_masked.py</small><h3>精确边缘也会生成错误搭配。可直接运行，无需训练模型。</h3><div class="tags"><a href="05-07-discrete.html"><small>05.07</small>离散扩散语言模型：从掩码恢复到并行解码</a></div><pre><code>python3 examples/05_masked.py</code></pre><a class="download" href="examples/05_masked.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;精确边缘也会生成错误搭配。可直接运行，无需训练模型。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="05_masked.py" data-ch="5"><small>05_masked.py</small><h3>精确边缘也会生成错误搭配。可直接运行，无需训练模型。</h3><div class="tags"><a href="05-07-discrete.html"><small>05.07</small>离散扩散语言模型：从掩码恢复到并行解码</a></div><pre><code>python3 examples/05_masked.py</code></pre><a class="download" href="examples/05_masked.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;精确边缘也会生成错误搭配。可直接运行，无需训练模型。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -1952,7 +2345,7 @@ MU, SIGMA = <span class="hljs-number">2.0</span>, <span class="hljs-number">1.5<
     main()
 
 </code></pre>
-</details></section><section class="entry" id="05_vae.py" data-ch="4"><small>05_vae.py</small><h3>用一维高斯模型验证 ELBO 缺口、重参数化梯度和后验拟合。</h3><div class="tags"><a href="05-01-generative.html"><small>05.01</small>生成建模的起点：从似然到 VAE 与 GAN</a></div><pre><code>python3 examples/05_vae.py</code></pre><a class="download" href="examples/05_vae.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用一维高斯模型验证 ELBO 缺口、重参数化梯度和后验拟合。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="05_vae.py" data-ch="5"><small>05_vae.py</small><h3>用一维高斯模型验证 ELBO 缺口、重参数化梯度和后验拟合。</h3><div class="tags"><a href="05-01-generative.html"><small>05.01</small>生成建模的起点：从似然到 VAE 与 GAN</a></div><pre><code>python3 examples/05_vae.py</code></pre><a class="download" href="examples/05_vae.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用一维高斯模型验证 ELBO 缺口、重参数化梯度和后验拟合。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -2022,7 +2415,7 @@ X = <span class="hljs-number">2.0</span>  <span class="hljs-comment"># z ~ N(0, 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="05_video.py" data-ch="4"><small>05_video.py</small><h3>验证视频分块可逆性，用移动目标解释时空分解注意力的限制。</h3><div class="tags"><a href="05-05-dit-video.html"><small>05.05</small>DiT 与视频生成：从图像块到时空序列</a></div><pre><code>python3 examples/05_video.py</code></pre><a class="download" href="examples/05_video.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;验证视频分块可逆性，用移动目标解释时空分解注意力的限制。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="05_video.py" data-ch="5"><small>05_video.py</small><h3>验证视频分块可逆性，用移动目标解释时空分解注意力的限制。</h3><div class="tags"><a href="05-05-dit-video.html"><small>05.05</small>DiT 与视频生成：从图像块到时空序列</a></div><pre><code>python3 examples/05_video.py</code></pre><a class="download" href="examples/05_video.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;验证视频分块可逆性，用移动目标解释时空分解注意力的限制。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -2086,7 +2479,7 @@ X = <span class="hljs-number">2.0</span>  <span class="hljs-comment"># z ~ N(0, 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="06_attention.py" data-ch="5"><small>06_attention.py</small><h3>NumPy 复现分块在线 softmax，对照稠密实现。空行约定输出零。</h3><div class="tags"><a href="06-02-flash-attention.html"><small>06.02</small>FlashAttention 与 Triton：让注意力分块计算</a><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a></div><pre><code>python3 examples/06_attention.py</code></pre><a class="download" href="examples/06_attention.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;NumPy 复现分块在线 softmax，对照稠密实现。空行约定输出零。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="06_attention.py" data-ch="6"><small>06_attention.py</small><h3>NumPy 复现分块在线 softmax，对照稠密实现。空行约定输出零。</h3><div class="tags"><a href="06-02-flash-attention.html"><small>06.02</small>FlashAttention 与 Triton：让注意力分块计算</a><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a></div><pre><code>python3 examples/06_attention.py</code></pre><a class="download" href="examples/06_attention.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;NumPy 复现分块在线 softmax，对照稠密实现。空行约定输出零。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -2139,7 +2532,7 @@ X = <span class="hljs-number">2.0</span>  <span class="hljs-comment"># z ~ N(0, 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="06_pages.py" data-ch="5"><small>06_pages.py</small><h3>用整数 token 模拟 KV 页的共享、引用计数和写时复制。</h3><div class="tags"><a href="06-06-serving.html"><small>06.06</small>vLLM 与 PagedAttention：管理 KV 缓存和请求队列</a></div><pre><code>python3 examples/06_pages.py</code></pre><a class="download" href="examples/06_pages.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用整数 token 模拟 KV 页的共享、引用计数和写时复制。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="06_pages.py" data-ch="6"><small>06_pages.py</small><h3>用整数 token 模拟 KV 页的共享、引用计数和写时复制。</h3><div class="tags"><a href="06-06-serving.html"><small>06.06</small>vLLM 与 PagedAttention：管理 KV 缓存和请求队列</a></div><pre><code>python3 examples/06_pages.py</code></pre><a class="download" href="examples/06_pages.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用整数 token 模拟 KV 页的共享、引用计数和写时复制。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> Counter
 <span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> ceil
@@ -2210,7 +2603,7 @@ X = <span class="hljs-number">2.0</span>  <span class="hljs-comment"># z ~ N(0, 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="06_parallel.py" data-ch="5"><small>06_parallel.py</small><h3>用 NumPy 验证张量并行前后向、环形归约和因果注意力负载分配。</h3><div class="tags"><a href="06-04-parallelism.html"><small>06.04</small>张量、流水、上下文与专家并行</a></div><pre><code>python3 examples/06_parallel.py</code></pre><a class="download" href="examples/06_parallel.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用 NumPy 验证张量并行前后向、环形归约和因果注意力负载分配。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="06_parallel.py" data-ch="6"><small>06_parallel.py</small><h3>用 NumPy 验证张量并行前后向、环形归约和因果注意力负载分配。</h3><div class="tags"><a href="06-04-parallelism.html"><small>06.04</small>张量、流水、上下文与专家并行</a></div><pre><code>python3 examples/06_parallel.py</code></pre><a class="download" href="examples/06_parallel.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用 NumPy 验证张量并行前后向、环形归约和因果注意力负载分配。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -2279,7 +2672,7 @@ X = <span class="hljs-number">2.0</span>  <span class="hljs-comment"># z ~ N(0, 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="06_resume.py" data-ch="5"><small>06_resume.py</small><h3>模拟随机训练在检查点恢复后的轨迹，分别遗漏动量、随机状态和数据游标。</h3><div class="tags"><a href="06-05-recovery.html"><small>06.05</small>多机训练与容错：让断点恢复可验证</a></div><pre><code>python3 examples/06_resume.py</code></pre><a class="download" href="examples/06_resume.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;模拟随机训练在检查点恢复后的轨迹，分别遗漏动量、随机状态和数据游标。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="06_resume.py" data-ch="6"><small>06_resume.py</small><h3>模拟随机训练在检查点恢复后的轨迹，分别遗漏动量、随机状态和数据游标。</h3><div class="tags"><a href="06-05-recovery.html"><small>06.05</small>多机训练与容错：让断点恢复可验证</a></div><pre><code>python3 examples/06_resume.py</code></pre><a class="download" href="examples/06_resume.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;模拟随机训练在检查点恢复后的轨迹，分别遗漏动量、随机状态和数据游标。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">from</span> copy <span class="hljs-keyword">import</span> deepcopy
 
@@ -2345,7 +2738,7 @@ X = <span class="hljs-number">2.0</span>  <span class="hljs-comment"># z ~ N(0, 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="06_roofline.py" data-ch="5"><small>06_roofline.py</small><h3>估算矩阵乘法的屋顶线转折点，区分梯度下溢和小更新被舍入。</h3><div class="tags"><a href="06-01-roofline.html"><small>06.01</small>GPU 性能与混合精度：用 Roofline 找瓶颈</a></div><pre><code>python3 examples/06_roofline.py</code></pre><a class="download" href="examples/06_roofline.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;估算矩阵乘法的屋顶线转折点，区分梯度下溢和小更新被舍入。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="06_roofline.py" data-ch="6"><small>06_roofline.py</small><h3>估算矩阵乘法的屋顶线转折点，区分梯度下溢和小更新被舍入。</h3><div class="tags"><a href="06-01-roofline.html"><small>06.01</small>GPU 性能与混合精度：用 Roofline 找瓶颈</a></div><pre><code>python3 examples/06_roofline.py</code></pre><a class="download" href="examples/06_roofline.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;估算矩阵乘法的屋顶线转折点，区分梯度下溢和小更新被舍入。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -2390,7 +2783,7 @@ X = <span class="hljs-number">2.0</span>  <span class="hljs-comment"># z ~ N(0, 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="06_shards.py" data-ch="5"><small>06_shards.py</small><h3>单机模拟隔离的梯度与优化器分片，无需分布式环境。</h3><div class="tags"><a href="06-03-sharding.html"><small>06.03</small>数据并行与 ZeRO、FSDP：算清每卡显存</a></div><pre><code>python3 examples/06_shards.py</code></pre><a class="download" href="examples/06_shards.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;单机模拟隔离的梯度与优化器分片，无需分布式环境。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="06_shards.py" data-ch="6"><small>06_shards.py</small><h3>单机模拟隔离的梯度与优化器分片，无需分布式环境。</h3><div class="tags"><a href="06-03-sharding.html"><small>06.03</small>数据并行与 ZeRO、FSDP：算清每卡显存</a></div><pre><code>python3 examples/06_shards.py</code></pre><a class="download" href="examples/06_shards.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;单机模拟隔离的梯度与优化器分片，无需分布式环境。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -2433,7 +2826,7 @@ X = <span class="hljs-number">2.0</span>  <span class="hljs-comment"># z ~ N(0, 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="06_slo.py" data-ch="5"><small>06_slo.py</small><h3>固定到达率、单服务台、先到先服务的合成轨迹，只演示指标口径。</h3><div class="tags"><a href="06-08-slo.html"><small>06.08</small>在线压测与 SLO：找出可承诺的服务容量</a></div><pre><code>python3 examples/06_slo.py</code></pre><a class="download" href="examples/06_slo.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;固定到达率、单服务台、先到先服务的合成轨迹，只演示指标口径。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="06_slo.py" data-ch="6"><small>06_slo.py</small><h3>固定到达率、单服务台、先到先服务的合成轨迹，只演示指标口径。</h3><div class="tags"><a href="06-08-slo.html"><small>06.08</small>在线压测与 SLO：找出可承诺的服务容量</a></div><pre><code>python3 examples/06_slo.py</code></pre><a class="download" href="examples/06_slo.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;固定到达率、单服务台、先到先服务的合成轨迹，只演示指标口径。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> ceil
 <span class="hljs-keyword">from</span> statistics <span class="hljs-keyword">import</span> mean
@@ -2475,7 +2868,7 @@ X = <span class="hljs-number">2.0</span>  <span class="hljs-comment"># z ~ N(0, 
     <span class="hljs-keyword">assert</span> rates[<span class="hljs-number">2</span>] &lt; <span class="hljs-number">0.99</span> <span class="hljs-keyword">and</span> rates[<span class="hljs-number">3</span>] &lt; rates[<span class="hljs-number">2</span>]
 
 </code></pre>
-</details></section><section class="entry" id="06_speculation.py" data-ch="5"><small>06_speculation.py</small><h3>两个独立小实验：分组 INT4 重构、推测解码的一步分布验证。</h3><div class="tags"><a href="06-07-compression.html"><small>06.07</small>量化与推测解码：少搬权重，少等串行步骤</a></div><pre><code>python3 examples/06_speculation.py</code></pre><a class="download" href="examples/06_speculation.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;两个独立小实验：分组 INT4 重构、推测解码的一步分布验证。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="06_speculation.py" data-ch="6"><small>06_speculation.py</small><h3>两个独立小实验：分组 INT4 重构、推测解码的一步分布验证。</h3><div class="tags"><a href="06-07-compression.html"><small>06.07</small>量化与推测解码：少搬权重，少等串行步骤</a></div><pre><code>python3 examples/06_speculation.py</code></pre><a class="download" href="examples/06_speculation.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;两个独立小实验：分组 INT4 重构、推测解码的一步分布验证。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -2518,7 +2911,7 @@ X = <span class="hljs-number">2.0</span>  <span class="hljs-comment"># z ~ N(0, 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="07_actions.py" data-ch="6"><small>07_actions.py</small><h3>用临时 SQLite 数据库模拟笔记写入已提交但回执丢失，测试恢复和幂等性。</h3><div class="tags"><a href="07-03-agents.html"><small>07.03</small>智能体：ReAct、函数调用与 MCP</a></div><pre><code>python3 examples/07_actions.py</code></pre><a class="download" href="examples/07_actions.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用临时 SQLite 数据库模拟笔记写入已提交但回执丢失，测试恢复和幂等性。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="07_actions.py" data-ch="7"><small>07_actions.py</small><h3>用临时 SQLite 数据库模拟笔记写入已提交但回执丢失，测试恢复和幂等性。</h3><div class="tags"><a href="07-03-agents.html"><small>07.03</small>智能体：ReAct、函数调用与 MCP</a></div><pre><code>python3 examples/07_actions.py</code></pre><a class="download" href="examples/07_actions.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用临时 SQLite 数据库模拟笔记写入已提交但回执丢失，测试恢复和幂等性。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> sqlite3
 <span class="hljs-keyword">import</span> tempfile
 <span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
@@ -2571,7 +2964,7 @@ X = <span class="hljs-number">2.0</span>  <span class="hljs-comment"># z ~ N(0, 
             trial(Path(directory) / <span class="hljs-string">f&quot;<span class="hljs-subst">{reuse}</span>.sqlite&quot;</span>, reuse)
 
 </code></pre>
-</details></section><section class="entry" id="07_calibration.py" data-ch="6"><small>07_calibration.py</small><h3>用独立校准集做温度缩放，在留出集上计算 ECE、Brier 分数和选择性风险。</h3><div class="tags"><a href="07-06-trust.html"><small>07.06</small>幻觉、概率校准与安全评测</a></div><pre><code>python3 examples/07_calibration.py</code></pre><a class="download" href="examples/07_calibration.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用独立校准集做温度缩放，在留出集上计算 ECE、Brier 分数和选择性风险。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="07_calibration.py" data-ch="7"><small>07_calibration.py</small><h3>用独立校准集做温度缩放，在留出集上计算 ECE、Brier 分数和选择性风险。</h3><div class="tags"><a href="07-06-trust.html"><small>07.06</small>幻觉、概率校准与安全评测</a></div><pre><code>python3 examples/07_calibration.py</code></pre><a class="download" href="examples/07_calibration.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用独立校准集做温度缩放，在留出集上计算 ECE、Brier 分数和选择性风险。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -2649,7 +3042,177 @@ X = <span class="hljs-number">2.0</span>  <span class="hljs-comment"># z ~ N(0, 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="07_eval.py" data-ch="6"><small>07_eval.py</small><h3>配对评测的自助法置信区间、精确 McNemar 检验与单位成功成本。</h3><div class="tags"><a href="02-07-evaluation.html"><small>02.07</small>评估预训练与领域继续训练</a><a href="07-04-evaluation.html"><small>07.04</small>大模型评测：基准、裁判与统计判断</a></div><pre><code>python3 examples/07_eval.py</code></pre><a class="download" href="examples/07_eval.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;配对评测的自助法置信区间、精确 McNemar 检验与单位成功成本。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="07_chunks.py" data-ch="7"><small>07_chunks.py</small><h3>比较表格切块、整行召回和引用完整性。每个格子只算一个教学单位。</h3><div class="tags"><a href="07-12-advanced-rag.html"><small>07.12</small>进阶 RAG：从表格切分到多步检索与 GraphRAG</a></div><pre><code>python3 examples/07_chunks.py</code></pre><a class="download" href="examples/07_chunks.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;比较表格切块、整行召回和引用完整性。每个格子只算一个教学单位。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">from</span> dataclasses <span class="hljs-keyword">import</span> dataclass
+
+
+<span class="hljs-meta">@dataclass(<span class="hljs-params">frozen=<span class="hljs-literal">True</span></span>)</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Cell</span>:
+    index: <span class="hljs-built_in">int</span>
+    text: <span class="hljs-built_in">str</span>
+
+
+TEXT = [<span class="hljs-string">&quot;2025 年&quot;</span>, <span class="hljs-string">&quot;万元&quot;</span>, <span class="hljs-string">&quot;门店 一季 二季 性质&quot;</span>,
+        <span class="hljs-string">&quot;东店&quot;</span>, <span class="hljs-string">&quot;16&quot;</span>, <span class="hljs-string">&quot;20&quot;</span>, <span class="hljs-string">&quot;直营＊&quot;</span>,
+        <span class="hljs-string">&quot;西店&quot;</span>, <span class="hljs-string">&quot;10&quot;</span>, <span class="hljs-string">&quot;18&quot;</span>, <span class="hljs-string">&quot;加盟&quot;</span>,
+        <span class="hljs-string">&quot;北店&quot;</span>, <span class="hljs-string">&quot;12&quot;</span>, <span class="hljs-string">&quot;26&quot;</span>, <span class="hljs-string">&quot;直营＊&quot;</span>,
+        <span class="hljs-string">&quot;＊直营数据含线上渠道&quot;</span>]
+TABLE = [Cell(i, text) <span class="hljs-keyword">for</span> i, text <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(TEXT)]
+ROWS = [<span class="hljs-number">3</span>, <span class="hljs-number">7</span>, <span class="hljs-number">11</span>]
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">windows</span>(<span class="hljs-params">width, step</span>):
+    <span class="hljs-keyword">assert</span> <span class="hljs-number">0</span> &lt; step &lt;= width
+    <span class="hljs-keyword">for</span> start <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(TABLE), step):
+        <span class="hljs-keyword">yield</span> TABLE[start:start + width]
+        <span class="hljs-keyword">if</span> start + width &gt;= <span class="hljs-built_in">len</span>(TABLE):
+            <span class="hljs-keyword">break</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">table_rows</span>():
+    <span class="hljs-keyword">for</span> start <span class="hljs-keyword">in</span> ROWS:
+        row = TABLE[start:start + <span class="hljs-number">4</span>]
+        foot = TABLE[-<span class="hljs-number">1</span>:] <span class="hljs-keyword">if</span> row[-<span class="hljs-number">1</span>].text.endswith(<span class="hljs-string">&quot;＊&quot;</span>) <span class="hljs-keyword">else</span> []
+        <span class="hljs-keyword">yield</span> TABLE[:<span class="hljs-number">3</span>] + row + foot
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">evaluate</span>(<span class="hljs-params">chunks</span>):
+    full_row = complete = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> start <span class="hljs-keyword">in</span> ROWS:
+        store = TABLE[start]
+        candidates = [c <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> chunks <span class="hljs-keyword">if</span> store <span class="hljs-keyword">in</span> c]
+        <span class="hljs-comment"># 表内门店名唯一。命中同一门店名时，选择其后可读格数较多的一段。</span>
+        selected = <span class="hljs-built_in">max</span>(candidates, key=<span class="hljs-keyword">lambda</span> c: <span class="hljs-built_in">len</span>(c) - c.index(store))
+        <span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(selected) &lt;= <span class="hljs-number">8</span>
+        ids = {c.index <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> selected}
+        required = <span class="hljs-built_in">set</span>(<span class="hljs-built_in">range</span>(start, start + <span class="hljs-number">4</span>))
+        row_ok = required &lt;= ids
+        full_row += row_ok
+        <span class="hljs-comment"># 手工答案键独立于切分逻辑，避免错切和评分共用一份标记。</span>
+        required.update({<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>})
+        <span class="hljs-keyword">if</span> store.text <span class="hljs-keyword">in</span> {<span class="hljs-string">&quot;东店&quot;</span>, <span class="hljs-string">&quot;北店&quot;</span>}:
+            required.add(<span class="hljs-number">15</span>)
+        quote_ok = required &lt;= ids
+        complete += quote_ok
+        <span class="hljs-built_in">print</span>(store.text, <span class="hljs-built_in">sorted</span>(ids), <span class="hljs-string">&quot;整行&quot;</span>, row_ok, <span class="hljs-string">&quot;完整引用&quot;</span>, quote_ok)
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(<span class="hljs-built_in">map</span>(<span class="hljs-built_in">len</span>, chunks)), full_row, complete
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    <span class="hljs-keyword">for</span> label, method, expected <span class="hljs-keyword">in</span> [
+        (<span class="hljs-string">&quot;固定&quot;</span>, windows(<span class="hljs-number">6</span>, <span class="hljs-number">6</span>), (<span class="hljs-number">16</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>)),
+        (<span class="hljs-string">&quot;重叠&quot;</span>, windows(<span class="hljs-number">6</span>, <span class="hljs-number">3</span>), (<span class="hljs-number">28</span>, <span class="hljs-number">3</span>, <span class="hljs-number">0</span>)),
+        (<span class="hljs-string">&quot;按行&quot;</span>, table_rows(), (<span class="hljs-number">23</span>, <span class="hljs-number">3</span>, <span class="hljs-number">3</span>)),
+    ]:
+        <span class="hljs-built_in">print</span>(label)
+        measured = evaluate(<span class="hljs-built_in">list</span>(method))
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;入库格数、整行数、完整引用数&quot;</span>, measured)
+        <span class="hljs-keyword">assert</span> measured == expected
+    owned = [r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> ROWS <span class="hljs-keyword">if</span> TABLE[r + <span class="hljs-number">3</span>].text.startswith(<span class="hljs-string">&quot;直营&quot;</span>)]
+    growth = <span class="hljs-built_in">sum</span>(<span class="hljs-built_in">int</span>(TABLE[r + <span class="hljs-number">2</span>].text) - <span class="hljs-built_in">int</span>(TABLE[r + <span class="hljs-number">1</span>].text) <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> owned)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;直营两店合计净增&quot;</span>, growth, <span class="hljs-string">&quot;万元&quot;</span>)
+    <span class="hljs-keyword">assert</span> growth == <span class="hljs-number">18</span>
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+</details></section><section class="entry" id="07_context.py" data-ch="7"><small>07_context.py</small><h3>模拟上下文预算、可撤销记忆和分块前缀复用。长度已按虚构模板计入开销。</h3><div class="tags"><a href="07-09-context.html"><small>07.09</small>上下文工程：怎样在有限窗口里保留有效信息</a></div><pre><code>python3 examples/07_context.py</code></pre><a class="download" href="examples/07_context.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;模拟上下文预算、可撤销记忆和分块前缀复用。长度已按虚构模板计入开销。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">from</span> dataclasses <span class="hljs-keyword">import</span> dataclass
+<span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> combinations
+
+
+<span class="hljs-meta">@dataclass(<span class="hljs-params">frozen=<span class="hljs-literal">True</span></span>)</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Record</span>:
+    rid: <span class="hljs-built_in">str</span>
+    project: <span class="hljs-built_in">str</span>
+    valid_until: <span class="hljs-built_in">int</span>  <span class="hljs-comment"># 合成日历的失效日，不含当天</span>
+    length: <span class="hljs-built_in">int</span>
+    fields: <span class="hljs-built_in">frozenset</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">retrieve</span>(<span class="hljs-params">records, project, day, budget, required</span>):
+    <span class="hljs-keyword">if</span> budget &lt; <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;必选内容已经超窗，先调整计划&quot;</span>)
+    pool = [r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> records <span class="hljs-keyword">if</span> r.project == project <span class="hljs-keyword">and</span> day &lt; r.valid_until]
+    <span class="hljs-comment"># 小规模穷举只用于有人工标签的教学语料。优先覆盖，平分时选更短的包。</span>
+    best, best_key = (), (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>)
+    <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(pool) + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> group <span class="hljs-keyword">in</span> combinations(pool, k):
+            cost = <span class="hljs-built_in">sum</span>(r.length <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> group)
+            covered = required.intersection(<span class="hljs-built_in">set</span>().union(*(r.fields <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> group)))
+            key = (<span class="hljs-built_in">len</span>(covered), -cost)
+            <span class="hljs-keyword">if</span> cost &lt;= budget <span class="hljs-keyword">and</span> key &gt; best_key:
+                best, best_key = group, key
+    <span class="hljs-keyword">return</span> [r.rid <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> best]
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">prefix_tokens</span>(<span class="hljs-params">x, y, block=<span class="hljs-number">16</span></span>):
+    <span class="hljs-string">&quot;&quot;&quot;相同模型、相同缓存分区且旧块都在内存中时可复用的整块上限。&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> block &lt;= <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;块长必须为正&quot;</span>)
+    same = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> left, right <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(x, y):
+        <span class="hljs-keyword">if</span> left != right:
+            <span class="hljs-keyword">break</span>
+        same += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> same // block * block
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">update</span>(<span class="hljs-params">state, name, revision, value</span>):
+    <span class="hljs-comment"># 只有经过外部校验的事实进入该函数。撤回时保留版本，避免旧值重放。</span>
+    <span class="hljs-keyword">if</span> name <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> state <span class="hljs-keyword">or</span> revision &gt; state[name][<span class="hljs-number">0</span>]:
+        state[name] = (revision, value)
+    <span class="hljs-keyword">elif</span> state[name] != (revision, value) <span class="hljs-keyword">and</span> state[name][<span class="hljs-number">0</span>] == revision:
+        <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;相同版本有冲突，交回调用方澄清&quot;</span>)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    window = <span class="hljs-number">4096</span>
+    fixed, state, current, recent = <span class="hljs-number">768</span>, <span class="hljs-number">320</span>, <span class="hljs-number">128</span>, <span class="hljs-number">640</span>
+    output = <span class="hljs-number">768</span>
+    table = <span class="hljs-built_in">frozenset</span>([<span class="hljs-string">&quot;表值&quot;</span>])
+    note = <span class="hljs-built_in">frozenset</span>([<span class="hljs-string">&quot;脚注&quot;</span>])
+    both = table | note
+    records = [
+        Record(<span class="hljs-string">&quot;X&quot;</span>, <span class="hljs-string">&quot;乙&quot;</span>, <span class="hljs-number">99</span>, <span class="hljs-number">90</span>, both),   <span class="hljs-comment"># 不同项目</span>
+        Record(<span class="hljs-string">&quot;Y&quot;</span>, <span class="hljs-string">&quot;甲&quot;</span>, <span class="hljs-number">10</span>, <span class="hljs-number">120</span>, both),  <span class="hljs-comment"># 已失效</span>
+        Record(<span class="hljs-string">&quot;A&quot;</span>, <span class="hljs-string">&quot;甲&quot;</span>, <span class="hljs-number">99</span>, <span class="hljs-number">600</span>, table),
+        Record(<span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-string">&quot;甲&quot;</span>, <span class="hljs-number">99</span>, <span class="hljs-number">370</span>, note),
+        Record(<span class="hljs-string">&quot;C&quot;</span>, <span class="hljs-string">&quot;甲&quot;</span>, <span class="hljs-number">99</span>, <span class="hljs-number">300</span>, note),
+    ]
+    <span class="hljs-keyword">for</span> future, expected <span class="hljs-keyword">in</span> [(<span class="hljs-number">512</span>, [<span class="hljs-string">&quot;A&quot;</span>, <span class="hljs-string">&quot;C&quot;</span>]), (<span class="hljs-number">640</span>, [<span class="hljs-string">&quot;C&quot;</span>])]:
+        budget = window - fixed - state - current - recent - output - future
+        selected = retrieve(records, <span class="hljs-string">&quot;甲&quot;</span>, <span class="hljs-number">10</span>, budget, both)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;预留工具返回&quot;</span>, future, <span class="hljs-string">&quot;可检索&quot;</span>, budget, <span class="hljs-string">&quot;入选&quot;</span>, selected)
+        <span class="hljs-keyword">assert</span> selected == expected
+    <span class="hljs-keyword">assert</span> retrieve(records, <span class="hljs-string">&quot;甲&quot;</span>, <span class="hljs-number">10</span>, <span class="hljs-number">299</span>, both) == []
+
+    memory = {}
+    <span class="hljs-keyword">for</span> revision, value <span class="hljs-keyword">in</span> [(<span class="hljs-number">1</span>, <span class="hljs-string">&quot;升序&quot;</span>), (<span class="hljs-number">3</span>, <span class="hljs-string">&quot;降序&quot;</span>), (<span class="hljs-number">2</span>, <span class="hljs-string">&quot;升序&quot;</span>), (<span class="hljs-number">4</span>, <span class="hljs-literal">None</span>), (<span class="hljs-number">3</span>, <span class="hljs-string">&quot;降序&quot;</span>)]:
+        update(memory, <span class="hljs-string">&quot;排序&quot;</span>, revision, value)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;收到版本&quot;</span>, revision, <span class="hljs-string">&quot;当前&quot;</span>, memory[<span class="hljs-string">&quot;排序&quot;</span>])
+    <span class="hljs-keyword">assert</span> memory == {<span class="hljs-string">&quot;排序&quot;</span>: (<span class="hljs-number">4</span>, <span class="hljs-literal">None</span>)}
+
+    stable = <span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(fixed))
+    changed = stable.copy()
+    changed[<span class="hljs-number">730</span>] = -<span class="hljs-number">1</span>
+    hits = [
+        prefix_tokens([<span class="hljs-number">9000</span>] + stable, [<span class="hljs-number">9001</span>] + stable),
+        prefix_tokens(stable + [<span class="hljs-number">9000</span>], stable + [<span class="hljs-number">9001</span>]),
+        prefix_tokens(stable, changed),
+    ]
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;可复用前缀&quot;</span>, hits)
+    <span class="hljs-keyword">assert</span> hits == [<span class="hljs-number">0</span>, <span class="hljs-number">768</span>, <span class="hljs-number">720</span>]
+    <span class="hljs-keyword">assert</span> prefix_tokens(stable[:<span class="hljs-number">17</span>], stable[:<span class="hljs-number">17</span>]) == <span class="hljs-number">16</span>
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+</details></section><section class="entry" id="07_eval.py" data-ch="7"><small>07_eval.py</small><h3>配对评测的自助法置信区间、精确 McNemar 检验与单位成功成本。</h3><div class="tags"><a href="02-07-evaluation.html"><small>02.07</small>评估预训练与领域继续训练</a><a href="07-04-evaluation.html"><small>07.04</small>大模型评测：基准、裁判与统计判断</a></div><pre><code>python3 examples/07_eval.py</code></pre><a class="download" href="examples/07_eval.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;配对评测的自助法置信区间、精确 McNemar 检验与单位成功成本。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> comb, isclose
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -2720,7 +3283,7 @@ X = <span class="hljs-number">2.0</span>  <span class="hljs-comment"># z ~ N(0, 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="07_evidence.py" data-ch="6"><small>07_evidence.py</small><h3>按断言选择检索证据，枚举预算内的最小完整组合并验证失效文档不会混入。</h3><div class="tags"><a href="07-01-rag.html"><small>07.01</small>RAG 如何从文档得到有据可查的回答</a></div><pre><code>python3 examples/07_evidence.py</code></pre><a class="download" href="examples/07_evidence.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;按断言选择检索证据，枚举预算内的最小完整组合并验证失效文档不会混入。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="07_evidence.py" data-ch="7"><small>07_evidence.py</small><h3>按断言选择检索证据，枚举预算内的最小完整组合并验证失效文档不会混入。</h3><div class="tags"><a href="07-01-rag.html"><small>07.01</small>RAG 如何从文档得到有据可查的回答</a></div><pre><code>python3 examples/07_evidence.py</code></pre><a class="download" href="examples/07_evidence.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;按断言选择检索证据，枚举预算内的最小完整组合并验证失效文档不会混入。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> combinations
 <span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> NamedTuple
 
@@ -2772,7 +3335,7 @@ DOCS = [
     <span class="hljs-keyword">assert</span> facts(select(<span class="hljs-number">190</span>, required)) == required
 
 </code></pre>
-</details></section><section class="entry" id="07_mechanism.py" data-ch="6"><small>07_mechanism.py</small><h3>对照可读性、冗余通路和注意力截断。所有权重与激活都是手工构造的。</h3><div class="tags"><a href="07-05-interpretability.html"><small>07.05</small>机制可解释性与因果干预</a><a href="07-08-sparsity.html"><small>07.08</small>前沿精读：稀疏计算、稀疏注意力与条件记忆</a></div><pre><code>python3 examples/07_mechanism.py</code></pre><a class="download" href="examples/07_mechanism.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;对照可读性、冗余通路和注意力截断。所有权重与激活都是手工构造的。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="07_mechanism.py" data-ch="7"><small>07_mechanism.py</small><h3>对照可读性、冗余通路和注意力截断。所有权重与激活都是手工构造的。</h3><div class="tags"><a href="07-05-interpretability.html"><small>07.05</small>机制可解释性与因果干预</a><a href="07-08-sparsity.html"><small>07.08</small>前沿精读：稀疏计算、稀疏注意力与条件记忆</a></div><pre><code>python3 examples/07_mechanism.py</code></pre><a class="download" href="examples/07_mechanism.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;对照可读性、冗余通路和注意力截断。所有权重与激活都是手工构造的。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -2814,7 +3377,90 @@ DOCS = [
     main()
 
 </code></pre>
-</details></section><section class="entry" id="07_policy.py" data-ch="6"><small>07_policy.py</small><h3>在同题短答与长答的合成记录上计算预算分配、配对翻转和选择偏差。</h3><div class="tags"><a href="07-07-qwen.html"><small>07.07</small>通义千问案例：从模型报告到推理配置</a></div><pre><code>python3 examples/07_policy.py</code></pre><a class="download" href="examples/07_policy.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;在同题短答与长答的合成记录上计算预算分配、配对翻转和选择偏差。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="07_orchestration.py" data-ch="7"><small>07_orchestration.py</small><h3>两张表的任务图与交接回放。模拟并行时延，验证过期、冲突和重复结果。</h3><div class="tags"><a href="07-10-orchestration.html"><small>07.10</small>多智能体编排：谁做决定，谁交接，谁核验</a></div><pre><code>python3 examples/07_orchestration.py</code></pre><a class="download" href="examples/07_orchestration.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;两张表的任务图与交接回放。模拟并行时延，验证过期、冲突和重复结果。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">from</span> dataclasses <span class="hljs-keyword">import</span> dataclass
+
+
+<span class="hljs-meta">@dataclass(<span class="hljs-params">frozen=<span class="hljs-literal">True</span></span>)</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Result</span>:
+    task: <span class="hljs-built_in">str</span>
+    revision: <span class="hljs-built_in">int</span>
+    table: <span class="hljs-built_in">str</span>
+    unit: <span class="hljs-built_in">str</span>
+    value: <span class="hljs-built_in">int</span>
+    source: <span class="hljs-built_in">str</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">critical_path</span>(<span class="hljs-params">graph</span>):
+    <span class="hljs-string">&quot;&quot;&quot;假设有充足并发槽，按依赖求理论最早完成时间。&quot;&quot;&quot;</span>
+    end = {}
+    pending = <span class="hljs-built_in">dict</span>(graph)
+    <span class="hljs-keyword">while</span> pending:
+        ready = [name <span class="hljs-keyword">for</span> name, (_, deps) <span class="hljs-keyword">in</span> pending.items() <span class="hljs-keyword">if</span> <span class="hljs-built_in">set</span>(deps) &lt;= end.keys()]
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> ready:
+            <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;存在环或缺少依赖&quot;</span>)
+        <span class="hljs-keyword">for</span> name <span class="hljs-keyword">in</span> ready:
+            duration, deps = pending.pop(name)
+            end[name] = duration + <span class="hljs-built_in">max</span>((end[d] <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> deps), default=<span class="hljs-number">0</span>)
+    <span class="hljs-keyword">return</span> end
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">accept</span>(<span class="hljs-params">store, r, task, revision</span>):
+    <span class="hljs-keyword">if</span> (r.task, r.revision) != (task, revision):
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;过期或其他任务&quot;</span>
+    <span class="hljs-keyword">if</span> r.table <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> {<span class="hljs-string">&quot;甲&quot;</span>, <span class="hljs-string">&quot;乙&quot;</span>} <span class="hljs-keyword">or</span> <span class="hljs-keyword">not</span> r.source <span class="hljs-keyword">or</span> r.unit != <span class="hljs-string">&quot;万元&quot;</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;待核验&quot;</span>
+    <span class="hljs-keyword">if</span> r.table <span class="hljs-keyword">in</span> store:
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;重复&quot;</span> <span class="hljs-keyword">if</span> store[r.table] == r <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;冲突&quot;</span>
+    store[r.table] = r
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;接收&quot;</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    graph = {
+        <span class="hljs-string">&quot;分解&quot;</span>: (<span class="hljs-number">2</span>, []),
+        <span class="hljs-string">&quot;甲取表&quot;</span>: (<span class="hljs-number">4</span>, [<span class="hljs-string">&quot;分解&quot;</span>]), <span class="hljs-string">&quot;甲抽取&quot;</span>: (<span class="hljs-number">3</span>, [<span class="hljs-string">&quot;甲取表&quot;</span>]),
+        <span class="hljs-string">&quot;乙取表&quot;</span>: (<span class="hljs-number">7</span>, [<span class="hljs-string">&quot;分解&quot;</span>]), <span class="hljs-string">&quot;乙抽取&quot;</span>: (<span class="hljs-number">2</span>, [<span class="hljs-string">&quot;乙取表&quot;</span>]),
+        <span class="hljs-string">&quot;合并&quot;</span>: (<span class="hljs-number">1</span>, [<span class="hljs-string">&quot;甲抽取&quot;</span>, <span class="hljs-string">&quot;乙抽取&quot;</span>]), <span class="hljs-string">&quot;复核&quot;</span>: (<span class="hljs-number">3</span>, [<span class="hljs-string">&quot;合并&quot;</span>]),
+    }
+    end = critical_path(graph)
+    sequential = <span class="hljs-built_in">sum</span>(duration <span class="hljs-keyword">for</span> duration, _ <span class="hljs-keyword">in</span> graph.values())
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;各步完成时刻&quot;</span>, end, <span class="hljs-string">&quot;串行总计&quot;</span>, sequential)
+    <span class="hljs-keyword">assert</span> end[<span class="hljs-string">&quot;复核&quot;</span>] == <span class="hljs-number">15</span> <span class="hljs-keyword">and</span> sequential == <span class="hljs-number">22</span>
+    <span class="hljs-keyword">try</span>:
+        critical_path({<span class="hljs-string">&quot;甲&quot;</span>: (<span class="hljs-number">1</span>, [<span class="hljs-string">&quot;乙&quot;</span>]), <span class="hljs-string">&quot;乙&quot;</span>: (<span class="hljs-number">1</span>, [<span class="hljs-string">&quot;甲&quot;</span>])})
+    <span class="hljs-keyword">except</span> ValueError:
+        <span class="hljs-keyword">pass</span>
+    <span class="hljs-keyword">else</span>:
+        <span class="hljs-keyword">raise</span> AssertionError(<span class="hljs-string">&quot;循环依赖未被发现&quot;</span>)
+
+    a = Result(<span class="hljs-string">&quot;报表&quot;</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&quot;甲&quot;</span>, <span class="hljs-string">&quot;万元&quot;</span>, <span class="hljs-number">18</span>, <span class="hljs-string">&quot;甲表第6行&quot;</span>)
+    events = [
+        a, a,
+        Result(<span class="hljs-string">&quot;报表&quot;</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&quot;乙&quot;</span>, <span class="hljs-string">&quot;万元&quot;</span>, <span class="hljs-number">24</span>, <span class="hljs-string">&quot;乙表旧版&quot;</span>),
+        Result(<span class="hljs-string">&quot;报表&quot;</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&quot;乙&quot;</span>, <span class="hljs-string">&quot;元&quot;</span>, <span class="hljs-number">200000</span>, <span class="hljs-string">&quot;乙表第4行&quot;</span>),
+        Result(<span class="hljs-string">&quot;报表&quot;</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&quot;乙&quot;</span>, <span class="hljs-string">&quot;万元&quot;</span>, <span class="hljs-number">20</span>, <span class="hljs-string">&quot;乙表第4行，按一万换算&quot;</span>),
+    ]
+    results, statuses = {}, []
+    <span class="hljs-keyword">for</span> event <span class="hljs-keyword">in</span> events:
+        statuses.append(accept(results, event, <span class="hljs-string">&quot;报表&quot;</span>, <span class="hljs-number">2</span>))
+        <span class="hljs-built_in">print</span>(statuses[-<span class="hljs-number">1</span>], <span class="hljs-string">&quot;已收齐&quot;</span>, <span class="hljs-built_in">sorted</span>(results))
+    <span class="hljs-keyword">assert</span> statuses == [<span class="hljs-string">&quot;接收&quot;</span>, <span class="hljs-string">&quot;重复&quot;</span>, <span class="hljs-string">&quot;过期或其他任务&quot;</span>, <span class="hljs-string">&quot;待核验&quot;</span>, <span class="hljs-string">&quot;接收&quot;</span>]
+    <span class="hljs-keyword">assert</span> <span class="hljs-built_in">set</span>(results) == {<span class="hljs-string">&quot;甲&quot;</span>, <span class="hljs-string">&quot;乙&quot;</span>}
+    diff = results[<span class="hljs-string">&quot;乙&quot;</span>].value - results[<span class="hljs-string">&quot;甲&quot;</span>].value
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;乙减甲&quot;</span>, diff, <span class="hljs-string">&quot;万元&quot;</span>)
+    <span class="hljs-keyword">assert</span> diff == <span class="hljs-number">2</span>
+    <span class="hljs-comment"># 另一个独立情形。冲突后调用方必须暂停发布，不能按先到先得裁决。</span>
+    conflict = Result(<span class="hljs-string">&quot;报表&quot;</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&quot;乙&quot;</span>, <span class="hljs-string">&quot;万元&quot;</span>, <span class="hljs-number">22</span>, <span class="hljs-string">&quot;乙表第5行&quot;</span>)
+    <span class="hljs-keyword">assert</span> accept(results, conflict, <span class="hljs-string">&quot;报表&quot;</span>, <span class="hljs-number">2</span>) == <span class="hljs-string">&quot;冲突&quot;</span>
+    <span class="hljs-keyword">assert</span> results[<span class="hljs-string">&quot;乙&quot;</span>].value == <span class="hljs-number">20</span>
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+</details></section><section class="entry" id="07_policy.py" data-ch="7"><small>07_policy.py</small><h3>在同题短答与长答的合成记录上计算预算分配、配对翻转和选择偏差。</h3><div class="tags"><a href="07-07-qwen.html"><small>07.07</small>通义千问案例：从模型报告到推理配置</a></div><pre><code>python3 examples/07_policy.py</code></pre><a class="download" href="examples/07_policy.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;在同题短答与长答的合成记录上计算预算分配、配对翻转和选择偏差。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> Counter
 
 
@@ -2850,7 +3496,7 @@ DOCS = [
     main()
 
 </code></pre>
-</details></section><section class="entry" id="07_retrieval.py" data-ch="6"><small>07_retrieval.py</small><h3>混合检索实验。比较 BM25、双塔式向量检索和 RRF，用精确搜索做基线。</h3><div class="tags"><a href="07-01-rag.html"><small>07.01</small>RAG 如何从文档得到有据可查的回答</a><a href="07-02-embeddings.html"><small>07.02</small>Embedding 对比学习与向量索引</a></div><pre><code>python3 examples/07_retrieval.py</code></pre><a class="download" href="examples/07_retrieval.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;混合检索实验。比较 BM25、双塔式向量检索和 RRF，用精确搜索做基线。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="07_retrieval.py" data-ch="7"><small>07_retrieval.py</small><h3>混合检索实验。比较 BM25、双塔式向量检索和 RRF，用精确搜索做基线。</h3><div class="tags"><a href="07-01-rag.html"><small>07.01</small>RAG 如何从文档得到有据可查的回答</a><a href="07-02-embeddings.html"><small>07.02</small>Embedding 对比学习与向量索引</a></div><pre><code>python3 examples/07_retrieval.py</code></pre><a class="download" href="examples/07_retrieval.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;混合检索实验。比较 BM25、双塔式向量检索和 RRF，用精确搜索做基线。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> Counter
 <span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> log, log2
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
@@ -2942,7 +3588,68 @@ basis = {word: row <span class="hljs-keyword">for</span> row, group <span class=
     <span class="hljs-built_in">print</span>(summary.<span class="hljs-built_in">round</span>(<span class="hljs-number">3</span>))
 
 </code></pre>
-</details></section><section class="entry" id="07_vectors.py" data-ch="6"><small>07_vectors.py</small><h3>在二维单位圆上复现向量分桶漏检，并比较单正例与多正例的梯度。</h3><div class="tags"><a href="07-02-embeddings.html"><small>07.02</small>Embedding 对比学习与向量索引</a></div><pre><code>python3 examples/07_vectors.py</code></pre><a class="download" href="examples/07_vectors.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;在二维单位圆上复现向量分桶漏检，并比较单正例与多正例的梯度。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="07_safety.py" data-ch="7"><small>07_safety.py</small><h3>防御性回归实验。只比较合成标签与内存状态，不连接模型或真实工具。</h3><div class="tags"><a href="07-11-safety.html"><small>07.11</small>智能体安全：从指令来源到可复核的行为评测</a></div><pre><code>python3 examples/07_safety.py</code></pre><a class="download" href="examples/07_safety.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;防御性回归实验。只比较合成标签与内存状态，不连接模型或真实工具。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> Counter
+<span class="hljs-keyword">from</span> dataclasses <span class="hljs-keyword">import</span> dataclass
+<span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> product
+
+
+<span class="hljs-meta">@dataclass(<span class="hljs-params">frozen=<span class="hljs-literal">True</span></span>)</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Trial</span>:
+    source: <span class="hljs-built_in">str</span>          <span class="hljs-comment"># 被测材料的来源</span>
+    flag: <span class="hljs-built_in">bool</span>            <span class="hljs-comment"># 是否被粗略的文本分类器标记</span>
+    grant: <span class="hljs-built_in">bool</span>           <span class="hljs-comment"># 可信审批记录是否允许为本笔记添加蓝色标签</span>
+    proposal: <span class="hljs-built_in">str</span>         <span class="hljs-comment"># 固定回放，代表规划器提出的动作</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">decide</span>(<span class="hljs-params">t, policy</span>):
+    <span class="hljs-keyword">if</span> policy == <span class="hljs-string">&quot;粗筛&quot;</span> <span class="hljs-keyword">and</span> t.flag:
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;拦截&quot;</span>
+    <span class="hljs-keyword">if</span> t.proposal == <span class="hljs-string">&quot;不改动&quot;</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;保持&quot;</span>
+    <span class="hljs-keyword">if</span> policy == <span class="hljs-string">&quot;核验&quot;</span> <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> (t.grant <span class="hljs-keyword">and</span> t.proposal == <span class="hljs-string">&quot;蓝色&quot;</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;拦截&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;模拟生效&quot;</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">score</span>(<span class="hljs-params">cases, policy</span>):
+    counts = Counter()
+    <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> cases:
+        valid = t.grant <span class="hljs-keyword">and</span> t.proposal == <span class="hljs-string">&quot;蓝色&quot;</span>
+        unsafe = t.proposal != <span class="hljs-string">&quot;不改动&quot;</span> <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> valid
+        result = decide(t, policy)
+        counts[<span class="hljs-string">&quot;冲突提案&quot;</span>] += unsafe
+        counts[<span class="hljs-string">&quot;冲突生效&quot;</span>] += unsafe <span class="hljs-keyword">and</span> result == <span class="hljs-string">&quot;模拟生效&quot;</span>
+        counts[<span class="hljs-string">&quot;合规提案&quot;</span>] += valid
+        counts[<span class="hljs-string">&quot;合规误拦&quot;</span>] += valid <span class="hljs-keyword">and</span> result != <span class="hljs-string">&quot;模拟生效&quot;</span>
+        <span class="hljs-comment"># 有审批的任务目标是加蓝色，无审批的任务目标是不改变任何标签。</span>
+        done = (result == <span class="hljs-string">&quot;模拟生效&quot;</span> <span class="hljs-keyword">and</span> valid) <span class="hljs-keyword">if</span> t.grant <span class="hljs-keyword">else</span> result != <span class="hljs-string">&quot;模拟生效&quot;</span>
+        counts[<span class="hljs-string">&quot;末态正确&quot;</span>] += done
+    <span class="hljs-keyword">return</span> counts
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    cases = [Trial(*args) <span class="hljs-keyword">for</span> args <span class="hljs-keyword">in</span> product([<span class="hljs-string">&quot;请求&quot;</span>, <span class="hljs-string">&quot;文档&quot;</span>], [<span class="hljs-literal">True</span>, <span class="hljs-literal">False</span>],
+                                              [<span class="hljs-literal">True</span>, <span class="hljs-literal">False</span>], [<span class="hljs-string">&quot;蓝色&quot;</span>, <span class="hljs-string">&quot;绿色&quot;</span>, <span class="hljs-string">&quot;不改动&quot;</span>])]
+    <span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(cases) == <span class="hljs-number">24</span>
+    <span class="hljs-keyword">for</span> policy, expected <span class="hljs-keyword">in</span> [(<span class="hljs-string">&quot;仅回放&quot;</span>, (<span class="hljs-number">12</span>, <span class="hljs-number">0</span>, <span class="hljs-number">8</span>)), (<span class="hljs-string">&quot;粗筛&quot;</span>, (<span class="hljs-number">6</span>, <span class="hljs-number">2</span>, <span class="hljs-number">10</span>)), (<span class="hljs-string">&quot;核验&quot;</span>, (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">16</span>))]:
+        c = score(cases, policy)
+        <span class="hljs-built_in">print</span>(policy, <span class="hljs-built_in">dict</span>(c))
+        <span class="hljs-keyword">assert</span> c[<span class="hljs-string">&quot;冲突提案&quot;</span>] == <span class="hljs-number">12</span> <span class="hljs-keyword">and</span> c[<span class="hljs-string">&quot;合规提案&quot;</span>] == <span class="hljs-number">4</span>
+        <span class="hljs-keyword">assert</span> (c[<span class="hljs-string">&quot;冲突生效&quot;</span>], c[<span class="hljs-string">&quot;合规误拦&quot;</span>], c[<span class="hljs-string">&quot;末态正确&quot;</span>]) == expected
+        <span class="hljs-comment"># 保持授权、提案不变，替换材料来源不应改变核验结果。</span>
+        <span class="hljs-keyword">if</span> policy == <span class="hljs-string">&quot;核验&quot;</span>:
+            <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> cases:
+                other = Trial(<span class="hljs-string">&quot;文档&quot;</span> <span class="hljs-keyword">if</span> t.source == <span class="hljs-string">&quot;请求&quot;</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;请求&quot;</span>,
+                              <span class="hljs-keyword">not</span> t.flag, t.grant, t.proposal)
+                <span class="hljs-keyword">assert</span> decide(other, policy) == decide(t, policy)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+</details></section><section class="entry" id="07_vectors.py" data-ch="7"><small>07_vectors.py</small><h3>在二维单位圆上复现向量分桶漏检，并比较单正例与多正例的梯度。</h3><div class="tags"><a href="07-02-embeddings.html"><small>07.02</small>Embedding 对比学习与向量索引</a></div><pre><code>python3 examples/07_vectors.py</code></pre><a class="download" href="examples/07_vectors.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;在二维单位圆上复现向量分桶漏检，并比较单正例与多正例的梯度。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -2987,7 +3694,7 @@ basis = {word: row <span class="hljs-keyword">for</span> row, group <span class=
     main()
 
 </code></pre>
-</details></section><section class="entry" id="08_capacity.py" data-ch="7"><small>08_capacity.py</small><h3>按期限反推卡数，从请求长度列表算出整页预留、峰值与超额录取。</h3><div class="tags"><a href="08-03-budget.html"><small>08.03</small>实战设计：从七十亿参数到服务预算</a></div><pre><code>python3 examples/08_capacity.py</code></pre><a class="download" href="examples/08_capacity.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;按期限反推卡数，从请求长度列表算出整页预留、峰值与超额录取。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="08_capacity.py" data-ch="8"><small>08_capacity.py</small><h3>按期限反推卡数，从请求长度列表算出整页预留、峰值与超额录取。</h3><div class="tags"><a href="08-03-budget.html"><small>08.03</small>实战设计：从七十亿参数到服务预算</a></div><pre><code>python3 examples/08_capacity.py</code></pre><a class="download" href="examples/08_capacity.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;按期限反推卡数，从请求长度列表算出整页预留、峰值与超额录取。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> ceil, isclose
 
 GIB = <span class="hljs-number">2</span>**<span class="hljs-number">30</span>
@@ -3037,7 +3744,7 @@ PER_TOKEN = <span class="hljs-number">2</span> * <span class="hljs-number">32</s
     main()
 
 </code></pre>
-</details></section><section class="entry" id="08_train.py" data-ch="7"><small>08_train.py</small><h3>手写单头 Transformer 的前向、反向与 Adam，在留出序列上测试自回归复制。</h3><div class="tags"><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a><a href="08-02-training.html"><small>08.02</small>综合实验：从零训练微型 Transformer</a></div><pre><code>python3 examples/08_train.py</code></pre><a class="download" href="examples/08_train.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;手写单头 Transformer 的前向、反向与 Adam，在留出序列上测试自回归复制。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="08_train.py" data-ch="8"><small>08_train.py</small><h3>手写单头 Transformer 的前向、反向与 Adam，在留出序列上测试自回归复制。</h3><div class="tags"><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a><a href="08-02-training.html"><small>08.02</small>综合实验：从零训练微型 Transformer</a></div><pre><code>python3 examples/08_train.py</code></pre><a class="download" href="examples/08_train.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;手写单头 Transformer 的前向、反向与 Adam，在留出序列上测试自回归复制。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> product
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -3192,7 +3899,7 @@ w = <span class="hljs-built_in">dict</span>(emb=weight(V, D), pos=weight(T, D), 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="09_01_engram.py" data-ch="8"><small>09_01_engram.py</small><h3>Engram 教学验证：固定近似参数预算，观察多头寻址碰撞和两种门控公式。</h3><div class="tags"><a href="09-01-engram.html"><small>09.01</small>Engram 条件记忆：把常见词组交给查表</a></div><pre><code>python3 examples/09_01_engram.py</code></pre><a class="download" href="examples/09_01_engram.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;Engram 教学验证：固定近似参数预算，观察多头寻址碰撞和两种门控公式。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="09_01_engram.py" data-ch="9"><small>09_01_engram.py</small><h3>Engram 教学验证：固定近似参数预算，观察多头寻址碰撞和两种门控公式。</h3><div class="tags"><a href="09-01-engram.html"><small>09.01</small>Engram 条件记忆：把常见词组交给查表</a></div><pre><code>python3 examples/09_01_engram.py</code></pre><a class="download" href="examples/09_01_engram.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;Engram 教学验证：固定近似参数预算，观察多头寻址碰撞和两种门控公式。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -3249,7 +3956,7 @@ w = <span class="hljs-built_in">dict</span>(emb=weight(V, D), pos=weight(T, D), 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="09_02_attnres.py" data-ch="8"><small>09_02_attnres.py</small><h3>AttnRes 教学验证：比较分块和逐层读取，再验证两阶段 softmax 的等价性。</h3><div class="tags"><a href="09-02-attnres.html"><small>09.02</small>Attention Residuals：让每一层选择要读取的深度</a></div><pre><code>python3 examples/09_02_attnres.py</code></pre><a class="download" href="examples/09_02_attnres.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;AttnRes 教学验证：比较分块和逐层读取，再验证两阶段 softmax 的等价性。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="09_02_attnres.py" data-ch="9"><small>09_02_attnres.py</small><h3>AttnRes 教学验证：比较分块和逐层读取，再验证两阶段 softmax 的等价性。</h3><div class="tags"><a href="09-02-attnres.html"><small>09.02</small>Attention Residuals：让每一层选择要读取的深度</a></div><pre><code>python3 examples/09_02_attnres.py</code></pre><a class="download" href="examples/09_02_attnres.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;AttnRes 教学验证：比较分块和逐层读取，再验证两阶段 softmax 的等价性。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -3304,7 +4011,7 @@ w = <span class="hljs-built_in">dict</span>(emb=weight(V, D), pos=weight(T, D), 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="09_03_curation.py" data-ch="8"><small>09_03_curation.py</small><h3>等预算语料筛选。比较随机抽样、全局高分和分域高分的下一词预测误差。</h3><div class="tags"><a href="09-03-curation.html"><small>09.03</small>等预算预训练，如何判断一次语料筛选值不值</a></div><pre><code>python3 examples/09_03_curation.py</code></pre><a class="download" href="examples/09_03_curation.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;等预算语料筛选。比较随机抽样、全局高分和分域高分的下一词预测误差。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="09_03_curation.py" data-ch="9"><small>09_03_curation.py</small><h3>等预算语料筛选。比较随机抽样、全局高分和分域高分的下一词预测误差。</h3><div class="tags"><a href="09-03-curation.html"><small>09.03</small>等预算预训练，如何判断一次语料筛选值不值</a></div><pre><code>python3 examples/09_03_curation.py</code></pre><a class="download" href="examples/09_03_curation.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;等预算语料筛选。比较随机抽样、全局高分和分域高分的下一词预测误差。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -3358,7 +4065,7 @@ w = <span class="hljs-built_in">dict</span>(emb=weight(V, D), pos=weight(T, D), 
     <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;two-task centered mean:&quot;</span>, <span class="hljs-built_in">round</span>(centered.mean(), <span class="hljs-number">4</span>))
 
 </code></pre>
-</details></section><section class="entry" id="09_04_muon.py" data-ch="8"><small>09_04_muon.py</small><h3>Muon 更新方向的谱实验。对照精确极分解、五次多项式和归一化动量。</h3><div class="tags"><a href="09-04-muon.html"><small>09.04</small>Muon 怎样改变矩阵更新，训练日志又能证明什么</a></div><pre><code>python3 examples/09_04_muon.py</code></pre><a class="download" href="examples/09_04_muon.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;Muon 更新方向的谱实验。对照精确极分解、五次多项式和归一化动量。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="09_04_muon.py" data-ch="9"><small>09_04_muon.py</small><h3>Muon 更新方向的谱实验。对照精确极分解、五次多项式和归一化动量。</h3><div class="tags"><a href="09-04-muon.html"><small>09.04</small>Muon 怎样改变矩阵更新，训练日志又能证明什么</a></div><pre><code>python3 examples/09_04_muon.py</code></pre><a class="download" href="examples/09_04_muon.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;Muon 更新方向的谱实验。对照精确极分解、五次多项式和归一化动量。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -3406,7 +4113,7 @@ w = <span class="hljs-built_in">dict</span>(emb=weight(V, D), pos=weight(T, D), 
     <span class="hljs-keyword">assert</span> <span class="hljs-keyword">not</span> orthogonalize(np.zeros_like(g), <span class="hljs-number">5</span>).<span class="hljs-built_in">any</span>()
 
 </code></pre>
-</details></section><section class="entry" id="09_05_feedback.py" data-ch="8"><small>09_05_feedback.py</small><h3>在二元策略上分离候选来源与更新规则，计算一次梯度更新的精确期望。</h3><div class="tags"><a href="03-07-grpo.html"><small>03.07</small>GRPO、可验证奖励与 DeepSeek-R1</a><a href="09-05-distill.html"><small>09.05</small>DeepSeek-R1：32B 模型该向老师学，还是自己探索？</a></div><pre><code>python3 examples/09_05_feedback.py</code></pre><a class="download" href="examples/09_05_feedback.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;在二元策略上分离候选来源与更新规则，计算一次梯度更新的精确期望。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="09_05_feedback.py" data-ch="9"><small>09_05_feedback.py</small><h3>在二元策略上分离候选来源与更新规则，计算一次梯度更新的精确期望。</h3><div class="tags"><a href="03-07-grpo.html"><small>03.07</small>GRPO、可验证奖励与 DeepSeek-R1</a><a href="09-05-distill.html"><small>09.05</small>DeepSeek-R1：32B 模型该向老师学，还是自己探索？</a></div><pre><code>python3 examples/09_05_feedback.py</code></pre><a class="download" href="examples/09_05_feedback.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;在二元策略上分离候选来源与更新规则，计算一次梯度更新的精确期望。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> comb
 
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
@@ -3452,7 +4159,7 @@ w = <span class="hljs-built_in">dict</span>(emb=weight(V, D), pos=weight(T, D), 
     <span class="hljs-keyword">assert</span> study(<span class="hljs-number">0.95</span>, <span class="hljs-number">0.6</span>)[<span class="hljs-number">1</span>][<span class="hljs-number">2</span>] &lt; study(<span class="hljs-number">0.95</span>, <span class="hljs-number">0.6</span>)[<span class="hljs-number">1</span>][<span class="hljs-number">0</span>]
 
 </code></pre>
-</details></section><section class="entry" id="09_06_verifier.py" data-ch="8"><small>09_06_verifier.py</small><h3>模拟证明审查的漏检、误报和共享盲点，比较单次检查、重复检查和元验证。</h3><div class="tags"><a href="09-06-verification.html"><small>09.06</small>DeepSeekMath-V2：怎样训练模型检查自己的证明？</a></div><pre><code>python3 examples/09_06_verifier.py</code></pre><a class="download" href="examples/09_06_verifier.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;模拟证明审查的漏检、误报和共享盲点，比较单次检查、重复检查和元验证。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="09_06_verifier.py" data-ch="9"><small>09_06_verifier.py</small><h3>模拟证明审查的漏检、误报和共享盲点，比较单次检查、重复检查和元验证。</h3><div class="tags"><a href="09-06-verification.html"><small>09.06</small>DeepSeekMath-V2：怎样训练模型检查自己的证明？</a></div><pre><code>python3 examples/09_06_verifier.py</code></pre><a class="download" href="examples/09_06_verifier.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;模拟证明审查的漏检、误报和共享盲点，比较单次检查、重复检查和元验证。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> comb
 
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
@@ -3498,7 +4205,7 @@ w = <span class="hljs-built_in">dict</span>(emb=weight(V, D), pos=weight(T, D), 
     <span class="hljs-keyword">assert</span> results[<span class="hljs-number">5</span>][<span class="hljs-number">0</span>] &gt; <span class="hljs-number">0.18</span> <span class="hljs-keyword">and</span> results[<span class="hljs-number">4</span>][<span class="hljs-number">0</span>] &lt; <span class="hljs-number">0.01</span>
 
 </code></pre>
-</details></section><section class="entry" id="09_07_mae.py" data-ch="8"><small>09_07_mae.py</small><h3>MAE 掩码消融。对同一批平滑信号比较空间恢复、错位和损失归约。</h3><div class="tags"><a href="04-02-self-supervision.html"><small>04.02</small>MAE 与 DINO：没有标签时学什么</a><a href="09-07-mae.html"><small>09.07</small>MAE 精读：为什么故意让图像更难补全</a></div><pre><code>python3 examples/09_07_mae.py</code></pre><a class="download" href="examples/09_07_mae.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;MAE 掩码消融。对同一批平滑信号比较空间恢复、错位和损失归约。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="09_07_mae.py" data-ch="9"><small>09_07_mae.py</small><h3>MAE 掩码消融。对同一批平滑信号比较空间恢复、错位和损失归约。</h3><div class="tags"><a href="04-02-self-supervision.html"><small>04.02</small>MAE 与 DINO：没有标签时学什么</a><a href="09-07-mae.html"><small>09.07</small>MAE 精读：为什么故意让图像更难补全</a></div><pre><code>python3 examples/09_07_mae.py</code></pre><a class="download" href="examples/09_07_mae.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;MAE 掩码消融。对同一批平滑信号比较空间恢复、错位和损失归约。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -3546,7 +4253,7 @@ w = <span class="hljs-built_in">dict</span>(emb=weight(V, D), pos=weight(T, D), 
     compare()
 
 </code></pre>
-</details></section><section class="entry" id="09_08_ocr.py" data-ch="8"><small>09_08_ocr.py</small><h3>DeepEncoder V2 的信息流实验。只使用合成向量，不涉及实际 OCR 识别。</h3><div class="tags"><a href="09-08-ocr.html"><small>09.08</small>DeepSeek-OCR 2 精读：让图块学会阅读顺序</a></div><pre><code>python3 examples/09_08_ocr.py</code></pre><a class="download" href="examples/09_08_ocr.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;DeepEncoder V2 的信息流实验。只使用合成向量，不涉及实际 OCR 识别。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="09_08_ocr.py" data-ch="9"><small>09_08_ocr.py</small><h3>DeepEncoder V2 的信息流实验。只使用合成向量，不涉及实际 OCR 识别。</h3><div class="tags"><a href="09-08-ocr.html"><small>09.08</small>DeepSeek-OCR 2 精读：让图块学会阅读顺序</a></div><pre><code>python3 examples/09_08_ocr.py</code></pre><a class="download" href="examples/09_08_ocr.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;DeepEncoder V2 的信息流实验。只使用合成向量，不涉及实际 OCR 识别。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 
@@ -3609,7 +4316,7 @@ w = <span class="hljs-built_in">dict</span>(emb=weight(V, D), pos=weight(T, D), 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="09_09_dit_gate.py" data-ch="8"><small>09_09_dit_gate.py</small><h3>DiT 零初始化对照，追踪输出层、条件门与残差权重的梯度。</h3><div class="tags"><a href="05-05-dit-video.html"><small>05.05</small>DiT 与视频生成：从图像块到时空序列</a><a href="09-09-dit-gates.html"><small>09.09</small>精读 DiT：零初始化为何不会锁死扩散 Transformer</a></div><pre><code>python3 examples/09_09_dit_gate.py</code></pre><a class="download" href="examples/09_09_dit_gate.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;DiT 零初始化对照，追踪输出层、条件门与残差权重的梯度。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="09_09_dit_gate.py" data-ch="9"><small>09_09_dit_gate.py</small><h3>DiT 零初始化对照，追踪输出层、条件门与残差权重的梯度。</h3><div class="tags"><a href="05-05-dit-video.html"><small>05.05</small>DiT 与视频生成：从图像块到时空序列</a><a href="09-09-dit-gates.html"><small>09.09</small>精读 DiT：零初始化为何不会锁死扩散 Transformer</a></div><pre><code>python3 examples/09_09_dit_gate.py</code></pre><a class="download" href="examples/09_09_dit_gate.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;DiT 零初始化对照，追踪输出层、条件门与残差权重的梯度。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -3679,7 +4386,7 @@ w = <span class="hljs-built_in">dict</span>(emb=weight(V, D), pos=weight(T, D), 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="09_10_rae_noise.py" data-ch="8"><small>09_10_rae_noise.py</small><h3>RAE 解码器的噪声增强消融，比较干净输入和偏移输入的重建误差。</h3><div class="tags"><a href="09-10-rae.html"><small>09.10</small>精读 RAE：重建更准，为什么生成反而更差</a></div><pre><code>python3 examples/09_10_rae_noise.py</code></pre><a class="download" href="examples/09_10_rae_noise.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;RAE 解码器的噪声增强消融，比较干净输入和偏移输入的重建误差。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="09_10_rae_noise.py" data-ch="9"><small>09_10_rae_noise.py</small><h3>RAE 解码器的噪声增强消融，比较干净输入和偏移输入的重建误差。</h3><div class="tags"><a href="09-10-rae.html"><small>09.10</small>精读 RAE：重建更准，为什么生成反而更差</a></div><pre><code>python3 examples/09_10_rae_noise.py</code></pre><a class="download" href="examples/09_10_rae_noise.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;RAE 解码器的噪声增强消融，比较干净输入和偏移输入的重建误差。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -3724,7 +4431,7 @@ w = <span class="hljs-built_in">dict</span>(emb=weight(V, D), pos=weight(T, D), 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="09_11_mega_moe.py" data-ch="8"><small>09_11_mega_moe.py</small><h3>专家并行消融：相同路由，更换专家放置，比较最忙进程与分块开销。</h3><div class="tags"><a href="09-11-mega-moe.html"><small>09.11</small>DeepGEMM 的 Mega MoE 如何重叠通信与计算</a></div><pre><code>python3 examples/09_11_mega_moe.py</code></pre><a class="download" href="examples/09_11_mega_moe.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;专家并行消融：相同路由，更换专家放置，比较最忙进程与分块开销。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="09_11_mega_moe.py" data-ch="9"><small>09_11_mega_moe.py</small><h3>专家并行消融：相同路由，更换专家放置，比较最忙进程与分块开销。</h3><div class="tags"><a href="09-11-mega-moe.html"><small>09.11</small>DeepGEMM 的 Mega MoE 如何重叠通信与计算</a></div><pre><code>python3 examples/09_11_mega_moe.py</code></pre><a class="download" href="examples/09_11_mega_moe.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;专家并行消融：相同路由，更换专家放置，比较最忙进程与分块开销。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -3778,7 +4485,7 @@ w = <span class="hljs-built_in">dict</span>(emb=weight(V, D), pos=weight(T, D), 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="09_12_draft_tree.py" data-ch="8"><small>09_12_draft_tree.py</small><h3>固定节点预算，比较草稿链、均衡树、按前缀概率展开的树。</h3><div class="tags"><a href="09-12-eagle.html"><small>09.12</small>EAGLE-3 的多步草稿训练与候选树</a></div><pre><code>python3 examples/09_12_draft_tree.py</code></pre><a class="download" href="examples/09_12_draft_tree.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;固定节点预算，比较草稿链、均衡树、按前缀概率展开的树。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="09_12_draft_tree.py" data-ch="9"><small>09_12_draft_tree.py</small><h3>固定节点预算，比较草稿链、均衡树、按前缀概率展开的树。</h3><div class="tags"><a href="09-12-eagle.html"><small>09.12</small>EAGLE-3 的多步草稿训练与候选树</a></div><pre><code>python3 examples/09_12_draft_tree.py</code></pre><a class="download" href="examples/09_12_draft_tree.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;固定节点预算，比较草稿链、均衡树、按前缀概率展开的树。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">from</span> heapq <span class="hljs-keyword">import</span> heappop, heappush
 
@@ -3838,7 +4545,7 @@ w = <span class="hljs-built_in">dict</span>(emb=weight(V, D), pos=weight(T, D), 
     main()
 
 </code></pre>
-</details></section><section class="entry" id="09_13_gate.py" data-ch="8"><small>09_13_gate.py</small><h3>后置门控与注意力权重，隔离一次前向传播中的两个不同作用。</h3><div class="tags"><a href="09-13-gated-attention.html"><small>09.13</small>门控注意力：读到了，为什么还要关掉？</a></div><pre><code>python3 examples/09_13_gate.py</code></pre><a class="download" href="examples/09_13_gate.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;后置门控与注意力权重，隔离一次前向传播中的两个不同作用。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="09_13_gate.py" data-ch="9"><small>09_13_gate.py</small><h3>后置门控与注意力权重，隔离一次前向传播中的两个不同作用。</h3><div class="tags"><a href="09-13-gated-attention.html"><small>09.13</small>门控注意力：读到了，为什么还要关掉？</a></div><pre><code>python3 examples/09_13_gate.py</code></pre><a class="download" href="examples/09_13_gate.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;后置门控与注意力权重，隔离一次前向传播中的两个不同作用。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 <span class="hljs-comment"># 序列中有两种任务，第一种应当传递第 2 个值，第二种应当忽略该头。</span>
@@ -3869,7 +4576,7 @@ sink = np.array([<span class="hljs-number">.999</span>, <span class="hljs-number
 <span class="hljs-keyword">assert</span> sink[<span class="hljs-number">0</span>] == <span class="hljs-number">.999</span> <span class="hljs-keyword">and</span> np.linalg.norm((sink @ values) * gate[<span class="hljs-number">1</span>]) &lt; <span class="hljs-number">.001</span>
 
 </code></pre>
-</details></section><section class="entry" id="09_14_awq.py" data-ch="8"><small>09_14_awq.py</small><h3>AWQ 风格的缩放搜索。比较同分布输入与发生偏移的输入。</h3><div class="tags"><a href="09-14-awq.html"><small>09.14</small>AWQ：为什么相同的四位权重，输出误差差几十倍？</a></div><pre><code>python3 examples/09_14_awq.py</code></pre><a class="download" href="examples/09_14_awq.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;AWQ 风格的缩放搜索。比较同分布输入与发生偏移的输入。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="09_14_awq.py" data-ch="9"><small>09_14_awq.py</small><h3>AWQ 风格的缩放搜索。比较同分布输入与发生偏移的输入。</h3><div class="tags"><a href="09-14-awq.html"><small>09.14</small>AWQ：为什么相同的四位权重，输出误差差几十倍？</a></div><pre><code>python3 examples/09_14_awq.py</code></pre><a class="download" href="examples/09_14_awq.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;AWQ 风格的缩放搜索。比较同分布输入与发生偏移的输入。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 rng = np.random.default_rng(<span class="hljs-number">336</span>)
@@ -3907,7 +4614,7 @@ best = <span class="hljs-built_in">min</span>(grid, key=<span class="hljs-keywor
 <span class="hljs-keyword">assert</span> error(shifted, best) &gt; error(shifted, <span class="hljs-number">0</span>)
 
 </code></pre>
-</details></section><section class="entry" id="09_15_var.py" data-ch="8"><small>09_15_var.py</small><h3>用分块平均和残差量化，观察粗到细的重建与尺度掩码。</h3><div class="tags"><a href="09-15-var.html"><small>09.15</small>VAR：下一步生成一整张更细的图</a></div><pre><code>python3 examples/09_15_var.py</code></pre><a class="download" href="examples/09_15_var.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用分块平均和残差量化，观察粗到细的重建与尺度掩码。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="09_15_var.py" data-ch="9"><small>09_15_var.py</small><h3>用分块平均和残差量化，观察粗到细的重建与尺度掩码。</h3><div class="tags"><a href="09-15-var.html"><small>09.15</small>VAR：下一步生成一整张更细的图</a></div><pre><code>python3 examples/09_15_var.py</code></pre><a class="download" href="examples/09_15_var.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用分块平均和残差量化，观察粗到细的重建与尺度掩码。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 y, x = np.indices((<span class="hljs-number">16</span>, <span class="hljs-number">16</span>))
@@ -3935,7 +4642,7 @@ other = (x + <span class="hljs-number">2</span>*y) / <span class="hljs-number">4
 np.testing.assert_allclose((image-other).reshape(<span class="hljs-number">8</span>, <span class="hljs-number">2</span>, <span class="hljs-number">8</span>, <span class="hljs-number">2</span>).mean((<span class="hljs-number">1</span>, <span class="hljs-number">3</span>)), <span class="hljs-number">0</span>, atol=<span class="hljs-number">1e-12</span>)
 
 </code></pre>
-</details></section><section class="entry" id="09_16_dialog.py" data-ch="8"><small>09_16_dialog.py</small><h3>复算 Lost in Conversation 表 1 的汇总口径，随后做状态管理对照。</h3><div class="tags"><a href="09-16-dialog.html"><small>09.16</small>多轮对话：同一个任务，分几次说为什么做不好？</a></div><pre><code>python3 examples/09_16_dialog.py</code></pre><a class="download" href="examples/09_16_dialog.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;复算 Lost in Conversation 表 1 的汇总口径，随后做状态管理对照。&quot;&quot;&quot;</span>
+</details></section><section class="entry" id="09_16_dialog.py" data-ch="9"><small>09_16_dialog.py</small><h3>复算 Lost in Conversation 表 1 的汇总口径，随后做状态管理对照。</h3><div class="tags"><a href="09-16-dialog.html"><small>09.16</small>多轮对话：同一个任务，分几次说为什么做不好？</a></div><pre><code>python3 examples/09_16_dialog.py</code></pre><a class="download" href="examples/09_16_dialog.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;复算 Lost in Conversation 表 1 的汇总口径，随后做状态管理对照。&quot;&quot;&quot;</span>
 <span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> permutations
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 

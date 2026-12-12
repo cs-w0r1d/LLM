@@ -1,0 +1,8 @@
+-r requirements-kernels.txt
+transformers==4.56.2
+accelerate==1.10.1
+datasets==3.6.0
+peft==0.17.1
+trl==0.23.1
+bitsandbytes==0.47.0
+lm-eval==0.4.9.1

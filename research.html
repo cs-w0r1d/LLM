@@ -21,7 +21,7 @@
         <a href="09-13-gated-attention.html#quiz" data-check="09-13-gated-attention">挑战自测 →</a>
       </div><div class="research">
         <a href="09-14-awq.html"><small>09.14　MLSys 2024 · Best Paper</small><h3>AWQ：为什么相同的四位权重，输出误差差几十倍？ ↗</h3><p>量化会舍入每个权重，但有些输入通道把同样的舍入误差放大了二十倍。把校准数据换掉，最好的缩放还会一样吗？</p></a>
-        <div class="tags"><span>先修</span><a href="06-07-compression.html"><small>06.07</small>量化与推测解码：少搬权重，少等串行步骤</a></div>
+        <div class="tags"><span>先修</span><a href="00-01-tensors.html"><small>00.01</small>张量编程入门：给每个轴起个名字</a><a href="06-07-compression.html"><small>06.07</small>量化与推测解码：少搬权重，少等串行步骤</a></div>
         <a href="09-14-awq.html#quiz" data-check="09-14-awq">挑战自测 →</a>
       </div><div class="research">
         <a href="09-15-var.html"><small>09.15　NeurIPS 2024 · Best Paper</small><h3>VAR：下一步生成一整张更细的图 ↗</h3><p>从一张低清草图到一幅带有纹理的图像，能否让模型先决定布局，再并行补出一层细节？</p></a>
@@ -31,11 +31,11 @@
     <small>STAGE　02</small><h2>训练一个更好的模型</h2><p>先看数据与优化器，再看教师信号和证明验证怎样改变训练目标。</p>
     <div class="research">
         <a href="09-03-curation.html"><small>09.03　</small><h3>等预算预训练，如何判断一次语料筛选值不值 ↗</h3><p>同样训练一个 7B 模型，换语料和增加一倍 token 哪个更划算，可以先读 DataComp-LM 的配对结果，再用一组反例检验自己的推断。</p></a>
-        <div class="tags"><span>先修</span><a href="02-02-corpus.html"><small>02.02</small>预训练语料的清洗、去重与配比</a><a href="02-04-scaling.html"><small>02.04</small>Scaling Laws 与训练预算的反推</a></div>
+        <div class="tags"><span>先修</span><a href="02-02-corpus.html"><small>02.02</small>预训练语料的清洗、去重与配比</a><a href="02-04-scaling.html"><small>02.04</small>Scaling Laws 与训练预算的反推</a><a href="02-07-evaluation.html"><small>02.07</small>评估预训练与领域继续训练</a></div>
         <a href="09-03-curation.html#quiz" data-check="09-03-curation">挑战自测 →</a>
       </div><div class="research">
         <a href="09-04-muon.html"><small>09.04　</small><h3>Muon 怎样改变矩阵更新，训练日志又能证明什么 ↗</h3><p>在一组 NanoGPT 实验里，最低的最终损失和最短的达标时间由不同优化器取得，理解这种差异要同时读矩阵更新公式与计时逻辑。</p></a>
-        <div class="tags"><span>先修</span><a href="01-01-gradients.html"><small>01.01</small>从交叉熵到反向传播</a><a href="02-05-optimization.html"><small>02.05</small>从 AdamW 到学习率调度</a></div>
+        <div class="tags"><span>先修</span><a href="00-04-geometry.html"><small>00.04</small>几何速查：从矩阵拉伸到概率流</a><a href="01-01-gradients.html"><small>01.01</small>从交叉熵到反向传播</a><a href="02-05-optimization.html"><small>02.05</small>从 AdamW 到学习率调度</a></div>
         <a href="09-04-muon.html#quiz" data-check="09-04-muon">挑战自测 →</a>
       </div><div class="research">
         <a href="09-05-distill.html"><small>09.05　</small><h3>DeepSeek-R1：32B 模型该向老师学，还是自己探索？ ↗</h3><p>同样面对一道几乎答不出的题，强化学习需要先采到有用反馈，蒸馏则可以把发现解法的计算交给更强的教师。</p></a>
@@ -43,7 +43,7 @@
         <a href="09-05-distill.html#quiz" data-check="09-05-distill">挑战自测 →</a>
       </div><div class="research">
         <a href="09-06-verification.html"><small>09.06　</small><h3>DeepSeekMath-V2：怎样训练模型检查自己的证明？ ↗</h3><p>一道证明题可能结论正确、推导错误，甚至批评这份证明的评语也有错误，因此评分、查错和复核要分别验证。</p></a>
-        <div class="tags"><span>先修</span><a href="03-03-reward.html"><small>03.03</small>奖励模型：把人类比较转成学习信号</a><a href="07-04-evaluation.html"><small>07.04</small>大模型评测：基准、裁判与统计判断</a></div>
+        <div class="tags"><span>先修</span><a href="03-03-reward.html"><small>03.03</small>奖励模型：把人类比较转成学习信号</a><a href="03-09-rewards.html"><small>03.09</small>结果奖励、过程监督与开放任务评分</a><a href="07-04-evaluation.html"><small>07.04</small>大模型评测：基准、裁判与统计判断</a></div>
         <a href="09-06-verification.html#quiz" data-check="09-06-verification">挑战自测 →</a>
       </div></section><section class="track">
     <small>STAGE　03</small><h2>从图像理解到生成</h2><p>跟踪图块如何被遮挡、排序、去噪和还原。</p>
@@ -53,11 +53,11 @@
         <a href="09-07-mae.html#quiz" data-check="09-07-mae">挑战自测 →</a>
       </div><div class="research">
         <a href="09-08-ocr.html"><small>09.08　</small><h3>DeepSeek-OCR 2 精读：让图块学会阅读顺序 ↗</h3><p>一张双栏论文的首行左侧在讲方法，右侧已经进入结果，模型怎样把二维版面组织成一维的连贯文本？</p></a>
-        <div class="tags"><span>先修</span><a href="04-04-vlm.html"><small>04.04</small>从 BLIP-2 到 LLaVA：视觉特征如何进入语言模型</a><a href="04-05-grounding.html"><small>04.05</small>Qwen2.5-VL：动态分辨率、文档定位与视频时间</a></div>
+        <div class="tags"><span>先修</span><a href="01-03-attention.html"><small>01.03</small>因果注意力与掩码的边界条件</a><a href="04-04-vlm.html"><small>04.04</small>从 BLIP-2 到 LLaVA：视觉特征如何进入语言模型</a><a href="04-05-grounding.html"><small>04.05</small>Qwen2.5-VL：动态分辨率、文档定位与视频时间</a></div>
         <a href="09-08-ocr.html#quiz" data-check="09-08-ocr">挑战自测 →</a>
       </div><div class="research">
         <a href="09-09-dit-gates.html"><small>09.09　</small><h3>精读 DiT：零初始化为何不会锁死扩散 Transformer ↗</h3><p>训练首步，几十层注意力的梯度全部为零，输出层却在更新。沿着 DiT 的条件门算三次反向传播，就能判断这是不是正常现象。</p></a>
-        <div class="tags"><span>先修</span><a href="01-04-residual.html"><small>01.04</small>残差流、归一化与门控前馈网络</a><a href="05-02-ddpm.html"><small>05.02</small>DDPM：把逐步生成变成一次随机去噪训练</a><a href="05-05-dit-video.html"><small>05.05</small>DiT 与视频生成：从图像块到时空序列</a></div>
+        <div class="tags"><span>先修</span><a href="01-01-gradients.html"><small>01.01</small>从交叉熵到反向传播</a><a href="01-04-residual.html"><small>01.04</small>残差流、归一化与门控前馈网络</a><a href="05-02-ddpm.html"><small>05.02</small>DDPM：把逐步生成变成一次随机去噪训练</a><a href="05-05-dit-video.html"><small>05.05</small>DiT 与视频生成：从图像块到时空序列</a></div>
         <a href="09-09-dit-gates.html#quiz" data-check="09-09-dit-gates">挑战自测 →</a>
       </div><div class="research">
         <a href="09-10-rae.html"><small>09.10　</small><h3>精读 RAE：重建更准，为什么生成反而更差 ↗</h3><p>把 DINOv2 的视觉表征直接交给扩散模型，需要同时解决高维噪声、网络宽度和解码器偏移，单看重建质量会选错方案。</p></a>
@@ -67,7 +67,7 @@
     <small>STAGE　04</small><h2>沿着系统瓶颈深入</h2><p>研究条件记忆、跨层连接、专家通信和多步推测解码。</p>
     <div class="research">
         <a href="09-01-engram.html"><small>09.01　</small><h3>Engram 条件记忆：把常见词组交给查表 ↗</h3><p>同样是增加数十亿参数，模型应该多训练几位处理上下文的专家，还是存下更多能按词组直接取出的特征？</p></a>
-        <div class="tags"><span>先修</span><a href="01-04-residual.html"><small>01.04</small>残差流、归一化与门控前馈网络</a><a href="01-07-moe.html"><small>01.07</small>混合专家 MoE 的路由与负载均衡</a><a href="02-01-tokenization.html"><small>02.01</small>分词器如何分配模型的阅读预算</a></div>
+        <div class="tags"><span>先修</span><a href="01-04-residual.html"><small>01.04</small>残差流、归一化与门控前馈网络</a><a href="01-07-moe.html"><small>01.07</small>混合专家 MoE 的路由与负载均衡</a><a href="02-01-tokenization.html"><small>02.01</small>分词器如何分配模型的阅读预算</a><a href="07-08-sparsity.html"><small>07.08</small>前沿精读：稀疏计算、稀疏注意力与条件记忆</a></div>
         <a href="09-01-engram.html#quiz" data-check="09-01-engram">挑战自测 →</a>
       </div><div class="research">
         <a href="09-02-attnres.html"><small>09.02　</small><h3>Attention Residuals：让每一层选择要读取的深度 ↗</h3><p>当早期产生的特征在许多次相加后难以辨认，能否像读取历史词元一样，按需读取前面各层的输出？</p></a>
@@ -75,11 +75,11 @@
         <a href="09-02-attnres.html#quiz" data-check="09-02-attnres">挑战自测 →</a>
       </div><div class="research">
         <a href="09-11-mega-moe.html"><small>09.11　</small><h3>DeepGEMM 的 Mega MoE 如何重叠通信与计算 ↗</h3><p>从一批输入的专家分配表出发，复算 DeepSeek-V4 的算子吞吐，找出融合内核仍会被少数热门专家拖慢的条件。</p></a>
-        <div class="tags"><span>先修</span><a href="06-01-roofline.html"><small>06.01</small>GPU 性能与混合精度：用 Roofline 找瓶颈</a><a href="06-04-parallelism.html"><small>06.04</small>张量、流水、上下文与专家并行</a></div>
+        <div class="tags"><span>先修</span><a href="01-07-moe.html"><small>01.07</small>混合专家 MoE 的路由与负载均衡</a><a href="06-01-roofline.html"><small>06.01</small>GPU 性能与混合精度：用 Roofline 找瓶颈</a><a href="06-04-parallelism.html"><small>06.04</small>张量、流水、上下文与专家并行</a></div>
         <a href="09-11-mega-moe.html#quiz" data-check="09-11-mega-moe">挑战自测 →</a>
       </div><div class="research">
         <a href="09-12-eagle.html"><small>09.12　</small><h3>EAGLE-3 的多步草稿训练与候选树 ↗</h3><p>同样允许草稿模型提出八个候选词，增加深度还是增加分支，要看草稿置信度能否预测整条前缀被接受的机会。</p></a>
-        <div class="tags"><span>先修</span><a href="06-06-serving.html"><small>06.06</small>vLLM 与 PagedAttention：管理 KV 缓存和请求队列</a><a href="06-07-compression.html"><small>06.07</small>量化与推测解码：少搬权重，少等串行步骤</a></div>
+        <div class="tags"><span>先修</span><a href="01-09-decoding.html"><small>01.09</small>从温度采样到结构化输出</a><a href="06-06-serving.html"><small>06.06</small>vLLM 与 PagedAttention：管理 KV 缓存和请求队列</a><a href="06-07-compression.html"><small>06.07</small>量化与推测解码：少搬权重，少等串行步骤</a></div>
         <a href="09-12-eagle.html#quiz" data-check="09-12-eagle">挑战自测 →</a>
       </div></section></div></main>
 <footer class="wrap"><b>LLM Atlas</b> · 开放的大模型学习笔记<a href="https://github.com/cs-w0r1d/LLM">GitHub ↗</a></footer>

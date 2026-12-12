@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">同样的损失，为什么 A 更少了？</title>
+  <desc id="desc">三个条形分别展示参考模型、方案一与方案二的完整生成概率。方案一和二中 A 对 B 的赔率都是三，但 A 的生成概率从百分之六十降到了百分之十五。</desc>
+  <defs>
+    <style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#e7faf5"/>
+    </linearGradient>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#245cc1" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#007765" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ad4908" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#496782" d="M0 0L10 5L0 10Z"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="540" rx="22" fill="url(#bg)" stroke="none" stroke-width="1"/>
+  <text x="26" y="45" font-size="30" font-weight="700" text-anchor="start" fill="#173353">同样的损失，为什么 A 更少了？</text>
+  <text x="26" y="81" font-size="21" font-weight="500" text-anchor="start" fill="#496782">只标注 A 胜过 B。回答 C 没参加这次比较。</text>
+  <rect x="627" y="17" width="67" height="39" rx="16" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="660.5" y="43" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">DPO</text>
+  <rect x="22" y="100" width="676" height="333" rx="17" fill="#fff" stroke="#c9deed" stroke-width="1"/>
+  <text x="46" y="139" font-size="21" font-weight="700" text-anchor="start" fill="#173353">参考</text>
+  <text x="180" y="139" font-size="21" font-weight="700" text-anchor="start" fill="#245cc1">A  40%</text>
+  <text x="300" y="139" font-size="21" font-weight="700" text-anchor="start" fill="#007765">B  40%</text>
+  <text x="420" y="139" font-size="21" font-weight="700" text-anchor="start" fill="#ad4908">C  20%</text>
+  <text x="670" y="139" font-size="21" font-weight="700" text-anchor="end" fill="#173353">A / B = 1</text>
+  <rect x="46" y="153" width="249.6" height="44" rx="4" fill="#245cc1" stroke="#fff" stroke-width="2"/>
+  <text x="170.8" y="183" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">A</text>
+  <rect x="295.6" y="153" width="249.6" height="44" rx="4" fill="#007765" stroke="#fff" stroke-width="2"/>
+  <text x="420.4" y="183" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">B</text>
+  <rect x="545.2" y="153" width="124.8" height="44" rx="4" fill="#ad4908" stroke="#fff" stroke-width="2"/>
+  <text x="607.6" y="183" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">C</text>
+  <text x="46" y="241" font-size="21" font-weight="700" text-anchor="start" fill="#173353">方案一</text>
+  <text x="180" y="241" font-size="21" font-weight="700" text-anchor="start" fill="#245cc1">A  60%</text>
+  <text x="300" y="241" font-size="21" font-weight="700" text-anchor="start" fill="#007765">B  20%</text>
+  <text x="420" y="241" font-size="21" font-weight="700" text-anchor="start" fill="#ad4908">C  20%</text>
+  <text x="670" y="241" font-size="21" font-weight="700" text-anchor="end" fill="#173353">A / B = 3</text>
+  <rect x="46" y="255" width="374.4" height="44" rx="4" fill="#245cc1" stroke="#fff" stroke-width="2"/>
+  <text x="233.2" y="285" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">A</text>
+  <rect x="420.4" y="255" width="124.8" height="44" rx="4" fill="#007765" stroke="#fff" stroke-width="2"/>
+  <text x="482.8" y="285" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">B</text>
+  <rect x="545.2" y="255" width="124.8" height="44" rx="4" fill="#ad4908" stroke="#fff" stroke-width="2"/>
+  <text x="607.6" y="285" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">C</text>
+  <text x="46" y="343" font-size="21" font-weight="700" text-anchor="start" fill="#173353">方案二</text>
+  <text x="180" y="343" font-size="21" font-weight="700" text-anchor="start" fill="#245cc1">A  15%</text>
+  <text x="300" y="343" font-size="21" font-weight="700" text-anchor="start" fill="#007765">B  5%</text>
+  <text x="420" y="343" font-size="21" font-weight="700" text-anchor="start" fill="#ad4908">C  80%</text>
+  <text x="670" y="343" font-size="21" font-weight="700" text-anchor="end" fill="#173353">A / B = 3</text>
+  <rect x="46" y="357" width="93.6" height="44" rx="4" fill="#245cc1" stroke="#fff" stroke-width="2"/>
+  <text x="92.8" y="387" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">A</text>
+  <rect x="139.6" y="357" width="31.2" height="44" rx="4" fill="#007765" stroke="#fff" stroke-width="2"/>
+  <text x="155.2" y="387" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">B</text>
+  <rect x="170.8" y="357" width="499.2" height="44" rx="4" fill="#ad4908" stroke="#fff" stroke-width="2"/>
+  <text x="420.4" y="387" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">C</text>
+  <rect x="22" y="447" width="676" height="74" rx="14" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="360" y="477" font-size="22" font-weight="700" text-anchor="middle" fill="#173353">两种方案的 A / B 都是 3，生成 A 的概率却相差 4 倍</text>
+  <text x="360" y="506" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">取 β = 1，比较 A 和 B 得到的损失同为 0.2877。还要留意 C。</text>
+</svg>
