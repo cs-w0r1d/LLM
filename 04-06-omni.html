@@ -13,7 +13,7 @@
       <button data-limit="1">只看直觉</button><button data-limit="2">加入推导</button><button data-limit="3" aria-pressed="true">完整讲义</button>
     </div>
     <div class="unit-actions"><a href="#quiz">随堂自测 ↓</a><a href="practice.html#module-4">本章练习</a>
-    
+    <a href="#img-omni-stream">看图 ↓</a>
     
     <a href="glossary.html">查符号</a></div></div>
 <figure class="flow"><figcaption>PROCESS　/　流程图</figcaption><ol><li><b>01</b>麦克风输入</li><li><b>02</b>时频特征</li><li><b>03</b>音频编码</li><li><b>04</b>跨模态推理</li><li><b>05</b>音频码生成</li><li><b>06</b>波形输出</li></ol></figure><h2 data-depth="1" id="s1"><span class="badge">核心直觉</span>从连续波形到可读序列</h2>
@@ -80,6 +80,8 @@
 <h3 data-depth="2"><span class="badge">源码机制</span>把音频码数换算成生成速度</h3>
 <p>假设教学用编解码器每秒产生 50 组码，每组有四个码本，每个码本有 1024 个条目。固定长度编码一个索引需要十位，原始码率为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mo>×</mo><mn>4</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>2000</mn></mrow><annotation encoding="application/x-tex">50\times4\times10=2000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">50</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2000</span></span></span></span> 比特每秒，不含容器和其他元数据。若单声道原始音频为 16 kHz、每个采样 16 位，则未压缩码率为 256,000 比特每秒。两者相差 128 倍，但码率比例不能直接推断听感。</p>
 <p>如果把四个码本顺次展成一条序列，实时播放需要平均每秒产生 200 个码。某解码器若只能输出每秒 160 个码，生成一秒音频需要 1.25 秒。它即使很快说出第一个字，长句仍会越播越卡。若改为每步联合预测整组，理论上每秒 50 步即可，但需要处理组内依赖和额外计算。这是说明调度约束的假设配置，不能当作 Qwen2.5-Omni 的实际码本参数。</p>
+<p><a class="enlarge" id="img-omni-stream" href="figures/omni-stream.svg" aria-label="放大查看：能马上开口，为什么越说越卡？"><img src="figures/omni-stream.svg" alt="Thinker 接收多模态输入，Talker 生成语音码。教学算例中播放每秒需要 200 个码，生成每秒只能提供 160 个"></a><span class="img-actions"><a href="figures.html#fig-omni-stream">图解集 ↗</a><a href="figures/omni-stream.svg" download>下载原图 ↓</a></span></p>
+<p>沿上图的分叉看，文字回答和语音输出共用了哪些信息？再看下图，每格是 20 个码。每过 1 秒，扬声器要播掉 10 格，模型却只能补回 8 格。提前缓存可以推迟第一次卡顿，但只要这个缺口持续存在，长句仍会被迫停顿。</p>
 <h2 data-depth="2" id="s3"><span class="badge">数学推导</span>如何证明对话足够快</h2>
 <p>从用户停说到扬声器首个有效音频，依次记录端点检测、剩余编码、推理首包、声码生成与播放缓冲。若串行耗时分别为 250、60、180、90、40 毫秒，总计 620 毫秒。流式编码可以和用户说话同时发生，重叠段按关键路径计时。分块太短会增加调度次数，过早判断结束还会截断用户的停顿。</p>
 <p>同时报告中文字符错误率、任务正确率、首音频延迟 P95 和打断后的残留播放时长。对话时一旦检测到用户插话，需要一起取消旧推理和播放队列，再按已实际播出的内容更新历史，避免模型以为用户听过尚未播放的答复。</p>

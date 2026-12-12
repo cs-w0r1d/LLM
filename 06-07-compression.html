@@ -73,7 +73,7 @@
 <li><a href="https://arxiv.org/abs/2211.10438">SmoothQuant</a> 对照 W8A8 的缩放路径。</li>
 <li><a href="https://arxiv.org/abs/2211.17192">Fast Inference from Transformers via Speculative Decoding</a> 阅读拒绝采样的正确性证明。</li>
 </ul>
-<p><strong>AIinfra 工程衔接</strong>　权重从 32 位降到 4 位，文件为何只缩小约 6.48 倍？沿<a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/05.md#L254-L265">第 5 周的观察器源码</a>找到逐通道的比例，再按<a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/ptq.md#L71-L88">量化格式导读</a>逐项算入文件头、比例和偏置。用<a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/labs/ptq.py#L69-L128">量化实验</a>的 <code>pack</code> 与 <code>unpack</code> 核对逐行量化后的 2972 字节能否还原出预期权重。</p>
+<p><strong>AIinfra 工程衔接</strong>　权重从 32 位降到 4 位，文件为何只缩小约 6.48 倍？沿<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/05.md#L270-L281">第 5 周的观察器源码</a>查找逐通道统计的入口，再按<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/ptq.md#L79-L95">量化格式导读</a>逐项算入文件头、比例和偏置。用<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/labs/ptq.py#L69-L128">量化实验</a>的 <code>pack</code> 与 <code>unpack</code> 核对逐行量化后的 2972 字节能否还原出预期权重。</p>
 </div>
     <section class="quiz" id="quiz" data-id="06-07-compression" data-answer="2">
         <div class="kicker">QUICK CHECK　/　换个条件试试</div>

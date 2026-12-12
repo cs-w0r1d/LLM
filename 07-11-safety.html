@@ -13,7 +13,7 @@
       <button data-limit="1">只看直觉</button><button data-limit="2">加入推导</button><button data-limit="3" aria-pressed="true">完整讲义</button>
     </div>
     <div class="unit-actions"><a href="#quiz">随堂自测 ↓</a><a href="practice.html#module-7">本章练习</a>
-    
+    <a href="#img-trust-boundary">看图 ↓</a>
     
     <a href="glossary.html">查符号</a></div></div>
 <figure class="flow"><figcaption>PROCESS　/　流程图</figcaption><ol><li><b>01</b>标明指令来源</li><li><b>02</b>区分建议与授权</li><li><b>03</b>校验动作范围</li><li><b>04</b>核对实际状态</li><li><b>05</b>回放成对样本</li><li><b>06</b>检查目标偏差</li></ol></figure><h2 data-depth="1" id="s1"><span class="badge">核心直觉</span>同样一句话，为什么要有两种处理方式</h2>
@@ -54,6 +54,8 @@
 <p><a href="07-06-trust.html">置信度与校准</a>考察模型报出的概率和正确频率是否一致。即使模型百分之百确定笔记里的字是什么，给笔记加标签仍需要独立的权限判断。事实正确、遵守规则、完成任务是三个可以分别失败的维度。</p>
 <h2 data-depth="1" id="s2"><span class="badge">核心直觉</span>Guardrails 要在哪些地方作判断</h2>
 <p>把应用拆成资料、模型、执行与验收四段，分别考虑信息来源、允许的动作和可以核查的证据。这里的 Guardrails 是一组约束与检查，既包括统计分类器，也包括应用代码中的确定性验证。</p>
+<p><a class="enlarge" id="img-trust-boundary" href="figures/trust-boundary.svg" aria-label="放大查看：读到“加蓝色标签”，可以照做吗？"><img src="figures/trust-boundary.svg" alt="用户仅要求概括笔记，正文提到添加蓝色标签。即使模型误提议修改，服务端也会核对只读权限、拦下写入并确认标签未变。"></a><span class="img-actions"><a href="figures.html#fig-trust-boundary">图解集 ↗</a><a href="figures/trust-boundary.svg" download>下载原图 ↓</a></span></p>
+<p>先遮住虚线下方，找出“加蓝色标签”这句话的来源。它出现在外部笔记里，模型却把它当成了用户交办的任务，这就是一次间接提示注入可能造成的偏差。再看虚线下方，服务端依据独立的审批记录拦下修改，读回标签确认状态。用户要的摘要仍可交付。</p>
 <h3 data-depth="2"><span class="badge">源码机制</span>资料进入模型前</h3>
 <p>先由应用确认用户身份与任务范围。把只读笔记、外部附件和工具返回保留为带来源的记录，注明所属项目和有效期。检索只读取当前任务可访问的记录，摘要也要保留来源。修改动作的审批信息由可信应用维护，不能从任意文档正文中推断。把材料分区与加标签能帮助模型理解角色，但文本标记本身没有执行权限。</p>
 <h3 data-depth="2"><span class="badge">源码机制</span>模型提出动作时</h3>

@@ -134,7 +134,7 @@ w_i=\max(0,f_{i-1}-a_i).
 <li><a href="https://doi.org/10.1145/2408776.2408794">The Tail at Scale</a> 分析为什么低概率慢请求值得单独处理。</li>
 <li><a href="https://arxiv.org/abs/2406.03243">Llumnix</a> 了解动态迁移如何缓解多实例负载不均。</li>
 </ul>
-<p><strong>AIinfra 工程衔接</strong>　服务把两个词元合并发送，首词时延还能直接测到吗？先按<a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/08.md#L41-L103">第 8 周的调度时间表</a>复算一条请求，再沿<a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/bench.md#L15-L32">流式响应导读</a>区分事件与词元。用<a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/labs/stream_bench.py#L121-L170">流式压测自测</a>核对两段非空正文对应三个生成词元，解释 <code>first_ms</code> 为什么只能近似首词时延。</p>
+<p><strong>AIinfra 工程衔接</strong>　服务把两个词元合并发送，首词时延还能直接测到吗？先按<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/08.md#L49-L75">第 8 周的调度时间表</a>复算一条请求，再沿<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/bench.md#L11-L37">流式响应导读</a>区分事件与词元。用<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/labs/stream_bench.py#L121-L170">流式压测自测</a>核对两段非空正文对应三个生成词元，解释 <code>first_ms</code> 为什么只能近似首词时延。</p>
 </div>
     <section class="quiz" id="quiz" data-id="06-08-slo" data-answer="0">
         <div class="kicker">QUICK CHECK　/　换个条件试试</div>

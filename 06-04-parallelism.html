@@ -69,7 +69,8 @@ G_{A_i}=X^\top G_{Z_i}.
 <li><a href="https://arxiv.org/abs/2310.01889">Ring Attention</a> 理解跨设备的分块归约。</li>
 <li><a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3 Technical Report</a> 研究跨节点专家交换与计算重叠。</li>
 </ul>
-<p><strong>AIinfra 工程衔接</strong>　申请到相同数量的卡，通信就一样快吗？先看<a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/02.md#L194-L239">第 2 周的并行组与梯度桶</a>，再沿<a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/03.md#L43-L80">第 3 周的设备插件源码</a>区分选节点与分配设备。固定数据并行度，在<a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/labs/w02.py#L51-L99">环形通信模拟</a>中只降低 <code>--gbps</code>，比较不同分桶数下反向计算结束后还要等多久。</p>
+<p><strong>AIinfra 工程衔接</strong>　申请到相同数量的卡，通信就一样快吗？先看<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/02.md#L203-L233">第 2 周的并行组与设备放置</a>，再沿<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/03.md#L51-L80">第 3 周的设备插件源码</a>区分选节点与分配设备。固定数据并行度，在<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/labs/w02.py#L51-L99">环形通信模拟</a>中只降低 <code>--gbps</code>，比较不同分桶数下反向计算结束后还要等多久。</p>
+<p><strong>用物理拓扑复核</strong>　沿<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/network.md#L13-L76">网络与 RDMA</a>把同一组进程映射到节点和网卡。先区分机内与跨机路径，再说明 <code>nccl-tests</code> 的算法带宽与总线带宽为何不同。</p>
 </div>
     <section class="quiz" id="quiz" data-id="06-04-parallelism" data-answer="0">
         <div class="kicker">QUICK CHECK　/　换个条件试试</div>

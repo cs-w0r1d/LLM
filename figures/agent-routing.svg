@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">路由、集中编排和交接，下一步由谁决定？</title>
+  <desc id="desc">路由器把扫描件送到图像识别分支。协调者并发取甲表和乙表，收齐以后再核验。解析员把表头缺失的任务交给核验员，后者接管后续决策。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#edf5ff"/><stop offset="1" stop-color="#e2f6f0"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="4" markerHeight="4" orient="auto"><path fill="#137c71" d="M0 0L9 4.5L0 9Z"/></marker>
+    <marker id="other" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="4" markerHeight="4" orient="auto"><path fill="#899aa9" d="M0 0L9 4.5L0 9Z"/></marker>
+    <style>
+      text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:21px;fill:#153a58}
+      .title{font-size:30px;font-weight:700}.main{font-size:25px;font-weight:700}
+      .en{font:600 18px Arial,sans-serif;fill:#406892}.note{fill:#46677a;font-size:20px}
+      .flow{fill:none;marker-end:url(#arrow);stroke:#137c71;stroke-width:3;stroke-linejoin:round}
+      .tag{font-size:20px;font-weight:700;fill:#14685d}
+      .node{text-anchor:middle;font-weight:600}.white{fill:#fff}
+    </style>
+  </defs>
+  <rect width="720" height="540" rx="22" fill="url(#bg)"/>
+  <text x="26" y="43" class="title">处理报表，下一步由谁决定？</text>
+  <g transform="translate(31 71)">
+    <path class="flow" d="M0 0H45"/><text x="58" y="7" class="note">实际走的路径</text>
+    <path d="M247 0H292" fill="none" stroke="#899aa9" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#other)"/>
+    <text x="305" y="7" class="note">这次没走的路径</text>
+  </g>
+
+  <rect x="22" y="98" width="676" height="130" rx="14" fill="#fff"/>
+  <text x="41" y="137" class="main">路由</text>
+  <text x="41" y="164" class="en">Router</text>
+  <text x="41" y="201" class="tag">选一路</text>
+  <path d="M187 114V212" stroke="#d7e2eb" stroke-width="2"/>
+  <rect x="210" y="138" width="111" height="50" rx="10" fill="#e6eeff"/>
+  <text x="265" y="171" class="node">扫描件</text>
+  <path class="flow" d="M321 163H351"/>
+  <path d="M355 163L391 127L427 163L391 199Z" fill="#d0e1f9"/>
+  <text x="391" y="170" text-anchor="middle" style="font-size:19px">分流</text>
+  <path d="M427 163H464V134H499" fill="none" stroke="#899aa9" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#other)"/>
+  <path class="flow" d="M427 163H464V192H499"/>
+  <rect x="504" y="112" width="168" height="44" rx="10" fill="#f2f5f8" stroke="#a2afba" stroke-dasharray="6 4"/>
+  <text x="588" y="142" class="node" style="fill:#637688">表格解析</text>
+  <rect x="504" y="170" width="168" height="44" rx="10" fill="#087b70"/>
+  <text x="588" y="200" class="node white">图像识别</text>
+
+  <rect x="22" y="242" width="676" height="130" rx="14" fill="#fff"/>
+  <text x="41" y="281" class="main">集中编排</text>
+  <text x="41" y="308" class="en">Orchestrator</text>
+  <text x="41" y="345" class="tag">分派再汇总</text>
+  <path d="M187 258V356" stroke="#d7e2eb" stroke-width="2"/>
+  <rect x="210" y="282" width="111" height="50" rx="10" fill="#e6eeff"/>
+  <text x="265" y="315" class="node">协调者</text>
+  <path class="flow" d="M321 307H347V278H373"/>
+  <path class="flow" d="M321 307H347V336H373"/>
+  <rect x="378" y="256" width="110" height="44" rx="10" fill="#d4f2ec"/>
+  <rect x="378" y="314" width="110" height="44" rx="10" fill="#d4f2ec"/>
+  <text x="433" y="286" class="node">取甲表</text>
+  <text x="433" y="344" class="node">取乙表</text>
+  <path d="M488 278H515V336H488" fill="none" stroke="#137c71" stroke-width="3"/>
+  <path class="flow" d="M515 307H543"/>
+  <rect x="548" y="269" width="124" height="76" rx="10" fill="#087b70"/>
+  <text x="610" y="299" class="node white">收齐核对</text>
+  <text x="610" y="331" class="node white">再算差值</text>
+
+  <rect x="22" y="386" width="676" height="130" rx="14" fill="#fff"/>
+  <text x="41" y="425" class="main">交接</text>
+  <text x="41" y="452" class="en">Handoff</text>
+  <text x="41" y="489" class="tag">移交决定权</text>
+  <path d="M187 402V500" stroke="#d7e2eb" stroke-width="2"/>
+  <rect x="210" y="414" width="130" height="74" rx="10" fill="#e6eeff"/>
+  <text x="275" y="443" class="node">解析员</text>
+  <text x="275" y="475" class="note" text-anchor="middle">发现缺表头</text>
+  <text x="432" y="437" class="tag" text-anchor="middle">交出任务</text>
+  <path class="flow" d="M340 451H523"/>
+  <text x="432" y="483" class="note" text-anchor="middle">附原页和疑点</text>
+  <rect x="528" y="414" width="144" height="74" rx="10" fill="#087b70"/>
+  <text x="600" y="443" class="node white">核验员</text>
+  <text x="600" y="475" class="node white">接管追查</text>
+</svg>

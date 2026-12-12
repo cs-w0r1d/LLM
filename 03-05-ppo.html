@@ -146,6 +146,7 @@ adv, returns = estimate_gae(r, critic(batch), batch.terminated)
 <li><a href="https://arxiv.org/abs/1909.08593">Fine-Tuning Language Models from Human Preferences</a> 研究语言生成中参考策略和自适应 KL 的使用。</li>
 <li><a href="https://arxiv.org/abs/2403.17031">The N+ Implementation Details of RLHF with PPO</a> 对照可复现实验中的奖励归一化、生成和评估细节。</li>
 </ul>
+<p><strong>从采样走到更新</strong>　在 AIinfra 的<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/rlinfra.md#L13-L69">强化学习流水线</a>里，找出训练端发出一版新权重到推理端接收它之间的步骤。异步采样时，要把哪一版行为策略的对数概率存入这条轨迹？</p>
 </div>
     <section class="quiz" id="quiz" data-id="03-05-ppo" data-answer="2">
         <div class="kicker">QUICK CHECK　/　换个条件试试</div>

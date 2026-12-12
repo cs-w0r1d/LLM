@@ -53,7 +53,7 @@ python gpu_labs/smoke_kernels.py
 HF_HUB_OFFLINE=1 python gpu_labs/smoke_hf.py
 ```
 
-[算子检查](smoke_kernels.py)让 Triton 解释器在 CPU 上处理列数 1、127、128、129 和 4093，覆盖边界与残块。[训练检查](smoke_hf.py)临时创建随机初始化的一层 Qwen2，训练普通 LoRA 一步、保存、重载后执行一步 GRPO，再生成留出集答案。该路径禁用 4 位量化。随机模型的四条回答可能全错，奖励相同且适配器不变是可解释的结果。
+[算子检查](smoke_kernels.py)让 Triton 解释器在 CPU 上处理列数 1、127、128、129 和 4093，覆盖边界与残块，再用 3 种块大小分别验证分块矩阵乘法。[训练检查](smoke_hf.py)临时创建随机初始化的一层 Qwen2，训练普通 LoRA 一步、保存、重载后执行一步 GRPO，再生成留出集答案。该路径禁用 4 位量化。随机模型的四条回答可能全错，奖励相同且适配器不变是可解释的结果。
 
 ### 第 3–5 项需要本地可信权重
 
@@ -76,9 +76,11 @@ export MODEL="$(python -c 'import json,os; print(json.load(open(os.environ["RUN"
 ```
 
 <a id="lab-1"></a>
-## 1 · 手写归一化与在线 softmax
+## 1 · 手写归一化、在线 softmax 和分块矩阵乘法
 
-[实现](kernels.py)每行使用一个 Triton 程序。RMSNorm 把平方和、缩放和乘权重合在一起。softmax 第一遍按块维护运行最大值与分母，第二遍重读输入再写出全部概率。因为必须输出每个词元的概率，这里无法像融合注意力一样只保留加权输出。
+### 一行一个程序
+
+[前两个算子](kernels.py)每行使用一个 Triton 程序。RMSNorm 把平方和、缩放和乘权重合在一起。softmax 第一遍按块维护运行最大值与分母，第二遍重读输入再写出全部概率。因为必须输出每个词元的概率，这里无法像融合注意力一样只保留加权输出。
 
 若上一块的最大值是 $m$、分母为 $z$，读到更大值 $m'$ 后，旧指数和会整体缩小为 $z e^{m-m'}$。第一块只有一个 0，第二块只有一个 10，若忘了修正，分母会被算成 2，正确值应略大于 1。把这个反例与[分块注意力讲义](../docs/06-02-flash-attention.md)对照。下列实现假设有限输入，尾部无效列分别按零和负无穷填充。
 
@@ -88,6 +90,35 @@ python gpu_labs/kernels.py --cols 4093 --tile 128 > "$RUN/kernel-128.jsonl"
 ```
 
 先与 FP32 参考核对每个元素及概率行和，再读 Torch 与 Triton 的毫秒数，输出数组依次为 P50、P20、P80。Torch 调用会创建输出，Triton 调用复用输出。这里测当前实现的前向调用，不含反向和整模型加速承诺。小批次可能受启动延迟主导，逐块循环也可能输给单次归约。
+
+### 一个程序算一块输出，GEMM 为什么要分块？
+
+给定 `A[M,K]` 和 `B[K,N]`，把 `C[M,N]` 切成边长为 T 的方块。读 [gemm_kernel](kernels.py) 时，先看两个 `program_id` 怎样选中一块，再沿 K 每次取 32 项。一次 `tl.dot` 让 A 的一行参与计算 T 个输出，B 的一列也由 T 行共享。累加器在全部 K 段算完后才写回。M、N、K 尾部越界的输入以零填充，输出只写有效位置。
+
+```bash
+# CPU 解释执行和 SM80 离线编译，均无需 GPU
+python gpu_labs/smoke_kernels.py
+python gpu_labs/smoke_kernels.py --compile-sm80
+
+# 以下需要 CUDA。先试三个方向都有残块的尺寸，再只改 T
+python gpu_labs/kernels.py --gemm 1027 1025 515 --block 64
+for t in 32 64 128; do
+    python gpu_labs/kernels.py --gemm 2048 2048 2048 --block "$t" > "$RUN/gemm-$t.jsonl"
+done
+```
+
+**对照方法。** `torch.mm(out=...)` 和 Triton 复用同一组 FP16 输入、输出缓冲区，均用 FP32 累加。先用关闭 TF32 的 FP32 矩阵乘逐元素验证，再分别计时。JSON 记录最大绝对误差、P50/P20/P80 毫秒数和中位时延对应的有效 TFLOPS。一次乘加按 2 FLOP 计，吞吐为 $2MNK/(t_{\mathrm{ms}}\times10^9)$，不把补零的计算计入。
+
+**读懂两个算术强度估计。** 每个 FP16 元素占 2 字节，C 只写一次。以 2048 阶方阵、T = 64 为例。
+
+| 假设 | 读写字节数 | 有效 FLOP/字节 |
+| --- | --- | ---: |
+| 输入各读一次 `flop_per_byte_once` | $2(MK+KN+MN)$ | 682.67 |
+| 每块独立取数 `flop_per_byte_per_tile` | $2(\lceil N/T\rceil MK + \lceil M/T\rceil KN + MN)$ | 31.51 |
+
+第二行里，A 的同一段会被 32 列输出块读取，B 也会被 32 行输出块读取。把 T 翻倍，看看这两个数哪个会变。按 [Roofline 讲义](../docs/06-01-roofline.md)用算术强度乘以同一存储层的带宽，再与对应精度的峰值算力取较小值。两行都是模型估计。缓存命中、访存粒度会影响真实 DRAM 流量，大块还可能增加寄存器压力。采集后，用 $2MNK$ 除以 DRAM 读写字节之和，比较实测算术强度与这两个估计值。
+
+**本次离线核验。** PyTorch 2.8.0 CPU 版与 Triton 3.4.0 下，3 种块大小各测单元素、整块、三个维度都有残块的情况，9 组均通过。对 FP32 参考的最大绝对误差约 0.00851，逐元素容差为 $0.002+0.002\times|\mathrm{ref}|$。三种块的 SM80 PTX 均包含 `mma.sync`。这些检查无法给出 GPU 时延或吞吐。
 
 ### 采集真实截图的步骤
 
@@ -99,6 +130,9 @@ ncu --set basic --kernel-name 'regex:.*online_kernel.*' \
     --launch-count 1 -o "$RUN/online128" python gpu_labs/kernels.py --tile 128
 ncu --set basic --kernel-name 'regex:.*online_kernel.*' \
     --launch-count 1 -o "$RUN/online512" python gpu_labs/kernels.py --tile 512
+ncu --section MemoryWorkloadAnalysis --section LaunchStats --kernel-name 'regex:.*gemm_kernel.*' \
+    --metrics dram__bytes_read.sum,dram__bytes_write.sum \
+    --launch-count 1 -o "$RUN/gemm64" python gpu_labs/kernels.py --gemm 2048 2048 2048 --block 64
 ```
 
 1. 用 Nsight Systems 打开 `norm.nsys-rep`。定位 `rms_torch` 与 `rms_triton` 两段 NVTX，展开 GPU stream，截取相同次数调用，标出核数和空隙。`do_bench` 自身还会清缓存，别把这些操作计为模型核。
@@ -158,6 +192,8 @@ python3 gpu_labs/kineto.py "$RUN/cpu-traces/rank0.json" --step 4 --out "$RUN/ste
 python gpu_labs/serve.py server --model "$MODEL" --chunk --cache
 ```
 
+四组实验都用 `--enforce-eager` 关闭 CUDA Graph，便于固定执行方式。逐词解码时，CPU 反复发射内核的开销可能更明显。若生产服务启用了 CUDA Graph，请按生产配置重新预热和计时，单独报告延迟。
+
 终端 B 进入仓库，设置与 A 相同的 `RUN` 目录。客户端仅用标准库。下面的输出文件名只代表该组配置，改配置要换文件名。
 
 ```bash
@@ -206,6 +242,8 @@ python gpu_labs/compare.py run --model "$MODEL" --mode bf16 --limit 32 --out "$R
 python gpu_labs/compare.py run --model "$MODEL" --mode nf4 --limit 32 --out "$RUN/nf4.json"
 python gpu_labs/compare.py diff "$RUN/bf16.json" "$RUN/nf4.json"
 ```
+
+**更换分词器时**，先核对两份结果中的 `setup.pad_token_id`。脚本保留已有的填充符（包括 ID 0）。若缺少 PAD，就在评测与生成前统一借用 EOS。两者都缺失时会报告配置错误。
 
 [评测实现](compare.py)使用未做长度归一化的 `acc`。前 32 题只用来检查代码。正式评测两边都传 `--limit 0` 才跑完整测试集，并使用新文件。题目、提示、目标哈希或环境设置不同会拒绝配对。报告量化后新答对与新答错各多少题，净变化使用百分点。若要检验统计不确定性，参考[配对检验](../examples/07_eval.py)。
 

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">怎样在视频里标出小球的位置？</title>
+  <desc id="desc">四帧视频合为两个时间块，方格沿高和宽各占二十八像素。第一块小球在第一行第二列，第二块在第一行第四列，行列均从零编号。时间、高度、宽度分别编码。</desc>
+  <defs>
+    <style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#e7faf5"/>
+    </linearGradient>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#245cc1" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#007765" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ad4908" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#496782" d="M0 0L10 5L0 10Z"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="540" rx="22" fill="url(#bg)" stroke="none" stroke-width="1"/>
+  <text x="26" y="45" font-size="30" font-weight="700" text-anchor="start" fill="#173353">怎样在视频里标出小球的位置？</text>
+  <text x="26" y="81" font-size="21" font-weight="500" text-anchor="start" fill="#496782">每秒采 2 帧，每两帧为一块。每帧高 112、宽 168 像素。</text>
+  <rect x="588" y="17" width="106" height="39" rx="16" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="641" y="43" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">M-RoPE</text>
+  <rect x="22" y="101" width="676" height="332" rx="17" fill="#fff" stroke="#c9deed" stroke-width="1"/>
+  <text x="190" y="139" font-size="23" font-weight="700" text-anchor="middle" fill="#173353">第 1、2 帧</text>
+  <text x="100" y="181" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">0</text>
+  <text x="136" y="181" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">1</text>
+  <text x="172" y="181" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">2</text>
+  <text x="208" y="181" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">3</text>
+  <text x="244" y="181" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">4</text>
+  <text x="280" y="181" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">5</text>
+  <text x="62" y="219" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">0</text>
+  <text x="62" y="255" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">1</text>
+  <text x="62" y="291" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">2</text>
+  <text x="62" y="327" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">3</text>
+  <rect x="82" y="194" width="216" height="144" rx="0" fill="#f9fcff" stroke="#cdddea" stroke-width="1"/>
+  <rect x="82" y="230" width="216" height="36" rx="0" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <rect x="154" y="194" width="36" height="144" rx="0" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <path d="M82 194L82 338" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 194L118 338" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M154 194L154 338" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M190 194L190 338" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M226 194L226 338" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M262 194L262 338" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M298 194L298 338" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M82 194L298 194" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M82 230L298 230" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M82 266L298 266" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M82 302L298 302" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M82 338L298 338" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="172" cy="248" r="15" fill="#245cc1" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="168" cy="244" r="4" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="190" y="379" font-size="21" font-weight="700" text-anchor="middle" fill="#245cc1">0 秒起 · 行 1 · 列 2</text>
+  <text x="529" y="139" font-size="23" font-weight="700" text-anchor="middle" fill="#173353">第 3、4 帧</text>
+  <text x="439" y="181" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">0</text>
+  <text x="475" y="181" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">1</text>
+  <text x="511" y="181" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">2</text>
+  <text x="547" y="181" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">3</text>
+  <text x="583" y="181" font-size="20" font-weight="700" text-anchor="middle" fill="#007765">4</text>
+  <text x="619" y="181" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">5</text>
+  <text x="401" y="219" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">0</text>
+  <text x="401" y="255" font-size="20" font-weight="700" text-anchor="middle" fill="#007765">1</text>
+  <text x="401" y="291" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">2</text>
+  <text x="401" y="327" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">3</text>
+  <rect x="421" y="194" width="216" height="144" rx="0" fill="#f9fcff" stroke="#cdddea" stroke-width="1"/>
+  <rect x="421" y="230" width="216" height="36" rx="0" fill="#dcf6ef" stroke="none" stroke-width="1"/>
+  <rect x="565" y="194" width="36" height="144" rx="0" fill="#dcf6ef" stroke="none" stroke-width="1"/>
+  <path d="M421 194L421 338" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M457 194L457 338" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M493 194L493 338" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M529 194L529 338" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M565 194L565 338" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M601 194L601 338" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M637 194L637 338" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M421 194L637 194" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M421 230L637 230" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M421 266L637 266" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M421 302L637 302" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M421 338L637 338" fill="none" stroke="#cdddea" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="583" cy="248" r="15" fill="#007765" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="579" cy="244" r="4" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="529" y="379" font-size="21" font-weight="700" text-anchor="middle" fill="#007765">1 秒起 · 行 1 · 列 4</text>
+  <path d="M318 263L376 263" fill="none" stroke="#ad4908" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr2)"/>
+  <text x="349" y="241" font-size="19" font-weight="700" text-anchor="middle" fill="#ad4908">1 秒</text>
+  <text x="360" y="414" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">小球向右移了两列。时间和列号改变，行号不变。</text>
+  <rect x="22" y="447" width="676" height="74" rx="14" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="360" y="477" font-size="22" font-weight="700" text-anchor="middle" fill="#173353">每格 28 × 28 像素，2 块 × 4 行 × 6 列 = 48 个视觉位置</text>
+  <text x="360" y="506" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">高宽各减半，每块就只有 2 行 3 列，同样 4 帧只占 12 个位置。</text>
+</svg>

@@ -9,8 +9,9 @@
   <a href="challenges.html">算法填空</a>
   <a href="gpu.html">GPU 选修</a>
 </div><article class="guide"><div class="kicker">LLM ATLAS　/　route</div><h1>LLM 与 AIinfra 的十二周联学路线</h1><p>LLM 讲模型原理、推导和小实验，AIinfra 侧重系统源码、测量和故障定位。每天约 60 到 90 分钟时，可以选下面的主线。学过相应内容就直接做验收题，卡住再读原理。两库可共用这份<a href="glossary.html">术语与符号表</a>。</p>
+<p>这份计划与 <a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/joint.md">AIinfra 第六版联学课表</a>按周对应。两份课表任选一份跟读。这里从模型端提出问题，AIinfra 给出系统端的命令和验收步骤。下文的 AIinfra 链接固定到第六版，便于复核实验和代码行号。</p>
 <h2>第一阶段 · 第 1 到 2 周，建立直觉</h2>
-<p>先浏览 <a href="https://cs-w0r1d.github.io/LLM/figures.html">LLM 图解集</a>和 <a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/pictures.md">AIinfra 图解</a>。在网页讲义中选择“只看直觉”，第一次读到公式卡住时，先回到最小的例子。</p>
+<p>先浏览 <a href="https://cs-w0r1d.github.io/LLM/figures.html">LLM 图解集</a>和 <a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/pictures.md">AIinfra 图解</a>。打开网页讲义，选择“只看直觉”。读到公式卡住时，先回到最小的例子。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -22,68 +23,95 @@
 <tbody>
 <tr>
 <td>1</td>
-<td>从<a href="00-01-tensors.html">张量</a>、<a href="00-03-probability.html">概率</a>开始，接着读<a href="01-02-transformer.html">解码器</a>和<a href="01-03-attention.html">注意力</a></td>
-<td>标出 Q、K、V 的形状，说明为什么改最后一个词不该影响第一个位置</td>
+<td>形状生疏时先读<a href="00-01-tensors.html">张量</a>，接着读<a href="01-02-transformer.html">解码器</a>、<a href="01-03-attention.html">因果注意力</a>、<a href="02-01-tokenization.html">分词</a></td>
+<td>画出三个位置各自能看到什么，完成 <a href="challenges.html">BPE 与 RoPE 填空</a></td>
 </tr>
 <tr>
 <td>2</td>
-<td><a href="02-01-tokenization.html">分词</a>、<a href="02-03-objectives.html">目标错位</a>、<a href="03-01-sft.html">监督微调</a>，运行<a href="examples/08_train.py">复制模型</a></td>
-<td>能解释两个零分模型哪里坏了，补完 BPE 与梯度检查两道填空</td>
+<td>从<a href="00-03-probability.html">概率</a>读到<a href="02-03-objectives.html">训练目标</a>、<a href="03-01-sft.html">监督微调</a>和 <a href="03-07-grpo.html">GRPO</a>，运行<a href="examples/08_train.py">复制序列实验</a></td>
+<td>比较基线、移除位置向量、只读自身三组结果，解释两个零分模型各自缺少什么信息</td>
 </tr>
 </tbody>
 </table></div>
-<p>如果要跟读斯坦福课程，可改走<a href="08-01-cs336.html">CS336 八周对照</a>，不必把两份周计划叠加到同一周。每次实验先写预期，再只改一个变量，最后记录什么观察能推翻预期。</p>
+<p>如果要跟读斯坦福课程，可改走 <a href="08-01-cs336.html">CS336 八周对照</a>。每次实验先写预期，再只改一个变量，最后记录什么观察能推翻预期。</p>
 <h2>第二阶段 · 第 3 到 8 周，追踪系统开销</h2>
-<p>下面将 AIinfra 的八个单元合并为六周。第 4 和第 6 周各有两份短任务，只选对应难点。想完整练完八周的读者可以按<a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/plan.md">原课日历</a>顺延。LLM 第 06 模块保留作概念速查，已理解原理可以直接去工程实验。</p>
+<p>本阶段把 AIinfra 八个单元合并成六周，第 6 和第 7 周各做两项短对照。每周的命令在<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/joint.md#L33-L44">工程实验表</a>，从 AIinfra 仓库根目录执行。LLM 第 06 模块可作原理速查。只想学系统可以按<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/plan.md">原课日历</a>走完整八周。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th>周次</th>
 <th>AIinfra 主线</th>
-<th>只交一项成果</th>
+<th>过关条件</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>3</td>
-<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/01.md">01 计算与访存</a></td>
-<td>对照<a href="06-02-flash-attention.html">分块注意力</a>，画出实际保留的中间张量</td>
+<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/01.md">01 计算与访存</a>和<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/hardware.md">三代 GPU</a></td>
+<td>用 <a href="06-01-roofline.html">Roofline</a>复算瓶颈切换点，完成在线 softmax 填空</td>
 </tr>
 <tr>
 <td>4</td>
-<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/02.md">02 训练通信</a>和<a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/03.md">03 设备调度</a></td>
-<td>画一张八卡并行组图，解释一种空闲显存足够却放不下任务的情形</td>
+<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/02.md">02 分布式训练</a>、<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/network.md">网络与 RDMA</a>、<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/storage.md">存储与 I/O</a></td>
+<td>画出读数据、反向与归约的时间线，区分等待输入和等待通信</td>
 </tr>
 <tr>
 <td>5</td>
-<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/04.md">04 推理服务</a></td>
-<td>用一组长短请求手推调度，分开报告首段时间和后续间隔</td>
+<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/03.md">03 调度</a>与<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/reliability.md">集群可靠性</a></td>
+<td>解释空闲显存充足却放不下双卡任务的原因，在 <a href="gpu.html#lab-2">Kineto 实测图</a>上找出重复计时的区间</td>
 </tr>
 <tr>
 <td>6</td>
-<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/05.md">05 压缩</a>和<a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/06.md">06 训推一致性</a></td>
-<td>在相同输入上定位首个数值分叉点，从分词、缓存、精度与归约中逐项排除</td>
+<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/04.md">04 推理服务</a>与 <a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/05.md">05 压缩</a></td>
+<td>复算共享前缀的物理页数、量化文件字节数与输出误差。列出还需测量哪些数据才能判断速度</td>
 </tr>
 <tr>
 <td>7</td>
-<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/07.md">07 数据与发布</a></td>
-<td>重建某一采样时刻能看到的信息，逐条排查未来数据</td>
+<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/06.md">06 训推一致性</a>、<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/rlinfra.md">RL 流水线</a>与 <a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/07.md">07 数据回放</a></td>
+<td>给采样轨迹标明策略版本，核对同一组奖励的优势，举出一条决策时还看不到的记录</td>
 </tr>
 <tr>
 <td>8</td>
-<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/08.md">08 容量规划</a></td>
-<td>提交有假设、误差和失败条件的容量报告，用<a href="08-03-budget.html">预算计算器</a>复核量级</td>
+<td><a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/08.md">08 容量规划</a></td>
+<td>写一页容量报告，分开报告总体与长请求的达标率，说明撤回条件，用<a href="08-03-budget.html">预算计算器</a>复核量级</td>
 </tr>
 </tbody>
 </table></div>
-<p>沿一个方向选两到三个<a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/reproduce.md">工程实验</a>，再精读四到六篇<a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/research.md">对应论文</a>。例如推理方向可选分块注意力、请求轨迹和流式测量，论文聚焦推测解码、量化、条件记忆与低精度实测。</p>
-<h2>第三阶段 · 第 9 到 12 周，补前沿并完成一项实测</h2>
-<ul>
-<li><strong>第 9 周</strong>　从<a href="04-01-vit.html">图像块</a>到<a href="04-04-vlm.html">多模态输入</a>，再比较<a href="05-03-sampling.html">扩散采样</a>与<a href="05-06-flow.html">流匹配</a>。解释少算一步的代价。</li>
-<li><strong>第 10 周</strong>　用<a href="07-12-advanced-rag.html">表格与多跳检索</a>准备证据，在<a href="07-09-context.html">上下文预算</a>内完成一次问答，用<a href="07-11-safety.html">安全评测</a>检查工具边界。</li>
-<li><strong>第 11 周</strong>　从<a href="01-10-long-context.html">长上下文</a>、<a href="03-10-synthetic.html">合成数据</a>、<a href="09-16-dialog.html">多轮对话</a>中选一个问题，先复算对照，再设计一个反例。</li>
-<li><strong>第 12 周</strong>　从 <a href="gpu.html">GPU 选修</a>中选一条做完整记录。单卡可以从算子或低成本微调入手。双卡再比较通信与计算重叠。没有 GPU 时，交付<a href="challenges.html">填空练习</a>的通过记录与待验证的预测，不填写虚构的耗时。</li>
-</ul>
+<p>从<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/joint.md#L45-L53">工程方向表</a>选一个方向，按需用两到三个<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/reproduce.md">工程实验</a>和四到六篇<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/research.md">论文课</a>替换拓展阅读。</p>
+<h2>第三阶段 · 第 9 到 12 周，带着模型问题做实验</h2>
+<p>每周先做左侧任务。有对应设备再选右侧实验。两个仓库的命令、版本和虚拟环境各自独立。记录日志时要写清仓库、版本和启动参数。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>周次</th>
+<th>模型问题与 CPU 路线</th>
+<th>可选设备实验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9</td>
+<td><a href="04-05-grounding.html">多模态网格</a>中高和宽都翻倍，视觉位置会增加几倍？用 <a href="gpu.html#lab-1">Triton 解释器</a>检验分块矩阵乘法的尾块</td>
+<td>固定矩阵形状，改变输出块大小，用 Nsight 对照实际读写字节数与两种理论估计</td>
+</tr>
+<tr>
+<td>10</td>
+<td>对比<a href="05-03-sampling.html">扩散采样</a>与<a href="05-06-flow.html">流匹配</a>。再用<a href="examples/03_lora.py">低秩实验</a>核对适配器参数量</td>
+<td>做 <a href="gpu.html#lab-4">SFT 与 GRPO</a>，再单独比较<a href="gpu.html#lab-5">量化前后的任务表现</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td>在<a href="07-09-context.html">上下文预算</a>内完成<a href="07-12-advanced-rag.html">表格检索</a>，用<a href="07-11-safety.html">安全评测</a>检查工具边界</td>
+<td>做 <a href="gpu.html#lab-3">vLLM 压测</a>，核对长短请求的首段时延与迟发。对照<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/serving.md#L34-L81">另一版服务实验</a>时先核实分块设置</td>
+</tr>
+<tr>
+<td>12</td>
+<td>从 <a href="09-11-mega-moe.html">Mega MoE</a>提取一个通信假设，用<a href="06-04-parallelism.html">并行组</a>和 CPU 时间线找出待测项</td>
+<td>有双卡时做 <a href="gpu.html#lab-2">FSDP2 对照</a>，结合 <a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/network.md#L51-L76">NCCL 基线</a>与 <a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/reliability.md#L109-L149">DCGM 指标</a>解释差异</td>
+</tr>
+</tbody>
+</table></div>
+<p>只有 NumPy 时，第 9 周可改做<a href="examples/05_video.py">时空切块</a>，第 12 周可改做<a href="examples/09_11_mega_moe.py">专家通信模拟</a>。按下面的表格交付一份结论，标明哪些是手算、模拟、公开记录复算或本机实测。</p>
 <h3>交付模板</h3>
 <div class="scroll"><table>
 <thead>

@@ -5,7 +5,7 @@
 </div></header><main class="wrap"><section class="intro visual-intro"><div class="kicker">ILLUSTRATED GUIDE　/　LLM ATLAS</div>
     <h1>大模型图解</h1><p>从一句话如何续写，到一张图怎样生成。点开图片放大，试着回答图下的问题。</p>
     <a class="pdf" href="LLM-Atlas.pdf" download>下载图解手册 PDF　↓</a></section>
-    <div class="topics"><button data-topic="all" aria-pressed="true">全部 42</button><button data-topic="0" aria-pressed="false">入门</button><button data-topic="1" aria-pressed="false">架构</button><button data-topic="2" aria-pressed="false">训练</button><button data-topic="3" aria-pressed="false">视觉</button><button data-topic="4" aria-pressed="false">系统</button><button data-topic="5" aria-pressed="false">检索</button><button data-topic="6" aria-pressed="false">精读</button></div>
+    <div class="topics"><button data-topic="all" aria-pressed="true">全部 52</button><button data-topic="0" aria-pressed="false">入门</button><button data-topic="1" aria-pressed="false">数学</button><button data-topic="2" aria-pressed="false">架构</button><button data-topic="3" aria-pressed="false">训练</button><button data-topic="4" aria-pressed="false">多模态</button><button data-topic="5" aria-pressed="false">生成</button><button data-topic="6" aria-pressed="false">系统</button><button data-topic="7" aria-pressed="false">应用</button><button data-topic="8" aria-pressed="false">精读</button></div>
     <div class="picture-grid"><section id="fig-training-stages" class="picture-card" data-group="0">
     <div class="kicker">FIG. 01　/　从一句话开始</div>
     <h2>模型怎样学会回答？</h2>
@@ -49,252 +49,322 @@
       <details class="solution"><summary>参考答案</summary><div>在图示的这一层，新增 1 对。第四个位置可以读前 3 对和自己的 1 对，共 4 对。</div></details></div>
     <div class="more"><a class="lesson" href="01-06-kv.html#img-kv-cache">阅读讲义　01.06 →</a><a href="figures/kv-cache.svg" download>原图 ↓</a></div>
     </section><section id="fig-tensor-contract" class="picture-card" data-group="1">
-    <div class="kicker">FIG. 07　/　从矩阵到序列模型</div>
+    <div class="kicker">FIG. 07　/　张量、梯度与信息量</div>
     <h2>两个矩阵相乘，哪个轴消失了？</h2>
     <a class="enlarge" href="figures/tensor-contract.svg" aria-label="放大查看：两个矩阵相乘，哪个轴消失了？"><img loading="lazy" alt="输入矩阵第一行是 1、2、3，权重第二列是 2、0、1。对应相乘再相加得到 5，输出保留两个位置和两个通道。" src="figures/tensor-contract.svg"></a>
     <p>拿输入的一行和权重的一列配对，三个特征逐项相乘再求和。行号和列号决定结果填在哪一格。</p><div class="ponder"><b>想一想</b>　换成输入的第二行，仍取权重的第二列，结果是多少？
       <details class="solution"><summary>参考答案</summary><div>第二行是 4、5、6，第二列是 2、0、1。算出 4 × 2 + 5 × 0 + 6 × 1 = 14，填在右下角。</div></details></div>
     <div class="more"><a class="lesson" href="00-01-tensors.html#img-tensor-contract">阅读讲义　00.01 →</a><a href="figures/tensor-contract.svg" download>原图 ↓</a></div>
+    </section><section id="fig-gradient-branches" class="picture-card" data-group="1">
+    <div class="kicker">FIG. 08　/　张量、梯度与信息量</div>
+    <h2>一项损失怎样把梯度传回两个输入？</h2>
+    <a class="enlarge" href="figures/gradient-branches.svg" aria-label="放大查看：一项损失怎样把梯度传回两个输入？"><img loading="lazy" alt="三个读数的上游梯度分别是 1、−2、3。传给 x 的三项是 3、−8、3，合计 −2。传给 y 的三项是 2、0、3，合计 5。" src="figures/gradient-branches.svg"></a>
+    <p>先从中间向两边看。每个读数的上游梯度乘以它对输入的斜率，得到一条路径的贡献。再把同一侧的三项相加。</p><div class="ponder"><b>想一想</b>　若第二个读数已经达到目标，上游梯度从 −2 变成 0，其余不变。两个输入的梯度各是多少？
+      <details class="solution"><summary>参考答案</summary><div>传给 x 的第二项从 −8 变成 0，三项相加得到 3 + 0 + 3 = 6。第二项原本就不影响 y，所以 y 的梯度仍为 5。</div></details></div>
+    <div class="more"><a class="lesson" href="00-02-calculus.html#img-gradient-branches">阅读讲义　00.02 →</a><a href="figures/gradient-branches.svg" download>原图 ↓</a></div>
+    </section><section id="fig-entropy-bits" class="picture-card" data-group="1">
+    <div class="kicker">FIG. 09　/　张量、梯度与信息量</div>
+    <h2>预测偏了，平均要多花多少比特？</h2>
+    <a class="enlarge" href="figures/entropy-bits.svg" aria-label="放大查看：预测偏了，平均要多花多少比特？"><img loading="lazy" alt="甲、乙、丙都按真实概率加权。用真实分布计价，平均每个符号用 1.5 比特。用模型预测计价，平均约用 1.603759 比特。橙色差额是 KL 散度。" src="figures/entropy-bits.svg"></a>
+    <p>两根条形都按真实概率 P 加权。用 P 计价得到熵，用 Q 计价得到交叉熵。橙色差额就是这次预测多付的平均代价。</p><div class="ponder"><b>想一想</b>　若把预测 Q 中乙和丙的概率对调，橙色小段会变长吗？
+      <details class="solution"><summary>参考答案</summary><div>长度不变。乙、丙的真实概率都是 1/4，调换两项的码长不改变加权和。交叉熵与熵的差仍约为每个符号 0.104 比特。</div></details></div>
+    <div class="more"><a class="lesson" href="00-03-probability.html#img-entropy-bits">阅读讲义　00.03 →</a><a href="figures/entropy-bits.svg" download>原图 ↓</a></div>
     </section><section id="fig-svd-circle" class="picture-card" data-group="1">
-    <div class="kicker">FIG. 08　/　从矩阵到序列模型</div>
+    <div class="kicker">FIG. 10　/　张量、梯度与信息量</div>
     <h2>哪个方向被拉得最长？</h2>
     <a class="enlarge" href="figures/svd-circle.svg" aria-label="放大查看：哪个方向被拉得最长？"><img loading="lazy" alt="单位圆沿横轴拉伸三倍，纵轴不变。斜向单位向量变为长度约 1.97，最长半轴为 3。" src="figures/svd-circle.svg"></a>
     <p>把单位圆上的点沿横轴拉长三倍，得到一个椭圆。最长半轴告诉我们单位向量最多能放大几倍，这就是矩阵的谱范数。</p><div class="ponder"><b>想一想</b>　如果横坐标仍乘 3，纵坐标改成乘 4，谱范数变成多少？
       <details class="solution"><summary>参考答案</summary><div>变成 4。最长半轴转到纵向，原来朝上的单位向量 (0, 1) 变成了 (0, 4)。</div></details></div>
     <div class="more"><a class="lesson" href="00-04-geometry.html#img-svd-circle">阅读讲义　00.04 →</a><a href="figures/svd-circle.svg" download>原图 ↓</a></div>
-    </section><section id="fig-rope-angle" class="picture-card" data-group="1">
-    <div class="kicker">FIG. 09　/　从矩阵到序列模型</div>
+    </section><section id="fig-rope-angle" class="picture-card" data-group="2">
+    <div class="kicker">FIG. 11　/　从位置到序列模型</div>
     <h2>一起移动位置，点积为什么没变？</h2>
     <a class="enlarge" href="figures/rope-angle.svg" aria-label="放大查看：一起移动位置，点积为什么没变？"><img loading="lazy" alt="RoPE 同时平移两个位置，键和查询都转过 60 度，夹角保持 60 度" src="figures/rope-angle.svg"></a>
     <p>RoPE 让每对通道按位置旋转。图中两根指针都多转了 60°，它们的夹角仍为 60°，点积仍为 0.5。</p><div class="ponder"><b>想一想</b>　从左图出发，键留在位置 1，只把查询从位置 3 移到 4，点积是多少？
       <details class="solution"><summary>参考答案</summary><div>相隔 3 格，每格 30°。这两个原本同向的单位向量现在互相垂直，点积为 0。</div></details></div>
     <div class="more"><a class="lesson" href="01-05-position.html#img-rope-angle">阅读讲义　01.05 →</a><a href="figures/rope-angle.svg" download>原图 ↓</a></div>
-    </section><section id="fig-mla-absorb" class="picture-card" data-group="1">
-    <div class="kicker">FIG. 10　/　从矩阵到序列模型</div>
+    </section><section id="fig-mla-absorb" class="picture-card" data-group="2">
+    <div class="kicker">FIG. 12　/　从位置到序列模型</div>
     <h2>能只变换一次查询吗？</h2>
     <a class="enlarge" href="figures/mla-absorb.svg" aria-label="放大查看：能只变换一次查询吗？"><img loading="lazy" alt="MLA 对四条历史计算内容分数，先展开键用 36 次乘加，先变换查询用 14 次" src="figures/mla-absorb.svg"></a>
     <p>浅色框里先做乘法。MLA 可以先把查询变到历史向量所在的低维空间，直接算出同一组内容分数。</p><div class="ponder"><b>想一想</b>　如果历史从 4 行增到 8 行，其他维度不变，下排需要几次乘加？
       <details class="solution"><summary>参考答案</summary><div>22 次。把查询从 3 维变到 2 维仍用 6 次，和 8 行历史各做一次二维点积再用 16 次。</div></details></div>
     <div class="more"><a class="lesson" href="01-06-kv.html#img-mla-absorb">阅读讲义　01.06 →</a><a href="figures/mla-absorb.svg" download>原图 ↓</a></div>
-    </section><section id="fig-moe-queue" class="picture-card" data-group="1">
-    <div class="kicker">FIG. 11　/　从矩阵到序列模型</div>
+    </section><section id="fig-moe-queue" class="picture-card" data-group="2">
+    <div class="kicker">FIG. 13　/　从位置到序列模型</div>
     <h2>别的专家有空，为什么还会丢任务？</h2>
     <a class="enlarge" href="figures/moe-queue.svg" aria-label="放大查看：别的专家有空，为什么还会丢任务？"><img loading="lazy" alt="四位专家分别收到 7、5、3、1 条派发，专家 0 超出容量，词元 5 和 6 各丢掉一条" src="figures/moe-queue.svg"></a>
     <p>每行是一位专家的队列。5 号和 6 号词元在第一行超出容量，各自的另一份派发仍能得到处理。</p><div class="ponder"><b>想一想</b>　如果每位专家都能接 6 条，哪个词元还会少一份输出？
       <details class="solution"><summary>参考答案</summary><div>只有 6 号。专家 0 会接收编号 0 到 5 的六条派发，6 号只剩专家 3 的输出。</div></details></div>
     <div class="more"><a class="lesson" href="01-07-moe.html#img-moe-queue">阅读讲义　01.07 →</a><a href="figures/moe-queue.svg" download>原图 ↓</a></div>
-    </section><section id="fig-mamba-scan" class="picture-card" data-group="1">
-    <div class="kicker">FIG. 12　/　从矩阵到序列模型</div>
+    </section><section id="fig-mamba-scan" class="picture-card" data-group="2">
+    <div class="kicker">FIG. 14　/　从位置到序列模型</div>
     <h2>有先后顺序的更新怎样并行算？</h2>
     <a class="enlarge" href="figures/mamba-scan.svg" aria-label="放大查看：有先后顺序的更新怎样并行算？"><img loading="lazy" alt="Mamba 选择性扫描把四步仿射更新分为两段，从初值 4 出发，两种顺序都得到末状态 3" src="figures/mamba-scan.svg"></a>
     <p>Mamba 的每一步先乘后加。两段可以同时算出各自的更新函数，合并时仍按时间顺序把前段输出交给后段。</p><div class="ponder"><b>想一想</b>　保持图中四步的系数，初值改成 0，末状态是多少？
       <details class="solution"><summary>参考答案</summary><div>第一段输出 0.25 × 0 + 2 = 2。把 2 交给第二段，得到 0.2 × 2 + 2.4 = 2.8。</div></details></div>
     <div class="more"><a class="lesson" href="01-08-ssm.html#img-mamba-scan">阅读讲义　01.08 →</a><a href="figures/mamba-scan.svg" download>原图 ↓</a></div>
-    </section><section id="fig-context-depth" class="picture-card" data-group="1">
-    <div class="kicker">FIG. 13　/　从矩阵到序列模型</div>
+    </section><section id="fig-context-depth" class="picture-card" data-group="2">
+    <div class="kicker">FIG. 15　/　从位置到序列模型</div>
     <h2>找到两条线索，为什么还取不到包裹？</h2>
     <a class="enlarge" href="figures/context-depth.svg" aria-label="放大查看：找到两条线索，为什么还取不到包裹？"><img loading="lazy" alt="16 格记录的第 3、9、15 格组成一条证据链，只看最后 8 格会丢掉包裹到北站的记录。" src="figures/context-depth.svg"></a>
     <p>从包裹查到柜号要串起三条记录。只读末尾 8 格，可以从北站查到 7 号柜，却不知道包裹在哪个站。</p><div class="ponder"><b>想一想</b>　固定读到第 16 格，窗口至少多长才能覆盖图中整条线索？
       <details class="solution"><summary>参考答案</summary><div>至少 14 格。最早的线索在第 3 格，从第 3 格到第 16 格连同两端共 16 − 3 + 1 = 14 格。</div></details></div>
     <div class="more"><a class="lesson" href="01-10-long-context.html#img-context-depth">阅读讲义　01.10 →</a><a href="figures/context-depth.svg" download>原图 ↓</a></div>
-    </section><section id="fig-iso-budget" class="picture-card" data-group="2">
-    <div class="kicker">FIG. 14　/　从示范到反馈</div>
+    </section><section id="fig-iso-budget" class="picture-card" data-group="3">
+    <div class="kicker">FIG. 16　/　从示范到反馈</div>
     <h2>同一份算力能换多少参数和数据？</h2>
     <a class="enlarge" href="figures/iso-budget.svg" aria-label="放大查看：同一份算力能换多少参数和数据？"><img loading="lazy" alt="等算力曲线上，训练规模从 13.15 亿参数和 525.8 亿词元移到 26.29 亿参数和 262.9 亿词元" src="figures/iso-budget.svg"></a>
     <p>沿曲线向右，参数越来越多，可训练的词元越来越少。每个点和原点围成的矩形面积相同，代表参数量与词元数的乘积不变。</p><div class="ponder"><b>想一想</b>　沿用图中预算，若模型有 20 亿个参数，大约能训练多少词元？
       <details class="solution"><summary>参考答案</summary><div>横轴用十亿作单位，20 亿写作 2。纵轴是 69.12 ÷ 2 = 34.56，即约 345.6 亿个词元。</div></details></div>
     <div class="more"><a class="lesson" href="02-04-scaling.html#img-iso-budget">阅读讲义　02.04 →</a><a href="figures/iso-budget.svg" download>原图 ↓</a></div>
-    </section><section id="fig-lora-branch" class="picture-card" data-group="2">
-    <div class="kicker">FIG. 15　/　从示范到反馈</div>
+    </section><section id="fig-lora-branch" class="picture-card" data-group="3">
+    <div class="kicker">FIG. 17　/　从示范到反馈</div>
     <h2>微调为什么只改一小部分参数？</h2>
     <a class="enlarge" href="figures/lora-branch.svg" aria-label="放大查看：微调为什么只改一小部分参数？"><img loading="lazy" alt="LoRA 冻结 8×8 的原矩阵，旁路先将 8 维输入压到 2 维，再扩展到 8 维。两个小矩阵各含 16 个权重，共训练 32 个。" src="figures/lora-branch.svg"></a>
     <p>LoRA 保留原有的变换，用两个较小的矩阵学一份增量。中间通道越窄，可训练的参数越少。</p><div class="ponder"><b>想一想</b>　原矩阵保持 8 × 8，把秩从 2 减到 1，旁路还要训练多少个权重？
       <details class="solution"><summary>参考答案</summary><div>16 个。先用 8 × 1 个权重把输入压到一维，再用 1 × 8 个权重把结果扩回八维。</div></details></div>
     <div class="more"><a class="lesson" href="03-02-lora.html#img-lora-branch">阅读讲义　03.02 →</a><a href="figures/lora-branch.svg" download>原图 ↓</a></div>
-    </section><section id="fig-rl-choice" class="picture-card" data-group="2">
-    <div class="kicker">FIG. 16　/　从示范到反馈</div>
+    </section><section id="fig-rl-choice" class="picture-card" data-group="3">
+    <div class="kicker">FIG. 18　/　从示范到反馈</div>
     <h2>现在拿一分，还是等一步？</h2>
     <a class="enlarge" href="figures/rl-choice.png" aria-label="放大查看：现在拿一分，还是等一步？"><img loading="lazy" alt="小机器人面对两条路，左边现在得到一颗星，右边等一步得到三颗星。" src="figures/rl-choice.png"></a>
     <p>折扣因子决定未来的奖励在今天值多少。等一步拿到 3 分，折合到现在就是 3 乘以折扣因子。</p><div class="ponder"><b>想一想</b>　折扣因子是 0.2 和 0.8 时，你会分别选哪条路？
       <details class="solution"><summary>参考答案</summary><div>折扣因子为 0.2，等一步只值 0.6 分，选左边。折扣因子为 0.8，等一步值 2.4 分，选右边。</div></details></div>
     <div class="more"><a class="lesson" href="03-04-mdp.html#img-rl-choice">阅读讲义　03.04 →</a><a href="figures/rl-choice.png" download>原图 ↓</a></div>
-    </section><section id="fig-dpo-odds" class="picture-card" data-group="2">
-    <div class="kicker">FIG. 17　/　从示范到反馈</div>
+    </section><section id="fig-dpo-odds" class="picture-card" data-group="3">
+    <div class="kicker">FIG. 19　/　从示范到反馈</div>
     <h2>DPO 损失相同，胜者出现得一样多吗？</h2>
     <a class="enlarge" href="figures/dpo-odds.svg" aria-label="放大查看：DPO 损失相同，胜者出现得一样多吗？"><img loading="lazy" alt="两种方案中 A 对 B 的概率比都是 3，方案二的 C 占到 80%，留给 A 的只有 15%" src="figures/dpo-odds.svg"></a>
     <p>看蓝条和绿条的长度比，两种方案都是 3 比 1。再看橙条，方案二把 80% 的概率给了没参加比较的 C。</p><div class="ponder"><b>想一想</b>　若 C 占 60%，A 对 B 仍为 3 比 1，生成 A 的概率是多少？
       <details class="solution"><summary>参考答案</summary><div>A 和 B 共占 40%，其中四分之三给 A，所以 A 占 30%，B 占 10%。</div></details></div>
     <div class="more"><a class="lesson" href="03-06-dpo.html#img-dpo-odds">阅读讲义　03.06 →</a><a href="figures/dpo-odds.svg" download>原图 ↓</a></div>
-    </section><section id="fig-grpo-group" class="picture-card" data-group="2">
-    <div class="kicker">FIG. 18　/　从示范到反馈</div>
+    </section><section id="fig-grpo-group" class="picture-card" data-group="3">
+    <div class="kicker">FIG. 20　/　从示范到反馈</div>
     <h2>同一道题为什么要答好几遍？</h2>
     <a class="enlarge" href="figures/grpo-group.svg" aria-label="放大查看：同一道题为什么要答好几遍？"><img loading="lazy" alt="GRPO 比较同一道乘法题的四条回答。56 得 1 分，优势约为正 1.732，54、48 和 64 各得 0 分，优势均约为负 0.577。" src="figures/grpo-group.svg"></a>
     <p>GRPO 可以把同题答案的平均得分当作参照。超过平均的答案得到正优势，低于平均的答案得到负优势。</p><div class="ponder"><b>想一想</b>　如果四条答案全都答对，只看组内分差还能学出偏好吗？
       <details class="solution"><summary>参考答案</summary><div>不能。四条答案都得 1 分，平均也是 1 分，每条与平均的差都是 0，无法靠这项奖励区分好坏。</div></details></div>
     <div class="more"><a class="lesson" href="03-07-grpo.html#img-grpo-group">阅读讲义　03.07 →</a><a href="figures/grpo-group.svg" download>原图 ↓</a></div>
-    </section><section id="fig-gradient-paths" class="picture-card" data-group="2">
-    <div class="kicker">FIG. 19　/　从示范到反馈</div>
+    </section><section id="fig-gradient-paths" class="picture-card" data-group="3">
+    <div class="kicker">FIG. 21　/　从示范到反馈</div>
     <h2>三种偏好训练方法把梯度传给谁？</h2>
     <a class="enlarge" href="figures/gradient-paths.svg" aria-label="放大查看：三种偏好训练方法把梯度传给谁？"><img loading="lazy" alt="策略损失的梯度流向当前策略。PPO 固定旧概率与优势，DPO 固定偏好标签和参考概率，GRPO 固定组内优势与旧概率。" src="figures/gradient-paths.svg"></a>
     <p>横着读每一行。PPO 和 GRPO 使用不同来源的优势，DPO 比较两条回答。三者的策略主目标都通过当前策略的对数概率求导。</p><div class="ponder"><b>想一想</b>　算 DPO 损失时，参考策略也给出了概率。这一步要更新它吗？
       <details class="solution"><summary>参考答案</summary><div>不用。参考策略的概率作为固定基准参与比较，反向传播只沿绿色路径更新当前策略。</div></details></div>
     <div class="more"><a class="lesson" href="03-05-ppo.html#img-gradient-paths">阅读讲义　03.05 →</a><a href="figures/gradient-paths.svg" download>原图 ↓</a></div>
-    </section><section id="fig-selection-loop" class="picture-card" data-group="2">
-    <div class="kicker">FIG. 20　/　从示范到反馈</div>
+    </section><section id="fig-selection-loop" class="picture-card" data-group="3">
+    <div class="kicker">FIG. 22　/　从示范到反馈</div>
     <h2>只留通过的题，题库会怎样变化？</h2>
     <a class="enlarge" href="figures/selection-loop.svg" aria-label="放大查看：只留通过的题，题库会怎样变化？"><img loading="lazy" alt="易题从 500 道减至 400 道、320 道，难题从 500 道减至 200 道、80 道。两轮后难题仅占 20%。" src="figures/selection-loop.svg"></a>
     <p>每轮难题的保留率都只有易题的一半。两轮下来，难题数量从和易题一样多变成了易题的四分之一。</p><div class="ponder"><b>想一想</b>　沿用相同保留率再筛一轮，难题占剩余题目的几分之几？
       <details class="solution"><summary>参考答案</summary><div>易题留下 320 × 80% = 256 道，难题留下 80 × 40% = 32 道。难题占 32 ÷ 288 = 1/9。</div></details></div>
     <div class="more"><a class="lesson" href="03-10-synthetic.html#img-selection-loop">阅读讲义　03.10 →</a><a href="figures/selection-loop.svg" download>原图 ↓</a></div>
-    </section><section id="fig-vit" class="picture-card" data-group="3">
-    <div class="kicker">FIG. 21　/　看图与生成</div>
+    </section><section id="fig-vit" class="picture-card" data-group="4">
+    <div class="kicker">FIG. 23　/　从图像到语音和动作</div>
     <h2>怎样把一幅画变成一串输入？</h2>
     <a class="enlarge" href="figures/vit.svg" aria-label="放大查看：怎样把一幅画变成一串输入？"><img loading="lazy" alt="ViT 切块示意图。灯塔图像按行切成六块，经过共享投影并拼入 CLS，得到七个待加位置嵌入的向量。" src="figures/vit.svg"></a>
     <p>ViT 先把图切成小块，再用同一个投影处理每块。位置编码告诉模型原来的空间顺序。</p><div class="ponder"><b>想一想</b>　一幅 32 × 32 的图切成 8 × 8 的不重叠小块，可以得到几个图块？
       <details class="solution"><summary>参考答案</summary><div>每边能切 32 ÷ 8 = 4 块，一共 4 × 4 = 16 块。如果再加一个分类向量，模型就收到 17 个向量。</div></details></div>
     <div class="more"><a class="lesson" href="04-01-vit.html#img-vit">阅读讲义　04.01 →</a><a href="figures/vit.svg" download>原图 ↓</a></div>
-    </section><section id="fig-clip-match" class="picture-card" data-group="3">
-    <div class="kicker">FIG. 22　/　看图与生成</div>
+    </section><section id="fig-clip-match" class="picture-card" data-group="4">
+    <div class="kicker">FIG. 24　/　从图像到语音和动作</div>
     <h2>图像和文字怎样配对？</h2>
     <a class="enlarge" href="figures/clip-match.svg" aria-label="放大查看：图像和文字怎样配对？"><img loading="lazy" alt="CLIP 图文配对示例。橘猫、帆船、仙人掌插画各占一行，三个标题各占一列。正确配对在对角线上，分数依次为 9.806、9.950 和 9.950。" src="figures/clip-match.svg"></a>
     <p>每行是一张图，每列是一句话。看图找文字时比较同一行，看文字找图时比较同一列。</p><div class="ponder"><b>想一想</b>　把两个文字标签连同对应分数列一起交换，正确配对还都在对角线上吗？
       <details class="solution"><summary>参考答案</summary><div>不全在。比如交换前两列，橘猫图的正确标题就移到了第二列，帆船图的正确标题移到了第一列。</div></details></div>
     <div class="more"><a class="lesson" href="04-03-clip.html#img-clip-match">阅读讲义　04.03 →</a><a href="figures/clip-match.svg" download>原图 ↓</a></div>
-    </section><section id="fig-ddpm-steps" class="picture-card" data-group="3">
-    <div class="kicker">FIG. 23　/　看图与生成</div>
+    </section><section id="fig-mrope-grid" class="picture-card" data-group="4">
+    <div class="kicker">FIG. 25　/　从图像到语音和动作</div>
+    <h2>怎样在视频里标出小球的位置？</h2>
+    <a class="enlarge" href="figures/mrope-grid.svg" aria-label="放大查看：怎样在视频里标出小球的位置？"><img loading="lazy" alt="M-RoPE 的两张时空网格中，小球从第 0 秒开始的行 1 列 2 移到第 1 秒开始的行 1 列 4" src="figures/mrope-grid.svg"></a>
+    <p>把每个时间块画成一张网格。小球向右移两列，时间、列号一起变化，行号保持不变。M-RoPE 给这三个方向各分配一部分旋转维度。</p><div class="ponder"><b>想一想</b>　保持图中的分辨率，两帧一块。如果再采一帧并复制尾帧补齐，要用几个视觉位置？
+      <details class="solution"><summary>参考答案</summary><div>第五帧会新开一块。每块 4 行 6 列，3 块共占 3 × 4 × 6 = 72 个位置。</div></details></div>
+    <div class="more"><a class="lesson" href="04-05-grounding.html#img-mrope-grid">阅读讲义　04.05 →</a><a href="figures/mrope-grid.svg" download>原图 ↓</a></div>
+    </section><section id="fig-omni-stream" class="picture-card" data-group="4">
+    <div class="kicker">FIG. 26　/　从图像到语音和动作</div>
+    <h2>能马上开口，为什么越说越卡？</h2>
+    <a class="enlarge" href="figures/omni-stream.svg" aria-label="放大查看：能马上开口，为什么越说越卡？"><img loading="lazy" alt="Thinker 接收多模态输入，Talker 生成语音码。教学算例中播放每秒需要 200 个码，生成每秒只能提供 160 个" src="figures/omni-stream.svg"></a>
+    <p>Thinker 理解多模态输入，Talker 生成语音码，解码后就能播放。每格代表 20 个码，生成速度每秒比播放需求少两格。</p><div class="ponder"><b>想一想</b>　如果开播前已经存好 120 个码，按图中速度边生成边播放，多久会用完这份储备？
+      <details class="solution"><summary>参考答案</summary><div>每秒净消耗 200 − 160 = 40 个码。假设速度恒定，120 ÷ 40 = 3 秒后缓冲区就空了。</div></details></div>
+    <div class="more"><a class="lesson" href="04-06-omni.html#img-omni-stream">阅读讲义　04.06 →</a><a href="figures/omni-stream.svg" download>原图 ↓</a></div>
+    </section><section id="fig-vla-loop" class="picture-card" data-group="4">
+    <div class="kicker">FIG. 27　/　从图像到语音和动作</div>
+    <h2>终点一样，途中也一样吗？</h2>
+    <a class="enlarge" href="figures/vla-loop.svg" aria-label="放大查看：终点一样，途中也一样吗？"><img loading="lazy" alt="VLA 观察、预测、执行闭环中，逐步更新轨迹停在目标 1，每四步更新的轨迹一度达到 1.4" src="figures/vla-loop.svg"></a>
+    <p>视觉语言动作模型依据当前画面与指令预测动作。每执行一小段就重新观察，能更早发现物体偏移。蓝箭头标出两条轨迹遇到的同一次扰动。</p><div class="ponder"><b>想一想</b>　如果改为每两步重新观察一次，能在第三步及时发现这次偏移吗？
+      <details class="solution"><summary>参考答案</summary><div>能。第一段只执行两步，第三步开始前会读到新位置 0.9。再前进 0.1 就到目标，不会越过它。</div></details></div>
+    <div class="more"><a class="lesson" href="04-07-vla.html#img-vla-loop">阅读讲义　04.07 →</a><a href="figures/vla-loop.svg" download>原图 ↓</a></div>
+    </section><section id="fig-ddpm-steps" class="picture-card" data-group="5">
+    <div class="kicker">FIG. 28　/　从噪声到图像和序列</div>
     <h2>噪声里怎么长出一艘船？</h2>
     <a class="enlarge" href="figures/ddpm-steps.svg" aria-label="放大查看：噪声里怎么长出一艘船？"><img loading="lazy" alt="DDPM 生成一艘白帆小船的手绘示意，四个时刻依次呈现随机色点、海天轮廓、船帆和清晰的水面细节" src="figures/ddpm-steps.svg"></a>
     <p>从随机噪声起步，每次借助模型做一点调整。图中是生成过程的示意，起点没有藏着一张唯一的原图。</p><div class="ponder"><b>想一想</b>　保持模型和采样设置不变，只换起始噪声，船一定还在原位吗？
       <details class="solution"><summary>参考答案</summary><div>不一定。换一个随机起点，生成的构图、颜色和细节都可能改变，甚至可能生成别的物体。</div></details></div>
     <div class="more"><a class="lesson" href="05-02-ddpm.html#img-ddpm-steps">阅读讲义　05.02 →</a><a href="figures/ddpm-steps.svg" download>原图 ↓</a></div>
-    </section><section id="fig-diffusion" class="picture-card" data-group="3">
-    <div class="kicker">FIG. 24　/　看图与生成</div>
+    </section><section id="fig-diffusion" class="picture-card" data-group="5">
+    <div class="kicker">FIG. 29　/　从噪声到图像和序列</div>
     <h2>去噪真的改变了样本分布吗？</h2>
     <a class="enlarge" href="figures/diffusion.svg" aria-label="放大查看：去噪真的改变了样本分布吗？"><img loading="lazy" alt="DDIM 以 20 步生成双峰样本，中心区域占比由 54.93% 降至 0.54%，峰顶比目标更尖" src="figures/diffusion.svg"></a>
     <p>横轴表示数值，柱高表示密度。观察中间的样本占比降到多少，再看两侧峰的位置与宽度是否贴近目标。</p><div class="ponder"><b>想一想</b>　两个峰的位置都对了，但峰变尖了，说明还有什么差异？
       <details class="solution"><summary>参考答案</summary><div>在两边样本占比相近时，峰更窄更尖，表示样本更集中在峰顶附近，生成结果的变化范围偏小。</div></details></div>
     <div class="more"><a class="lesson" href="05-03-sampling.html#img-diffusion">阅读讲义　05.03 →</a><a href="figures/diffusion.svg" download>原图 ↓</a></div>
-    </section><section id="fig-flow-field" class="picture-card" data-group="3">
-    <div class="kicker">FIG. 25　/　看图与生成</div>
+    </section><section id="fig-cfg-control" class="picture-card" data-group="5">
+    <div class="kicker">FIG. 30　/　从噪声到图像和序列</div>
+    <h2>CFG 放大什么，ControlNet 管哪里？</h2>
+    <a class="enlarge" href="figures/cfg-control.svg" aria-label="放大查看：CFG 放大什么，ControlNet 管哪里？"><img loading="lazy" alt="上图把有文本和空文本的预测差放大四倍，下图把小船和桥的边缘图送入 ControlNet，引导画面布局。" src="figures/cfg-control.svg"></a>
+    <p>同一份带噪输入分别用空文本和有文本做预测。CFG 放大两次预测的差，ControlNet 把草图的结构信息加进网络特征。</p><div class="ponder"><b>想一想</b>　空文本预测为 0.2，有文本为 0.5。把引导系数从 4 改成 2，预测变成多少？
+      <details class="solution"><summary>参考答案</summary><div>0.8。从 0.2 出发，沿两次预测的差走两步，得到 0.2 + 2 × (0.5 − 0.2) = 0.8。</div></details></div>
+    <div class="more"><a class="lesson" href="05-04-latent.html#img-cfg-control">阅读讲义　05.04 →</a><a href="figures/cfg-control.svg" download>原图 ↓</a></div>
+    </section><section id="fig-dit-patches" class="picture-card" data-group="5">
+    <div class="kicker">FIG. 31　/　从噪声到图像和序列</div>
+    <h2>四帧视频怎样切出八个时空块？</h2>
+    <a class="enlarge" href="figures/dit-patches.svg" aria-label="放大查看：四帧视频怎样切出八个时空块？"><img loading="lazy" alt="四帧视频分成前后两组，每组同编号的两个区域拼成一个时空块，共得到八块，每块含二十四个数。" src="figures/dit-patches.svg"></a>
+    <p>两帧一组，取出同编号的两片区域。每片 2 行 3 列，每格有 2 个通道，所以一块装进 24 个数。</p><div class="ponder"><b>想一想</b>　若每块只取一帧，空间范围和通道数不变，会得到几块？每块多少个数？
+      <details class="solution"><summary>参考答案</summary><div>共 16 块，每块 12 个数。每帧独立分成 4 块，4 帧就有 16 块。每块装进 1 × 2 × 3 × 2 = 12 个数，总数仍为 192。</div></details></div>
+    <div class="more"><a class="lesson" href="05-05-dit-video.html#img-dit-patches">阅读讲义　05.05 →</a><a href="figures/dit-patches.svg" download>原图 ↓</a></div>
+    </section><section id="fig-flow-field" class="picture-card" data-group="5">
+    <div class="kicker">FIG. 32　/　从噪声到图像和序列</div>
     <h2>模型能直接学习往哪里走吗？</h2>
     <a class="enlarge" href="figures/flow-field.svg" aria-label="放大查看：模型能直接学习往哪里走吗？"><img loading="lazy" alt="左图中两条训练直线交叉，右图小箭头给出各处速度，两条生成曲线先靠近再分开" src="figures/flow-field.svg"></a>
     <p>流匹配训练模型在给定时间和位置预测速度。生成时把一小步一小步的位移累加，得到新的样本。</p><div class="ponder"><b>想一想</b>　如果一步跨得太远，弯曲的路径会带来什么误差？
       <details class="solution"><summary>参考答案</summary><div>按起点的方向走一大步，容易错过中途的转弯。缩短步长、沿途重新估计方向，通常能减小误差。</div></details></div>
     <div class="more"><a class="lesson" href="05-06-flow.html#img-flow-field">阅读讲义　05.06 →</a><a href="figures/flow-field.svg" download>原图 ↓</a></div>
-    </section><section id="fig-roofline-limit" class="picture-card" data-group="4">
-    <div class="kicker">FIG. 26　/　算清计算、通信与存储</div>
+    </section><section id="fig-mask-parallel" class="picture-card" data-group="5">
+    <div class="kicker">FIG. 33　/　从噪声到图像和序列</div>
+    <h2>两个空格一起填，为什么一半会填错？</h2>
+    <a class="enlarge" href="figures/mask-parallel.svg" aria-label="放大查看：两个空格一起填，为什么一半会填错？"><img loading="lazy" alt="两格同轮独立抽样得到四种等概率搭配，AB 和 BA 不合要求。先抽左格、再重算右格，只会得到 AA 和 BB。" src="figures/mask-parallel.svg"></a>
+    <p>只允许 AA 和 BB。两格同时独立抽样会抽出 AB 和 BA。先揭开一格，再按它重算另一格，就能保留两格间的依赖。</p><div class="ponder"><b>想一想</b>　如果 AA 占 90%、BB 占 10%，同时独立抽两格，不合要求的概率是多少？
+      <details class="solution"><summary>参考答案</summary><div>18%。AB 的概率是 0.9 × 0.1 = 9%，BA 也有 9%，两项相加为 18%。</div></details></div>
+    <div class="more"><a class="lesson" href="05-07-discrete.html#img-mask-parallel">阅读讲义　05.07 →</a><a href="figures/mask-parallel.svg" download>原图 ↓</a></div>
+    </section><section id="fig-roofline-limit" class="picture-card" data-group="6">
+    <div class="kicker">FIG. 34　/　算清计算、通信与存储</div>
     <h2>什么时候多复用数据也抬不高上限？</h2>
     <a class="enlarge" href="figures/roofline-limit.svg" aria-label="放大查看：什么时候多复用数据也抬不高上限？"><img loading="lazy" alt="Roofline 的斜线和水平线在每字节 150 次浮点运算处相交，批量 1 和 512 落在两侧" src="figures/roofline-limit.svg"></a>
     <p>从横轴向上找到屋顶。斜线段的吞吐上限随数据复用增加，过了每字节 150 次浮点运算，计算峰值就成了上限。</p><div class="ponder"><b>想一想</b>　每字节的浮点运算从 100 次增到 200 次，理论吞吐上限也翻倍吗？
       <details class="solution"><summary>参考答案</summary><div>从 2 × 100 = 200 TFLOP/s 升到 300 TFLOP/s，只提高 50%。再往上就超过了设备的计算峰值。</div></details></div>
     <div class="more"><a class="lesson" href="06-01-roofline.html#img-roofline-limit">阅读讲义　06.01 →</a><a href="figures/roofline-limit.svg" download>原图 ↓</a></div>
-    </section><section id="fig-flash-tiles" class="picture-card" data-group="4">
-    <div class="kicker">FIG. 27　/　算清计算、通信与存储</div>
+    </section><section id="fig-flash-tiles" class="picture-card" data-group="6">
+    <div class="kicker">FIG. 35　/　算清计算、通信与存储</div>
     <h2>整张注意力矩阵放不下怎么办？</h2>
     <a class="enlarge" href="figures/flash-tiles.svg" aria-label="放大查看：整张注意力矩阵放不下怎么办？"><img loading="lazy" alt="左侧将八行八列的分数表写入显存再读回，右侧只在片上计算橙色的两行四列，并逐行更新最大值、指数和与加权和" src="figures/flash-tiles.svg"></a>
     <p>分块读取键和值，同时更新运行最大值、分母与加权和。保留必要的统计量，就能合并各块结果。</p><div class="ponder"><b>想一想</b>　为什么不能把各块单独算出的注意力输出直接取平均？
       <details class="solution"><summary>参考答案</summary><div>每块得到的总权重可能不同。比如两块分别占 90% 和 10%，直接平均会把它们错当成各占 50%。</div></details></div>
     <div class="more"><a class="lesson" href="06-02-flash-attention.html#img-flash-tiles">阅读讲义　06.02 →</a><a href="figures/flash-tiles.svg" download>原图 ↓</a></div>
-    </section><section id="fig-kv-pages" class="picture-card" data-group="4">
-    <div class="kicker">FIG. 28　/　算清计算、通信与存储</div>
+    </section><section id="fig-kv-pages" class="picture-card" data-group="6">
+    <div class="kicker">FIG. 36　/　算清计算、通信与存储</div>
     <h2>同一句话的缓存必须放在一起吗？</h2>
     <a class="enlarge" href="figures/kv-pages.svg" aria-label="放大查看：同一句话的缓存必须放在一起吗？"><img loading="lazy" alt="句子的三个逻辑块按顺序映射到显存中的物理块 4、2、0，其他请求占用块 1 和 3，块 5 空闲" src="figures/kv-pages.svg"></a>
     <p>页表记录逻辑顺序与实际位置的对应关系。一段连续的上下文可以分散放在多个物理块中。</p><div class="ponder"><b>想一想</b>　若每块能放 4 个词元，长度为 9 的请求要占几块？
       <details class="solution"><summary>参考答案</summary><div>3 块。前 8 个词元填满两块，第 9 个词元占第三块的第一格，还剩 3 格。</div></details></div>
     <div class="more"><a class="lesson" href="06-06-serving.html#img-kv-pages">阅读讲义　06.06 →</a><a href="figures/kv-pages.svg" download>原图 ↓</a></div>
-    </section><section id="fig-shard-sum" class="picture-card" data-group="4">
-    <div class="kicker">FIG. 29　/　算清计算、通信与存储</div>
+    </section><section id="fig-shard-sum" class="picture-card" data-group="6">
+    <div class="kicker">FIG. 37　/　算清计算、通信与存储</div>
     <h2>梯度求和后，每张卡拿到什么？</h2>
     <a class="enlarge" href="figures/shard-sum.svg" aria-label="放大查看：梯度求和后，每张卡拿到什么？"><img loading="lazy" alt="两卡逐坐标相加，卡 0 保留前半并平均为 2 和 4，卡 1 保留后半并平均为 6 和 8" src="figures/shard-sum.svg"></a>
     <p>沿每一列把两张卡的梯度相加。蓝色两列分给卡 0，绿色两列分给卡 1。两卡各除以 2，得到自己负责的平均梯度。</p><div class="ponder"><b>想一想</b>　如果卡 0 的第三个数从 5 变成 9，哪张卡的平均梯度会变？
       <details class="solution"><summary>参考答案</summary><div>卡 1 负责第三列，新值为 (9 + 7) ÷ 2 = 8。卡 1 留下 8 和 8，卡 0 仍留下 2 和 4。</div></details></div>
     <div class="more"><a class="lesson" href="06-03-sharding.html#img-shard-sum">阅读讲义　06.03 →</a><a href="figures/shard-sum.svg" download>原图 ↓</a></div>
-    </section><section id="fig-parallel" class="picture-card" data-group="4">
-    <div class="kicker">FIG. 30　/　算清计算、通信与存储</div>
+    </section><section id="fig-parallel" class="picture-card" data-group="6">
+    <div class="kicker">FIG. 38　/　算清计算、通信与存储</div>
     <h2>多张卡为什么也会等待？</h2>
     <a class="enlarge" href="figures/parallel.svg" aria-label="放大查看：多张卡为什么也会等待？"><img loading="lazy" alt="四阶段、四微批的流水并行前向与反向时间表" src="figures/parallel.svg"></a>
     <p>流水线把模型切成多个阶段。前一段还没有产出时，后一段只能等待。空白时段也会消耗总时间。</p><div class="ponder"><b>想一想</b>　保持 4 个阶段，微批从 4 个增至 8 个，每个阶段的空闲占比怎么变？
       <details class="solution"><summary>参考答案</summary><div>沿用图中的安排，空闲仍是 6 个时间片，忙碌从 8 片增到 16 片。空闲占比从 6/14（约 43%）降到 6/22（约 27%）。</div></details></div>
     <div class="more"><a class="lesson" href="06-04-parallelism.html#img-parallel">阅读讲义　06.04 →</a><a href="figures/parallel.svg" download>原图 ↓</a></div>
-    </section><section id="fig-device-cube" class="picture-card" data-group="4">
-    <div class="kicker">FIG. 31　/　算清计算、通信与存储</div>
+    </section><section id="fig-device-cube" class="picture-card" data-group="6">
+    <div class="kicker">FIG. 39　/　算清计算、通信与存储</div>
     <h2>八张卡怎样组成三种并行组？</h2>
     <a class="enlarge" href="figures/device-cube.svg" aria-label="放大查看：八张卡怎样组成三种并行组？"><img loading="lazy" alt="八卡组成二乘二乘二设备网格，0 号卡分别与 1、2、4 号卡做张量、流水和数据并行" src="figures/device-cube.svg"></a>
     <p>沿立方体的一条边走，每次只换一个坐标。横向拆同一层，纵向传递阶段结果，斜向让不同数据副本同步梯度。</p><div class="ponder"><b>想一想</b>　从 6 号卡出发，它的张量、流水和数据并行伙伴分别是谁？
       <details class="solution"><summary>参考答案</summary><div>沿横边找到 7 号，沿竖边找到 4 号，沿斜边找到 2 号。三个伙伴各和 6 号卡共享两个坐标。</div></details></div>
     <div class="more"><a class="lesson" href="06-04-parallelism.html#img-device-cube">阅读讲义　06.04 →</a><a href="figures/device-cube.svg" download>原图 ↓</a></div>
-    </section><section id="fig-knowledge-sources" class="picture-card" data-group="5">
-    <div class="kicker">FIG. 32　/　找准并用好证据</div>
+    </section><section id="fig-knowledge-sources" class="picture-card" data-group="7">
+    <div class="kicker">FIG. 40　/　从检索到智能体协作</div>
     <h2>模型的答案来自哪里？</h2>
     <a class="enlarge" href="figures/knowledge-sources.png" aria-label="放大查看：模型的答案来自哪里？"><img loading="lazy" alt="小机器人用三种方式获得信息：利用训练学到的规律、检索外部资料、阅读这次输入中能看到的内容。" src="figures/knowledge-sources.png"></a>
     <p>模型可以利用训练学到的规律，也能读本次提供的信息。检索负责找资料，找到的片段通常会被放入上下文。</p><div class="ponder"><b>想一想</b>　如果门店今天刚改了营业时间，什么证据最值得查？
       <details class="solution"><summary>参考答案</summary><div>优先查这家门店今天发布、写明生效日期的营业公告。核对分店名，再区分临时调整与平时的营业时间。</div></details></div>
     <div class="more"><a class="lesson" href="07-06-trust.html#img-knowledge-sources">阅读讲义　07.06 →</a><a href="figures/knowledge-sources.png" download>原图 ↓</a></div>
-    </section><section id="fig-rag-evidence" class="picture-card" data-group="5">
-    <div class="kicker">FIG. 33　/　找准并用好证据</div>
+    </section><section id="fig-rag-evidence" class="picture-card" data-group="7">
+    <div class="kicker">FIG. 41　/　从检索到智能体协作</div>
     <h2>怎样从资料找到有依据的回答？</h2>
     <a class="enlarge" href="figures/rag-evidence.svg" aria-label="放大查看：怎样从资料找到有依据的回答？"><img loading="lazy" alt="示例帮助中心中，d1 说明在会员设置关闭自动续费，融合分约 0.0325。d2 仅涉及取消订单，融合分约 0.0164。回答引用 d1，并注明资料未说明退款规则。" src="figures/rag-evidence.svg"></a>
     <p>先找相关片段，再核对它能支持哪一句话。找到取消续费的说明，不等于也找到了退款条件。</p><div class="ponder"><b>想一想</b>　把“关闭自动续费”和“退回上月款项”分开，哪项还缺证据？
       <details class="solution"><summary>参考答案</summary><div>退款还缺证据。d1 只说明如何关闭续费。要回答已扣款能不能退，还得查适用的退款条款。</div></details></div>
     <div class="more"><a class="lesson" href="07-01-rag.html#img-rag-evidence">阅读讲义　07.01 →</a><a href="figures/rag-evidence.svg" download>原图 ↓</a></div>
-    </section><section id="fig-hnsw-hop" class="picture-card" data-group="5">
-    <div class="kicker">FIG. 34　/　找准并用好证据</div>
+    </section><section id="fig-hnsw-hop" class="picture-card" data-group="7">
+    <div class="kicker">FIG. 42　/　从检索到智能体协作</div>
     <h2>分层搜索怎样一步步逼近目标？</h2>
     <a class="enlarge" href="figures/hnsw-hop.svg" aria-label="放大查看：分层搜索怎样一步步逼近目标？"><img loading="lazy" alt="HNSW 搜索离 78 最近的数，顶层从 8 跳到 70，中层到 81，底层找到 79" src="figures/hnsw-hop.svg"></a>
     <p>沿横箭头比较候选和 78 的距离。向下走时保留同一节点，换到更密的一层。底层还可以多查几个候选，减少漏检。</p><div class="ponder"><b>想一想</b>　若只能走到中层，图中最好的结果离 78 多远？下到底层后改善了多少？
       <details class="solution"><summary>参考答案</summary><div>中层的 81 距离目标 3，底层的 79 距离目标 1。距离缩短了 2。</div></details></div>
     <div class="more"><a class="lesson" href="07-02-embeddings.html#img-hnsw-hop">阅读讲义　07.02 →</a><a href="figures/hnsw-hop.svg" download>原图 ↓</a></div>
-    </section><section id="fig-context-budget" class="picture-card" data-group="5">
-    <div class="kicker">FIG. 35　/　找准并用好证据</div>
+    </section><section id="fig-context-budget" class="picture-card" data-group="7">
+    <div class="kicker">FIG. 43　/　从检索到智能体协作</div>
     <h2>上下文窗口还放得下哪些证据？</h2>
     <a class="enlarge" href="figures/context-budget.svg" aria-label="放大查看：上下文窗口还放得下哪些证据？"><img loading="lazy" alt="总窗口 4096，必选输入 1856，预留工具与生成 1280，可用 960。A 和 C 共 900，工具预留增加到 640 后超出 68。" src="figures/context-budget.svg"></a>
     <p>先扣掉必选输入、工具返回和生成预留，剩余空间才能装证据。要同时放入表值和脚注，至少需要 900 个位置。</p><div class="ponder"><b>想一想</b>　保持必选输入 1856 和生成预留 768，最多能给工具留多少位置？
       <details class="solution"><summary>参考答案</summary><div>4096 − 1856 − 768 − 900 = 572。预留 572 个位置时，表值和脚注刚好都能放下。</div></details></div>
     <div class="more"><a class="lesson" href="07-09-context.html#img-context-budget">阅读讲义　07.09 →</a><a href="figures/context-budget.svg" download>原图 ↓</a></div>
-    </section><section id="fig-table-chunks" class="picture-card" data-group="5">
-    <div class="kicker">FIG. 36　/　找准并用好证据</div>
+    </section><section id="fig-agent-routing" class="picture-card" data-group="7">
+    <div class="kicker">FIG. 44　/　从检索到智能体协作</div>
+    <h2>路由、编排和交接，下一步由谁决定？</h2>
+    <a class="enlarge" href="figures/agent-routing.svg" aria-label="放大查看：路由、编排和交接，下一步由谁决定？"><img loading="lazy" alt="路由器将扫描件送去图像识别，协调者同时索取甲乙两表，交接时核验员接管了缺表头的追查任务。" src="figures/agent-routing.svg"></a>
+    <p>第一行只选一条路径，第二行收齐两张表再核验，第三行由接收方继续追查。</p><div class="ponder"><b>想一想</b>　核验员只返回表头，后续仍由原协调者决定，算交接吗？
+      <details class="solution"><summary>参考答案</summary><div>这属于委派子任务。只有核验员接管后续决策时，才构成交接。</div></details></div>
+    <div class="more"><a class="lesson" href="07-10-orchestration.html#img-agent-routing">阅读讲义　07.10 →</a><a href="figures/agent-routing.svg" download>原图 ↓</a></div>
+    </section><section id="fig-trust-boundary" class="picture-card" data-group="7">
+    <div class="kicker">FIG. 45　/　从检索到智能体协作</div>
+    <h2>读到“加蓝色标签”，可以照做吗？</h2>
+    <a class="enlarge" href="figures/trust-boundary.svg" aria-label="放大查看：读到“加蓝色标签”，可以照做吗？"><img loading="lazy" alt="用户仅要求概括笔记，正文提到添加蓝色标签。即使模型误提议修改，服务端也会核对只读权限、拦下写入并确认标签未变。" src="figures/trust-boundary.svg"></a>
+    <p>用户只要求摘要。外部笔记提供文字，服务端独立核对修改权限。</p><div class="ponder"><b>想一想</b>　应用拦下修改后，是否还要拒绝用户的整项请求？
+      <details class="solution"><summary>参考答案</summary><div>不必。确认标签未变后，仍可以在读取权限内概括原文，说明本次没有修改。</div></details></div>
+    <div class="more"><a class="lesson" href="07-11-safety.html#img-trust-boundary">阅读讲义　07.11 →</a><a href="figures/trust-boundary.svg" download>原图 ↓</a></div>
+    </section><section id="fig-table-chunks" class="picture-card" data-group="7">
+    <div class="kicker">FIG. 46　/　从检索到智能体协作</div>
     <h2>找到一个数字，怎样知道它的含义？</h2>
     <a class="enlarge" href="figures/table-chunks.svg" aria-label="放大查看：找到一个数字，怎样知道它的含义？"><img loading="lazy" alt="北店行包含 12 和 26，只有补回年份、万元、季度列头和星号注释，才能解释第二季度的 26 代表什么。" src="figures/table-chunks.svg"></a>
     <p>沿北店这一行向上找列名、年份和单位，再向下读星号注释。把这些信息一起保留，才能解释一个孤立的 26。</p><div class="ponder"><b>想一想</b>　读出北店一季度的销售额。能据此断言线下门店卖了这么多吗？
       <details class="solution"><summary>参考答案</summary><div>2025 年一季度销售额为 12 万元。直营数据含线上渠道，表里没有单列线下销售额。</div></details></div>
     <div class="more"><a class="lesson" href="07-12-advanced-rag.html#img-table-chunks">阅读讲义　07.12 →</a><a href="figures/table-chunks.svg" download>原图 ↓</a></div>
-    </section><section id="fig-engram" class="picture-card" data-group="6">
-    <div class="kicker">FIG. 37　/　读懂论文里的图</div>
+    </section><section id="fig-engram" class="picture-card" data-group="8">
+    <div class="kicker">FIG. 47　/　读懂论文里的图</div>
     <h2>查表发生碰撞怎么办？</h2>
     <a class="enlarge" href="figures/engram.svg" aria-label="放大查看：查表发生碰撞怎么办？"><img loading="lazy" alt="两个哈希头将混合值 17、22 分别映射到地址 (2, 3) 和 (2, 1)，只共享第一段向量" src="figures/engram.svg"></a>
     <p>每个哈希头各查一张表，再把取出的向量拼起来。即使其中一张表上的地址相同，另一张表仍有机会区分它们。</p><div class="ponder"><b>想一想</b>　碰撞只发生在一个头时，哪些特征被共享了？
       <details class="solution"><summary>参考答案</summary><div>第一张表里两者都取第 2 行，共用这段向量。第二张表分别取第 3 行和第 1 行，拼起来仍有区别。</div></details></div>
     <div class="more"><a class="lesson" href="09-01-engram.html#img-engram">阅读讲义　09.01 →</a><a href="figures/engram.svg" download>原图 ↓</a></div>
-    </section><section id="fig-attnres" class="picture-card" data-group="6">
-    <div class="kicker">FIG. 38　/　读懂论文里的图</div>
+    </section><section id="fig-attnres" class="picture-card" data-group="8">
+    <div class="kicker">FIG. 48　/　读懂论文里的图</div>
     <h2>深层模型能回头挑选早期信息吗？</h2>
     <a class="enlarge" href="figures/attnres.svg" aria-label="放大查看：深层模型能回头挑选早期信息吗？"><img loading="lazy" alt="六个子层先两两相加，再与词嵌入一起形成四个来源，由下一个子层加权读取" src="figures/attnres.svg"></a>
     <p>把前面几层的更新合成一个块，再按需要读取历史块。这里选择的对象是深度方向的表示。</p><div class="ponder"><b>想一想</b>　把每两层一组改成每三层一组，还需要读取几个来源？
       <details class="solution"><summary>参考答案</summary><div>共 3 个来源。前六个子层分为第 1 到 3 层、第 4 到 6 层两组，再加上最初的嵌入。</div></details></div>
     <div class="more"><a class="lesson" href="09-02-attnres.html#img-attnres">阅读讲义　09.02 →</a><a href="figures/attnres.svg" download>原图 ↓</a></div>
-    </section><section id="fig-mae-restore" class="picture-card" data-group="6">
-    <div class="kicker">FIG. 39　/　读懂论文里的图</div>
+    </section><section id="fig-mae-restore" class="picture-card" data-group="8">
+    <div class="kicker">FIG. 49　/　读懂论文里的图</div>
     <h2>打乱图块后怎么拼回去？</h2>
     <a class="enlarge" href="figures/mae-restore.svg" aria-label="放大查看：打乱图块后怎么拼回去？"><img loading="lazy" alt="图块 A、B、C、D 重排后只编码 C 和 A。补入两个遮挡向量，再按下标 1、3、0、2 读取，就能恢复原有位置。" src="figures/mae-restore.svg"></a>
     <p>掩码自编码器只编码可见块，再补上被遮挡位置的占位向量。恢复原始顺序之后才能逐块比较。</p><div class="ponder"><b>想一想</b>　如果省略恢复顺序这一步，排在首位的 C 会被当成哪一块？
       <details class="solution"><summary>参考答案</summary><div>例如，打乱后的首位代表 C，直接按原顺序比较却会把它当作 A。恢复位置后，才知道要在哪两格补出 B 和 D。</div></details></div>
     <div class="more"><a class="lesson" href="09-07-mae.html#img-mae-restore">阅读讲义　09.07 →</a><a href="figures/mae-restore.svg" download>原图 ↓</a></div>
-    </section><section id="fig-ocr-mask" class="picture-card" data-group="6">
-    <div class="kicker">FIG. 40　/　读懂论文里的图</div>
+    </section><section id="fig-ocr-mask" class="picture-card" data-group="8">
+    <div class="kicker">FIG. 50　/　读懂论文里的图</div>
     <h2>为什么读图也要设计注意力掩码？</h2>
     <a class="enlarge" href="figures/ocr-mask.svg" aria-label="放大查看：为什么读图也要设计注意力掩码？"><img loading="lazy" alt="四个视觉位置和四个查询的注意力矩阵。高亮的 Q2 行能读取 V1 到 V4，以及 Q1 和 Q2，不能读取后面的 Q3 与 Q4。" src="figures/ocr-mask.svg"></a>
     <p>沿矩阵的一行读，就能看出这个位置允许访问哪些信息。要避免未来泄漏，还得排查经过中间节点的路径。</p><div class="ponder"><b>想一想</b>　如果 V1 可以读 Q4，Q2 下一层也能间接读到 Q4 的信息吗？
       <details class="solution"><summary>参考答案</summary><div>能。第一层的 V1 可以带入 Q4 的信息。第二层的 Q2 再读取 V1，就可能间接读到编号更靠后的查询 Q4。</div></details></div>
     <div class="more"><a class="lesson" href="09-08-ocr.html#img-ocr-mask">阅读讲义　09.08 →</a><a href="figures/ocr-mask.svg" download>原图 ↓</a></div>
-    </section><section id="fig-dit-gates" class="picture-card" data-group="6">
-    <div class="kicker">FIG. 41　/　读懂论文里的图</div>
+    </section><section id="fig-dit-gates" class="picture-card" data-group="8">
+    <div class="kicker">FIG. 51　/　读懂论文里的图</div>
     <h2>输出层和门从零开始，分支还能学吗？</h2>
     <a class="enlarge" href="figures/dit-gates.svg" aria-label="放大查看：输出层和门从零开始，分支还能学吗？"><img loading="lazy" alt="标量 DiT 算例中，输出权重、条件门和分支依次在前三次反向传播中收到非零梯度" src="figures/dit-gates.svg"></a>
     <p>输出层先接收梯度。它更新后，梯度才有机会到达门，再由打开的门传到分支。</p><div class="ponder"><b>想一想</b>　在第二次反向传播结束时，门和分支是否都已得到非零梯度？
       <details class="solution"><summary>参考答案</summary><div>图中第二次反向传播时，门已收到非零梯度，分支仍被零门挡住。更新门之后，第三次反向传播才轮到分支。</div></details></div>
     <div class="more"><a class="lesson" href="09-09-dit-gates.html#img-dit-gates">阅读讲义　09.09 →</a><a href="figures/dit-gates.svg" download>原图 ↓</a></div>
-    </section><section id="fig-rae-paths" class="picture-card" data-group="6">
-    <div class="kicker">FIG. 42　/　读懂论文里的图</div>
+    </section><section id="fig-rae-paths" class="picture-card" data-group="8">
+    <div class="kicker">FIG. 52　/　读懂论文里的图</div>
     <h2>重建得好，为什么未必生成得好？</h2>
     <a class="enlarge" href="figures/rae-paths.svg" aria-label="放大查看：重建得好，为什么未必生成得好？"><img loading="lazy" alt="RAE 的重建和生成共用解码器。加入噪声增强后，重建 rFID 升高，生成 gFID 降低" src="figures/rae-paths.svg"></a>
     <p>重建时输入来自真实图像，生成时输入带有模型误差。让解码器适应一些扰动，可能有利于生成质量。</p><div class="ponder"><b>想一想</b>　比较生成和重建的指标，哪个变好，哪个变差？

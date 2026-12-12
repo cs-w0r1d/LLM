@@ -145,7 +145,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><a href="https://arxiv.org/abs/2304.11277">PyTorch FSDP</a> 阅读分片单元、预取和显存管理的工程细节。</li>
 <li><a href="https://arxiv.org/abs/2101.06840">ZeRO-Offload</a> 理解怎样分配 CPU 与 GPU 的计算和状态。</li>
 </ul>
-<p><strong>AIinfra 工程衔接</strong>　每个进程分到的有效词元数不同，更新后还能和单进程一致吗？先读<a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/02.md#L43-L109">第 2 周的分片更新</a>，标出每个参数的负责人。按 <a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/ddp.md#L40-L88">DDP 源码导读</a>找出默认归约已除过的进程数，再用<a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/labs/ddp.py#L23-L73">双进程实验</a>对照先求局部均值和按全局词元数归一化的梯度，核对修正后的参数。</p>
+<p><strong>AIinfra 工程衔接</strong>　每个进程分到的有效词元数不同，更新后还能和单进程一致吗？先读<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/02.md#L87-L123">第 2 周的分片更新</a>，标出每个参数的负责人。按 <a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/ddp.md#L46-L94">DDP 源码导读</a>找出默认归约已除过的进程数，再用<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/labs/ddp.py#L23-L73">双进程实验</a>对照先求局部均值和按全局词元数归一化的梯度，核对修正后的参数。</p>
 </div>
     <section class="quiz" id="quiz" data-id="06-03-sharding" data-answer="1">
         <div class="kicker">QUICK CHECK　/　换个条件试试</div>

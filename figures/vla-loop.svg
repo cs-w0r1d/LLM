@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">终点一样，途中也一样吗？</title>
+  <desc id="desc">视觉语言动作模型根据观测和指令预测一段动作，执行后重新观察。图中每步都观察的策略第三步到达目标一，随后保持不动。每四步观察一次的策略第四步到一点四，第六步才回到一。</desc>
+  <defs>
+    <style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#e7faf5"/>
+    </linearGradient>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#245cc1" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#007765" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ad4908" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#496782" d="M0 0L10 5L0 10Z"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="540" rx="22" fill="url(#bg)" stroke="none" stroke-width="1"/>
+  <text x="26" y="45" font-size="30" font-weight="700" text-anchor="start" fill="#173353">终点一样，途中也一样吗？</text>
+  <text x="26" y="81" font-size="21" font-weight="500" text-anchor="start" fill="#496782">目标位置是 1。第 3 步执行前，物体突然向前挪了 0.4。</text>
+  <rect x="627" y="17" width="67" height="39" rx="16" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="660.5" y="43" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">VLA</text>
+  <rect x="22" y="100" width="676" height="334" rx="17" fill="#fff" stroke="#c9deed" stroke-width="1"/>
+  <rect x="46" y="113" width="168" height="40" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="130" y="140" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">观察当前位置</text>
+  <path d="M221 133L262 133" fill="none" stroke="#496782" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr3)"/>
+  <rect x="269" y="113" width="182" height="40" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="360" y="140" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">按指令预测动作</text>
+  <path d="M458 133L499 133" fill="none" stroke="#496782" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr3)"/>
+  <rect x="506" y="113" width="168" height="40" rx="10" fill="#dcf6ef" stroke="none" stroke-width="1"/>
+  <text x="590" y="140" font-size="20" font-weight="700" text-anchor="middle" fill="#007765">执行一段动作</text>
+  <path d="M590 157V173H130V157" fill="none" stroke="#007765" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr1)"/>
+  <path d="M375 173L485 173" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="430" y="180" font-size="19" font-weight="600" text-anchor="middle" fill="#007765">再看一眼</text>
+  <path d="M168 207L200 207" fill="none" stroke="#007765" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="184" cy="207" r="5" fill="#007765" stroke="#007765" stroke-width="2.5"/>
+  <text x="212" y="214" font-size="20" font-weight="700" text-anchor="start" fill="#007765">每步重算</text>
+  <path d="M461 207L493 207" fill="none" stroke="#ad4908" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="477" cy="207" r="7" fill="#fff" stroke="#ad4908" stroke-width="2.5"/>
+  <text x="505" y="214" font-size="20" font-weight="700" text-anchor="start" fill="#ad4908">每 4 步重算</text>
+  <path d="M93 385L93 223" fill="none" stroke="#496782" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr3)"/>
+  <path d="M93 385L668 385" fill="none" stroke="#496782" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr3)"/>
+  <text x="43" y="215" font-size="19" font-weight="500" text-anchor="start" fill="#496782">位置</text>
+  <text x="675" y="415" font-size="19" font-weight="500" text-anchor="end" fill="#496782">步</text>
+  <text x="93" y="414" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">0</text>
+  <text x="160" y="414" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">1</text>
+  <text x="227" y="414" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">2</text>
+  <text x="294" y="414" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">3</text>
+  <text x="361" y="414" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">4</text>
+  <text x="428" y="414" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">5</text>
+  <text x="495" y="414" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">6</text>
+  <text x="562" y="414" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">7</text>
+  <text x="629" y="414" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">8</text>
+  <text x="77" y="392" font-size="19" font-weight="600" text-anchor="end" fill="#496782">0</text>
+  <text x="77" y="340" font-size="19" font-weight="600" text-anchor="end" fill="#496782">0.5</text>
+  <path d="M93 333L634 333" fill="none" stroke="#cdddea" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <text x="77" y="287" font-size="19" font-weight="600" text-anchor="end" fill="#007765">1</text>
+  <path d="M93 280L634 280" fill="none" stroke="#007765" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <text x="77" y="245" font-size="19" font-weight="600" text-anchor="end" fill="#496782">1.4</text>
+  <path d="M93 238L361 238" fill="none" stroke="#cdddea" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M93 385L160 359L227 333 M239 291L294 264L361 238L428 264L495 280L562 280L629 280" fill="none" stroke="#ad4908" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="93" cy="385" r="8" fill="#fff" stroke="#ad4908" stroke-width="2.4"/>
+  <circle cx="160" cy="359" r="8" fill="#fff" stroke="#ad4908" stroke-width="2.4"/>
+  <circle cx="227" cy="333" r="8" fill="#fff" stroke="#ad4908" stroke-width="2.4"/>
+  <circle cx="294" cy="264" r="8" fill="#fff" stroke="#ad4908" stroke-width="2.4"/>
+  <circle cx="361" cy="238" r="8" fill="#fff" stroke="#ad4908" stroke-width="2.4"/>
+  <circle cx="428" cy="264" r="8" fill="#fff" stroke="#ad4908" stroke-width="2.4"/>
+  <circle cx="495" cy="280" r="8" fill="#fff" stroke="#ad4908" stroke-width="2.4"/>
+  <circle cx="562" cy="280" r="8" fill="#fff" stroke="#ad4908" stroke-width="2.4"/>
+  <circle cx="629" cy="280" r="8" fill="#fff" stroke="#ad4908" stroke-width="2.4"/>
+  <path d="M93 385L160 359L227 333 M239 291L294 280L361 280L428 280L495 280L562 280L629 280" fill="none" stroke="#007765" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="93" cy="385" r="5" fill="#007765" stroke="#007765" stroke-width="2.4"/>
+  <circle cx="160" cy="359" r="5" fill="#007765" stroke="#007765" stroke-width="2.4"/>
+  <circle cx="227" cy="333" r="5" fill="#007765" stroke="#007765" stroke-width="2.4"/>
+  <circle cx="294" cy="280" r="5" fill="#007765" stroke="#007765" stroke-width="2.4"/>
+  <circle cx="361" cy="280" r="5" fill="#007765" stroke="#007765" stroke-width="2.4"/>
+  <circle cx="428" cy="280" r="5" fill="#007765" stroke="#007765" stroke-width="2.4"/>
+  <circle cx="495" cy="280" r="5" fill="#007765" stroke="#007765" stroke-width="2.4"/>
+  <circle cx="562" cy="280" r="5" fill="#007765" stroke="#007765" stroke-width="2.4"/>
+  <circle cx="629" cy="280" r="5" fill="#007765" stroke="#007765" stroke-width="2.4"/>
+  <path d="M230 322L238 295" fill="none" stroke="#245cc1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr0)"/>
+  <path d="M230 291H193L177 278" fill="none" stroke="#245cc1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="166" y="268" font-size="18" font-weight="700" text-anchor="middle" fill="#245cc1">突增 0.4</text>
+  <circle cx="239" cy="291" r="4" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <path d="M373 236L395 232H427" fill="none" stroke="#ad4908" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="435" y="245" font-size="19" font-weight="700" text-anchor="start" fill="#ad4908">最高走到 1.4</text>
+  <text x="513" y="348" font-size="20" font-weight="600" text-anchor="middle" fill="#496782">最终都停在 1</text>
+  <rect x="22" y="447" width="676" height="74" rx="14" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="360" y="477" font-size="22" font-weight="700" text-anchor="middle" fill="#173353">第三步刚开始，位置已经从 0.5 变成了 0.9</text>
+  <text x="360" y="506" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">重新观察后只需前进 0.1，照旧计划前进 0.25 就会越过目标。</text>
+</svg>

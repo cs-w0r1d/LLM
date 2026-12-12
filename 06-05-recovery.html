@@ -134,7 +134,8 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><a href="https://pytorch.org/docs/stable/distributed.checkpoint.html">PyTorch Distributed Checkpoint</a> 查阅分片加载与异步保存的接口约束。</li>
 <li><a href="https://arxiv.org/abs/1910.02054">ZeRO</a> 结合优化器分片理解跨卡快照需要汇集哪些元数据。</li>
 </ul>
-<p><strong>AIinfra 工程衔接</strong>　恢复后的第一次损失相同，能证明断点完整吗？沿<a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/02.md#L231-L239">第 2 周的 FSDP2 源码入口</a>理清哪些参数归同一分片组。再按<a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/restart.md#L27-L75">恢复实验导读</a>列出还需保存的状态，在<a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/labs/restart.py#L163-L186">双进程重启实验</a>中找到漏载优化器的分支，核对权重和损失各在哪一步首次偏离连续训练。</p>
+<p><strong>AIinfra 工程衔接</strong>　恢复后的第一次损失相同，能证明断点完整吗？沿<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/02.md#L254-L261">第 2 周的 FSDP2 源码入口</a>理清哪些参数归同一分片组。再按<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/restart.md#L33-L83">恢复实验导读</a>列出还需保存的状态，在<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/labs/restart.py#L163-L186">双进程重启实验</a>中找到漏载优化器的分支，核对权重和损失各在哪一步首次偏离连续训练。</p>
+<p><strong>扩大故障范围</strong>　从<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/storage.md#L164-L188">分布式断点</a>找出何时可以复用训练缓冲区、何时可以宣布保存成功。再按<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/reliability.md#L198-L230">集群恢复流程</a>推演一个进程失联后其余进程如何恢复。</p>
 </div>
     <section class="quiz" id="quiz" data-id="06-05-recovery" data-answer="2">
         <div class="kicker">QUICK CHECK　/　换个条件试试</div>

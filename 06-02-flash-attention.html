@@ -130,7 +130,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><a href="https://arxiv.org/abs/2407.08608">FlashAttention-3</a> 观察异步流水与低精度的适用条件。</li>
 <li><a href="https://triton-lang.org/main/getting-started/tutorials/06-fused-attention.html">Triton 官方融合注意力教程</a> 对照实际网格和反向内核。</li>
 </ul>
-<p><strong>AIinfra 工程衔接</strong>　新块里出现更大的分数，旧结果要改几处？先在<a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/01.md#L207-L293">第 1 周的在线计算与内核对照</a>找出旧分母的缩放，再按<a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/docs/attention.md#L29-L63">查询块源码导读</a>追踪值向量的累加。在 <a href="https://github.com/cs-w0r1d/AIinfra/blob/07eb0609958f5befe5d109562791c8e0b38097e4/labs/attention.py#L34-L107">CPU 注意力实验</a>里用块长 1 处理分数 1000 和 1001，核对 <code>online</code> 与完整矩阵的输出。</p>
+<p><strong>AIinfra 工程衔接</strong>　新块里出现更大的分数，旧结果要改几处？先在<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/01.md#L93-L123">第 1 周的在线 softmax 手算</a>找出旧分母的缩放，再按<a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/attention.md#L47-L65">查询块源码导读</a>追踪值向量的累加。在 <a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/labs/attention.py#L34-L107">CPU 注意力实验</a>里用块长 1 处理分数 1000 和 1001，核对 <code>online</code> 与完整矩阵的输出。</p>
 </div>
     <section class="quiz" id="quiz" data-id="06-02-flash-attention" data-answer="0">
         <div class="kicker">QUICK CHECK　/　换个条件试试</div>

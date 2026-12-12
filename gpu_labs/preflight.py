@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 def pins(name):
-    for line in Path(__file__).with_name(name).read_text().splitlines():
+    for line in Path(__file__).with_name(name).read_text(encoding="utf-8").splitlines():
         if line.startswith("-r "):
             yield from pins(line[3:])
         elif "==" in line:

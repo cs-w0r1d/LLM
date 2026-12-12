@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">预测偏了，平均要多花多少比特？</title>
+  <desc id="desc">甲乙丙的真实概率是二分之一、四分之一、四分之一。预测把乙的概率提高到八分之三，把丙的概率压低到八分之一。都按真实概率加权，熵为每个符号 1.5 比特，交叉熵约为 1.603759 比特，末端的橙色差额约为 0.103759 比特。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#edf6ff"/><stop offset="1" stop-color="#e1f6f1"/></linearGradient>
+    <style>
+      text{font:500 22px "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#173653}
+      .title{font-size:30px;font-weight:700}
+      .label{font-weight:700;font-size:21px}
+      .num{font:500 22px "DejaVu Sans",sans-serif}
+      .sm{font-size:19px}
+      .blue{fill:#155ba5}.green{fill:#007363}.orange{fill:#a04309}
+      .tick{stroke:#b0c6d8;fill:none;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="720" height="540" rx="22" fill="url(#bg)"/>
+  <text x="27" y="45" class="title">预测偏了，平均要多花多少比特？</text>
+  <text x="28" y="85">两种理想码长都按真实概率 P 加权，只有计价方式不同。</text>
+  <rect x="20" y="105" width="680" height="174" rx="18" fill="white"/>
+  <g text-anchor="middle">
+    <text x="72" y="138" class="label">符号</text>
+    <text x="180" y="138" class="label blue">真实 P</text>
+    <text x="290" y="138" class="label">预测 Q</text>
+    <text x="434" y="138" class="label">按 P 计（比特）</text>
+    <text x="610" y="138" class="label">按 Q 计（比特）</text>
+    <path class="tick" d="M40 150H680"/>
+    <rect x="137" y="156" width="86" height="113" rx="10" fill="#e3f0ff"/>
+    <text x="72" y="181">甲</text><text x="180" y="181" class="num blue">1/2</text>
+    <text x="290" y="181" class="num">1/2</text><text x="430" y="181" class="num">1</text>
+    <text x="604" y="181" class="num">1</text>
+    <text x="72" y="220">乙</text><text x="180" y="220" class="num blue">1/4</text>
+    <text x="290" y="220" class="num">3/8</text><text x="430" y="220" class="num">2</text>
+    <text x="604" y="220" class="num green">≈ 1.415 ↓</text>
+    <text x="72" y="259">丙</text><text x="180" y="259" class="num blue">1/4</text>
+    <text x="290" y="259" class="num">1/8</text><text x="430" y="259" class="num">2</text>
+    <text x="604" y="259" class="num orange">3 ↑</text>
+  </g>
+  <rect x="20" y="294" width="680" height="230" rx="18" fill="white"/>
+  <text x="360" y="326" class="label" text-anchor="middle">平均理想码长（比特 / 符号）</text>
+  <g text-anchor="middle">
+    <text x="178" y="357" class="sm">0</text>
+    <text x="298" y="357" class="sm">0.5</text>
+    <text x="418" y="357" class="sm">1.0</text>
+    <text x="538" y="357" class="sm">1.5</text>
+  </g>
+  <path class="tick" d="M178 364V461M298 364V461M418 364V461M538 364V461"/>
+  <text class="label" x="162" y="396" text-anchor="end">熵 H(P)</text>
+  <rect x="178" y="372" width="360" height="30" fill="#2974bc"/>
+  <text x="552" y="395" class="num">1.5</text>
+  <text class="label" x="162" y="446" text-anchor="end">交叉熵 H(P,Q)</text>
+  <rect x="178" y="422" width="360" height="30" fill="#2974bc"/>
+  <rect x="538" y="422" width="24.90225" height="30" fill="#ed902d"/>
+  <text x="572" y="445" class="num sm">≈ 1.603759</text>
+  <path d="M550 459v23h-35" stroke="#ae500f" stroke-linejoin="round" stroke-width="2.5" fill="none"/>
+  <text x="501" y="491" class="label orange" text-anchor="end">额外开销　KL(P‖Q) ≈ 0.103759 比特 / 符号</text>
+</svg>
