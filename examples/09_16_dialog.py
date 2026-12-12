@@ -32,3 +32,19 @@ for locked in (True, False):
     print(f"locked={locked}: exact={correct}/24 fields={fields}/96")
     assert correct == (0 if locked else 24)
     assert fields == (60 if locked else 96)
+
+# 教学用四格回放。四列分别是中性短、中性长、错误短、错误长。
+# 两种排列的列和相同，但同一道题上的得失分布不同。
+counts = np.array([86, 80, 78, 58])
+aligned = np.arange(100)[:, None] < counts
+rng = np.random.default_rng(336)
+shuffled = np.stack([rng.permutation(col) for col in aligned.T], axis=1)
+errors = []
+for name, rows in [("aligned", aligned), ("shuffled", shuffled)]:
+    np.testing.assert_array_equal(rows.sum(axis=0), counts)
+    diff = rows @ np.array([-1, 1, 1, -1])
+    se = diff.std(ddof=1) / np.sqrt(len(diff))
+    errors.append(se)
+    print(f"{name}: interaction={diff.mean():.2%}, paired SE={se:.2%}")
+    assert np.isclose(diff.mean(), .14)
+assert errors[0] < errors[1]

@@ -127,6 +127,12 @@ if(quiz){
     btn.classList.add(right?'right':'wrong')
     message.hidden=false
     message.textContent=(right?'答对了。':'再想一想。')+explanation
+    // Another tab may have updated a different question since this page loaded.
+    try{
+      const saved=JSON.parse(localStorage.getItem('atlas-quiz')||'[]')
+      passed.clear()
+      for(const id of saved)passed.add(id)
+    }catch{}
     if(right)passed.add(quiz.dataset.id)
     else passed.delete(quiz.dataset.id)
     try { localStorage.setItem('atlas-quiz',JSON.stringify([...passed])) }
@@ -145,12 +151,15 @@ if($('#review')){
       if(ok)total++
     }
     for(const track of all('.track'))track.hidden=!track.querySelector('.research:not([hidden])')
+    for(const link of all('.jump-set a')){
+      link.hidden=$(link.hash).hidden
+    }
     $('#checked').textContent='已答对 '+total+' / '+checks.length+' 题'
     $('#test-progress').value=total
-    $('#review').textContent=pendingOnly?'显示全部专题':total===checks.length?'全部答对，重新练习':'只看待练习'
+    $('#review').textContent=pendingOnly?'显示全部':total===checks.length?'全部答对，重新练习':'只看待练习'
   }
   $('#review').onclick=()=>{
-    if(!pendingOnly&&passed.size===all('[data-check]').length){
+    if(!pendingOnly&&all('[data-check]').every(el=>passed.has(el.dataset.check))){
       location.href=$('[data-check]').href
       return
     }

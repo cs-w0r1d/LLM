@@ -3,9 +3,93 @@
 <body><header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.svg" width="34" alt="">LLM Atlas</a><nav><a class="active" href="index.html">知识地图</a><a class="" href="papers.html">论文索引</a><a class="" href="labs.html">代码实验</a><a class="" href="path.html">学习路线</a><a class="" href="research.html">论文精读</a><a class="" href="figures.html">图解</a></nav>
 <button id="search" aria-label="搜索知识库"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>搜索知识库</span><kbd>/</kbd></button><a class="gh" aria-label="GitHub 仓库" href="https://github.com/cs-w0r1d/LLM"><svg width="23" height="23" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.21-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
 </div></header><main class="wrap"><div class="reader"><aside><details class="side" open><summary>章节目录</summary><details ><summary>01　模型基础与架构</summary><a href="01-01-gradients.html"><small>01.01</small>从交叉熵到反向传播</a><a href="01-02-transformer.html"><small>01.02</small>从零搭建 Transformer 解码器</a><a href="01-03-attention.html"><small>01.03</small>因果注意力与掩码的边界条件</a><a href="01-04-residual.html"><small>01.04</small>残差流、归一化与门控前馈网络</a><a href="01-05-position.html"><small>01.05</small>RoPE 位置编码与长上下文外推</a><a href="01-06-kv.html"><small>01.06</small>KV 缓存、GQA 与 MLA 的显存账本</a><a href="01-07-moe.html"><small>01.07</small>混合专家 MoE 的路由与负载均衡</a><a href="01-08-ssm.html"><small>01.08</small>从线性递推到选择性状态空间模型</a><a href="01-09-decoding.html"><small>01.09</small>从温度采样到结构化输出</a></details><details ><summary>02　预训练</summary><a href="02-01-tokenization.html"><small>02.01</small>分词器如何分配模型的阅读预算</a><a href="02-02-corpus.html"><small>02.02</small>预训练语料的清洗、去重与配比</a><a href="02-03-objectives.html"><small>02.03</small>训练目标与样本拼接的边界条件</a><a href="02-04-scaling.html"><small>02.04</small>Scaling Laws 与训练预算的反推</a><a href="02-05-optimization.html"><small>02.05</small>从 AdamW 到学习率调度</a><a href="02-06-debugging.html"><small>02.06</small>训练稳定性与故障回放</a><a href="02-07-evaluation.html"><small>02.07</small>评估预训练与领域继续训练</a><a href="02-08-evolution.html"><small>02.08</small>从 BERT、GPT 到 Llama，怎样读懂预训练路线</a></details><details ><summary>03　后训练与强化学习</summary><a href="03-01-sft.html"><small>03.01</small>监督微调：对话模板与损失掩码</a><a href="03-02-lora.html"><small>03.02</small>参数高效微调：LoRA 与 QLoRA</a><a href="03-03-reward.html"><small>03.03</small>奖励模型：把人类比较转成学习信号</a><a href="03-04-mdp.html"><small>03.04</small>从 MDP 到策略梯度与 GAE</a><a href="03-05-ppo.html"><small>03.05</small>RLHF 与 PPO：从采样到受约束更新</a><a href="03-06-dpo.html"><small>03.06</small>DPO 与离线偏好优化</a><a href="03-07-grpo.html"><small>03.07</small>GRPO、可验证奖励与 DeepSeek-R1</a><a href="03-08-distillation.html"><small>03.08</small>推理蒸馏与测试时计算</a></details><details ><summary>04　视觉与多模态</summary><a href="04-01-vit.html"><small>04.01</small>ViT 与 Swin：把像素变成序列</a><a href="04-02-self-supervision.html"><small>04.02</small>MAE 与 DINO：没有标签时学什么</a><a href="04-03-clip.html"><small>04.03</small>CLIP 与 SigLIP：图文对齐的两种损失</a><a href="04-04-vlm.html"><small>04.04</small>从 BLIP-2 到 LLaVA：视觉特征如何进入语言模型</a><a href="04-05-grounding.html"><small>04.05</small>Qwen2.5-VL：动态分辨率、文档定位与视频时间</a><a href="04-06-omni.html"><small>04.06</small>从语音识别到 Qwen2.5-Omni 全模态对话</a><a href="04-07-vla.html"><small>04.07</small>具身智能：视觉语言动作模型与世界模型</a></details><details ><summary>05　扩散与生成模型</summary><a href="05-01-generative.html"><small>05.01</small>生成建模的起点：从似然到 VAE 与 GAN</a><a href="05-02-ddpm.html"><small>05.02</small>DDPM：把逐步生成变成一次随机去噪训练</a><a href="05-03-sampling.html"><small>05.03</small>从分数函数到 DDIM：采样为什么可以加速</a><a href="05-04-latent.html"><small>05.04</small>潜空间扩散：文本条件、CFG 与 ControlNet</a><a href="05-05-dit-video.html"><small>05.05</small>DiT 与视频生成：从图像块到时空序列</a><a href="05-06-flow.html"><small>05.06</small>Flow Matching 与 Rectified Flow：学习概率流的速度</a><a href="05-07-discrete.html"><small>05.07</small>离散扩散语言模型：从掩码恢复到并行解码</a></details><details ><summary>06　大模型系统</summary><a href="06-01-roofline.html"><small>06.01</small>GPU 性能与混合精度：用 Roofline 找瓶颈</a><a href="06-02-flash-attention.html"><small>06.02</small>FlashAttention 与 Triton：让注意力分块计算</a><a href="06-03-sharding.html"><small>06.03</small>数据并行与 ZeRO、FSDP：算清每卡显存</a><a href="06-04-parallelism.html"><small>06.04</small>张量、流水、上下文与专家并行</a><a href="06-05-recovery.html"><small>06.05</small>多机训练与容错：让断点恢复可验证</a><a href="06-06-serving.html"><small>06.06</small>vLLM 与 PagedAttention：管理 KV 缓存和请求队列</a><a href="06-07-compression.html"><small>06.07</small>量化与推测解码：少搬权重，少等串行步骤</a><a href="06-08-slo.html"><small>06.08</small>在线压测与 SLO：找出可承诺的服务容量</a></details><details ><summary>07　应用、评测与前沿</summary><a href="07-01-rag.html"><small>07.01</small>RAG 如何从文档得到有据可查的回答</a><a href="07-02-embeddings.html"><small>07.02</small>Embedding 对比学习与向量索引</a><a href="07-03-agents.html"><small>07.03</small>智能体：ReAct、函数调用与 MCP</a><a href="07-04-evaluation.html"><small>07.04</small>大模型评测：基准、裁判与统计判断</a><a href="07-05-interpretability.html"><small>07.05</small>机制可解释性与因果干预</a><a href="07-06-trust.html"><small>07.06</small>幻觉、概率校准与安全评测</a><a href="07-07-qwen.html"><small>07.07</small>通义千问案例：从模型报告到推理配置</a><a href="07-08-sparsity.html"><small>07.08</small>前沿精读：稀疏计算、稀疏注意力与条件记忆</a></details><details open><summary>08　课程与综合实践</summary><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a><a href="08-02-training.html"><small>08.02</small>综合实验：从零训练微型 Transformer</a><a href="08-03-budget.html"><small>08.03</small>实战设计：从七十亿参数到服务预算</a></details><details ><summary>09　论文精读与实验</summary><a href="09-01-engram.html"><small>09.01</small>Engram 条件记忆：把常见词组交给查表</a><a href="09-02-attnres.html"><small>09.02</small>Attention Residuals：让每一层选择要读取的深度</a><a href="09-03-curation.html"><small>09.03</small>等预算预训练，如何判断一次语料筛选值不值</a><a href="09-04-muon.html"><small>09.04</small>Muon 怎样改变矩阵更新，训练日志又能证明什么</a><a href="09-05-distill.html"><small>09.05</small>DeepSeek-R1：32B 模型该向老师学，还是自己探索？</a><a href="09-06-verification.html"><small>09.06</small>DeepSeekMath-V2：怎样训练模型检查自己的证明？</a><a href="09-07-mae.html"><small>09.07</small>MAE 精读：为什么故意让图像更难补全</a><a href="09-08-ocr.html"><small>09.08</small>DeepSeek-OCR 2 精读：让图块学会阅读顺序</a><a href="09-09-dit-gates.html"><small>09.09</small>精读 DiT：零初始化为何不会锁死扩散 Transformer</a><a href="09-10-rae.html"><small>09.10</small>精读 RAE：重建更准，为什么生成反而更差</a><a href="09-11-mega-moe.html"><small>09.11</small>DeepGEMM 的 Mega MoE 如何重叠通信与计算</a><a href="09-12-eagle.html"><small>09.12</small>EAGLE-3 的多步草稿训练与候选树</a><a href="09-13-gated-attention.html"><small>09.13</small>门控注意力：读到了，为什么还要关掉？</a><a href="09-14-awq.html"><small>09.14</small>AWQ：为什么相同的四位权重，输出误差差几十倍？</a><a href="09-15-var.html"><small>09.15</small>VAR：下一步生成一整张更细的图</a><a href="09-16-dialog.html"><small>09.16</small>多轮对话：同一个任务，分几次说为什么做不好？</a></details></details></aside>
-    <article><div class="kicker">08.01　/　课程与综合实践</div><h1>按 CS336 的五类作业规划学习</h1><p>斯坦福 CS336 把语言模型拆成基础实现、系统、规模定律、数据和对齐五类实践。这里给出一条可在普通电脑上起步的八周路线。</p>
+    <article><div class="kicker">08.01　/　课程与综合实践</div><h1>按 CS336 的五类作业规划学习</h1><div class="unit-actions"><a href="#quiz">随堂自测 ↓</a><a href="practice.html#module-7">本章练习</a></div><p>斯坦福 CS336 把语言模型拆成基础实现、系统、规模定律、数据和对齐五类实践。这里给出一条可在普通电脑上起步的八周路线。</p>
 <figure class="flow"><figcaption>PROCESS　/　流程图</figcaption><ol><li><b>01</b>写出基线</li><li><b>02</b>测量系统</li><li><b>03</b>拟合规模</li><li><b>04</b>改造数据</li><li><b>05</b>对齐与评测</li></ol></figure><p>这是独立编写的学习计划。官方讲义和作业仓库会随学期更新，先固定所选版本。本站实验使用合成小数据，便于检查原理。运行完整课程作业可能需要 GPU、额外数据和课程资源。</p>
-<h2 id="s1">第 1 至 2 周 · 从概率到解码器</h2>
+<h2 id="s1">先做一次预测，再找作业里的检验方法</h2>
+<p>假设你刚实现一个训练器，验证损失降了 0.04。你会立刻扩大训练吗？如果你同时改了分词器、学习率和样本过滤规则，连损失的计量单位都可能已经变了。下面把同一个决策拆成五次检查。每次只要能排除一种错误，就已经获得了有用的证据。</p>
+<p><a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_01.py#L235-L240">第一讲的课程框架</a>给出了五类工作的顺序。下表固定到实际查阅的作业 PDF，版本取自封面。题名用来在原文里搜索。本站右栏是独立设计的缩小实验，只检查其中一条原理。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>原作业与题名</th>
+<th>在本地做什么</th>
+<th>能交付的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/stanford-cs336/assignment1-basics/blob/a158843b20107949f1a8d7df1b05cd33b9166712/cs336_assignment1_basics.pdf">A1 Basics · 26.0.3</a> · <code>no_pos_emb</code></td>
+<td><a href="08-02-training.html">训练复制模型</a>，将位置向量冻结为零</td>
+<td>交换输入顺序，先证明哪些输出必须相同，再核验准确率</td>
+</tr>
+<tr>
+<td><a href="https://github.com/stanford-cs336/assignment2-systems/blob/ca8bc81a59b70516f7ebb2da4808daade877c736/cs336_assignment2_systems.pdf">A2 Systems · 26.1.3</a> · <code>flash_forward</code></td>
+<td><a href="examples/06_attention.py">分块归一化</a>，把块长从 1 改到大于序列长度</td>
+<td>给出不同分块下和稠密结果的最大差值、全遮挡行的约定</td>
+</tr>
+<tr>
+<td><a href="https://github.com/stanford-cs336/assignment3-scaling/blob/03e9372992e913061b9e78b5cfcb62ad8a87de35/cs336_assignment3_scaling.pdf">A3 Scaling · 26.0.5</a> · <code>chinchilla_isoflops</code></td>
+<td><a href="examples/02_isoflops.py">拟合等算力曲线</a>，封存最大预算点</td>
+<td>分开报告规模预测误差与选错规模多付出的损失</td>
+</tr>
+<tr>
+<td><a href="https://github.com/stanford-cs336/assignment4-data/blob/0555bea66369872d912652debf10b115ca0688c8/cs336_assignment4_data.pdf">A4 Data · 26.0.1</a> · <code>minhash_deduplication</code></td>
+<td><a href="examples/02_minhash.py">生成候选对再精排</a>，保持签名长度不变</td>
+<td>给出漏检、误报及一段被长文完整包含却没被召回的短文</td>
+</tr>
+<tr>
+<td><a href="https://github.com/stanford-cs336/assignment5-alignment/blob/c2734a26308710949fe13226960a1e8cece94b7e/cs336_spring2026_assignment5_alignment.pdf">A5 Reasoning RL · 26.0.0</a> · <code>think_about_advantage_normalization</code></td>
+<td><a href="03-07-grpo.html">比较同题回答</a>，手算组内奖励与标准差</td>
+<td>区分全对、全错、只有一个答对，说明哪些组提供了更新方向</td>
+</tr>
+<tr>
+<td><a href="https://github.com/stanford-cs336/assignment5-alignment/blob/c2734a26308710949fe13226960a1e8cece94b7e/cs336_spring2026_assignment5_supplement_safety_rlhf.pdf">A5 补充篇 · 26.0.0</a> · <code>dpo_loss</code></td>
+<td><a href="examples/03_preference.py">求两回答的最优策略</a>，改变参考分布</td>
+<td>对照数值优化与解析解，解释相同偏好数据为什么会给出不同策略</td>
+</tr>
+</tbody>
+</table></div>
+<h3>怎样从一次异常结果开始排查</h3>
+<p>把上面的 0.04 放回计量单位。两套分词器对同一段 12,000 字节的原文分别切出 4,000 和 4,400 个词元。模型甲的平均负对数似然为 2.00，乙为 1.96，均用自然对数，假设采用无损编码、相同上下文边界和计分范围。按词元看，乙的损失更低。先把每个目标的代价加回来，甲花了 8,000 nat，乙花了 8,624 nat。除以原始字节数再除以 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ln</mi><mo>⁡</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\ln 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span></span></span></span>，得到约 0.962 和 1.037 bit/byte。按这段原文的编码代价算，甲更省。</p>
+<p>这还不能说明甲的训练方法更好。两边分词不同，训练看到的原文量、每个窗口覆盖的字符数和输出层参数量也可能不同。下一轮先固定分词和训练预算，只改一个因素。保留两套比较各自回答的问题，一套考察最终系统对同一份原文的表现，一套考察训练改动本身。</p>
+<h3>可复核的实验记录长什么样</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>微型模型的一次记录</th>
+<th>如果缺失会怎样</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据单位</td>
+<td>三符号前缀共 64 条，种子 336，训练 48 条</td>
+<td>相同前缀同时进训练和测试，会把记忆误算成泛化</td>
+</tr>
+<tr>
+<td>自变量</td>
+<td>位置向量可训练或冻结为零</td>
+<td>若同时改掩码，结果无法单独归因于位置</td>
+</tr>
+<tr>
+<td>共同条件</td>
+<td>同一初始化、150 次更新、每步 144 个目标</td>
+<td>相同步数但不同有效目标数，很难比较优化进度</td>
+</tr>
+<tr>
+<td>预先选定的指标</td>
+<td>贪心生成的整串正确数，分母 16</td>
+<td>只报训练损失会漏掉第一步出错后的连锁影响</td>
+</tr>
+<tr>
+<td>能推翻解释的观察</td>
+<td>零位置单层模型在分隔符处能区分两个排列</td>
+<td>先检查是否残留位置线索或不对称掩码</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2">第 1 至 2 周 · 从概率到解码器</h2>
 <p>先读<a href="01-01-gradients.html">交叉熵</a>与<a href="02-01-tokenization.html">分词</a>。手算一次合并，检查中文、换行和特殊词元能否无损往返。再读<a href="01-02-transformer.html">解码器</a>，画出输入 ID、残差流和注意力头的张量形状。给一段四词输入改掉最后一个词，前三个位置输出应该不变。</p>
 <pre><code class="language-bash">python3 examples/02_bpe.py
 python3 examples/01_gradients.py
@@ -13,9 +97,9 @@ python3 examples/01_decoder.py
 python3 examples/08_train.py
 </code></pre>
 <p>验收材料是一份短日志。至少包含最大梯度误差、整段与缓存计算误差、训练集损失和未见样本生成结果。用另一种随机种子重复，解释哪些数值应该变，哪些不变量应该保留。</p>
-<h2 id="s2">第 3 周 · 先度量再优化</h2>
+<h2 id="s3">第 3 周 · 先度量再优化</h2>
 <p>沿<a href="06-01-roofline.html">硬件效率</a>与<a href="06-02-flash-attention.html">分块注意力</a>阅读。运行 <a href="examples/06_attention.py">在线 softmax 实验</a>，画出查询块、键值块、运行最大值和分母的生存期。先证明分块前后数值一致，再看要搬多少数据。对 GPU 的实验需记录设备、精度、预热、同步边界和重复次数。不具备 GPU 时交付访存量推算，区分预测值与实测值。</p>
-<h2 id="s3">第 4 周 · 用小模型指导大实验</h2>
+<h2 id="s4">第 4 周 · 用小模型指导大实验</h2>
 <p>学习<a href="02-04-scaling.html">计算最优分配</a>。先在纸上把固定预算分给不同参数规模与 token 数。再按下面的伪代码做有预算上限的实验设计。至少保留一个较大规模点用于验证，避免用拟合残差代替外推误差。</p>
 <pre><code class="language-python">fit, held_out = split_by_compute(runs)
 <span class="hljs-keyword">for</span> family <span class="hljs-keyword">in</span> candidate_scaling_laws:
@@ -23,13 +107,17 @@ python3 examples/08_train.py
     compare_predictions(params, held_out, metric=<span class="hljs-string">&quot;relative_error&quot;</span>)
 <span class="hljs-comment"># 独立记录每次失败训练消耗的预算</span>
 </code></pre>
-<h2 id="s4">第 5 周 · 只有一个变量改变</h2>
+<h2 id="s5">第 5 周 · 只有一个变量改变</h2>
 <p>读<a href="02-02-corpus.html">数据清洗</a>。固定分词器、更新次数和有效 token，总文档分组后切分。比较基础清洗、增加近似去重、加入质量过滤三种配方。保留被滤掉的长尾语言样本做人工复查。把语料保留率、重复率和各领域验证集损失放在同一张表上。</p>
-<h2 id="s5">第 6 至 7 周 · 对齐</h2>
+<h2 id="s6">第 6 至 7 周 · 对齐</h2>
 <p>从<a href="03-01-sft.html">回答掩码</a>出发，选<a href="03-06-dpo.html">偏好优化</a>或<a href="03-07-grpo.html">组内相对优势</a>。分别处理奖励相等的组、全被遮住的批次和到达长度上限的回答。写下模型在哪些输入上获得了高奖励却没有满足用户要求。保留一份人工复核样本，用来检验奖励是否可靠。</p>
-<h2 id="s6">第 8 周 · 做一次复现报告</h2>
+<h2 id="s7">第 8 周 · 做一次复现报告</h2>
 <p>用<a href="07-04-evaluation.html">评测方法</a>和<a href="06-08-slo.html">服务压测</a>制定评分标准。报告首页只放一个可证伪的结论。例如“在相同输出预算下，模型 A 比 B 更常给出有证据支持的答案”。附版本、执行命令、数据许可、随机种子、成本与失败案例。进一步可将文本主干连到 <a href="04-01-vit.html">ViT</a>，或比较<a href="05-07-discrete.html">离散扩散</a>与自回归解码的延迟。</p>
-<h2 id="s7">延伸阅读</h2>
+<h2 id="s8">结课练习 · 只能再跑一次时怎么选</h2>
+<p>你有两次日志。甲在 100 秒内处理 40 万个有效训练目标，乙在 75 秒内也处理了 40 万个。两者训练损失相近，但乙把短文打包后不再隔离不同文档。能否声称乙在同一任务上提速了三分之一？</p>
+<p><strong>推演。</strong> 吞吐确实从每秒 4,000 个目标升到约 5,333 个，耗时减少四分之一。可是乙能利用前一篇文档的信息，条件分布已经改变。若只能再跑一次，保留乙的打包方式，加回文档隔离、对齐位置编号与边界标签，并与甲逐词核对损失和一轮梯度。这样才有机会测出在原任务上节省填充的收益。若数值无法对齐，先在<a href="examples/02_packing.py">两篇短文的打包实验</a>中缩小问题。测量前写下容差，不能看过结果再放宽。</p>
+<p>想继续沿可执行讲义阅读，可以依次看<a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_02.py">张量开销</a>、<a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_06.py">性能测量</a>、<a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_07.py">集体通信</a>、<a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_10.py">推理成本</a>、<a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_12.py">评测</a>、<a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_13.py">数据来源</a>和<a href="https://github.com/stanford-cs336/lectures/blob/de53a9f979a6ee35f7d13a5e1aadee5ea1afc58e/lecture_14.py">过滤去重</a>。不同讲次的依赖各异，阅读源码无需运行课程的云计算任务。</p>
+<h2 id="s9">延伸阅读</h2>
 <ul>
 <li><a href="https://stanford-cs336.github.io/">Stanford CS336 课程主页</a> 查看课程目标与各学期入口。</li>
 <li><a href="https://github.com/stanford-cs336/lectures">CS336 Spring 2026 Lectures</a> 结合可执行讲义和 PDF 复习。</li>
@@ -40,7 +128,15 @@ python3 examples/08_train.py
 <li><a href="https://github.com/stanford-cs336/assignment5-alignment">Assignment 5 · Alignment</a> 结合当期说明选择对齐练习。</li>
 </ul>
 
-    <button id="finish" data-id="08-01-cs336">标记已读</button><div class="pager"><a href="07-08-sparsity.html"><small>← 上一篇 · 07.08</small>前沿精读：稀疏计算、稀疏注意力与条件记忆</a><a href="08-02-training.html"><small>下一篇 → · 08.02</small>综合实验：从零训练微型 Transformer</a></div></article>
-    <aside class="outline"><b>本页内容</b><a href="#s1">第 1 至 2 周 · 从概率到解码器</a><a href="#s2">第 3 周 · 先度量再优化</a><a href="#s3">第 4 周 · 用小模型指导大实验</a><a href="#s4">第 5 周 · 只有一个变量改变</a><a href="#s5">第 6 至 7 周 · 对齐</a><a href="#s6">第 8 周 · 做一次复现报告</a><a href="#s7">延伸阅读</a><a href="https://github.com/cs-w0r1d/LLM/blob/main/docs/08-01-cs336.md">查看原文 ↗</a></aside></div></main>
+    <section class="quiz" id="quiz" data-id="08-01-cs336" data-answer="2">
+        <div class="kicker">QUICK CHECK　/　换个条件试试</div>
+        <h3>哪组证据最能支持“分块注意力保持数值结果，并在目标 GPU 上加速”这两个主张？</h3>
+        <button type="button"><b>A</b>在 CPU 上验证一组分数相同，按访存量推测 GPU 加速</button><button type="button"><b>B</b>只在目标 GPU 上测出更少的分配内存</button><button type="button"><b>C</b>核对多组输入与掩码的输出误差，再在同设备、同精度下预热并同步计时</button>
+        <div aria-live="polite"><p hidden>数值一致性与实测速度需要分别验证。理论流量和内存峰值可以解释瓶颈，但没有计时，无法推出特定设备上的耗时变化。</p></div>
+        <a href="practice.html#module-7">逐章自测</a>
+        
+        <a href="08-02-training.html#quiz">下一题 · 08.02 →</a>
+        </section><button id="finish" data-id="08-01-cs336">标记已读</button><div class="pager"><a href="07-08-sparsity.html"><small>← 上一篇 · 07.08</small>前沿精读：稀疏计算、稀疏注意力与条件记忆</a><a href="08-02-training.html"><small>下一篇 → · 08.02</small>综合实验：从零训练微型 Transformer</a></div></article>
+    <aside class="outline"><b>本页内容</b><a href="#s1">先做一次预测，再找作业里的检验方法</a><a href="#s2">第 1 至 2 周 · 从概率到解码器</a><a href="#s3">第 3 周 · 先度量再优化</a><a href="#s4">第 4 周 · 用小模型指导大实验</a><a href="#s5">第 5 周 · 只有一个变量改变</a><a href="#s6">第 6 至 7 周 · 对齐</a><a href="#s7">第 8 周 · 做一次复现报告</a><a href="#s8">结课练习 · 只能再跑一次时怎么选</a><a href="#s9">延伸阅读</a><a href="#quiz">随堂自测</a><a href="https://github.com/cs-w0r1d/LLM/blob/main/docs/08-01-cs336.md">查看原文 ↗</a></aside></div></main>
 <footer class="wrap"><b>LLM Atlas</b> · 开放的大模型学习笔记<a href="https://github.com/cs-w0r1d/LLM">GitHub ↗</a></footer>
 <dialog><form method="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input id="query" placeholder="搜索全文、论文或实验，如 RoPE" aria-label="搜索内容"><button>关闭</button></form><section id="results"></section></dialog></body></html>

@@ -1,0 +1,254 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>逐章自测 · LLM Atlas</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="code.css"><link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.svg" width="34" alt="">LLM Atlas</a><nav><a class="" href="index.html">知识地图</a><a class="" href="papers.html">论文索引</a><a class="" href="labs.html">代码实验</a><a class="active" href="path.html">学习路线</a><a class="" href="research.html">论文精读</a><a class="" href="figures.html">图解</a></nav>
+<button id="search" aria-label="搜索知识库"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>搜索知识库</span><kbd>/</kbd></button><a class="gh" aria-label="GitHub 仓库" href="https://github.com/cs-w0r1d/LLM"><svg width="23" height="23" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.21-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
+</div></header><main class="wrap"><section class="intro"><div class="kicker">PRACTICE　/　LLM ATLAS</div>
+    <h1>逐章自测</h1><p>每篇讲义一道题。先判断，再看解析。点击讲义标题可回到正文。</p></section>
+    <div class="reading-plan"><div><b>复习哪一章？</b>
+    <p>按最近一次作答更新进度。阅读和答题分别记录，保存在当前浏览器。</p>
+    <div class="jump-set"><a href="#module-0" title="模型基础与架构">1 · 模型基础与架构</a><a href="#module-1" title="预训练">2 · 预训练</a><a href="#module-2" title="后训练与强化学习">3 · 后训练与强化学习</a><a href="#module-3" title="视觉与多模态">4 · 视觉与多模态</a><a href="#module-4" title="扩散与生成模型">5 · 扩散与生成模型</a><a href="#module-5" title="大模型系统">6 · 大模型系统</a><a href="#module-6" title="应用、评测与前沿">7 · 应用、评测与前沿</a><a href="#module-7" title="课程与综合实践">8 · 课程与综合实践</a><a href="#module-8" title="论文精读与实验">9 · 论文精读与实验</a></div></div>
+    <div><b id="checked" aria-live="polite"></b><progress id="test-progress" max="74" value="0"></progress>
+    <button id="review">只看待练习</button></div></div>
+    <div class="practice-list"><section class="track" id="module-0">
+      <h2>1　模型基础与架构</h2>
+      <div class="research">
+        <a href="01-01-gradients.html"><small>01.01</small> 从交叉熵到反向传播</a>
+        <a data-check="01-01-gradients" href="01-01-gradients.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="01-02-transformer.html"><small>01.02</small> 从零搭建 Transformer 解码器</a>
+        <a data-check="01-02-transformer" href="01-02-transformer.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="01-03-attention.html"><small>01.03</small> 因果注意力与掩码的边界条件</a>
+        <a data-check="01-03-attention" href="01-03-attention.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="01-04-residual.html"><small>01.04</small> 残差流、归一化与门控前馈网络</a>
+        <a data-check="01-04-residual" href="01-04-residual.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="01-05-position.html"><small>01.05</small> RoPE 位置编码与长上下文外推</a>
+        <a data-check="01-05-position" href="01-05-position.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="01-06-kv.html"><small>01.06</small> KV 缓存、GQA 与 MLA 的显存账本</a>
+        <a data-check="01-06-kv" href="01-06-kv.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="01-07-moe.html"><small>01.07</small> 混合专家 MoE 的路由与负载均衡</a>
+        <a data-check="01-07-moe" href="01-07-moe.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="01-08-ssm.html"><small>01.08</small> 从线性递推到选择性状态空间模型</a>
+        <a data-check="01-08-ssm" href="01-08-ssm.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="01-09-decoding.html"><small>01.09</small> 从温度采样到结构化输出</a>
+        <a data-check="01-09-decoding" href="01-09-decoding.html#quiz">挑战自测 →</a>
+      </div></section><section class="track" id="module-1">
+      <h2>2　预训练</h2>
+      <div class="research">
+        <a href="02-01-tokenization.html"><small>02.01</small> 分词器如何分配模型的阅读预算</a>
+        <a data-check="02-01-tokenization" href="02-01-tokenization.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="02-02-corpus.html"><small>02.02</small> 预训练语料的清洗、去重与配比</a>
+        <a data-check="02-02-corpus" href="02-02-corpus.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="02-03-objectives.html"><small>02.03</small> 训练目标与样本拼接的边界条件</a>
+        <a data-check="02-03-objectives" href="02-03-objectives.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="02-04-scaling.html"><small>02.04</small> Scaling Laws 与训练预算的反推</a>
+        <a data-check="02-04-scaling" href="02-04-scaling.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="02-05-optimization.html"><small>02.05</small> 从 AdamW 到学习率调度</a>
+        <a data-check="02-05-optimization" href="02-05-optimization.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="02-06-debugging.html"><small>02.06</small> 训练稳定性与故障回放</a>
+        <a data-check="02-06-debugging" href="02-06-debugging.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="02-07-evaluation.html"><small>02.07</small> 评估预训练与领域继续训练</a>
+        <a data-check="02-07-evaluation" href="02-07-evaluation.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="02-08-evolution.html"><small>02.08</small> 从 BERT、GPT 到 Llama，怎样读懂预训练路线</a>
+        <a data-check="02-08-evolution" href="02-08-evolution.html#quiz">挑战自测 →</a>
+      </div></section><section class="track" id="module-2">
+      <h2>3　后训练与强化学习</h2>
+      <div class="research">
+        <a href="03-01-sft.html"><small>03.01</small> 监督微调：对话模板与损失掩码</a>
+        <a data-check="03-01-sft" href="03-01-sft.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="03-02-lora.html"><small>03.02</small> 参数高效微调：LoRA 与 QLoRA</a>
+        <a data-check="03-02-lora" href="03-02-lora.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="03-03-reward.html"><small>03.03</small> 奖励模型：把人类比较转成学习信号</a>
+        <a data-check="03-03-reward" href="03-03-reward.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="03-04-mdp.html"><small>03.04</small> 从 MDP 到策略梯度与 GAE</a>
+        <a data-check="03-04-mdp" href="03-04-mdp.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="03-05-ppo.html"><small>03.05</small> RLHF 与 PPO：从采样到受约束更新</a>
+        <a data-check="03-05-ppo" href="03-05-ppo.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="03-06-dpo.html"><small>03.06</small> DPO 与离线偏好优化</a>
+        <a data-check="03-06-dpo" href="03-06-dpo.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="03-07-grpo.html"><small>03.07</small> GRPO、可验证奖励与 DeepSeek-R1</a>
+        <a data-check="03-07-grpo" href="03-07-grpo.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="03-08-distillation.html"><small>03.08</small> 推理蒸馏与测试时计算</a>
+        <a data-check="03-08-distillation" href="03-08-distillation.html#quiz">挑战自测 →</a>
+      </div></section><section class="track" id="module-3">
+      <h2>4　视觉与多模态</h2>
+      <div class="research">
+        <a href="04-01-vit.html"><small>04.01</small> ViT 与 Swin：把像素变成序列</a>
+        <a data-check="04-01-vit" href="04-01-vit.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="04-02-self-supervision.html"><small>04.02</small> MAE 与 DINO：没有标签时学什么</a>
+        <a data-check="04-02-self-supervision" href="04-02-self-supervision.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="04-03-clip.html"><small>04.03</small> CLIP 与 SigLIP：图文对齐的两种损失</a>
+        <a data-check="04-03-clip" href="04-03-clip.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="04-04-vlm.html"><small>04.04</small> 从 BLIP-2 到 LLaVA：视觉特征如何进入语言模型</a>
+        <a data-check="04-04-vlm" href="04-04-vlm.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="04-05-grounding.html"><small>04.05</small> Qwen2.5-VL：动态分辨率、文档定位与视频时间</a>
+        <a data-check="04-05-grounding" href="04-05-grounding.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="04-06-omni.html"><small>04.06</small> 从语音识别到 Qwen2.5-Omni 全模态对话</a>
+        <a data-check="04-06-omni" href="04-06-omni.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="04-07-vla.html"><small>04.07</small> 具身智能：视觉语言动作模型与世界模型</a>
+        <a data-check="04-07-vla" href="04-07-vla.html#quiz">挑战自测 →</a>
+      </div></section><section class="track" id="module-4">
+      <h2>5　扩散与生成模型</h2>
+      <div class="research">
+        <a href="05-01-generative.html"><small>05.01</small> 生成建模的起点：从似然到 VAE 与 GAN</a>
+        <a data-check="05-01-generative" href="05-01-generative.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="05-02-ddpm.html"><small>05.02</small> DDPM：把逐步生成变成一次随机去噪训练</a>
+        <a data-check="05-02-ddpm" href="05-02-ddpm.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="05-03-sampling.html"><small>05.03</small> 从分数函数到 DDIM：采样为什么可以加速</a>
+        <a data-check="05-03-sampling" href="05-03-sampling.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="05-04-latent.html"><small>05.04</small> 潜空间扩散：文本条件、CFG 与 ControlNet</a>
+        <a data-check="05-04-latent" href="05-04-latent.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="05-05-dit-video.html"><small>05.05</small> DiT 与视频生成：从图像块到时空序列</a>
+        <a data-check="05-05-dit-video" href="05-05-dit-video.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="05-06-flow.html"><small>05.06</small> Flow Matching 与 Rectified Flow：学习概率流的速度</a>
+        <a data-check="05-06-flow" href="05-06-flow.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="05-07-discrete.html"><small>05.07</small> 离散扩散语言模型：从掩码恢复到并行解码</a>
+        <a data-check="05-07-discrete" href="05-07-discrete.html#quiz">挑战自测 →</a>
+      </div></section><section class="track" id="module-5">
+      <h2>6　大模型系统</h2>
+      <div class="research">
+        <a href="06-01-roofline.html"><small>06.01</small> GPU 性能与混合精度：用 Roofline 找瓶颈</a>
+        <a data-check="06-01-roofline" href="06-01-roofline.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="06-02-flash-attention.html"><small>06.02</small> FlashAttention 与 Triton：让注意力分块计算</a>
+        <a data-check="06-02-flash-attention" href="06-02-flash-attention.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="06-03-sharding.html"><small>06.03</small> 数据并行与 ZeRO、FSDP：算清每卡显存</a>
+        <a data-check="06-03-sharding" href="06-03-sharding.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="06-04-parallelism.html"><small>06.04</small> 张量、流水、上下文与专家并行</a>
+        <a data-check="06-04-parallelism" href="06-04-parallelism.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="06-05-recovery.html"><small>06.05</small> 多机训练与容错：让断点恢复可验证</a>
+        <a data-check="06-05-recovery" href="06-05-recovery.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="06-06-serving.html"><small>06.06</small> vLLM 与 PagedAttention：管理 KV 缓存和请求队列</a>
+        <a data-check="06-06-serving" href="06-06-serving.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="06-07-compression.html"><small>06.07</small> 量化与推测解码：少搬权重，少等串行步骤</a>
+        <a data-check="06-07-compression" href="06-07-compression.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="06-08-slo.html"><small>06.08</small> 在线压测与 SLO：找出可承诺的服务容量</a>
+        <a data-check="06-08-slo" href="06-08-slo.html#quiz">挑战自测 →</a>
+      </div></section><section class="track" id="module-6">
+      <h2>7　应用、评测与前沿</h2>
+      <div class="research">
+        <a href="07-01-rag.html"><small>07.01</small> RAG 如何从文档得到有据可查的回答</a>
+        <a data-check="07-01-rag" href="07-01-rag.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="07-02-embeddings.html"><small>07.02</small> Embedding 对比学习与向量索引</a>
+        <a data-check="07-02-embeddings" href="07-02-embeddings.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="07-03-agents.html"><small>07.03</small> 智能体：ReAct、函数调用与 MCP</a>
+        <a data-check="07-03-agents" href="07-03-agents.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="07-04-evaluation.html"><small>07.04</small> 大模型评测：基准、裁判与统计判断</a>
+        <a data-check="07-04-evaluation" href="07-04-evaluation.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="07-05-interpretability.html"><small>07.05</small> 机制可解释性与因果干预</a>
+        <a data-check="07-05-interpretability" href="07-05-interpretability.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="07-06-trust.html"><small>07.06</small> 幻觉、概率校准与安全评测</a>
+        <a data-check="07-06-trust" href="07-06-trust.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="07-07-qwen.html"><small>07.07</small> 通义千问案例：从模型报告到推理配置</a>
+        <a data-check="07-07-qwen" href="07-07-qwen.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="07-08-sparsity.html"><small>07.08</small> 前沿精读：稀疏计算、稀疏注意力与条件记忆</a>
+        <a data-check="07-08-sparsity" href="07-08-sparsity.html#quiz">挑战自测 →</a>
+      </div></section><section class="track" id="module-7">
+      <h2>8　课程与综合实践</h2>
+      <div class="research">
+        <a href="08-01-cs336.html"><small>08.01</small> 按 CS336 的五类作业规划学习</a>
+        <a data-check="08-01-cs336" href="08-01-cs336.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="08-02-training.html"><small>08.02</small> 综合实验：从零训练微型 Transformer</a>
+        <a data-check="08-02-training" href="08-02-training.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="08-03-budget.html"><small>08.03</small> 实战设计：从七十亿参数到服务预算</a>
+        <a data-check="08-03-budget" href="08-03-budget.html#quiz">挑战自测 →</a>
+      </div></section><section class="track" id="module-8">
+      <h2>9　论文精读与实验</h2>
+      <div class="research">
+        <a href="09-01-engram.html"><small>09.01</small> Engram 条件记忆：把常见词组交给查表</a>
+        <a data-check="09-01-engram" href="09-01-engram.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="09-02-attnres.html"><small>09.02</small> Attention Residuals：让每一层选择要读取的深度</a>
+        <a data-check="09-02-attnres" href="09-02-attnres.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="09-03-curation.html"><small>09.03</small> 等预算预训练，如何判断一次语料筛选值不值</a>
+        <a data-check="09-03-curation" href="09-03-curation.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="09-04-muon.html"><small>09.04</small> Muon 怎样改变矩阵更新，训练日志又能证明什么</a>
+        <a data-check="09-04-muon" href="09-04-muon.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="09-05-distill.html"><small>09.05</small> DeepSeek-R1：32B 模型该向老师学，还是自己探索？</a>
+        <a data-check="09-05-distill" href="09-05-distill.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="09-06-verification.html"><small>09.06</small> DeepSeekMath-V2：怎样训练模型检查自己的证明？</a>
+        <a data-check="09-06-verification" href="09-06-verification.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="09-07-mae.html"><small>09.07</small> MAE 精读：为什么故意让图像更难补全</a>
+        <a data-check="09-07-mae" href="09-07-mae.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="09-08-ocr.html"><small>09.08</small> DeepSeek-OCR 2 精读：让图块学会阅读顺序</a>
+        <a data-check="09-08-ocr" href="09-08-ocr.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="09-09-dit-gates.html"><small>09.09</small> 精读 DiT：零初始化为何不会锁死扩散 Transformer</a>
+        <a data-check="09-09-dit-gates" href="09-09-dit-gates.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="09-10-rae.html"><small>09.10</small> 精读 RAE：重建更准，为什么生成反而更差</a>
+        <a data-check="09-10-rae" href="09-10-rae.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="09-11-mega-moe.html"><small>09.11</small> DeepGEMM 的 Mega MoE 如何重叠通信与计算</a>
+        <a data-check="09-11-mega-moe" href="09-11-mega-moe.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="09-12-eagle.html"><small>09.12</small> EAGLE-3 的多步草稿训练与候选树</a>
+        <a data-check="09-12-eagle" href="09-12-eagle.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="09-13-gated-attention.html"><small>09.13</small> 门控注意力：读到了，为什么还要关掉？</a>
+        <a data-check="09-13-gated-attention" href="09-13-gated-attention.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="09-14-awq.html"><small>09.14</small> AWQ：为什么相同的四位权重，输出误差差几十倍？</a>
+        <a data-check="09-14-awq" href="09-14-awq.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="09-15-var.html"><small>09.15</small> VAR：下一步生成一整张更细的图</a>
+        <a data-check="09-15-var" href="09-15-var.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="09-16-dialog.html"><small>09.16</small> 多轮对话：同一个任务，分几次说为什么做不好？</a>
+        <a data-check="09-16-dialog" href="09-16-dialog.html#quiz">挑战自测 →</a>
+      </div></section></div></main>
+<footer class="wrap"><b>LLM Atlas</b> · 开放的大模型学习笔记<a href="https://github.com/cs-w0r1d/LLM">GitHub ↗</a></footer>
+<dialog><form method="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input id="query" placeholder="搜索全文、论文或实验，如 RoPE" aria-label="搜索内容"><button>关闭</button></form><section id="results"></section></dialog></body></html>

@@ -1,7 +1,7 @@
 // Read the measured values from the visible tables so they cannot drift out of sync.
 const chart=document.querySelector('[data-experiment]')
 if(chart){
-  const rows=[...document.querySelectorAll('article table tbody')].at(-1).rows
+  const rows=document.querySelector('#experiment-input tbody')?.rows ?? []
   const readRow=i=>[...rows[i].cells].map((c,j)=>j?parseFloat(c.innerText):c.innerText)
   const range=(name,min,max,step,value)=>`<label>${name} <output></output>
     <input type="range" min="${min}" max="${max}" step="${step}" value="${value}"></label>`
