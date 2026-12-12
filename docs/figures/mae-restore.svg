@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 626" role="img" aria-labelledby="title desc">
+  <title id="title">MAE 的逆排列怎样恢复图块位置</title>
+  <desc id="desc">四块 A、B、C、D 按下标 2、0、3、1 重排。保留 C 和 A 编码，其余位置补入遮挡向量 M。依次读取当前序列的第 1、3、0、2 号位置，得到 A′、M、C′、M。仅在原图 B、D 位置计算损失。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#eff8ff"/><stop offset="1" stop-color="#e1f8f4"/>
+    </linearGradient>
+    <style>
+      text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#123e59}
+      .label{font-size:28px;font-weight:700}
+      .note{font-size:24px;fill:#366379}
+      .cell{font:700 34px Arial,sans-serif;fill:#fff;text-anchor:middle}
+      .small{font:700 24px Arial,sans-serif;fill:#406478;text-anchor:middle}
+      .wire{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <rect id="card" x="-49" y="-29" width="98" height="58" rx="12"/>
+    <g id="a"><use xlink:href="#card" fill="#1767a5"/><text class="cell" y="12">A</text></g>
+    <g id="b"><use xlink:href="#card" fill="#667a91"/><text class="cell" y="12">B</text></g>
+    <g id="c"><use xlink:href="#card" fill="#087f78"/><text class="cell" y="12">C</text></g>
+    <g id="d"><use xlink:href="#card" fill="#667a91"/><text class="cell" y="12">D</text></g>
+    <g id="m"><use xlink:href="#card" fill="#fff" stroke="#748ca4" stroke-width="2.5" stroke-dasharray="6 4"/><text class="cell" y="12" style="fill:#456479">M</text></g>
+    <g id="ca"><use xlink:href="#card" fill="#087f78"/><text class="cell" y="12">C′</text></g>
+    <g id="aa"><use xlink:href="#card" fill="#1767a5"/><text class="cell" y="12">A′</text></g>
+    <g id="indices" class="small"><text x="254">0</text><text x="376">1</text><text x="498">2</text><text x="620">3</text></g>
+    <path id="arrow" d="M-7-7 0 0 7-7"/>
+  </defs>
+  <rect width="720" height="626" rx="20" fill="url(#bg)"/>
+  <text x="32" y="47" class="label">逆排列怎样让图块回到原位？</text>
+  <text x="684" y="46" class="note" text-anchor="end">下标从 0 开始</text>
+  <path d="M32 67H688" stroke="#b7dadd" stroke-width="2"/>
+  <text x="32" y="145" class="label">原始图块</text>
+  <use xlink:href="#indices" y="102"/>
+  <g transform="translate(0 141)">
+    <use xlink:href="#a" x="254"/><use xlink:href="#b" x="376"/><use xlink:href="#c" x="498"/><use xlink:href="#d" x="620"/>
+  </g>
+  <!-- An arrow carries each patch from its source position to the shuffled position. -->
+  <g class="wire">
+    <g stroke="#7692aa"><path d="M376 172C376 207 620 202 620 238M620 172C620 209 498 201 498 238"/><use xlink:href="#arrow" x="620" y="238"/><use xlink:href="#arrow" x="498" y="238"/></g>
+    <path d="M498 172C498 213 254 195 254 238M254 172C254 211 376 201 376 238" stroke="#e9f8fa" stroke-width="11"/>
+    <g stroke="#087f78"><path d="M498 172C498 213 254 195 254 238"/><use xlink:href="#arrow" x="254" y="238"/></g>
+    <path d="M254 172C254 211 376 201 376 238" stroke="#e9f8fa" stroke-width="11"/>
+    <g stroke="#1767a5"><path d="M254 172C254 211 376 201 376 238"/><use xlink:href="#arrow" x="376" y="238"/></g>
+  </g>
+  <text x="32" y="263" class="label">随机重排</text>
+  <text x="32" y="297" class="note">[2, 0, 3, 1]</text>
+  <g transform="translate(0 273)">
+    <use xlink:href="#c" x="254"/><use xlink:href="#a" x="376"/><use xlink:href="#d" x="498"/><use xlink:href="#b" x="620"/>
+  </g>
+  <g class="note" text-anchor="middle">
+    <text x="315" y="339" style="fill:#12645f">只编码前两块</text>
+    <text x="559" y="339">后两块替换成 M</text>
+  </g>
+  <text x="32" y="397" class="label">补入遮挡</text>
+  <g transform="translate(0 388)">
+    <use xlink:href="#ca" x="254"/><use xlink:href="#aa" x="376"/><use xlink:href="#m" x="498"/><use xlink:href="#m" x="620"/>
+  </g>
+  <use xlink:href="#indices" y="445"/>
+  <g class="wire">
+    <g stroke="#7692aa" stroke-dasharray="6 6"><path d="M620 454C620 490 376 472 376 510M498 454C498 488 620 475 620 510"/></g>
+    <g stroke="#7692aa"><use xlink:href="#arrow" x="620" y="510"/><use xlink:href="#arrow" x="376" y="510"/></g>
+    <path d="M254 454C254 489 498 476 498 510" stroke="#e5f8f7" stroke-width="11"/>
+    <g stroke="#087f78"><path d="M254 454C254 489 498 476 498 510"/><use xlink:href="#arrow" x="498" y="510"/></g>
+    <path d="M376 454C376 489 254 474 254 510" stroke="#e5f8f7" stroke-width="11"/>
+    <g stroke="#1767a5"><path d="M376 454C376 489 254 474 254 510"/><use xlink:href="#arrow" x="254" y="510"/></g>
+  </g>
+  <text x="32" y="523" class="label">逆排列取值</text>
+  <text x="32" y="558" class="note">[1, 3, 0, 2]</text>
+  <g transform="translate(0 545)">
+    <use xlink:href="#aa" x="254"/><use xlink:href="#m" x="376"/><use xlink:href="#ca" x="498"/><use xlink:href="#m" x="620"/>
+  </g>
+  <text x="360" y="609" class="note" text-anchor="middle">解码后，只在原图 B、D 两处计算重建误差</text>
+</svg>

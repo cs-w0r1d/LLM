@@ -1,6 +1,7 @@
 """Check generated HTML references, assets and every CPU lab. Run via npm test."""
 from html.parser import HTMLParser
 from pathlib import Path
+import json
 import re
 import subprocess
 import sys
@@ -39,6 +40,18 @@ def check_site():
         if page.stem[0].isdigit():
             assert 'class="flow"' in html and "延伸阅读" in html, page
             assert "katex-error" not in html and "FLOW::" not in html, page
+    units = sorted(d for d in docs if d.name.startswith("09-"))
+    questions = [q for file in sorted((root / "scripts").glob("quiz-*.json"))
+                 for q in json.loads(file.read_text())]
+    assert len(questions) == len(units) > 0
+    for unit, question in zip(units, questions):
+        assert len(set(question["options"])) == 3 and 0 <= question["answer"] < 3
+        assert question["why"] and question["prompt"]
+        assert "quiz" in parsed[unit.stem + ".html"].ids
+        lab = unit.stem[:5].replace("-", "_") + "_"
+        assert f"../examples/{lab}" in unit.read_text(), unit
+        assert unit.stem + ".html#quiz" in parsed["research.html"].links
+    print(f"Verified {len(units)} guided studies and quizzes")
     for doc in docs:
         assert doc.stem + ".html" in parsed
         body = doc.read_text()

@@ -2,11 +2,20 @@
 
 从一个词元的梯度，读到一个模型的训练与上线。全中文讲义，配套公式推导、论文导读、Mermaid 流程图与独立的 Python 数值实验。
 
-**8 个模块 · 58 篇讲义 · 196 份论文及资料 · 32 个 CPU 实验**
+**9 个模块 · 74 篇讲义 · 263 个资料链接 · 48 个 CPU 实验**
 
-**[在线阅读 LLM Atlas](https://cs-w0r1d.github.io/LLM/)** · [论文索引](https://cs-w0r1d.github.io/LLM/papers.html) · [代码实验](https://cs-w0r1d.github.io/LLM/labs.html) · [学习路线](https://cs-w0r1d.github.io/LLM/path.html)
+**[在线阅读 LLM Atlas](https://cs-w0r1d.github.io/LLM/)** · [论文精读与实验](https://cs-w0r1d.github.io/LLM/research.html) · [论文索引](https://cs-w0r1d.github.io/LLM/papers.html) · [代码实验](https://cs-w0r1d.github.io/LLM/labs.html) · [学习路线](https://cs-w0r1d.github.io/LLM/path.html)
 
 [八周学习计划](docs/08-01-cs336.md) · [训练第一个 Transformer](docs/08-02-training.md) · [通义千问案例](docs/07-07-qwen.md) · [代码目录](examples/)
+
+## 没有读过论文，先从哪里开始？
+
+从[多轮对话实验](docs/09-16-dialog.md)开始。试着解释为什么同一组分数能算出 60.82% 和 58.20% 两个结果。到[交互版](https://cs-w0r1d.github.io/LLM/09-16-dialog.html)切换输入方式，再运行 `python3 examples/09_16_dialog.py`。读完后换一组数字，独立完成页末自测。
+
+- **第一遍**　从每篇的先修链接补齐基础，先预测结果，再揭开原表。
+- **第二遍**　记录模型、数据、评价口径和基线，找出哪些变量同时变了。读论文表格时区分论文原文、作者后续实现与训练日志。
+- **第三遍**　修改一个变量，运行对应 CPU 对照实验。解释一个不符合预期的结果，写下结论适用的条件。
+- **隔天复习**　在[精读路线](https://cs-w0r1d.github.io/LLM/research.html)选择“只看待练习”。答题记录与阅读标记分开保存在本机浏览器。
 
 ## 怎么开始
 
@@ -34,6 +43,7 @@ flowchart TD
  F --> H["08 课程与综合实践"]
  E --> H
  G --> H
+ H --> I["09 论文精读与实验"]
  classDef intro fill:#e1ecff,stroke:#3461cd,color:#163d88
  classDef lab fill:#d9f6f1,stroke:#11887c,color:#075d56
  class A,B,C intro
@@ -122,6 +132,38 @@ flowchart TD
 - [02　综合实验：从零训练微型 Transformer](docs/08-02-training.md)
 - [03　实战设计：从七十亿参数到服务预算](docs/08-03-budget.md)
 
+### 09 · 论文精读与实验
+
+四组路线按从读表、推导到迁移的顺序编排。每篇有独立的实验脚本和自测讲解。奖项以作者公开记录为据。
+
+#### 读懂实验表与获奖工作
+
+- [多轮对话：同一个任务，分几次说为什么做不好？](docs/09-16-dialog.md) · [实验](examples/09_16_dialog.py)
+- [门控注意力：读到了，为什么还要关掉？](docs/09-13-gated-attention.md) · [实验](examples/09_13_gate.py)
+- [AWQ：为什么相同的四位权重，输出误差差几十倍？](docs/09-14-awq.md) · [实验](examples/09_14_awq.py)
+- [VAR：下一步生成一整张更细的图](docs/09-15-var.md) · [实验](examples/09_15_var.py)
+
+#### 数据、训练与验证
+
+- [等预算预训练，如何判断一次语料筛选值不值](docs/09-03-curation.md) · [实验](examples/09_03_curation.py)
+- [Muon 怎样改变矩阵更新，训练日志又能证明什么](docs/09-04-muon.md) · [实验](examples/09_04_muon.py)
+- [DeepSeek-R1：32B 模型该向老师学，还是自己探索？](docs/09-05-distill.md) · [实验](examples/09_05_feedback.py)
+- [DeepSeekMath-V2：怎样训练模型检查自己的证明？](docs/09-06-verification.md) · [实验](examples/09_06_verifier.py)
+
+#### 多模态与生成
+
+- [MAE 精读：为什么故意让图像更难补全](docs/09-07-mae.md) · [实验](examples/09_07_mae.py)
+- [DeepSeek-OCR 2 精读：让图块学会阅读顺序](docs/09-08-ocr.md) · [实验](examples/09_08_ocr.py)
+- [精读 DiT：零初始化为何不会锁死扩散 Transformer](docs/09-09-dit-gates.md) · [实验](examples/09_09_dit_gate.py)
+- [精读 RAE：重建更准，为什么生成反而更差](docs/09-10-rae.md) · [实验](examples/09_10_rae_noise.py)
+
+#### 架构与推理系统
+
+- [Engram 条件记忆：把常见词组交给查表](docs/09-01-engram.md) · [实验](examples/09_01_engram.py)
+- [Attention Residuals：让每一层选择要读取的深度](docs/09-02-attnres.md) · [实验](examples/09_02_attnres.py)
+- [DeepGEMM 的 Mega MoE 如何重叠通信与计算](docs/09-11-mega-moe.md) · [实验](examples/09_11_mega_moe.py)
+- [EAGLE-3 的多步草稿训练与候选树](docs/09-12-eagle.md) · [实验](examples/09_12_draft_tree.py)
+
 ## 本地构建、测试与发布
 
 安装 Node.js 20+ 和 Python 依赖，在仓库根目录执行以下命令。
@@ -132,10 +174,12 @@ npm test
 npm start
 ```
 
-- `npm test` 生成静态站点并核验 Markdown、HTML、站内链接与插图，随后在子进程中逐个运行 CPU 实验。它不请求外部论文网站。
+- `npm test` 生成静态站点并核验 Markdown、HTML、站内链接与插图，随后在子进程中逐个运行 CPU 实验。它还会检查自测题和精读入口，不请求外部论文网站。
 - `npm start` 重新生成 `dist/`，并用 Python 静态服务器监听 3000 端口。资源随站点分发，阅读时无需 CDN。
 - 维护者提交源码后可运行 `npm run deploy`。脚本再次测试，以独立 Git 索引将构建结果推送至 `gh-pages` 分支，无强制推送。若需公开网页，在 GitHub 的 Settings → Pages 选择 Deploy from a branch → gh-pages → / (root)。
 
 ## 内容边界
 
 本项目参考 [Stanford CS336](https://stanford-cs336.github.io/) 的课程主题，自行组织内容和实验。论文索引包含预印本、正式发表的论文、官方实现、技术报告与课程资料。示例数字和模拟结果用于说明原理。目标版本的模型接口、硬件性能和论文结论请结合原始来源复核。内容选择覆盖主要方法和代表性进展，不保证收录每个新模型或每篇论文。
+
+站点资料数量按外部 URL 去重统计，包含同一篇论文的不同原表、代码、数据和日志定位。CPU 教学实验不等价于重跑论文的全部训练与评测。
