@@ -44,6 +44,17 @@ def main():
     print(f"A {a.mean():.1%}，B {b.mean():.1%}，差 {d*100:.1f} 个百分点")
     print(f"配对 95% 区间 [{lo*100:.1f}, {hi*100:.1f}] 个百分点，双侧 p={p:.4f}")
 
+    # 保持边际准确率不变，改变两个模型在哪些样本上同时出错。
+    nested = np.arange(100) < 67
+    # A 的前 75 项均为真，B 的全部成功都落在其中。
+    nested_p = paired_accuracy(a, nested, repeats=500)[3]
+    print(f"相同边际、仅八道翻转时 p={nested_p:.6f}")
+    assert isclose(nested_p, 2 / 2**8)
+    # 同一批问题被完全复制五次，逐行检验会把重复误认为额外证据。
+    fake_p = paired_accuracy(np.repeat(a, 5), np.repeat(b, 5), repeats=500)[3]
+    print(f"重复五次后错误地按行检验 p={fake_p:.7f}")
+    assert fake_p < .001 < p
+
     costs = []
     for name, passed, out_length in [("A", a, 1000), ("B", b, 500)]:
         prompt_tokens = np.full(len(passed), 2000)

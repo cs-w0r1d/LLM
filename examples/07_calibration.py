@@ -55,6 +55,18 @@ def main():
     np.testing.assert_array_equal(raw >= 0.5, calibrated >= 0.5)
     assert before["ece"] > after["ece"]
     assert before["brier"] > after["brier"]
+    # 两类流量以相同置信度通过，合并后恰好校准。
+    labels = np.array([1]*50 + [1]*30 + [0]*20)
+    p = np.full(len(labels), .8)
+    groups = [evaluate(p[part], labels[part], threshold=.8)
+              for part in (slice(None), slice(0,50), slice(50,None))]
+    np.testing.assert_allclose([g["ece"] for g in groups], [0, .2, .2], atol=1e-12)
+    np.testing.assert_allclose([g["risk"] for g in groups], [.2, 0, .4])
+    print("总体、甲、乙的错误率", [round(float(g["risk"]), 2) for g in groups])
+    p_group = np.repeat([1., .6], 50)
+    assert np.isclose(evaluate(p, labels)["brier"], .16)
+    assert np.isclose(evaluate(p_group, labels)["brier"], .12)
+    print("零次错误时的 95% 单侧上界", [round(1 - .05**(1/n), 5) for n in (50, 300)])
     edge = evaluate(np.array([0., 1.]), np.array([0, 1]))
     assert edge["ece"] == edge["risk"] == edge["brier"] == 0
     assert np.isnan(evaluate(np.array([0.1]), np.array([0]))["risk"])

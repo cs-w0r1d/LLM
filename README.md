@@ -2,13 +2,29 @@
 
 从一个词元的梯度，读到一个模型的训练与上线。全中文讲义，配套公式推导、论文导读、Mermaid 流程图与独立的 Python 数值实验。
 
-**9 个模块 · 74 篇讲义 · 25 张知识图解 · 263 个资料链接 · 48 个 CPU 实验**
+**9 个模块 · 74 篇讲义 · 74 道互动自测 · 25 张知识图解 · 281 个资料链接 · 73 个 CPU 实验**
 
 **[看图入门](https://cs-w0r1d.github.io/LLM/figures.html)** · [下载 25 页图解手册 PDF](https://cs-w0r1d.github.io/LLM/LLM-Atlas.pdf) · [查看原图](docs/figures/)
 
 **[在线阅读 LLM Atlas](https://cs-w0r1d.github.io/LLM/)** · [论文精读与实验](https://cs-w0r1d.github.io/LLM/research.html) · [论文索引](https://cs-w0r1d.github.io/LLM/papers.html) · [代码实验](https://cs-w0r1d.github.io/LLM/labs.html) · [学习路线](https://cs-w0r1d.github.io/LLM/path.html)
 
-[八周学习计划](docs/08-01-cs336.md) · [训练第一个 Transformer](docs/08-02-training.md) · [通义千问案例](docs/07-07-qwen.md) · [代码目录](examples/)
+[CS336 八周实践](https://cs-w0r1d.github.io/LLM/08-01-cs336.html) · [逐章自测与复习](https://cs-w0r1d.github.io/LLM/practice.html) · [训练第一个 Transformer](docs/08-02-training.md) · [通义千问案例](docs/07-07-qwen.md) · [代码目录](examples/)
+
+## 怎样把一篇讲义学透？
+
+以[复制序列的微型模型](docs/08-02-training.md)为例。先写下预测，去掉位置向量和禁止跨位置读取，哪个模型还能分辨输入顺序？运行 `python3 examples/08_train.py`，比较三组训练日志。两种改动都使整串准确率降到零，再用交换前缀顺序的测试找出原因。最后去[随堂自测](https://cs-w0r1d.github.io/LLM/08-02-training.html#quiz)换条件复算。
+
+[八周学习计划](docs/08-01-cs336.md)标出了斯坦福 CS336 各份作业的版本、题名和本站对应实验。可以按下表先做一轮，再回到原作业阅读完整要求。
+
+| 主题 | 先回答的问题 | 复核方法 |
+| --- | --- | --- |
+| 基础实现 | 能用损失下降证明梯度正确吗？ | [注意力与归一化反向传播](examples/01_attention_backward.py)逐项核对中心差分 |
+| 训练系统 | 同一个公式分成不同大小的块，结果还一致吗？ | [分块注意力](examples/06_attention.py)改变块长、分数范围和掩码 |
+| 规模定律 | 最优参数量估错 3%，损失也会增加 3% 吗？ | [等算力曲线](examples/02_isoflops.py)在未参与拟合的预算上复算 |
+| 训练数据 | 短文被完整收录进长文，为什么仍可能漏检？ | [近似去重](examples/02_minhash.py)比较集合相似度与包含率 |
+| 强化学习 | 一组回答得分相同，还能从组内比较学到什么？ | [优势估计](examples/03_advantage.py)改变奖励和终止条件 |
+
+每篇讲义都链接了可独立运行的实验。网页版可先做题，再查看解析。在[逐章自测](https://cs-w0r1d.github.io/LLM/practice.html)选择“只看待练习”，可集中复习尚未作答或上次答错的题。
 
 ## 第一次接触大模型，先看哪几张图？
 

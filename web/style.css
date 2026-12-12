@@ -80,7 +80,7 @@ article{padding:clamp(23px,3.5vw,56px);color:#2c3a51;font-size:16px;line-height:
 article h1,article h2,article h3{color:var(--ink)}
 article h1{font-size:clamp(28px,2.6vw,40px)}
 article p,article ul,article ol{margin:16px 0}
-article h1+p{font-size:17px;color:var(--dim)}
+article .unit-actions+p{font-size:17px;color:var(--dim)}
 article h2{margin:36px 0 14px;padding-top:16px;border-top:1px solid var(--line);line-height:1.55}
 article h3{margin-top:26px;font-size:19px}
 article a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
@@ -131,7 +131,7 @@ nav{order:5;flex-basis:100%;justify-content:space-between;margin:2px 0 0;gap:4px
 .hero h1{font-size:38px}.hero p{font-size:14px}.hero br{display:none}.actions{margin-top:18px;gap:10px}.actions a{font-size:13px;padding:9px 13px}
 .grid{grid-template-columns:1fr;gap:12px}.card,.catalog section,.entry,article{padding:20px}.card h3{margin-top:10px}
 .cardfoot{padding-top:8px}.sectionhead{display:block;margin:24px 0 14px}h2,article h2{font-size:22px}
-article,article h1+p{font-size:15px}article .katex{font-size:1em}.filters{flex-wrap:wrap}.filters select{max-width:47%}
+article,article .unit-actions+p{font-size:15px}article .katex{font-size:1em}.filters{flex-wrap:wrap}.filters select{max-width:47%}
 footer.wrap{font-size:11px}.intro{margin:28px auto}.flow{padding:13px}.kicker{font-size:11px}}
 @media print{header,aside,.copy,#finish,.pager,footer{display:none!important}.reader{display:block}article{border:none;padding:0}pre{white-space:pre-wrap}pre code{min-width:0}}
 
@@ -237,3 +237,29 @@ nav{gap:3px;margin-left:0}nav a{font-size:clamp(10px,3.12vw,13px)}
 .viewport.big img{max-height:none}.viewer button{padding-inline:9px}
 }
 @media print{.img-actions,.enlarge:after{display:none}.enlarge{break-inside:avoid}}
+
+/* Topic shortcuts and the review list share the lesson quiz state. */
+.course{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.course a{padding:17px 24px;background:#fff;border:1px solid #d2def5;border-radius:15px}
+.course a:hover{border-color:#83a5ed}
+.course b{display:block;margin-top:3px;font-size:17px}
+.course a:last-child small{color:#057568}
+.unit-actions,.jump-set{display:flex;flex-wrap:wrap;gap:6px 16px}
+.unit-actions{margin:10px 0 20px}
+.unit-actions a{font-size:14px;text-decoration:none}
+.jump-set a{padding:3px 9px;border:1px solid #d8e4f4;background:white;border-radius:7px}
+.jump-set a:hover{border-color:var(--blue)}
+.practice-list{display:grid;gap:16px}
+.practice-list .research{margin-top:12px;padding-top:12px}
+.practice-list .research:not([hidden]){display:flex;align-items:center;gap:16px;justify-content:space-between}
+.practice-list .research small{margin-right:10px}
+.practice-list .research a[data-check]{flex-shrink:0}
+.practice-list .track:target{border-color:#83a5ed}
+.quiz h3,.quiz button,.quiz p,.unit-actions+p{overflow-wrap:anywhere}
+@media(max-width:700px){
+.course{grid-template-columns:1fr;gap:10px}.course a{padding:13px 17px}.course b{font-size:16px}
+.practice-list .research:not([hidden]){display:block}
+.practice-list .research a{display:block}.practice-list .research a[data-check]{margin-top:5px}
+.practice-list h2{font-size:19px}
+.jump-set{gap:5px}.jump-set a{font-size:12px}
+}

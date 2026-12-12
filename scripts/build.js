@@ -76,8 +76,13 @@ md.renderer.rules.image=(tokens,i,opts,env,self)=>{
   const safe=esc(src)
   return `<a class="enlarge" id="img-${item.id}" href="${safe}" aria-label="放大查看：${esc(item.title)}"><img src="${safe}" alt="${esc(item.alt)}"></a><span class="img-actions"><a href="figures.html#fig-${item.id}">图解集 ↗</a><a href="${safe}" download>下载原图 ↓</a></span>`
 }
-const study=studies(pages,list,esc)
+const study=studies(pages,list,esc,chapters)
+write('practice.html',shell('逐章自测',study.practice,3))
 write('research.html',shell('论文精读与实验',study.hub,4))
+const inputs={
+  speed:['模型','默认 FP16','TinyChat INT4','复算加速'],
+  ratio:['任务','FULL','CONCAT','SHARDED']
+}
 for(const p of pages){
   const headings=[]
   md.renderer.rules.heading_open=(tokens,i)=>{
@@ -90,12 +95,24 @@ for(const p of pages){
     .replace(/<!-- flow: (.*?) -->/g,'\nFLOW::$1\n')
     .replace(/```mermaid\nflowchart LR\n([\s\S]*?)```/g,(_,chart)=>'FLOW::'+[...chart.matchAll(/\["(.+?)"\]/g)].map(m=>m[1]).join('|'))
     .replace(/\]\(\.\.\/examples\//g,'](examples/').replace(/\]\((?:\.\/)?([\w-]+)\.md\)/g,']($1.html)')
-  const html=source.split(/^FLOW::(.+)$/gm).map((s,i)=>i%2?flow(s.split('|')):md.render(s)).join('')
+  let html=source.split(/^FLOW::(.+)$/gm).map((s,i)=>i%2?flow(s.split('|')):md.render(s)).join('')
     .replace('<p>&lt;!-- calculator --&gt;</p>',read('scripts/calculator.html'))
     .replace(/<p>&lt;!-- explore (gate|speed|scale|ratio) --&gt;<\/p>/,
       '<section class="calc" data-experiment="$1"></section><script defer src="explore.js"></script>')
     .replace(/<table>/g,'<div class="scroll"><table>').replace(/<\/table>/g,'</table></div>')
   if(html.includes('katex-error'))throw Error('KaTeX '+p.id)
+  // Bind interactive comparisons to the cited table even if a lesson adds more tables.
+  const demo=html.match(/data-experiment="(\w+)"/)?.[1]
+  if(inputs[demo]){
+    let found=0
+    html=html.replace(/<table>\s*<thead>([\s\S]*?)<\/thead>/g,(table,header)=>{
+      const labels=[...header.matchAll(/<th\b[^>]*>(.*?)<\/th>/g)].map(m=>m[1])
+      if(labels.join('|')!==inputs[demo].join('|'))return table
+      found++
+      return table.replace('<table>','<table id="experiment-input">')
+    })
+    if(found!==1)throw Error('Expected one experiment input table in '+p.id)
+  }
   for(const m of p.raw.matchAll(/\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)(?=([^\n]*))/g)){
     const [,label,url,tail]=m
     const guide=tail.includes('](')||tail.trim().startsWith('|')?'':tail.split('。')[0].replaceAll('`','').trim()
@@ -106,11 +123,15 @@ for(const p of pages){
   }
   const jump=(q,c)=>q?`<a href="${q.url}"><small>${c} · ${q.num}</small>${esc(q.title)}</a>`:''
   write(p.url,shell(p.title,`<div class="reader"><aside><details class="side" open><summary>章节目录</summary>${toc(p.ch)}</details></aside>
-    <article><div class="kicker">${p.num}　/　${chapters[p.ch][0]}</div><h1>${esc(p.title)}</h1>${html}
+    <article><div class="kicker">${p.num}　/　${chapters[p.ch][0]}</div><h1>${esc(p.title)}</h1><div class="unit-actions"><a href="#quiz">随堂自测 ↓</a><a href="practice.html#module-${p.ch}">本章练习</a></div>${html}
     ${study.section(p)}<button id="finish" data-id="${p.id}">标记已读</button><div class="pager">${jump(pages[p.i-1],'← 上一篇')}${jump(pages[p.i+1],'下一篇 →')}</div></article>
-    <aside class="outline"><b>本页内容</b>${headings.map((t,i)=>`<a href="#s${i+1}">${esc(t)}</a>`).join('')}<a href="${github}/blob/main/docs/${p.id}.md">查看原文 ↗</a></aside></div>`,p.ch===8?4:0))
+    <aside class="outline"><b>本页内容</b>${headings.map((t,i)=>`<a href="#s${i+1}">${esc(t)}</a>`).join('')}<a href="#quiz">随堂自测</a><a href="${github}/blob/main/docs/${p.id}.md">查看原文 ↗</a></aside></div>`,p.ch===8?4:0))
 }
 const intro=(k,t,d)=>`<section class="intro"><div class="kicker">${k}</div><h1>${t}</h1><p>${d}</p></section>`
+const course=`<div class="course"><a href="08-01-cs336.html"><small>CS336　/　八周实践</small>
+  <b>对照五份作业，从零训练小模型 ↗</b></a>
+  <a href="practice.html"><small>SELF TEST　/　${pages.length} 题</small>
+  <b>逐章自测与错题复习 ↗</b></a></div>`
 const banner='<a class="paper-banner" href="research.html"><small>PAPER LAB　/　09</small><b>论文精读与实验</b><span>16 个专题，从复算论文数据到独立设计对照实验</span><strong>进入精读 →</strong></a>'
 const filters=`<div class="filters"><input id="filter" type="search" aria-label="筛选资源" placeholder="输入关键词筛选…"><select aria-label="按章节筛选"><option value="">全部章节</option>${chapters.map(([t],i)=>`<option value="${i}">${t}</option>`).join('')}</select><span id="count"></span></div>`
 write('papers.html',shell('论文索引',intro('LIBRARY','论文与资料索引',`收录 ${papers.size} 份论文、技术报告和一手资料。循着阅读提示回到对应的讲义。`)+banner+filters+
@@ -123,7 +144,7 @@ write('labs.html',shell('代码实验',intro('LABORATORY','代码实验',`${labs
   snippets.push({title,url:'labs.html#'+n,desc:n,body:code})
   return `<section class="entry" id="${n}" data-ch="${Number(n.slice(0,2))-1}"><small>${n}</small><h3>${esc(title)}</h3><div class="tags">${list(refs)}</div><pre><code>python3 examples/${n}</code></pre><a class="download" href="examples/${n}" download>下载 .py ↓</a><details><summary>查看源代码</summary>${md.render('```python\n'+code+'\n```')}</details></section>`
 }).join(''),2))
-write('path.html',shell('学习路线',intro('STUDY PATHS','学习路线','根据目标选择一条路线。读完每篇后可标记进度，记录保存在当前浏览器。')+banner+[
+write('path.html',shell('学习路线',intro('STUDY PATHS','学习路线','根据目标选择一条路线。读完每篇后可标记进度，记录保存在当前浏览器。')+course+banner+[
  ['从零预训练','先写出反向传播，再用微型模型验证。最后估算扩大训练规模所需的算力。',[0,1,7]],
  ['对齐与可靠应用','先区分监督、偏好与奖励，再为带检索和工具的模型设计评测。',[2,6]],
  ['多模态与视觉生成','对比图文表征，再沿着噪声与速度场学习图像和视频生成。',[3,4]],
@@ -135,7 +156,7 @@ write('index.html',shell('大模型知识库',`<section class="hero"><div><div c
 <div class="actions"><a class="primary" href="${pages[0].url}">开始学习　→</a><a href="path.html">选择学习路线</a><a href="figures.html">看图入门</a></div></div>
 <img src="layers.svg" alt="词元、特征和注意力矩阵分层示意图"></section>
 <div class="sectionhead"><h2>知识地图</h2><span>${pages.length} 篇讲义　/　${papers.size} 份资料　/　${labs.length} 个实验</span></div>
-${banner}<div class="grid">${chapters.slice(0,8).map(([t,en,d,path],i)=>`<a class="card c${i}" href="#ch${i}"><div class="cardtop"><span>${icon(path,25)}</span><small>MODULE　${pad(i+1)}</small></div><h3>${t}</h3><p>${d}</p><div class="cardfoot">${group(i).length} 篇讲义 <strong>→</strong></div></a>`).join('')}</div>
+${course}${banner}<div class="grid">${chapters.slice(0,8).map(([t,en,d,path],i)=>`<a class="card c${i}" href="#ch${i}"><div class="cardtop"><span>${icon(path,25)}</span><small>MODULE　${pad(i+1)}</small></div><h3>${t}</h3><p>${d}</p><div class="cardfoot">${group(i).length} 篇讲义 <strong>→</strong></div></a>`).join('')}</div>
 <div class="sectionhead"><h2>全部讲义</h2><span id="progress"></span></div>
 <div class="catalog">${chapters.map(([t,en],i)=>`<section id="ch${i}"><div class="kicker">${pad(i+1)}　/　${en}</div><h3>${t}</h3>${list(group(i))}</section>`).join('')}</div>`))
 console.log(pages.length,'articles,',papers.size,'references,',labs.length,'labs')
