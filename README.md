@@ -4,12 +4,14 @@
 
 **8 个模块 · 58 篇讲义 · 196 份论文及资料 · 32 个 CPU 实验**
 
+**[在线阅读 LLM Atlas](https://cs-w0r1d.github.io/LLM/)** · [论文索引](https://cs-w0r1d.github.io/LLM/papers.html) · [代码实验](https://cs-w0r1d.github.io/LLM/labs.html) · [学习路线](https://cs-w0r1d.github.io/LLM/path.html)
+
 [八周学习计划](docs/08-01-cs336.md) · [训练第一个 Transformer](docs/08-02-training.md) · [通义千问案例](docs/07-07-qwen.md) · [代码目录](examples/)
 
 ## 怎么开始
 
 - **直接阅读**　点击下方目录，在 GitHub 内查看讲义、公式和流程图。
-- **离线阅读**　下载 [gh-pages 分支的静态站点压缩包](https://github.com/cs-w0r1d/LLM/archive/refs/heads/gh-pages.zip)，解压并打开 `index.html`。可用全文搜索、论文筛选、代码下载和预算计算器。阅读进度由浏览器本地保存，建议通过 HTTP 使用。
+- **离线阅读**　下载 [gh-pages 分支的静态站点压缩包](https://github.com/cs-w0r1d/LLM/archive/refs/heads/gh-pages.zip)，解压后在包含 `index.html` 的目录运行 `python3 -m http.server 3000 --bind 127.0.0.1`，用浏览器访问本机 3000 端口。可用全文搜索、论文筛选、代码下载和预算计算器。阅读进度由浏览器本地保存。
 - **运行实验**　使用 Python 3.10+ 和 NumPy。实验使用合成数据或小型算例，无需 GPU、模型权重或 API 密钥。文中的 PyTorch 片段和伪代码用于解释算法，独立脚本位于 `examples/`。
 
 ```bash
