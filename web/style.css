@@ -36,7 +36,7 @@ h1{font-size:clamp(30px,4vw,46px);line-height:1.32;letter-spacing:-.035em;margin
 h2{font-size:25px;letter-spacing:-.025em}
 .sectionhead span,footer,.filters,#count{color:var(--dim);font-size:13px}
 .grid,.catalog,.reader{display:grid;gap:18px}
-.grid{grid-template-columns:repeat(4,1fr)}
+.grid{grid-template-columns:repeat(3,1fr)}
 .card,.entry,.catalog section,article,dialog{background:white;border:1px solid var(--line);border-radius:16px}
 .card{padding:24px;transition:box-shadow .2s,transform .2s;--accent:#235de0;display:flex;flex-direction:column}
 .c1,.c6{--accent:#00837c}.c2,.c4{--accent:#7943cc}.c3{--accent:#c0611a}.c5{--accent:#0c70ae}.c7{--accent:#bb435f}
@@ -80,7 +80,6 @@ article{padding:clamp(23px,3.5vw,56px);color:#2c3a51;font-size:16px;line-height:
 article h1,article h2,article h3{color:var(--ink)}
 article h1{font-size:clamp(28px,2.6vw,40px)}
 article p,article ul,article ol{margin:16px 0}
-article .unit-actions+p{font-size:17px;color:var(--dim)}
 article h2{margin:36px 0 14px;padding-top:16px;border-top:1px solid var(--line);line-height:1.55}
 article h3{margin-top:26px;font-size:19px}
 article a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
@@ -131,7 +130,7 @@ nav{order:5;flex-basis:100%;justify-content:space-between;margin:2px 0 0;gap:4px
 .hero h1{font-size:38px}.hero p{font-size:14px}.hero br{display:none}.actions{margin-top:18px;gap:10px}.actions a{font-size:13px;padding:9px 13px}
 .grid{grid-template-columns:1fr;gap:12px}.card,.catalog section,.entry,article{padding:20px}.card h3{margin-top:10px}
 .cardfoot{padding-top:8px}.sectionhead{display:block;margin:24px 0 14px}h2,article h2{font-size:22px}
-article,article .unit-actions+p{font-size:15px}article .katex{font-size:1em}.filters{flex-wrap:wrap}.filters select{max-width:47%}
+article{font-size:15px}article .katex{font-size:1em}.filters{flex-wrap:wrap}.filters select{max-width:47%}
 footer.wrap{font-size:11px}.intro{margin:28px auto}.flow{padding:13px}.kicker{font-size:11px}}
 @media print{header,aside,.copy,#finish,.pager,footer{display:none!important}.reader{display:block}article{border:none;padding:0}pre{white-space:pre-wrap}pre code{min-width:0}}
 
@@ -255,7 +254,7 @@ nav{gap:3px;margin-left:0}nav a{font-size:clamp(10px,3.12vw,13px)}
 .practice-list .research small{margin-right:10px}
 .practice-list .research a[data-check]{flex-shrink:0}
 .practice-list .track:target{border-color:#83a5ed}
-.quiz h3,.quiz button,.quiz p,.unit-actions+p{overflow-wrap:anywhere}
+.quiz h3,.quiz button,.quiz p{overflow-wrap:anywhere}
 @media(max-width:700px){
 .course{grid-template-columns:1fr;gap:10px}.course a{padding:13px 17px}.course b{font-size:16px}
 .practice-list .research:not([hidden]){display:block}
@@ -263,3 +262,35 @@ nav{gap:3px;margin-left:0}nav a{font-size:clamp(10px,3.12vw,13px)}
 .practice-list h2{font-size:19px}
 .jump-set{gap:5px}.jump-set a{font-size:12px}
 }
+
+/* Reading levels and course resources */
+.guide-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin:22px 0;font-size:15px;font-weight:600;color:var(--blue)}
+.guide-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.guide{max-width:920px;margin:24px auto}
+.guide .pack{display:inline-block;font-weight:600;text-decoration:none;padding:8px 16px;margin-top:20px;background:var(--blue);border-radius:9px;color:white}
+.guide .pack:hover{background:#143eab}
+.drills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;margin:24px 0 42px}
+.drills section{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0;font-size:14px}
+.drills h3{margin:2px 0}
+.drills pre{margin-block:12px;padding:12px 10px 12px 14px}
+.drills pre code{font-size:12px;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;padding-right:46px}
+.drills summary{font-weight:600}
+.drills section:target{box-shadow:0 0 0 2px var(--blue)}
+.lesson-text>p:first-child{color:var(--text);font-size:1.06em}
+article .intuition{border-radius:0 12px 12px 0;padding:8px 20px;font-size:.96em;line-height:1.85}
+.intuition p{margin:6px 0}
+.intuition strong{color:#1c469f;white-space:nowrap}
+.lesson-text [hidden],.outline a[hidden]{display:none!important}
+.badge{display:inline-block;padding:3px 8px;margin:0 10px 3px 0;vertical-align:middle;border-radius:6px;font-size:12px;font-weight:600;line-height:1.6;color:#155754;background:#dff5ef}
+[data-depth="2"] .badge{color:#214aa9;background:#e8efff}
+[data-depth="3"] .badge{color:#864318;background:#fff1db}
+.depth-controls:not([hidden]){display:inline-flex;max-width:100%;padding:4px;gap:4px;background:#eef2f8;border-radius:10px}
+.depth-controls button{color:var(--text);font-size:14px;font-weight:600;line-height:1.6;border-radius:7px;padding:6px 14px}
+.depth-controls button:hover{color:var(--blue)}
+.depth-controls button[aria-pressed="true"]{color:white;background:var(--blue)}
+@media(max-width:700px){
+.guide-links{gap:10px 16px;font-size:14px}
+article .intuition{padding:7px 13px}
+.depth-controls button{padding:6px 7px;font-size:13px}
+}
+@media print{.study-tools,.guide-links,.pack{display:none!important}}

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">同一份数据用多次，能有多快？</title>
+  <desc id="desc">横轴是每字节浮点运算次数，纵轴为吞吐上限。算术强度在一百五十之前受带宽限制，之后上限恒为每秒三百万亿次浮点运算。</desc>
+  <defs>
+    <style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#e7faf5"/>
+    </linearGradient>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#245cc1" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#007765" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ad4908" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#496782" d="M0 0L10 5L0 10Z"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="540" rx="22" fill="url(#bg)" stroke="none" stroke-width="1"/>
+  <text x="26" y="45" font-size="30" font-weight="700" text-anchor="start" fill="#173353">同一份数据用多次，能有多快？</text>
+  <text x="26" y="81" font-size="21" font-weight="500" text-anchor="start" fill="#496782">假设显存带宽为 2 TB/s，计算峰值为 300 TFLOP/s。</text>
+  <rect x="562" y="17" width="132" height="39" rx="16" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="628" y="43" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">Roofline</text>
+  <rect x="22" y="100" width="676" height="333" rx="17" fill="#fff" stroke="#c9deed" stroke-width="1"/>
+  <text x="42" y="132" font-size="20" font-weight="700" text-anchor="start" fill="#173353">吞吐上限（TFLOP/s）</text>
+  <text x="669" y="132" font-size="21" font-weight="700" text-anchor="end" fill="#ad4908">转折点  300 ÷ 2 = 150</text>
+  <path d="M100 360L286 180V360Z" fill="#e9f1ff" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="286" y="180" width="372" height="180" rx="0" fill="#dcf6ef" stroke="none" stroke-width="1"/>
+  <path d="M100 180L286 180" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M100 270L193 270" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M286 180L286 360" fill="none" stroke="#ad4908" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M608 180L608 360" fill="none" stroke="#007765" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M100 360L100 149" fill="none" stroke="#496782" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr3)"/>
+  <path d="M100 360L673 360" fill="none" stroke="#496782" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr3)"/>
+  <path d="M100 360L286 180" fill="none" stroke="#245cc1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M286 180L658 180" fill="none" stroke="#007765" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="286" cy="180" r="8" fill="#ad4908" stroke="#fff" stroke-width="2"/>
+  <circle cx="101.24" cy="358.8" r="6.5" fill="#245cc1" stroke="#fff" stroke-width="1.8"/>
+  <circle cx="608" cy="180" r="7" fill="#007765" stroke="#fff" stroke-width="2"/>
+  <text x="86" y="187" font-size="20" font-weight="500" text-anchor="end" fill="#496782">300</text>
+  <text x="86" y="277" font-size="20" font-weight="500" text-anchor="end" fill="#496782">150</text>
+  <text x="100" y="388" font-size="20" font-weight="500" text-anchor="middle" fill="#496782">0</text>
+  <text x="286" y="388" font-size="20" font-weight="700" text-anchor="middle" fill="#ad4908">150</text>
+  <text x="608" y="388" font-size="20" font-weight="700" text-anchor="middle" fill="#007765">409.6</text>
+  <text x="360" y="421" font-size="20" font-weight="700" text-anchor="middle" fill="#173353">算术强度 I（FLOP/字节）</text>
+  <text x="116" y="213" font-size="20" font-weight="700" text-anchor="start" fill="#245cc1">带宽限制</text>
+  <text x="436" y="214" font-size="20" font-weight="700" text-anchor="middle" fill="#007765">算力限制</text>
+  <text x="436" y="247" font-size="20" font-weight="500" text-anchor="middle" fill="#007765">上限固定在 300</text>
+  <path d="M114 357L145 335H157" fill="none" stroke="#245cc1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="163" y="340" font-size="20" font-weight="700" text-anchor="start" fill="#245cc1">M = 1</text>
+  <path d="M608 193L608 292H566" fill="none" stroke="#007765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="554" y="298" font-size="20" font-weight="700" text-anchor="end" fill="#007765">M = 512</text>
+  <rect x="22" y="447" width="676" height="74" rx="14" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="360" y="477" font-size="22" font-weight="700" text-anchor="middle" fill="#173353">沿斜线，算术强度翻倍，吞吐上限也翻倍</text>
+  <text x="360" y="506" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">M 是本轮词元数。蓝点和绿点是理论上限，实际吞吐可能更低。</text>
+</svg>

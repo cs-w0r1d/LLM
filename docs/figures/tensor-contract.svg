@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">矩阵相乘时，哪个轴消失了？</title>
+  <desc id="desc">左矩阵的第一行是一、二、三，右矩阵的第二列是二、零、一。对应项相乘再相加得到五，填在输出的第一行第二列。三个特征合成一个数，两个位置和两个输出通道保留。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#edf6ff"/><stop offset="1" stop-color="#e1f6f1"/></linearGradient>
+    <style>
+      text{font:500 22px "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#173653}
+      .title{font-size:30px;font-weight:700}
+      .label{font-size:22px;font-weight:700}
+      .number{font:700 27px "DejaVu Sans Mono",monospace}
+      .row{fill:#155ba5}.col{fill:#007766}.result{fill:#9b460d}
+      .rule{stroke:#a7bdcf;stroke-width:1.5;fill:none}
+      .heavy{font-size:27px;font-weight:700}
+    </style>
+  </defs>
+  <rect width="720" height="540" rx="22" fill="url(#bg)"/>
+  <text x="27" y="45" class="title">矩阵相乘时，哪个轴消失了？</text>
+  <text x="28" y="85">读一行，取一列。沿着共同的特征轴，逐项相乘再求和。</text>
+  <rect x="20" y="105" width="680" height="245" rx="18" fill="#fff"/>
+  <g text-anchor="middle">
+    <text x="143" y="145" class="label row">输入　2 × 3</text>
+    <text x="385" y="145" class="label col">权重　3 × 2</text>
+    <text x="600" y="145" class="label result">输出　2 × 2</text>
+    <rect x="53" y="195" width="180" height="104" rx="8" fill="#f1f6fa"/>
+    <rect x="53" y="195" width="180" height="52" rx="8" fill="#d9eaff" stroke="#155ba5" stroke-width="2.5"/>
+    <path class="rule" d="M113 196v103M173 196v103"/>
+    <g class="number">
+      <text class="number row" x="83 143 203" y="231">123</text>
+      <text class="number" x="83 143 203" y="283">456</text>
+    </g>
+    <text x="271" y="256" class="heavy">×</text>
+    <rect x="325" y="169" width="120" height="156" rx="8" fill="#f1f6fa"/>
+    <rect x="385" y="169" width="60" height="156" rx="8" fill="#cdf3e9" stroke="#007766" stroke-width="2.5"/>
+    <path class="rule" d="M325 221H445M325 273H445"/>
+    <text class="number" x="355" y="205">1</text><text class="number col" x="415" y="205">2</text>
+    <text class="number" x="355" y="257">1</text><text class="number col" x="415" y="257">0</text>
+    <text class="number" x="355" y="309">0</text><text class="number col" x="415" y="309">1</text>
+    <text x="487" y="256" class="heavy">=</text>
+    <rect x="540" y="195" width="120" height="104" rx="8" fill="#f1f6fa"/>
+    <path class="rule" d="M540 247h120M600 195v104"/>
+    <rect x="600" y="195" width="60" height="52" rx="8" fill="#ffebcf" stroke="#d9771e" stroke-width="2.5"/>
+    <text class="number" x="570" y="231">3</text><text class="number result" x="630" y="231">5</text>
+    <text class="number" x="570" y="283">9</text><text class="number" x="630" y="283">14</text>
+  </g>
+  <rect x="20" y="366" width="680" height="95" rx="16" fill="white"/>
+  <text x="360" y="403" text-anchor="middle" class="label"><tspan class="row">第 1 行</tspan>　与　<tspan class="col">第 2 列</tspan>　决定　<tspan class="result">第 1 行第 2 格</tspan></text>
+  <text x="360" y="444" text-anchor="middle" class="heavy"><tspan class="row">1</tspan> × <tspan class="col">2</tspan>　＋　<tspan class="row">2</tspan> × <tspan class="col">0</tspan>　＋　<tspan class="row">3</tspan> × <tspan class="col">1</tspan>　＝　<tspan class="result">5</tspan></text>
+  <text x="360" y="507" text-anchor="middle" class="label">保留 2 个位置、2 个输出通道，3 个输入特征被求和。</text>
+</svg>

@@ -1,4 +1,5 @@
 """Check generated HTML references, assets and every CPU lab. Run via npm test."""
+from graphlib import TopologicalSorter
 from html.parser import HTMLParser
 from pathlib import Path
 import json
@@ -7,6 +8,8 @@ import subprocess
 import sys
 from urllib.parse import urlsplit, unquote
 from xml.etree import ElementTree
+from zipfile import ZipFile
+from tempfile import TemporaryDirectory
 
 root = Path(__file__).resolve().parents[1]
 site = root / "dist"
@@ -28,6 +31,55 @@ class Links(HTMLParser):
                 self.links.append(data[key])
 
 
+def check_reading(docs, parsed):
+    prereqs = {}
+    readme = (root / 'README.md').read_text()
+    for doc in docs:
+        assert f'](docs/{doc.name})' in readme, doc
+        src = doc.read_text()
+        intro = src.split('```mermaid')[0]
+        for label in ['30 秒直觉', '核心问题', '先修']:
+            assert intro.count(f'> **{label}**') == 1, doc
+        prior = intro.split('> **先修**')[1]
+        prereqs[doc.name] = re.findall(r'\]\(([\w-]+\.md)\)', prior)
+        assert doc.name.startswith('00-01-') or prereqs[doc.name], doc
+        html = (site / (doc.stem + '.html')).read_text()
+        assert html.count('class="intuition"') == 1, doc
+        assert 'data-limit="1"' in html and 'data-limit="3"' in html, doc
+        assert 'data-depth="1"' in html, doc
+        for tag, level in re.findall(r'<(h[23]) data-depth="(\d)"', html):
+            if tag == 'h2':
+                parent = int(level)
+            else:
+                assert int(level) >= parent, f'Orphaned subsection at reduced depth: {doc}'
+        if doc.name.startswith('06-'):
+            assert '/AIinfra/blob/' in src.split('## 延伸阅读')[-1], doc
+    assert set(TopologicalSorter(prereqs).static_order()) == set(prereqs)
+    for name in ['route', 'glossary', 'gpu', 'challenges']:
+        assert f'{name}.html' in parsed['index.html'].links
+    print(f"Verified reading levels and prerequisites for {len(docs)} lessons")
+
+
+def check_packs(docs, parsed):
+    exercises = json.loads((root / 'challenges/catalog.json').read_text())
+    assert {q['lesson'][:2] for q in exercises} == {doc.name[:2] for doc in docs}
+    for item in exercises:
+        anchor = 'drill-' + item['id']
+        assert anchor in parsed['challenges.html'].ids
+        assert 'challenges.html#' + anchor in parsed[item['lesson'] + '.html'].links
+    # Run the actual downloads in isolation. A missing dependency must not be
+    # silently supplied by another file in the repository.
+    for name, command in [('challenges', ['challenges/check.py', '--reference']),
+                          ('gpu', ['gpu_labs/selfcheck.py'])]:
+        with TemporaryDirectory() as directory, ZipFile(site / (name + '.zip')) as archive:
+            assert name + '.zip' in parsed[name + '.html'].links
+            for key in archive.namelist():
+                assert not Path(key).is_absolute() and '..' not in Path(key).parts
+                assert archive.read(key) == (root / key).read_bytes(), key
+            archive.extractall(directory)
+            subprocess.run([sys.executable, *command], cwd=directory, check=True, timeout=60)
+
+
 def check_site():
     docs = list((root / "docs").glob("*.md"))
     assert docs
@@ -40,6 +92,8 @@ def check_site():
         if page.stem[0].isdigit():
             assert 'class="flow"' in html and "延伸阅读" in html, page
             assert "katex-error" not in html and "FLOW::" not in html, page
+    check_reading(docs, parsed)
+    check_packs(docs, parsed)
     basic = sorted(d for d in docs if not d.name.startswith("09-"))
     exercises = [q for file in sorted((root / "scripts").glob("practice-*.json"))
                  for q in json.loads(file.read_text())]
@@ -80,7 +134,7 @@ def check_site():
         assert "```mermaid" in body and body.count("```") >= 4, doc
         for path in re.findall(r"\]\(([^)]+)\)", body):
             if not urlsplit(path).scheme:
-                assert (doc.parent / path).is_file(), (doc, path)
+                assert (doc.parent / urlsplit(path).path).is_file(), (doc, path)
     assert linked_labs == {file.name for file in (root / "examples").glob("*.py")}
     for page, info in parsed.items():
         for value in info.links:

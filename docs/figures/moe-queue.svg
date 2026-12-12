@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">为什么有空位，仍会丢掉派发？</title>
+  <desc id="desc">专家零到三分别收到七、五、三、一条派发。每位专家最多保留五条。只有专家零超载，丢掉五号和六号词元的派发。</desc>
+  <defs>
+    <style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#e7faf5"/>
+    </linearGradient>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#245cc1" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#007765" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ad4908" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#496782" d="M0 0L10 5L0 10Z"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="540" rx="22" fill="url(#bg)" stroke="none" stroke-width="1"/>
+  <text x="26" y="45" font-size="30" font-weight="700" text-anchor="start" fill="#173353">为什么有空位，仍会丢掉派发？</text>
+  <text x="26" y="81" font-size="21" font-weight="500" text-anchor="start" fill="#496782">8 个词元各选 2 位专家，格子里的数字是词元编号。</text>
+  <rect x="627" y="17" width="67" height="39" rx="16" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="660.5" y="43" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">MoE</text>
+  <rect x="22" y="100" width="676" height="333" rx="17" fill="#fff" stroke="#c9deed" stroke-width="1"/>
+  <text x="297" y="143" font-size="22" font-weight="700" text-anchor="middle" fill="#245cc1">每个专家最多保留 5 条</text>
+  <text x="579" y="143" font-size="22" font-weight="700" text-anchor="middle" fill="#ad4908">超出容量</text>
+  <path d="M487 116L487 394" fill="none" stroke="#ad4908" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <text x="40" y="197" font-size="20" font-weight="700" text-anchor="start" fill="#173353">专家 0</text>
+  <rect x="129" y="166" width="60" height="45" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="159" y="196.55" font-size="23" font-weight="700" text-anchor="middle" fill="#245cc1">0</text>
+  <rect x="200" y="166" width="60" height="45" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="230" y="196.55" font-size="23" font-weight="700" text-anchor="middle" fill="#245cc1">1</text>
+  <rect x="271" y="166" width="60" height="45" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="301" y="196.55" font-size="23" font-weight="700" text-anchor="middle" fill="#245cc1">2</text>
+  <rect x="342" y="166" width="60" height="45" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="372" y="196.55" font-size="23" font-weight="700" text-anchor="middle" fill="#245cc1">3</text>
+  <rect x="413" y="166" width="60" height="45" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="443" y="196.55" font-size="23" font-weight="700" text-anchor="middle" fill="#245cc1">4</text>
+  <rect x="504" y="166" width="60" height="45" rx="10" fill="#ffefd8" stroke="none" stroke-width="1"/>
+  <text x="534" y="196.55" font-size="23" font-weight="700" text-anchor="middle" fill="#ad4908">5</text>
+  <rect x="575" y="166" width="60" height="45" rx="10" fill="#ffefd8" stroke="none" stroke-width="1"/>
+  <text x="605" y="196.55" font-size="23" font-weight="700" text-anchor="middle" fill="#ad4908">6</text>
+  <text x="40" y="256" font-size="20" font-weight="700" text-anchor="start" fill="#173353">专家 1</text>
+  <rect x="129" y="225" width="60" height="45" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="159" y="255.55" font-size="23" font-weight="700" text-anchor="middle" fill="#245cc1">0</text>
+  <rect x="200" y="225" width="60" height="45" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="230" y="255.55" font-size="23" font-weight="700" text-anchor="middle" fill="#245cc1">1</text>
+  <rect x="271" y="225" width="60" height="45" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="301" y="255.55" font-size="23" font-weight="700" text-anchor="middle" fill="#245cc1">2</text>
+  <rect x="342" y="225" width="60" height="45" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="372" y="255.55" font-size="23" font-weight="700" text-anchor="middle" fill="#245cc1">3</text>
+  <rect x="413" y="225" width="60" height="45" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="443" y="255.55" font-size="23" font-weight="700" text-anchor="middle" fill="#245cc1">7</text>
+  <text x="40" y="315" font-size="20" font-weight="700" text-anchor="start" fill="#173353">专家 2</text>
+  <rect x="129" y="284" width="60" height="45" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="159" y="314.55" font-size="23" font-weight="700" text-anchor="middle" fill="#245cc1">4</text>
+  <rect x="200" y="284" width="60" height="45" rx="10" fill="#dcf6ef" stroke="none" stroke-width="1"/>
+  <text x="230" y="314.55" font-size="23" font-weight="700" text-anchor="middle" fill="#007765">5</text>
+  <rect x="271" y="284" width="60" height="45" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="301" y="314.55" font-size="23" font-weight="700" text-anchor="middle" fill="#245cc1">7</text>
+  <rect x="342" y="284" width="60" height="45" rx="10" fill="#f9fbff" stroke="#cdddea" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="413" y="284" width="60" height="45" rx="10" fill="#f9fbff" stroke="#cdddea" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="40" y="374" font-size="20" font-weight="700" text-anchor="start" fill="#173353">专家 3</text>
+  <rect x="129" y="343" width="60" height="45" rx="10" fill="#dcf6ef" stroke="none" stroke-width="1"/>
+  <text x="159" y="373.55" font-size="23" font-weight="700" text-anchor="middle" fill="#007765">6</text>
+  <rect x="200" y="343" width="60" height="45" rx="10" fill="#f9fbff" stroke="#cdddea" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="271" y="343" width="60" height="45" rx="10" fill="#f9fbff" stroke="#cdddea" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="342" y="343" width="60" height="45" rx="10" fill="#f9fbff" stroke="#cdddea" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="413" y="343" width="60" height="45" rx="10" fill="#f9fbff" stroke="#cdddea" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="360" y="418" font-size="20" font-weight="600" text-anchor="middle" fill="#007765">5 号和 6 号的第二次派发，分别被专家 2 和 3 保留。</text>
+  <rect x="22" y="447" width="676" height="74" rx="14" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="360" y="477" font-size="22" font-weight="700" text-anchor="middle" fill="#173353">16 条派发丢了 2 条，8 个词元中有 2 个受影响</text>
+  <text x="360" y="506" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">丢弃率是 12.5%。按词元计数，四分之一的词元少了一份输出。</text>
+</svg>

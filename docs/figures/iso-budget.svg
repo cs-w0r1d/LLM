@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">五天算力，能训练多大的模型？</title>
+  <desc id="desc">横轴为十亿参数，纵轴为十亿训练词元。预算固定时两者成反比。每个参数配二十个词元时，约为十八点五九亿参数与三百七十一点八亿词元。</desc>
+  <defs>
+    <style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#e7faf5"/>
+    </linearGradient>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#245cc1" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#007765" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ad4908" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#496782" d="M0 0L10 5L0 10Z"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="540" rx="22" fill="url(#bg)" stroke="none" stroke-width="1"/>
+  <text x="26" y="45" font-size="30" font-weight="700" text-anchor="start" fill="#173353">五天算力，能训练多大的模型？</text>
+  <text x="26" y="81" font-size="21" font-weight="500" text-anchor="start" fill="#496782">用 6ND 估算训练量。曲线上每一点都花完同一份预算。</text>
+  <rect x="575" y="17" width="119" height="39" rx="16" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="634.5" y="43" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">Scaling</text>
+  <rect x="22" y="100" width="676" height="333" rx="17" fill="#fff" stroke="#c9deed" stroke-width="1"/>
+  <rect x="110" y="229" width="309" height="137" rx="0" fill="#dcf6ef" stroke="none" stroke-width="1"/>
+  <text x="41" y="132" font-size="20" font-weight="700" text-anchor="start" fill="#173353">训练词元 D（十亿）</text>
+  <text x="667" y="132" font-size="21" font-weight="700" text-anchor="end" fill="#007765">D/N 表示每个参数配多少词元</text>
+  <path d="M110 173L328 173" fill="none" stroke="#245cc1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M328 173L328 366" fill="none" stroke="#245cc1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <text x="96" y="180" font-size="20" font-weight="600" text-anchor="end" fill="#245cc1">52.58</text>
+  <text x="328" y="393" font-size="20" font-weight="600" text-anchor="middle" fill="#245cc1">1.315</text>
+  <path d="M110 229L419 229" fill="none" stroke="#007765" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M419 229L419 366" fill="none" stroke="#007765" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <text x="96" y="236" font-size="20" font-weight="600" text-anchor="end" fill="#007765">37.18</text>
+  <text x="419" y="393" font-size="20" font-weight="600" text-anchor="middle" fill="#007765">1.859</text>
+  <path d="M110 269L546 269" fill="none" stroke="#ad4908" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M546 269L546 366" fill="none" stroke="#ad4908" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <text x="96" y="276" font-size="20" font-weight="600" text-anchor="end" fill="#ad4908">26.29</text>
+  <text x="546" y="393" font-size="20" font-weight="600" text-anchor="middle" fill="#ad4908">2.629</text>
+  <path d="M110 366L110 147" fill="none" stroke="#496782" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr3)"/>
+  <path d="M110 366L674 366" fill="none" stroke="#496782" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr3)"/>
+  <text x="99" y="389" font-size="19" font-weight="500" text-anchor="end" fill="#496782">0</text>
+  <text x="667" y="420" font-size="20" font-weight="700" text-anchor="end" fill="#173353">参数量 N（十亿）</text>
+  <path d="M302.6 146.7L305.9 150.4L309.2 154.0L312.5 157.5L315.8 160.9L319.2 164.1L322.5 167.3L325.8 170.3L329.1 173.3L332.4 176.2L335.8 179.0L339.1 181.7L342.4 184.3L345.7 186.9L349.0 189.4L352.4 191.8L355.7 194.1L359.0 196.4L362.3 198.7L365.6 200.8L369.0 202.9L372.3 205.0L375.6 207.0L378.9 209.0L382.2 210.9L385.6 212.8L388.9 214.6L392.2 216.4L395.5 218.1L398.8 219.8L402.2 221.5L405.5 223.1L408.8 224.7L412.1 226.2L415.4 227.8L418.8 229.2L422.1 230.7L425.4 232.1L428.7 233.5L432.0 234.9L435.4 236.2L438.7 237.5L442.0 238.8L445.3 240.1L448.6 241.3L452.0 242.5L455.3 243.7L458.6 244.9L461.9 246.0L465.2 247.1L468.6 248.2L471.9 249.3L475.2 250.4L478.5 251.4L481.8 252.4L485.2 253.5L488.5 254.4L491.8 255.4L495.1 256.4L498.4 257.3L501.8 258.2L505.1 259.1L508.4 260.0L511.7 260.9L515.0 261.8L518.4 262.6L521.7 263.4L525.0 264.3L528.3 265.1L531.6 265.9L535.0 266.6L538.3 267.4L541.6 268.2L544.9 268.9L548.2 269.7L551.6 270.4L554.9 271.1L558.2 271.8L561.5 272.5L564.8 273.2L568.2 273.8L571.5 274.5L574.8 275.2L578.1 275.8L581.4 276.4L584.8 277.1L588.1 277.7L591.4 278.3L594.7 278.9L598.0 279.5L601.4 280.1L604.7 280.6L608.0 281.2L611.3 281.8L614.6 282.3L618.0 282.9L621.3 283.4L624.6 283.9L627.9 284.5L631.2 285.0L634.6 285.5L637.9 286.0L641.2 286.5L644.5 287.0L647.8 287.5L651.2 288.0L654.5 288.5L657.8 288.9" fill="none" stroke="#173353" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="328" cy="173" r="7.5" fill="#245cc1" stroke="#fff" stroke-width="2"/>
+  <text x="344" y="169" font-size="20" font-weight="700" text-anchor="start" fill="#245cc1">D/N = 40</text>
+  <circle cx="419" cy="229" r="7.5" fill="#007765" stroke="#fff" stroke-width="2"/>
+  <text x="435" y="225" font-size="20" font-weight="700" text-anchor="start" fill="#007765">D/N = 20</text>
+  <circle cx="546" cy="269" r="7.5" fill="#ad4908" stroke="#fff" stroke-width="2"/>
+  <text x="562" y="265" font-size="20" font-weight="700" text-anchor="start" fill="#ad4908">D/N = 10</text>
+  <text x="213" y="300" font-size="20" font-weight="700" text-anchor="middle" fill="#007765">矩形面积</text>
+  <text x="213" y="331" font-size="19" font-weight="500" text-anchor="middle" fill="#007765">N × D ≈ 69.12</text>
+  <rect x="22" y="447" width="676" height="74" rx="14" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="360" y="477" font-size="22" font-weight="700" text-anchor="middle" fill="#173353">从左到右，参数量翻倍，能读的词元就减半</text>
+  <text x="360" y="506" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">三种搭配都符合预算。哪种效果好，还要用验证集比较。</text>
+</svg>

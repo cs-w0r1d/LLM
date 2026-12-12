@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">4096 个位置，能给证据留多少？</title>
+  <desc id="desc">必选输入占 1856，预留工具 512 和生成 768，证据有 960。表值与脚注共需 900 个位置。工具预留提高到 640 时只剩 832，短缺 68。命中前缀缓存仍占用上下文窗口。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#edf5ff"/><stop offset="1" stop-color="#e2f6f0"/></linearGradient>
+    <style>
+      text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#183750;font-size:22px}
+      .title{font-weight:700;font-size:30px}.strong{font-weight:700;font-size:23px}
+      .dark{fill:white;font-size:21px;text-anchor:middle;font-weight:700}
+      .num{font-weight:700;text-anchor:middle}.tip{font-size:20px;fill:#39586b}
+      .good{fill:#05695e;font-weight:700}.bad{fill:#a13e12;font-weight:700}
+    </style>
+  </defs>
+  <rect width="720" height="540" rx="22" fill="url(#bg)"/>
+  <text x="28" y="48" class="title">4096 个位置，能给证据留多少？</text>
+  <text x="28" y="83" class="tip">按完整消息计算词元数，先为接下来的两步留空间。</text>
+  <rect x="28" y="106" width="296" height="68" rx="8" fill="#3059a7"/>
+  <rect x="326" y="106" width="151" height="68" rx="8" fill="#087b71"/>
+  <rect x="479" y="106" width="81" height="68" rx="8" fill="#724b9e"/>
+  <rect x="562" y="106" width="130" height="68" rx="8" fill="#94621c"/>
+  <g class="dark">
+    <text x="176" y="133" class="dark">必选输入</text><text x="176" y="161" class="dark">1856</text>
+    <text x="402" y="133" class="dark">证据</text><text x="402" y="161" class="dark">960</text>
+    <text x="520" y="133" class="dark">工具</text><text x="520" y="161" class="dark">512</text>
+    <text x="627" y="133" class="dark">生成</text><text x="627" y="161" class="dark">768</text>
+  </g>
+  <path d="M326 178 L28 214 H692 L477 178 Z" fill="#129982" opacity=".14"/>
+  <rect x="28" y="212" width="664" height="244" rx="13" fill="#fff"/>
+  <text x="49" y="250" class="strong">放大看证据区</text>
+  <text x="253" y="250">表值 A 需 600，脚注 C 需 300</text>
+  <text x="49" y="293" class="good">可用 960</text>
+  <path d="M177 278h490v46H177z" fill="#ebf4f6"/>
+  <path d="M177 278h306v46H177z" fill="#a9e8d7"/><path d="M483 278h153v46H483z" fill="#bee1f8"/>
+  <text x="330" y="309" class="num">A</text><text x="560" y="309" class="num">C</text>
+  <text x="49" y="323" class="good">还剩 60</text>
+  <text x="49" y="365" class="tip">工具预留增加 128，证据区跟着缩短。</text>
+  <text x="49" y="404" class="bad">可用 832</text><text x="49" y="434" class="bad">还差 68</text>
+  <path d="M177 389h306v46H177z" fill="#a9e8d7"/><path d="M483 389h119v46H483z" fill="#bee1f8"/>
+  <path d="M602 389h34v46h-34z" fill="#fddac9" stroke="#bf5628" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M602 379v64" stroke="#933916" stroke-width="3"/>
+  <text x="330" y="420" class="num">A</text><text x="542" y="420" class="num">C</text>
+  <text x="28" y="493" class="strong">如果 A、C 缺一不可，就要先腾出 68 个位置。</text>
+  <text x="28" y="524" class="tip">前缀缓存能省去部分重复计算，已缓存的输入仍占窗口。</text>
+</svg>

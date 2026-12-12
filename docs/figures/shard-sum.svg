@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">求完和，每张卡留下哪一半？</title>
+  <desc id="desc">第一张卡的四个梯度分量为一、三、五、七，第二张为三、五、七、九。按坐标相加，前两个和四、八分给卡零，后两个和十二、十六分给卡一。两卡各自除以二即得到平均梯度分片。</desc>
+  <defs>
+    <style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#e7faf5"/>
+    </linearGradient>
+    <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#245cc1" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#007765" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ad4908" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#496782" d="M0 0L10 5L0 10Z"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="540" rx="22" fill="url(#bg)" stroke="none" stroke-width="1"/>
+  <text x="26" y="45" font-size="30" font-weight="700" text-anchor="start" fill="#173353">求完和，每张卡留下哪一半？</text>
+  <text x="26" y="81" font-size="21" font-weight="500" text-anchor="start" fill="#496782">两张卡对同一组参数算梯度。沿着一列追踪一个坐标。</text>
+  <rect x="614" y="17" width="80" height="39" rx="16" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="654" y="43" font-size="20" font-weight="700" text-anchor="middle" fill="#245cc1">ZeRO</text>
+  <rect x="22" y="100" width="676" height="333" rx="17" fill="#fff" stroke="#c9deed" stroke-width="1"/>
+  <rect x="203" y="121" width="88" height="43" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="247" y="150.55" font-size="23" font-weight="700" text-anchor="middle" fill="#245cc1">1</text>
+  <rect x="203" y="177" width="88" height="43" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="247" y="206.55" font-size="23" font-weight="700" text-anchor="middle" fill="#245cc1">3</text>
+  <path d="M247 227L247 253" fill="none" stroke="#245cc1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr0)"/>
+  <rect x="203" y="263" width="88" height="43" rx="10" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <text x="247" y="292.55" font-size="23" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+  <rect x="309" y="121" width="88" height="43" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="353" y="150.55" font-size="23" font-weight="700" text-anchor="middle" fill="#245cc1">3</text>
+  <rect x="309" y="177" width="88" height="43" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="353" y="206.55" font-size="23" font-weight="700" text-anchor="middle" fill="#245cc1">5</text>
+  <path d="M353 227L353 253" fill="none" stroke="#245cc1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr0)"/>
+  <rect x="309" y="263" width="88" height="43" rx="10" fill="#245cc1" stroke="none" stroke-width="1"/>
+  <text x="353" y="292.55" font-size="23" font-weight="700" text-anchor="middle" fill="#fff">8</text>
+  <rect x="447" y="121" width="88" height="43" rx="10" fill="#dcf6ef" stroke="none" stroke-width="1"/>
+  <text x="491" y="150.55" font-size="23" font-weight="700" text-anchor="middle" fill="#007765">5</text>
+  <rect x="447" y="177" width="88" height="43" rx="10" fill="#dcf6ef" stroke="none" stroke-width="1"/>
+  <text x="491" y="206.55" font-size="23" font-weight="700" text-anchor="middle" fill="#007765">7</text>
+  <path d="M491 227L491 253" fill="none" stroke="#007765" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr1)"/>
+  <rect x="447" y="263" width="88" height="43" rx="10" fill="#007765" stroke="none" stroke-width="1"/>
+  <text x="491" y="292.55" font-size="23" font-weight="700" text-anchor="middle" fill="#fff">12</text>
+  <rect x="553" y="121" width="88" height="43" rx="10" fill="#dcf6ef" stroke="none" stroke-width="1"/>
+  <text x="597" y="150.55" font-size="23" font-weight="700" text-anchor="middle" fill="#007765">7</text>
+  <rect x="553" y="177" width="88" height="43" rx="10" fill="#dcf6ef" stroke="none" stroke-width="1"/>
+  <text x="597" y="206.55" font-size="23" font-weight="700" text-anchor="middle" fill="#007765">9</text>
+  <path d="M597 227L597 253" fill="none" stroke="#007765" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr1)"/>
+  <rect x="553" y="263" width="88" height="43" rx="10" fill="#007765" stroke="none" stroke-width="1"/>
+  <text x="597" y="292.55" font-size="23" font-weight="700" text-anchor="middle" fill="#fff">16</text>
+  <text x="45" y="150" font-size="21" font-weight="700" text-anchor="start" fill="#173353">卡 0 的梯度</text>
+  <text x="45" y="206" font-size="21" font-weight="700" text-anchor="start" fill="#173353">卡 1 的梯度</text>
+  <text x="45" y="270" font-size="21" font-weight="700" text-anchor="start" fill="#173353">按列求和</text>
+  <text x="45" y="300" font-size="21" font-weight="700" text-anchor="start" fill="#173353">分给两张卡</text>
+  <path d="M422 117L422 415" fill="none" stroke="#cdddea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M300 314L300 352" fill="none" stroke="#245cc1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr0)"/>
+  <text x="312" y="340" font-size="20" font-weight="700" text-anchor="start" fill="#245cc1">÷ 2</text>
+  <rect x="190" y="361" width="220" height="51" rx="10" fill="#e9f1ff" stroke="none" stroke-width="1"/>
+  <text x="300" y="393.85" font-size="21" font-weight="700" text-anchor="middle" fill="#245cc1">卡 0 留下 2、4</text>
+  <path d="M544 314L544 352" fill="none" stroke="#007765" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr1)"/>
+  <text x="556" y="340" font-size="20" font-weight="700" text-anchor="start" fill="#007765">÷ 2</text>
+  <rect x="434" y="361" width="220" height="51" rx="10" fill="#dcf6ef" stroke="none" stroke-width="1"/>
+  <text x="544" y="393.85" font-size="21" font-weight="700" text-anchor="middle" fill="#007765">卡 1 留下 6、8</text>
+  <text x="45" y="394" font-size="21" font-weight="700" text-anchor="start" fill="#173353">平均梯度</text>
+  <rect x="22" y="447" width="676" height="74" rx="14" fill="#fff" stroke="none" stroke-width="1"/>
+  <text x="360" y="477" font-size="22" font-weight="700" text-anchor="middle" fill="#173353">Reduce-Scatter 先按坐标求和，结果分片保留</text>
+  <text x="360" y="506" font-size="19" font-weight="500" text-anchor="middle" fill="#496782">本例两卡权重相同，各自除以 2。每张卡只需更新自己那一半。</text>
+</svg>

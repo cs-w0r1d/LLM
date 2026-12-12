@@ -1,14 +1,22 @@
 # LLM Atlas · 大模型知识库
 
-从一个词元的梯度，读到一个模型的训练与上线。全中文讲义，配套公式推导、论文导读、Mermaid 流程图与独立的 Python 数值实验。
+从读懂一张成绩表，走到模型的训练与上线。全中文讲义，配套公式推导、论文导读、Mermaid 流程图与独立的 Python 数值实验。
 
-**9 个模块 · 74 篇讲义 · 74 道互动自测 · 25 张知识图解 · 281 个资料链接 · 73 个 CPU 实验**
+**10 个模块 · 85 篇讲义 · 85 道互动自测 · 42 张图解 · 355 个讲义资料链接 · 84 个 CPU 实验**
 
-**[看图入门](https://cs-w0r1d.github.io/LLM/figures.html)** · [下载 25 页图解手册 PDF](https://cs-w0r1d.github.io/LLM/LLM-Atlas.pdf) · [查看原图](docs/figures/)
+**[看图入门](https://cs-w0r1d.github.io/LLM/figures.html)** · [下载 42 页图解手册 PDF](https://cs-w0r1d.github.io/LLM/LLM-Atlas.pdf) · [查看原图](docs/figures/)
 
 **[在线阅读 LLM Atlas](https://cs-w0r1d.github.io/LLM/)** · [论文精读与实验](https://cs-w0r1d.github.io/LLM/research.html) · [论文索引](https://cs-w0r1d.github.io/LLM/papers.html) · [代码实验](https://cs-w0r1d.github.io/LLM/labs.html) · [学习路线](https://cs-w0r1d.github.io/LLM/path.html)
 
 [CS336 八周实践](https://cs-w0r1d.github.io/LLM/08-01-cs336.html) · [逐章自测与复习](https://cs-w0r1d.github.io/LLM/practice.html) · [训练第一个 Transformer](docs/08-02-training.md) · [通义千问案例](docs/07-07-qwen.md) · [代码目录](examples/)
+
+## 按自己的基础开始
+
+- **第一次接触张量**　从[一份成绩单](docs/00-01-tensors.md)学会读形状，用[概率与信息量](docs/00-03-probability.md)理解模型为什么会因猜错一个词受到不同程度的惩罚。
+- **按层次阅读**　每篇开头有生活类比、核心问题和先修清单。网页版选“只看直觉”先读主干，选“加入推导”展开数学与源码，选“完整讲义”再看工程反例和排障。浏览器会记住选择。图册链接会自动展开对应讲解。
+- **边写边验证**　[算法填空](challenges/README.md)覆盖 00–09 模块，从 BPE、RoPE、GQA 写到在线 softmax 和分页分配器。每题有模板、提示、单元测试与独立参考解。可在[网页下载整包](https://cs-w0r1d.github.io/LLM/challenges.html)。
+- **准备做项目**　[GPU 选修实验](gpu_labs/README.md)介绍 Triton 与 Nsight、双卡 FSDP2 与 Kineto、vLLM 开环压测及检索、QLoRA 微调与 GRPO、量化前后的任务评测。选修依赖单独安装。当前验证范围见实验说明，未报告 GPU 性能数据。
+- **两库联学**　按[十二周路线](guides/route.md)在 LLM 学原理，在 [AIinfra](https://github.com/cs-w0r1d/AIinfra) 追源码与工程问题。对不上数字时先查[术语与符号表](guides/glossary.md)，特别留意张量轴、GB 与 GiB、GRPO 方差分母。
 
 ## 怎样把一篇讲义学透？
 
@@ -48,19 +56,22 @@
 
 - **直接阅读**　点击下方目录，在 GitHub 内查看讲义、公式和流程图。
 - **离线阅读**　下载 [gh-pages 分支的静态站点压缩包](https://github.com/cs-w0r1d/LLM/archive/refs/heads/gh-pages.zip)，解压后在包含 `index.html` 的目录运行 `python3 -m http.server 3000 --bind 127.0.0.1`，用浏览器访问本机 3000 端口。可用全文搜索、论文筛选、代码下载和预算计算器。阅读进度由浏览器本地保存。
-- **运行实验**　使用 Python 3.10+ 和 NumPy。实验使用合成数据或小型算例，无需 GPU、模型权重或 API 密钥。文中的 PyTorch 片段和伪代码用于解释算法，独立脚本位于 `examples/`。
+- **运行 CPU 实验**　使用 Python 3.10+ 和 NumPy。实验使用合成数据或小型算例，无需 GPU、模型权重或 API 密钥。文中的 PyTorch 片段和伪代码用于解释算法，独立脚本位于 `examples/`。
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 python3 examples/08_train.py
+python3 challenges/check.py --list
+python3 challenges/check.py 02-bpe --reference
 ```
 
 ## 学习地图
 
 ```mermaid
 flowchart TD
+ Z["00 数学与张量编程"] --> A
  A["01 模型基础与架构"] --> B["02 预训练"]
  A --> D["04 视觉与多模态"]
  B --> C["03 后训练与强化学习"]
@@ -73,9 +84,16 @@ flowchart TD
  H --> I["09 论文精读与实验"]
  classDef intro fill:#e1ecff,stroke:#3461cd,color:#163d88
  classDef lab fill:#d9f6f1,stroke:#11887c,color:#075d56
- class A,B,C intro
+ class Z,A,B,C intro
  class G,H lab
 ```
+
+### 00 · 数学与张量编程
+
+- [01　张量编程入门：给每个轴起个名字](docs/00-01-tensors.md)
+- [02　反向传播之前：从一条斜率读到矩阵梯度](docs/00-02-calculus.md)
+- [03　概率与信息量：猜对一个词到底省了多少](docs/00-03-probability.md)
+- [04　几何速查：从矩阵拉伸到概率流](docs/00-04-geometry.md)
 
 ### 01 · 模型基础与架构
 
@@ -88,6 +106,7 @@ flowchart TD
 - [07　混合专家 MoE 的路由与负载均衡](docs/01-07-moe.md)
 - [08　从线性递推到选择性状态空间模型](docs/01-08-ssm.md)
 - [09　从温度采样到结构化输出](docs/01-09-decoding.md)
+- [10　长上下文，能装下的资料有多少真的用上了](docs/01-10-long-context.md)
 
 ### 02 · 预训练
 
@@ -110,6 +129,8 @@ flowchart TD
 - [06　DPO 与离线偏好优化](docs/03-06-dpo.md)
 - [07　GRPO、可验证奖励与 DeepSeek-R1](docs/03-07-grpo.md)
 - [08　推理蒸馏与测试时计算](docs/03-08-distillation.md)
+- [09　结果奖励、过程监督与开放任务评分](docs/03-09-rewards.md)
+- [10　合成数据的自我改进与盲区审计](docs/03-10-synthetic.md)
 
 ### 04 · 视觉与多模态
 
@@ -152,6 +173,10 @@ flowchart TD
 - [06　幻觉、概率校准与安全评测](docs/07-06-trust.md)
 - [07　通义千问案例：从模型报告到推理配置](docs/07-07-qwen.md)
 - [08　前沿精读：稀疏计算、稀疏注意力与条件记忆](docs/07-08-sparsity.md)
+- [09　上下文工程：怎样在有限窗口里保留有效信息](docs/07-09-context.md)
+- [10　多智能体编排：谁做决定，谁交接，谁核验](docs/07-10-orchestration.md)
+- [11　智能体安全：从指令来源到可复核的行为评测](docs/07-11-safety.md)
+- [12　进阶 RAG：从表格切分到多步检索与 GraphRAG](docs/07-12-advanced-rag.md)
 
 ### 08 · 课程与综合实践
 
@@ -201,7 +226,7 @@ npm test
 npm start
 ```
 
-- `npm test` 生成静态站点并核验 Markdown、HTML、站内链接与插图，随后在子进程中逐个运行 CPU 实验。它还会检查自测题和精读入口，不请求外部论文网站。
+- `npm test` 生成静态站点并核验 Markdown、HTML、站内链接与插图，随后在子进程中逐个运行 CPU 实验。它还会核对先修关系、阅读层级、自测题和下载包，测试填空题参考解并运行 GPU 选修的离线自检。无需安装 GPU 依赖或访问外部论文网站。
 - `npm start` 重新生成 `dist/`，并用 Python 静态服务器监听 3000 端口。资源随站点分发，阅读时无需 CDN。
 - 修改图解或问答后，可运行 `npm run build && python3 scripts/handbook.py && npm run build` 重新生成 `web/LLM-Atlas.pdf` 并同步到站点。仅导出手册需要 Python Playwright、Chromium 和中文字体。网页图解及参考答案在 `scripts/figures.js` 中维护。
 - 维护者提交源码后可运行 `npm run deploy`。脚本再次测试，以独立 Git 索引将构建结果推送至 `gh-pages` 分支，无强制推送。若需公开网页，在 GitHub 的 Settings → Pages 选择 Deploy from a branch → gh-pages → / (root)。
