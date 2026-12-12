@@ -52,6 +52,16 @@ def check_site():
         assert f"../examples/{lab}" in unit.read_text(), unit
         assert unit.stem + ".html#quiz" in parsed["research.html"].links
     print(f"Verified {len(units)} guided studies and quizzes")
+    figures = [item for item in (site / "figures").iterdir() if item.is_file()]
+    gallery = parsed["figures.html"]
+    assert figures and "LLM-Atlas.pdf" in gallery.links
+    with (site / "LLM-Atlas.pdf").open("rb") as pdf:
+        assert pdf.read(5) == b"%PDF-"
+    for item in figures:
+        assert item.relative_to(site).as_posix() in gallery.links, item
+        assert "fig-" + item.stem in gallery.ids, item
+        assert any(link.endswith(".html#img-" + item.stem) for link in gallery.links), item
+    print(f"Verified {len(figures)} illustrations, lesson links and PDF availability")
     for doc in docs:
         assert doc.stem + ".html" in parsed
         body = doc.read_text()

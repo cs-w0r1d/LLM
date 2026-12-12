@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import MarkdownIt from 'markdown-it'
 import { katex } from '@mdit/plugin-katex'
 import hljs from 'highlight.js'
+import {illustrationBook} from './figures.js'
 import {studies} from './studies.js'
 import {figure} from './diagram.js'
 
@@ -52,7 +53,7 @@ const labs=fs.readdirSync('examples').filter(n=>n.endsWith('.py')).sort()
 const icon=(path,size=22)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`
 const search=icon('M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',18)
 const github='https://github.com/cs-w0r1d/LLM'
-const links=[['index.html','知识地图'],['papers.html','论文索引'],['labs.html','代码实验'],['path.html','学习路线'],['research.html','论文精读']]
+const links=[['index.html','知识地图'],['papers.html','论文索引'],['labs.html','代码实验'],['path.html','学习路线'],['research.html','论文精读'],['figures.html','图解']]
 function shell(title,body,tab=0){
   return `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · LLM Atlas</title>
 <link rel="icon" href="logo.svg"><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="code.css"><link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="app.js"></script></head>
@@ -65,6 +66,16 @@ function shell(title,body,tab=0){
 const list=items=>items.map(p=>`<a href="${p.url}"><small>${p.num}</small>${esc(p.title)}</a>`).join('')
 const toc=ch=>chapters.map(([t],i)=>`<details ${ch===i?'open':''}><summary>${pad(i+1)}　${t}</summary>${list(group(i))}</details>`).join('')
 const flow=nodes=>`<figure class="flow"><figcaption>PROCESS　/　流程图</figcaption><ol>${nodes.map((n,i)=>`<li><b>${pad(i+1)}</b>${esc(n.trim())}</li>`).join('')}</ol></figure>`
+const book=illustrationBook(pages,esc)
+write('figures.html',shell('大模型图解',book.body,5))
+md.renderer.rules.image=(tokens,i,opts,env,self)=>{
+  const t=tokens[i]
+  const src=t.attrGet('src')
+  const item=book.cards.find(c=>c.src===src)
+  if(!item)throw Error('Missing gallery entry for '+src)
+  const safe=esc(src)
+  return `<a class="enlarge" id="img-${item.id}" href="${safe}" aria-label="放大查看：${esc(item.title)}"><img src="${safe}" alt="${esc(item.alt)}"></a><span class="img-actions"><a href="figures.html#fig-${item.id}">图解集 ↗</a><a href="${safe}" download>下载原图 ↓</a></span>`
+}
 const study=studies(pages,list,esc)
 write('research.html',shell('论文精读与实验',study.hub,4))
 for(const p of pages){
@@ -118,10 +129,10 @@ write('path.html',shell('学习路线',intro('STUDY PATHS','学习路线','根�
  ['多模态与视觉生成','对比图文表征，再沿着噪声与速度场学习图像和视频生成。',[3,4]],
  ['系统工程','用预算约束检验模型选择，再优化训练吞吐、首字延时与尾延时。',[5]]
 ].map(([t,d,arr],i)=>`<section class="entry path"><small>PATH 0${i+1}</small><h2>${t}</h2><p>${d}</p>${list(arr.flatMap(group))}</section>`).join(''),3))
-write('search.js','window.indexData='+JSON.stringify([...pages.map(p=>({title:p.title,url:p.url,desc:p.desc,body:p.raw})),...snippets]))
+write('search.js','window.indexData='+JSON.stringify([...pages.map(p=>({title:p.title,url:p.url,desc:p.desc,body:p.raw})),...snippets,...book.cards.map(c=>({title:'图解 · '+c.title,url:'figures.html#fig-'+c.id,desc:c.hint,body:c.hint+c.alt+c.page.title}))]))
 write('index.html',shell('大模型知识库',`<section class="hero"><div><div class="kicker"><i></i> LARGE LANGUAGE MODELS</div>
 <h1>大模型知识库</h1><p>从 Transformer 的第一行代码，到千亿参数的训练与推理。<br>沿着论文、图解和实验，系统学习大模型。</p>
-<div class="actions"><a class="primary" href="${pages[0].url}">开始学习　→</a><a href="path.html">选择学习路线</a></div></div>
+<div class="actions"><a class="primary" href="${pages[0].url}">开始学习　→</a><a href="path.html">选择学习路线</a><a href="figures.html">看图入门</a></div></div>
 <img src="layers.svg" alt="词元、特征和注意力矩阵分层示意图"></section>
 <div class="sectionhead"><h2>知识地图</h2><span>${pages.length} 篇讲义　/　${papers.size} 份资料　/　${labs.length} 个实验</span></div>
 ${banner}<div class="grid">${chapters.slice(0,8).map(([t,en,d,path],i)=>`<a class="card c${i}" href="#ch${i}"><div class="cardtop"><span>${icon(path,25)}</span><small>MODULE　${pad(i+1)}</small></div><h3>${t}</h3><p>${d}</p><div class="cardfoot">${group(i).length} 篇讲义 <strong>→</strong></div></a>`).join('')}</div>

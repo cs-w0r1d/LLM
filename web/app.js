@@ -33,7 +33,7 @@ query.onkeydown=e=>{
 }
 results.onclick=()=>modal.close()
 document.addEventListener('keydown',e=>{
-  if(e.key==='/'&&!modal.open&&!e.target.matches('input,textarea')){
+  if(e.key==='/'&&!$('dialog[open]')&&!e.target.matches('input,textarea')){
     e.preventDefault();$('#search').click()
   }
 })
@@ -163,4 +163,69 @@ if($('#review')){
     for(const id of ids)passed.add(id)
   }catch{} refresh()})
   refresh()
+}
+
+const pictures=all('.enlarge')
+if(pictures.length){
+  function chooseTopic(topic){
+    all('[data-topic]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.topic===topic))
+    all('.picture-card').forEach(card=>card.hidden=topic!=='all'&&card.dataset.group!==topic)
+    if(location.hash.startsWith('#fig-')&&document.getElementById(location.hash.slice(1))?.hidden){
+      history.replaceState(null,'',location.pathname+location.search)
+    }
+  }
+  all('[data-topic]').forEach(btn=>btn.onclick=()=>chooseTopic(btn.dataset.topic))
+  function showTarget(){
+    if(!location.hash.startsWith('#fig-'))return
+    const card=document.getElementById(location.hash.slice(1))
+    if(card?.hidden){chooseTopic('all');card.scrollIntoView()}
+  }
+  addEventListener('hashchange',showTarget)
+  const viewer=document.createElement('dialog')
+  viewer.className='viewer'
+  viewer.setAttribute('aria-label','查看知识讲解图')
+  viewer.innerHTML=`<div class="viewbar"><span aria-live="polite"></span><button class="magnify">放大</button>
+    <a download>下载</a><button class="dismiss" aria-label="关闭图片">关闭 ×</button></div>
+    <div class="viewport"><img alt=""></div><div class="viewfoot">
+    <button aria-label="上一张">←</button><p></p><button aria-label="下一张">→</button></div>`
+  document.body.append(viewer)
+  const viewport=viewer.querySelector('.viewport')
+  const image=viewer.querySelector('img')
+  const magnify=viewer.querySelector('.magnify')
+  const [prev,next]=viewer.querySelectorAll('.viewfoot button')
+  let which,visible
+  function zoom(big){
+    viewport.classList.toggle('big',big)
+    magnify.textContent=big?'适应':'放大'
+    viewport.scrollTo(0,0)
+  }
+  function display(i){
+    which=(i+visible.length)%visible.length
+    const link=visible[which]
+    const alt=link.querySelector('img').alt
+    image.alt=alt
+    image.src=link.href
+    viewer.querySelector('a').href=link.href
+    viewer.querySelector('.viewbar span').textContent=(which+1)+' / '+visible.length
+    viewer.querySelector('p').textContent=link.closest('.picture-card')?.querySelector('p').textContent||alt
+    prev.hidden=next.hidden=visible.length<2
+    zoom(false)
+  }
+  for(const link of pictures)link.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+    e.preventDefault()
+    visible=pictures.filter(a=>!a.closest('[hidden]'))
+    display(visible.indexOf(link))
+    viewer.showModal()
+  }
+  prev.onclick=()=>display(which-1)
+  next.onclick=()=>display(which+1)
+  viewer.querySelector('.dismiss').onclick=()=>viewer.close()
+  magnify.onclick=image.onclick=()=>zoom(!viewport.classList.contains('big'))
+  viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+  viewer.onkeydown=e=>{
+    if(viewport.classList.contains('big')||visible.length<2)return
+    if(e.key==='ArrowRight')next.click()
+    if(e.key==='ArrowLeft')prev.click()
+  }
 }

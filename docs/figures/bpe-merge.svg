@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 540" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">BPE 怎样把 lower 从五个符号压到三个</title>
+  <desc id="desc">在 low、low、lower 中，lo 和 ow 各出现三次，we 和 er 各出现一次。并列时先合并 l 和 o，编号为 256。重新计数后合并 lo 和 w，编号为 257。最后 lower 对应 257、101、114。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eef6ff"/><stop offset="1" stop-color="#dff7f2"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10 2 5Z" fill="#bd5614"/>
+    </marker>
+    <rect id="key" x="-19" y="-21" width="38" height="42" rx="8"/>
+    <rect id="tile" x="-28" y="-24" width="56" height="48" rx="10"/>
+    <style>
+      text {font:500 22px "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#173b56}
+      .head {font-size:30px;font-weight:750}
+      .label {font-weight:700;font-size:23px}
+      .mono {font:700 29px "DejaVu Sans Mono",monospace;text-anchor:middle}
+      .small {font-size:24px;font-weight:650}
+      .pair {fill:#ffe4cb;stroke:#dd792d;stroke-width:1.6}
+      .other {fill:white;stroke:#9cbfda;stroke-width:1.6}
+      .letter {fill:#1b5685}
+      .hot {fill:#99410b}
+      .join {fill:none;stroke:#bd5614;stroke-width:3;stroke-linejoin:round;marker-end:url(#arrow)}
+      .guide {fill:none;stroke:#8caec6;stroke-width:2;stroke-dasharray:5 5}
+    </style>
+  </defs>
+  <rect width="720" height="540" rx="24" fill="url(#bg)"/>
+  <text class="head" x="28" y="45">BPE 怎样把 lower 从 5 个符号压到 3 个？</text>
+  <text class="label" x="30" y="106">三条样本</text>
+  <g transform="translate(0 97)">
+    <g class="pair">
+      <use xlink:href="#key" x="168"/><use xlink:href="#key" x="212"/>
+      <use xlink:href="#key" x="325"/><use xlink:href="#key" x="369"/>
+      <use xlink:href="#key" x="482"/><use xlink:href="#key" x="526"/>
+    </g>
+    <g class="other">
+      <use xlink:href="#key" x="256"/><use xlink:href="#key" x="413"/>
+      <use xlink:href="#key" x="570"/><use xlink:href="#key" x="614"/><use xlink:href="#key" x="658"/>
+    </g>
+    <text class="mono" y="10" x="168 212 256 325 369 413 482 526 570 614 658">lowlowlower</text>
+  </g>
+  <text x="30" y="169" class="label">相邻计数</text>
+  <g class="small">
+    <text x="151" y="168" class="hot small">lo × 3</text><text x="295" y="168" class="small">ow × 3</text>
+    <text x="436" y="168" class="small">we × 1</text><text x="578" y="168" class="small">er × 1</text>
+  </g>
+  <g fill="#427eab">
+    <rect x="151" y="180" width="99" height="8" rx="4" fill="#df762c"/><rect x="295" y="180" width="99" height="8" rx="4"/>
+    <rect x="436" y="180" width="33" height="8" rx="4"/><rect x="578" y="180" width="33" height="8" rx="4"/>
+  </g>
+  <rect x="18" y="210" width="684" height="312" rx="19" fill="#fff" fill-opacity=".75"/>
+  <path class="guide" d="M307 287V330M373 287V330M439 287V330M373 381V428M439 381V428"/>
+  <path class="join" d="M175 287 Q175 304 208 308 L208 326"/>
+  <path class="join" style="marker-end:none" d="M241 287 Q241 304 208 308"/>
+  <path class="join" d="M208 383 Q208 399 241 404 L241 424"/>
+  <path class="join" style="marker-end:none" d="M307 383 Q307 399 241 404"/>
+  <g transform="translate(0 260)">
+    <text class="label" x="36" y="8">原始符号</text>
+    <g class="pair"><use xlink:href="#tile" x="175"/><use xlink:href="#tile" x="241"/></g>
+    <g class="other"><use xlink:href="#tile" x="307"/><use xlink:href="#tile" x="373"/><use xlink:href="#tile" x="439"/></g>
+    <text class="mono" y="10" x="175 241 307 373 439">lower</text>
+    <text x="492" y="8">并列先选 <tspan class="hot" font-weight="700">l 和 o</tspan></text>
+  </g>
+  <g transform="translate(0 355)">
+    <text class="label" x="36" y="8">第 1 轮</text>
+    <rect class="pair" x="147" y="-24" width="122" height="48" rx="10"/>
+    <use xlink:href="#tile" x="307" class="pair"/>
+    <use xlink:href="#tile" x="373" class="other"/><use xlink:href="#tile" x="439" class="other"/>
+    <text class="mono hot" x="208" y="10">lo</text>
+    <text class="mono" x="307 373 439" y="10">wer</text>
+    <text x="492" y="-4">lo 的编号 256</text>
+    <text x="492" y="26" class="hot">lo 和 w 相邻 3 次</text>
+  </g>
+  <g transform="translate(0 453)">
+    <text class="label" x="36" y="8">第 2 轮</text>
+    <rect x="147" y="-24" width="188" height="48" rx="10" fill="#087d78"/>
+    <use xlink:href="#tile" x="373" class="other"/><use xlink:href="#tile" x="439" class="other"/>
+    <text class="mono" style="fill:#fff" x="241" y="10">low</text>
+    <text class="mono" x="373 439" y="10">er</text>
+    <text x="492" y="8">low 的编号 257</text>
+    <text x="241" y="56" text-anchor="middle" class="label">257</text>
+    <text x="373" y="56" text-anchor="middle" class="label">101</text>
+    <text x="439" y="56" text-anchor="middle" class="label">114</text>
+  </g>
+</svg>

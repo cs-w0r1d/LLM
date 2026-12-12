@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">注意力怎样把两个向量读成一个向量</title>
+  <desc id="desc">查询在“爱”处。前两个位置“我”和“爱”的权重为四分之一和四分之三，未来的“茶”被屏蔽。将向量 (2,8) 与 (6,0) 逐坐标加权，得到 (5,2)，在连线上距第一个点四分之三处。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#e7faf5"/>
+    </linearGradient>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="27" height="27" x="65" y="250">
+      <path d="M27 0H0V27" fill="none" stroke="#c6d8e8" stroke-width="1.4"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" orient="auto" markerWidth="6" markerHeight="6">
+      <path fill="#516e8b" d="M0 0L8 4L0 8Z"/>
+    </marker>
+    <style>
+      text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#173353;font-weight:500;font-size:22px}
+      .big{font-size:30px;font-weight:700}.bold{font-weight:700;font-size:25px}
+      .blue{fill:#2358b8}.green{fill:#007566}.orange{fill:#a34405}.muted{fill:#53687d}
+      .axis{fill:none;stroke:#516e8b;stroke-width:2.5;marker-end:url(#arr)}
+    </style>
+  </defs>
+  <rect width="720" height="540" rx="23" fill="url(#bg)"/>
+  <text class="big" x="360" y="44" text-anchor="middle">注意力怎样读出一个向量？</text>
+  <text x="360" y="81" text-anchor="middle">在“爱”字处提问，按权重分配 100% 的注意力</text>
+
+  <g transform="translate(24 104)">
+    <rect width="200" height="86" rx="14" fill="#fff" stroke="#a9c5ed"/>
+    <circle cx="37" cy="32" r="22" fill="#e0ecff"/>
+    <text class="bold blue" x="37" y="41" text-anchor="middle">我</text>
+    <text class="bold blue" x="83" y="41">25%</text>
+    <rect x="15" y="66" width="168" height="9" rx="4" fill="#e9eff6"/>
+    <rect x="15" y="66" width="42" height="9" rx="4" fill="#386ac6"/>
+  </g>
+  <g transform="translate(240 104)">
+    <rect width="200" height="86" rx="14" fill="#fff" stroke="#88cfc4"/>
+    <circle cx="37" cy="32" r="22" fill="#d3f4ea"/>
+    <text class="bold green" x="37" y="41" text-anchor="middle">爱</text>
+    <text class="bold green" x="83" y="41">75%</text>
+    <rect x="15" y="66" width="168" height="9" rx="4" fill="#e9eff6"/>
+    <rect x="15" y="66" width="126" height="9" rx="4" fill="#08978a"/>
+  </g>
+  <g transform="translate(456 104)">
+    <rect width="240" height="86" rx="14" fill="#f7fafc" stroke="#9ab1c8" stroke-dasharray="5 5"/>
+    <circle cx="37" cy="32" r="22" fill="#e4ebf3"/>
+    <text class="bold muted" x="37" y="41" text-anchor="middle">茶</text>
+    <text class="muted" x="77" y="40">未来 · 0%</text>
+    <rect x="15" y="66" width="208" height="9" rx="4" fill="#e6ebf1"/>
+  </g>
+
+  <rect x="24" y="207" width="672" height="312" rx="17" fill="#fff" stroke="#c4dce7"/>
+  <rect x="65" y="250" width="243" height="216" fill="url(#grid)"/>
+  <path class="axis" d="M65 466V229"/><path class="axis" d="M65 466H326"/>
+  <path d="M119 250L227 466" stroke="#6385a9" stroke-width="4" stroke-linecap="round"/>
+  <path d="M65 412H200V466" fill="none" stroke="#d06d1f" stroke-dasharray="6 5" stroke-width="2"/>
+  <g fill="white" stroke="#6385a9" stroke-width="3">
+    <circle cx="146" cy="304" r="5"/><circle cx="173" cy="358" r="5"/>
+  </g>
+  <circle cx="119" cy="250" r="9" fill="#386ac6"/>
+  <circle cx="227" cy="466" r="9" fill="#08978a"/>
+  <circle cx="200" cy="412" r="11" fill="#ed802b" stroke="white" stroke-width="3"/>
+  <text class="blue" x="139" y="260">我 (2, 8)</text>
+  <text class="green" x="240" y="453">爱 (6, 0)</text>
+  <text class="bold orange" x="214" y="401">(5, 2)</text>
+  <text class="muted" x="40" y="490">0</text>
+  <text class="orange" x="42" y="420">2</text><text class="orange" x="193" y="494">5</text>
+  <path d="M346 232V494" stroke="#d4e3ef" stroke-width="2"/>
+
+  <text class="bold" x="372" y="253">每一维分别加权</text>
+  <text class="muted" x="372" y="296">横坐标</text>
+  <text x="372" y="331"><tspan class="blue">¼ × 2</tspan><tspan> ＋ </tspan><tspan class="green">¾ × 6</tspan><tspan class="bold orange"> = 5</tspan></text>
+  <text class="muted" x="372" y="376">纵坐标</text>
+  <text x="372" y="411"><tspan class="blue">¼ × 8</tspan><tspan> ＋ </tspan><tspan class="green">¾ × 0</tspan><tspan class="bold orange"> = 2</tspan></text>
+  <rect x="367" y="438" width="305" height="57" rx="12" fill="#fff1df"/>
+  <text class="bold orange" x="519" y="475" text-anchor="middle">读出向量　(5, 2)</text>
+</svg>

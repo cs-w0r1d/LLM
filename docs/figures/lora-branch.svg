@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">LoRA 怎样把可训练参数从 64 个减到 32 个</title>
+  <desc id="desc">同一组八个输入值沿两条路径传播。上路原权重 W 为八乘八矩阵，训练时保持冻结。下路只训练两个小矩阵，A 将八个值压成两个，B 再将其变回八个。缩放系数为一时，两个分支输出直接相加。下路共需训练三十二个参数。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#edf4ff"/><stop offset="1" stop-color="#def7f2"/>
+    </linearGradient>
+    <pattern id="fixed" width="16" height="16" patternUnits="userSpaceOnUse" x="265" y="104">
+      <rect width="14" height="14" rx="3" x="1" y="1" fill="#6396db"/>
+    </pattern>
+    <pattern id="adapt" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" rx="3" x="1" y="1" fill="#0b9083"/>
+    </pattern>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#3d638b"/>
+    </marker>
+    <marker id="tip2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#09776e"/>
+    </marker>
+    <g id="values" fill="#254972">
+      <circle r="5" cy="-56"/><circle r="5" cy="-40"/><circle r="5" cy="-24"/><circle r="5" cy="-8"/>
+      <circle r="5" cy="8"/><circle r="5" cy="24"/><circle r="5" cy="40"/><circle r="5" cy="56"/>
+    </g>
+    <style>
+      text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:22px;fill:#173456;font-weight:500}
+      .title{font-size:30px;font-weight:700}
+      .bold{font-weight:700}
+      .mid{text-anchor:middle}
+      .fixed{fill:#25599a}
+      .active{fill:#006d63}
+      .dim{fill:#48617e}
+      .path{stroke-width:3.5;stroke-linejoin:round;fill:none;stroke:#3d638b;marker-end:url(#tip)}
+      .learn{stroke:#09776e;marker-end:url(#tip2)}
+    </style>
+  </defs>
+  <rect width="720" height="540" rx="24" fill="url(#bg)"/>
+  <text x="28" y="44" class="title">LoRA 如何用 32 个参数微调一层</text>
+  <text x="29" y="79" class="dim">每个方格代表一个权重，圆点表示传递的数值。</text>
+  <rect x="22" y="93" width="676" height="323" rx="19" fill="#fff"/>
+  <g class="mid">
+    <use href="#values" x="60" y="246"/>
+    <use href="#values" x="660" y="246"/>
+    <text x="60" y="165" class="bold">输入</text>
+    <text x="660" y="165" class="bold">输出</text>
+    <text x="60" y="340">8 维</text>
+    <text x="660" y="340">8 维</text>
+  </g>
+  <path d="M75 246H106V180Q106 168 118 168H253" class="path"/>
+  <path d="M404 168H578Q590 168 590 180V216" class="path"/>
+  <path d="M106 246V324Q106 336 118 336H134" class="path learn"/>
+  <circle cx="106" cy="246" r="5.5" fill="#183f67"/>
+  <rect x="265" y="104" width="128" height="128" fill="url(#fixed)"/>
+  <g transform="translate(138 122)" fill="#25599a">
+    <path d="M3 12V7a7 7 0 0 1 14 0v5" fill="none" stroke="#25599a" stroke-width="3"/>
+    <rect x="-1" y="10" width="22" height="16" rx="4"/>
+    <circle cx="10" cy="17" r="2.5" fill="white"/>
+  </g>
+  <text x="170" y="144" class="bold fixed">冻结 W</text>
+  <text x="417" y="144" class="fixed">8 × 8 = 64</text>
+  <path d="M143 251H540" stroke="#d6e4ed" stroke-width="2" stroke-dasharray="6 7"/>
+  <rect x="144" y="320" width="128" height="32" fill="url(#adapt)"/>
+  <rect x="416" y="272" width="32" height="128" fill="url(#adapt)"/>
+  <path d="M281 336H322" class="path learn"/>
+  <circle cx="342" cy="328" r="6" fill="#e67a28"/>
+  <circle cx="342" cy="344" r="6" fill="#e67a28"/>
+  <path d="M362 336H405" class="path learn"/>
+  <path d="M459 336H578Q590 336 590 324V276" class="path learn"/>
+  <g class="mid">
+    <text x="208" y="299" class="bold active">A 压缩</text>
+    <text x="208" y="387" class="active">2 × 8 = 16</text>
+    <text x="342" y="299" class="bold" style="fill:#a9470b">2 维</text>
+    <text x="522" y="307" class="bold active">B 扩展</text>
+    <text x="522" y="374" class="active">8 × 2 = 16</text>
+  </g>
+  <circle cx="590" cy="246" r="22" fill="#fff1db" stroke="#e67a28" stroke-width="2.5"/>
+  <path d="M580 246H600M590 236V256" stroke="#b14b05" stroke-width="4" stroke-linecap="round"/>
+  <path d="M617 246H646" class="path"/>
+  <text x="495" y="233" class="dim">相加</text>
+  <g class="bold">
+    <text x="31" y="462" class="fixed">全量微调</text>
+    <text x="31" y="508" class="active">只训练 A、B</text>
+  </g>
+  <rect x="188" y="442" width="352" height="22" rx="6" fill="#6396db"/>
+  <rect x="188" y="488" width="176" height="22" rx="6" fill="#0b9083"/>
+  <text x="557" y="462" class="fixed bold">64 个</text>
+  <text x="381" y="508" class="active bold">32 个</text>
+  <text x="515" y="508" class="bold" style="fill:#a9470b">少训练 50%</text>
+</svg>

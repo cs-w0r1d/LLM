@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+<title id="title">Transformer 如何续写一句话</title>
+<desc id="desc">已知上下文为我爱，解码器通过多层注意力和前馈网络更新向量，取最后位置，投影到词表并归一化，得到茶、猫、其他三个候选词的示意概率。选中的词会成为下一轮输入。</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2=".8"><stop stop-color="#eff5ff"/><stop offset="1" stop-color="#e8faf6"/></linearGradient>
+ <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#5374ae"/></marker>
+</defs>
+<rect width="720" height="540" rx="24" fill="url(#bg)"/>
+<g font-family="'Noto Sans CJK SC','Microsoft YaHei',sans-serif" fill="#142b52" font-size="22">
+<text x="30" y="49" font-size="30" font-weight="bold">Transformer 怎么接下一词？</text>
+<rect x="28" y="72" width="664" height="78" rx="16" fill="white"/>
+<text x="50" y="120">已知前文</text>
+<g text-anchor="middle" font-weight="bold">
+<rect x="176" y="85" width="73" height="52" rx="11" fill="#e2edff"/>
+<text x="212" y="120" font-size="26">我</text>
+<rect x="259" y="85" width="73" height="52" rx="11" fill="#2b5aca"/>
+<text x="295" y="120" font-size="26" fill="#fff">爱</text>
+<rect x="342" y="85" width="73" height="52" rx="11" fill="#fff7eb" stroke="#db8930" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="378" y="120" font-size="26" fill="#ad5215">?</text>
+</g>
+<text x="453" y="119" fill="#9e4707">要预测的位置</text>
+<g stroke="#5374ae" stroke-width="3" fill="none" marker-end="url(#arrow)">
+<path d="M211 150v33"/><path d="M295 150v33"/><path d="M295 317v32"/><path d="M315 406h40"/>
+<path d="M656 350V150"/>
+</g>
+<rect x="46" y="201" width="542" height="129" rx="16" fill="#bbd3f8"/>
+<rect x="37" y="192" width="542" height="129" rx="16" fill="#dfecff" stroke="#90aee2"/>
+<rect x="28" y="183" width="542" height="129" rx="16" fill="#fff" stroke="#9db5e7" stroke-width="2"/>
+<text x="51" y="220" font-weight="bold">解码器层 × 多次</text>
+<rect x="48" y="238" width="223" height="56" rx="12" fill="#e2edff"/>
+<text x="159" y="274" text-anchor="middle" fill="#174ab4">注意力：读上下文</text>
+<path d="M278 266h34" stroke="#5374ae" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="320" y="238" width="229" height="56" rx="12" fill="#def6ed"/>
+<text x="434" y="274" text-anchor="middle" fill="#006759">前馈：加工特征</text>
+<text x="625" y="301" transform="rotate(-90 625 301)" text-anchor="start" fill="#355591">接回前文</text>
+<rect x="28" y="350" width="286" height="117" rx="16" fill="#fff"/>
+<text x="49" y="396" font-weight="bold">取“爱”所在位置</text>
+<text x="49" y="437">算分，再转成概率</text>
+<rect x="357" y="350" width="335" height="117" rx="16" fill="#fff"/>
+<g fill="#2455cb"><rect x="449" y="368" width="144" height="18" rx="6"/><rect x="449" y="400" width="72" height="18" rx="6" fill="#0e8f86"/><rect x="449" y="432" width="24" height="18" rx="6" fill="#a0b3d4"/></g>
+<text x="378" y="385">茶</text><text x="378" y="417">猫</text><text x="378" y="449">其他</text>
+<g text-anchor="end"><text x="674" y="385">60%</text><text x="674" y="417">30%</text><text x="674" y="449">10%</text></g>
+<text x="30" y="510" fill="#284a6f">假设这次选中“茶”，下一轮就从“我爱茶”继续。</text>
+</g></svg>

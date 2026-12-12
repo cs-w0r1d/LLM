@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="540" viewBox="0 0 720 540" role="img" aria-labelledby="title desc">
+  <title id="title">流匹配中的训练直线、平均速度场和生成曲线</title>
+  <desc id="desc">横轴表示时间，纵轴表示一维样本位置。左图展示两条方向相反的训练路径，在时间二分之一、位置零相交。右图为起点和终点独立且均服从标准正态分布时的真实平均速度场。样本从二出发，先向零移动，在中间时刻到达根号二，然后回到二。小箭头的斜率表示当前位置的速度。</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="#edf3ff"/><stop offset="1" stop-color="#e2f9f5"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3L0 6Z" fill="#6285a5"/>
+    </marker>
+    <g id="axes">
+      <path d="M0 171H238M0 271H238M0 371H238M119 154V383" stroke="#cbdde8" stroke-width="1.6" stroke-dasharray="4 4" fill="none"/>
+      <path d="M0 152V383H248" stroke="#567895" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <g font-size="22" fill="#3f607a">
+        <text x="-15" y="179" text-anchor="end">2</text>
+        <text x="-15" y="279" text-anchor="end">0</text>
+        <text x="-15" y="379" text-anchor="end">−2</text>
+        <text x="0" y="412">0</text><text x="119" y="412">0.5</text><text x="238" y="412">1</text>
+      </g>
+    </g>
+    <g id="tip">
+      <path d="M-11 -8L0 0L-11 8" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="718" height="538" rx="24" fill="url(#paper)" stroke="#c7dfee" stroke-width="2"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" fill="#15335a">
+    <text x="26" y="45" font-weight="700" font-size="30">训练时走直线，生成时为什么会转弯？</text>
+    <text x="27" y="82" fill="#3f607a">横轴是时间 t，纵轴是位置 y。箭头的斜率表示局部速度。</text>
+    <g text-anchor="middle">
+      <rect x="18" y="99" width="333" height="329" rx="17" fill="#fff" fill-opacity=".94"/>
+      <rect x="369" y="99" width="333" height="329" rx="17" fill="#fff" fill-opacity=".94"/>
+      <text x="185" y="134" font-size="24" font-weight="700">训练 · 两组配对样本</text>
+      <text x="536" y="134" font-size="24" font-weight="700">生成 · 沿速度场移动</text>
+      <use href="#axes" x="83"/>
+      <use href="#axes" x="434"/>
+      <g transform="translate(83 0)">
+        <path d="M0 171L238 371" stroke="#315fcb" stroke-width="4.5"/>
+        <path d="M0 371L238 171" stroke="#07877c" stroke-width="4.5"/>
+        <use href="#tip" color="#315fcb" transform="translate(71.4 231) rotate(40.043)"/>
+        <use href="#tip" color="#07877c" transform="translate(71.4 311) rotate(-40.043)"/>
+        <use href="#tip" color="#315fcb" transform="translate(178.5 321) rotate(40.043)"/>
+        <use href="#tip" color="#07877c" transform="translate(178.5 221) rotate(-40.043)"/>
+        <g fill="#315fcb">
+          <text x="84" y="197" font-weight="700">−4</text>
+          <circle cy="171" r="7"/><circle cx="238" cy="371" r="7"/>
+        </g>
+        <g fill="#07877c">
+          <text x="84" y="359" font-weight="700">+4</text>
+          <circle cy="371" r="7"/><circle cx="238" cy="171" r="7"/>
+        </g>
+        <circle cx="119" cy="271" r="9" fill="#f28436" stroke="white" stroke-width="3"/>
+      </g>
+      <g transform="translate(434 0)">
+        <!-- 起点和终点独立同为标准正态。箭头斜率按坐标轴比例换算。 -->
+        <g stroke="#6285a5" stroke-width="2.1" fill="none" marker-end="url(#arrow)">
+          <path d="M7.54 192.43l23.0 7.14"/>
+          <path d="M7.54 218.62l23.0 4.76"/>
+          <path d="M7.54 244.81l23.0 2.38"/>
+          <path d="M7.54 271.00l23.0 0.00"/>
+          <path d="M7.54 297.19l23.0 -2.38"/>
+          <path d="M7.54 323.38l23.0 -4.76"/>
+          <path d="M7.54 349.57l23.0 -7.14"/>
+          <path d="M40.86 166.88l23.0 8.24"/>
+          <path d="M40.86 218.94l23.0 4.12"/>
+          <path d="M40.86 244.97l23.0 2.06"/>
+          <path d="M40.86 271.00l23.0 0.00"/>
+          <path d="M40.86 297.03l23.0 -2.06"/>
+          <path d="M40.86 323.06l23.0 -4.12"/>
+          <path d="M40.86 375.12l23.0 -8.24"/>
+          <path d="M74.18 168.49l23.0 5.02"/>
+          <path d="M74.18 219.75l23.0 2.51"/>
+          <path d="M74.18 245.37l23.0 1.25"/>
+          <path d="M74.18 271.00l23.0 0.00"/>
+          <path d="M74.18 296.63l23.0 -1.25"/>
+          <path d="M74.18 322.25l23.0 -2.51"/>
+          <path d="M74.18 373.51l23.0 -5.02"/>
+          <path d="M107.50 171.00l23.0 -0.00"/>
+          <path d="M107.50 221.00l23.0 -0.00"/>
+          <path d="M107.50 246.00l23.0 -0.00"/>
+          <path d="M107.50 271.00l23.0 -0.00"/>
+          <path d="M107.50 296.00l23.0 0.00"/>
+          <path d="M107.50 321.00l23.0 0.00"/>
+          <path d="M107.50 371.00l23.0 0.00"/>
+          <path d="M140.82 173.51l23.0 -5.02"/>
+          <path d="M140.82 222.25l23.0 -2.51"/>
+          <path d="M140.82 246.63l23.0 -1.25"/>
+          <path d="M140.82 271.00l23.0 -0.00"/>
+          <path d="M140.82 295.37l23.0 1.25"/>
+          <path d="M140.82 319.75l23.0 2.51"/>
+          <path d="M140.82 368.49l23.0 5.02"/>
+          <path d="M174.14 175.12l23.0 -8.24"/>
+          <path d="M174.14 223.06l23.0 -4.12"/>
+          <path d="M174.14 247.03l23.0 -2.06"/>
+          <path d="M174.14 271.00l23.0 -0.00"/>
+          <path d="M174.14 294.97l23.0 2.06"/>
+          <path d="M174.14 318.94l23.0 4.12"/>
+          <path d="M174.14 366.88l23.0 8.24"/>
+          <path d="M207.46 199.57l23.0 -7.14"/>
+          <path d="M207.46 223.38l23.0 -4.76"/>
+          <path d="M207.46 247.19l23.0 -2.38"/>
+          <path d="M207.46 271.00l23.0 -0.00"/>
+          <path d="M207.46 294.81l23.0 2.38"/>
+          <path d="M207.46 318.62l23.0 4.76"/>
+          <path d="M207.46 342.43l23.0 7.14"/>
+        </g>
+        <path d="M0.00 171.00L3.97 172.65L7.93 174.28L11.90 175.87L15.87 177.43L19.83 178.96L23.80 180.45L27.77 181.90L31.73 183.31L35.70 184.69L39.67 186.02L43.63 187.30L47.60 188.54L51.57 189.73L55.53 190.86L59.50 191.94L63.47 192.97L67.43 193.94L71.40 194.84L75.37 195.69L79.33 196.46L83.30 197.18L87.27 197.82L91.23 198.39L95.20 198.89L99.17 199.31L103.13 199.66L107.10 199.94L111.07 200.13L115.03 200.25L119.00 200.29L122.97 200.25L126.93 200.13L130.90 199.94L134.87 199.66L138.83 199.31L142.80 198.89L146.77 198.39L150.73 197.82L154.70 197.18L158.67 196.46L162.63 195.69L166.60 194.84L170.57 193.94L174.53 192.97L178.50 191.94L182.47 190.86L186.43 189.73L190.40 188.54L194.37 187.30L198.33 186.02L202.30 184.69L206.27 183.31L210.23 181.90L214.20 180.45L218.17 178.96L222.13 177.43L226.10 175.87L230.07 174.28L234.03 172.65L238.00 171.00" fill="none" stroke="#315fcb" stroke-width="4.5"/>
+        <circle cx="0" cy="171" r="7" fill="#315fcb"/>
+        <circle cx="238" cy="171" r="7" fill="#315fcb"/>
+        <use href="#tip" color="#315fcb" transform="translate(173.74 193.17) rotate(-13.95)"/>
+        <path d="M0.00 371.00L3.97 369.35L7.93 367.72L11.90 366.13L15.87 364.57L19.83 363.04L23.80 361.55L27.77 360.10L31.73 358.69L35.70 357.31L39.67 355.98L43.63 354.70L47.60 353.46L51.57 352.27L55.53 351.14L59.50 350.06L63.47 349.03L67.43 348.06L71.40 347.16L75.37 346.31L79.33 345.54L83.30 344.82L87.27 344.18L91.23 343.61L95.20 343.11L99.17 342.69L103.13 342.34L107.10 342.06L111.07 341.87L115.03 341.75L119.00 341.71L122.97 341.75L126.93 341.87L130.90 342.06L134.87 342.34L138.83 342.69L142.80 343.11L146.77 343.61L150.73 344.18L154.70 344.82L158.67 345.54L162.63 346.31L166.60 347.16L170.57 348.06L174.53 349.03L178.50 350.06L182.47 351.14L186.43 352.27L190.40 353.46L194.37 354.70L198.33 355.98L202.30 357.31L206.27 358.69L210.23 360.10L214.20 361.55L218.17 363.04L222.13 364.57L226.10 366.13L230.07 367.72L234.03 369.35L238.00 371.00" fill="none" stroke="#07877c" stroke-width="4.5"/>
+        <circle cx="0" cy="371" r="7" fill="#07877c"/>
+        <circle cx="238" cy="371" r="7" fill="#07877c"/>
+        <use href="#tip" color="#07877c" transform="translate(173.74 348.83) rotate(13.95)"/>
+        <circle cx="119" cy="271" r="15" fill="#fff3e6" stroke="#f28a42" stroke-width="2"/>
+        <path d="M108 271H130L123 266M130 271L123 276" stroke="#dc681c" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+    </g>
+    <rect x="18" y="443" width="684" height="79" rx="15" fill="#fff" fill-opacity=".85"/>
+    <circle cx="46" cy="481" r="9" fill="#f28436"/>
+    <text x="70" y="475">橙色标记对应同一时刻和位置。两条直线在这里交叉，</text>
+    <text x="70" y="505">对称分布下的平均速度是 0，所以右图的箭头水平。</text>
+  </g>
+</svg>

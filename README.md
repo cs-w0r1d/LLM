@@ -2,11 +2,22 @@
 
 从一个词元的梯度，读到一个模型的训练与上线。全中文讲义，配套公式推导、论文导读、Mermaid 流程图与独立的 Python 数值实验。
 
-**9 个模块 · 74 篇讲义 · 263 个资料链接 · 48 个 CPU 实验**
+**9 个模块 · 74 篇讲义 · 25 张知识图解 · 263 个资料链接 · 48 个 CPU 实验**
+
+**[看图入门](https://cs-w0r1d.github.io/LLM/figures.html)** · [下载 25 页图解手册 PDF](https://cs-w0r1d.github.io/LLM/LLM-Atlas.pdf) · [查看原图](docs/figures/)
 
 **[在线阅读 LLM Atlas](https://cs-w0r1d.github.io/LLM/)** · [论文精读与实验](https://cs-w0r1d.github.io/LLM/research.html) · [论文索引](https://cs-w0r1d.github.io/LLM/papers.html) · [代码实验](https://cs-w0r1d.github.io/LLM/labs.html) · [学习路线](https://cs-w0r1d.github.io/LLM/path.html)
 
 [八周学习计划](docs/08-01-cs336.md) · [训练第一个 Transformer](docs/08-02-training.md) · [通义千问案例](docs/07-07-qwen.md) · [代码目录](examples/)
+
+## 第一次接触大模型，先看哪几张图？
+
+1. [模型怎样学会回答？](https://cs-w0r1d.github.io/LLM/figures.html#fig-training-stages) 看小机器人从读书、模仿到学习用户偏好的三种练习。
+2. [怎样接下一个词？](https://cs-w0r1d.github.io/LLM/figures.html#fig-transformer) 从“我爱”出发，看看为什么“茶”和“猫”都有可能被选中。
+3. [现在拿一分，还是等一步？](https://cs-w0r1d.github.io/LLM/figures.html#fig-rl-choice) 跟小机器人走到岔路口，算算未来的三分今天值多少。
+4. [噪声里怎么长出一艘船？](https://cs-w0r1d.github.io/LLM/figures.html#fig-ddpm-steps) 观察帆船从随机色点中逐渐成形的四个时刻。
+
+点击图片可以放大、翻页或保存原图。每张图配一道小题，先想一想，再展开参考答案。点击“阅读讲义”能回到图中的例子，继续看推导和代码。
 
 ## 没有读过论文，先从哪里开始？
 
@@ -176,6 +187,7 @@ npm start
 
 - `npm test` 生成静态站点并核验 Markdown、HTML、站内链接与插图，随后在子进程中逐个运行 CPU 实验。它还会检查自测题和精读入口，不请求外部论文网站。
 - `npm start` 重新生成 `dist/`，并用 Python 静态服务器监听 3000 端口。资源随站点分发，阅读时无需 CDN。
+- 修改图解或问答后，可运行 `npm run build && python3 scripts/handbook.py && npm run build` 重新生成 `web/LLM-Atlas.pdf` 并同步到站点。仅导出手册需要 Python Playwright、Chromium 和中文字体。网页图解及参考答案在 `scripts/figures.js` 中维护。
 - 维护者提交源码后可运行 `npm run deploy`。脚本再次测试，以独立 Git 索引将构建结果推送至 `gh-pages` 分支，无强制推送。若需公开网页，在 GitHub 的 Settings → Pages 选择 Deploy from a branch → gh-pages → / (root)。
 
 ## 内容边界

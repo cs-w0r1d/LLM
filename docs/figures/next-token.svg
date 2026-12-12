@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">把我爱读书的答案左移一格，就得到三道预测题</title>
+  <desc id="desc">假设一字一个词元。输入我、爱、读，答案依次是爱、读、书。模型在各位置只能看见截至当前位置的前文，给三个正确答案的示例概率分别为百分之五十、二十五、十二点五。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eef6ff"/><stop offset="1" stop-color="#dff7f2"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10 2 5Z" fill="#bb5410"/>
+    </marker>
+    <style>
+      text {font:500 22px "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#173b56}
+      .head {font-size:30px;font-weight:750}
+      .label {font-weight:700;font-size:23px}
+      .char {font-size:32px;font-weight:700;text-anchor:middle;fill:white}
+      .input {fill:#235e98}
+      .answer {fill:#087d78}
+      .hot {fill:#99410b}
+      .shift {fill:none;stroke:#bb5410;stroke-width:3.6;stroke-linecap:round;marker-end:url(#arrow)}
+      .track {fill:#e1eef6}
+      .pct {text-anchor:end;font:bold 24px Arial,sans-serif}
+    </style>
+  </defs>
+  <rect width="720" height="540" rx="24" fill="url(#bg)"/>
+  <text class="head" x="28" y="46">把答案左移一格，四个字就有三道题</text>
+  <text class="label" x="34" y="113">原句</text>
+  <g class="input">
+    <rect x="146" y="75" width="106" height="58" rx="12"/>
+    <rect x="280" y="75" width="106" height="58" rx="12"/>
+    <rect x="414" y="75" width="106" height="58" rx="12"/>
+  </g>
+  <rect x="548" y="75" width="106" height="58" rx="12" fill="#fff" stroke="#91adbf" stroke-dasharray="6 4" stroke-width="2"/>
+  <text class="char" x="199 333 467" y="116">我爱读</text>
+  <text class="char" x="601" y="116" style="fill:#607488">书</text>
+  <path class="shift" d="M333 142 C330 172 229 145 200 184"/>
+  <path class="shift" d="M467 142 C464 172 363 145 334 184"/>
+  <path class="shift" d="M601 142 C598 172 497 145 468 184"/>
+  <text class="label" x="34" y="230">答案</text>
+  <g class="answer">
+    <rect x="146" y="192" width="106" height="58" rx="12"/>
+    <rect x="280" y="192" width="106" height="58" rx="12"/>
+    <rect x="414" y="192" width="106" height="58" rx="12"/>
+  </g>
+  <text class="char" x="199 333 467" y="233">爱读书</text>
+  <rect x="545" y="194" width="20" height="20" rx="4" class="input"/><text x="574" y="213">输入</text>
+  <rect x="545" y="228" width="20" height="20" rx="4" class="answer"/><text x="574" y="247">正确词</text>
+  <rect x="19" y="273" width="682" height="248" rx="19" fill="#fff" fill-opacity=".83"/>
+  <text class="label" x="42" y="314">能看见的字</text>
+  <text class="label" x="222" y="314">要猜的字</text>
+  <text class="label" x="379" y="314">给正确答案的概率</text>
+  <path d="M41 332H679" fill="none" stroke="#c4dce6" stroke-width="2"/>
+  <g class="track">
+    <rect x="378" y="355" width="200" height="19" rx="9"/>
+    <rect x="378" y="412" width="200" height="19" rx="9"/>
+    <rect x="378" y="469" width="200" height="19" rx="9"/>
+  </g>
+  <rect x="378" y="355" width="100" height="19" rx="9" class="answer"/>
+  <rect x="378" y="412" width="50" height="19" rx="9" class="answer"/>
+  <rect x="378" y="469" width="25" height="19" rx="9" fill="#db7429"/>
+  <g text-anchor="middle">
+    <text class="label" x="100" y="373">我</text>
+    <text class="label" x="100" y="430">我爱</text>
+    <text class="label" x="100" y="487">我爱读</text>
+    <text class="label" x="268" y="373">爱</text>
+    <text class="label" x="268" y="430">读</text>
+    <text class="label hot" x="268" y="487">书</text>
+  </g>
+  <g fill="none" stroke="#7092a9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M166 364h38m-8 -7 8 7 -8 7"/>
+    <path d="M166 421h38m-8 -7 8 7 -8 7"/>
+    <path d="M166 478h38m-8 -7 8 7 -8 7"/>
+  </g>
+  <text class="pct" x="671" y="373">50%</text>
+  <text class="pct" x="671" y="430">25%</text>
+  <text class="pct hot" x="671" y="487">12.5%</text>
+</svg>
