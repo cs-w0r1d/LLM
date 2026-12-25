@@ -1,26 +1,33 @@
-import {readFileSync} from 'node:fs'
+import {readFileSync,readdirSync} from 'node:fs'
 
-const questions=['a','b','c'].flatMap(part=>JSON.parse(readFileSync('scripts/quiz-'+part+'.json','utf8')))
+const questions=readdirSync('scripts').filter(f=>f.startsWith('quiz-')&&f.endsWith('.json'))
+  .sort().flatMap(f=>JSON.parse(readFileSync('scripts/'+f,'utf8')))
 const lessons=Array.from({length:9},(_,i)=>JSON.parse(
   readFileSync(`scripts/practice-0${i}.json`,'utf8'))).flat()
 const groups=[
   ['01','先读实验表','从对话评测与获奖论文入手，分清分数、相对提升和推理成本。',[16,13,14,15]],
   ['02','训练一个更好的模型','先看数据与优化器，再看教师信号和证明验证怎样改变训练目标。',[3,4,5,6]],
   ['03','从图像理解到生成','跟踪图块如何被遮挡、排序、去噪和还原。',[7,8,9,10]],
-  ['04','沿着系统瓶颈深入','研究条件记忆、跨层连接、专家通信和多步推测解码。',[1,2,11,12]]
+  ['04','沿着系统瓶颈深入','研究条件记忆、跨层连接、专家通信和多步推测解码。',[1,2,11,12]],
+  ['05','2026 · 从残差流到智能体分工','动手改变混合权重、查询位置、草稿命中序列和并发名额，观察哪些结论会改变。',[17,18,19,20]]
 ]
 const order=groups.flatMap(g=>g[3])
 const badges={13:'NeurIPS 2025 · Best Paper',14:'MLSys 2024 · Best Paper',15:'NeurIPS 2024 · Best Paper'}
 const sequence=p=>Number(p.id.slice(3,5))
 export function studies(pages,list,esc,chapters){
   const units=pages.filter(p=>p.ch===9)
-  if(units.length!==questions.length||units.some((p,i)=>sequence(p)!==i+1))
+  if(units.length!==questions.length||units.some((p,i)=>sequence(p)!==i+1||
+      (questions[i].id && questions[i].id!==p.id)))
     throw Error('Each study needs a unique consecutive number and question')
+  if(order.length!==units.length||units.some(u=>!order.includes(sequence(u))))
+    throw Error('Each study must appear exactly once in the reading plan')
   const basics=pages.filter(p=>p.ch<9)
   if(lessons.length!==basics.length||lessons.some((item,i)=>item.id!==basics[i].id))
     throw Error('Each introductory lesson needs a matching exercise')
   for(const u of units){
-    const ids=[...u.raw.matchAll(/\]\(([\w-]+)\.md\)/g)].map(m=>m[1])
+    // Keep optional comparisons in the text out of the prerequisite list.
+    const prior=u.raw.split('\n').find(line=>line.startsWith('> **先修**')) || ''
+    const ids=[...prior.matchAll(/\]\(([\w-]+)\.md\)/g)].map(m=>m[1])
     u.pre=pages.filter(p=>p.ch<9&&ids.includes(p.id))
     if(!u.pre.length)throw Error('Missing prerequisites: '+u.title)
   }

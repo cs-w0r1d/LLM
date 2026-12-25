@@ -134,6 +134,8 @@ python examples/01_context.py
 
 ## 延伸阅读
 
+把“压缩了多少”和“本次读几条”分开算。用 [DeepSeek-V4 的窗口与压缩项](09-18-compression.md)检查未来词元是否会改变当前查询的候选。
+
 - [Position Interpolation](https://arxiv.org/abs/2306.15595) 说明位置缩放和长上下文微调的关系。
 - [NIAH 原始工具](https://github.com/gkamradt/needle-in-a-haystack) 与 [RULER 论文](https://arxiv.org/abs/2404.06654)、[评测代码](https://github.com/NVIDIA/RULER) 可对照任务构造与计分方式。
 - [Native Sparse Attention](https://arxiv.org/abs/2502.11089) 和 [DeepSeek-V3.2](https://arxiv.org/abs/2512.02556) 分别介绍分块与词元选择。

@@ -174,6 +174,9 @@ article img{display:block;width:100%;height:auto}
 @media(max-width:700px){.reading-plan,.paper-banner{display:block;padding:18px}.paper-banner small{display:block}.paper-banner strong{float:right;line-height:32px}.reading-plan>div+div{margin-top:14px}.track,.quiz,.follow{padding:16px}nav a{font-size:12px}}
 @media(max-width:360px){nav a{font-size:11px}.paper-banner strong{float:none;display:block}}
 .calc select{margin:3px 0;padding:6px 10px;border-radius:7px;background:white;max-width:100%}
+.calc .matches{margin:12px 0 0;padding:4px 10px;border:1px solid #b9c9e6;border-radius:10px;min-width:0}
+.matches label{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;margin:2px;cursor:pointer}
+.matches input{margin:0;width:18px;height:18px}
 .plot{padding-top:10px}
 .bar-value{display:flex;align-items:center;gap:9px;margin:10px 0;font-size:13px}
 .bar-value span{width:66px}

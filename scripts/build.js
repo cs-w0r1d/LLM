@@ -95,7 +95,7 @@ for(const p of pages){
     .replace(/```mermaid\nflowchart LR\n([\s\S]*?)```/g,(_,chart)=>'FLOW::'+[...chart.matchAll(/\["(.+?)"\]/g)].map(m=>m[1]).join('|'))
   let html=source.split(/^FLOW::(.+)$/gm).map((s,i)=>i%2?flow(s.split('|')):md.render(s,{file:`docs/${p.id}.md`})).join('')
     .replace('<p>&lt;!-- calculator --&gt;</p>',read('scripts/calculator.html'))
-    .replace(/<p>&lt;!-- explore (gate|speed|scale|ratio) --&gt;<\/p>/,
+    .replace(/<p>&lt;!-- explore (gate|speed|scale|ratio|mhc|compress|draft|parl) --&gt;<\/p>/,
       '<section class="calc" data-experiment="$1"></section><script defer src="explore.js"></script>')
     .replace(/<table>/g,'<div class="scroll"><table>').replace(/<\/table>/g,'</table></div>')
   html=html.replace('<blockquote>','<blockquote class="intuition">')
@@ -132,7 +132,7 @@ const course=`<div class="course"><a href="08-01-cs336.html"><small>CS336　/　
   <b>对照五份作业，从零训练小模型 ↗</b></a>
   <a href="practice.html"><small>SELF TEST　/　${pages.length} 题</small>
   <b>逐章自测与错题复习 ↗</b></a></div>`
-const banner='<a class="paper-banner" href="research.html"><small>PAPER LAB　/　09</small><b>论文精读与实验</b><span>16 个专题，从复算论文数据到独立设计对照实验</span><strong>进入精读 →</strong></a>'
+const banner=`<a class="paper-banner" href="research.html"><small>PAPER LAB　/　09</small><b>论文精读与实验</b><span>${group(9).length} 个专题，从复算论文数据到独立设计对照实验</span><strong>进入精读 →</strong></a>`
 const filters=`<div class="filters"><input id="filter" type="search" aria-label="筛选资源" placeholder="输入关键词筛选…"><select aria-label="按章节筛选"><option value="">全部章节</option>${chapters.map(([t],i)=>`<option value="${i}">${t}</option>`).join('')}</select><span id="count"></span></div>`
 write('papers.html',shell('论文索引',intro('LIBRARY','论文与资料索引',`收录 ${papers.size} 份论文、技术报告和一手资料。循着阅读提示回到对应的讲义。`)+banner+filters+
   [...papers.values()].map(a=>`<section class="entry" data-ch="${a.refs.map(r=>r.ch).join(',')}"><small>${esc(new URL(a.url).host==="github.com"?a.url.split("/").slice(2,5).join("/"):a.url.replace("https://",""))}</small><h3><a href="${esc(a.url)}">${esc(a.label)} ↗</a></h3><p>${esc(a.guide.replace(/^[ ，：。—·-]+/,''))}</p><div class="tags">${list(a.refs)}</div></section>`).join(''),1))

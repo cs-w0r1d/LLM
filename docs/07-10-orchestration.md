@@ -133,6 +133,8 @@ Computer-Use Agent 可能只能通过界面核实报表。仍以不发布、不�
 
 ## 延伸阅读
 
+训练时怎样鼓励分工，又避免模型只会多派任务？用 [Kimi K2.5 的 PARL](09-20-parl.md)对照关键步和两个并发名额下的实际用时。
+
 - [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) 比较路由、并行和协调者分工的适用场景。
 - [A2A 官方规范仓库](https://github.com/a2aproject/A2A) 对照实际版本中的能力发现、任务生命周期和产物定义。
 - [Model Context Protocol Specification](https://modelcontextprotocol.io/specification/2025-06-18) 检查宿主、客户端与工具服务的分工。

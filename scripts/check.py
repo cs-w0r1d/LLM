@@ -44,6 +44,10 @@ def check_reading(docs, parsed):
         prereqs[doc.name] = re.findall(r'\]\(([\w-]+\.md)\)', prior)
         assert doc.name.startswith('00-01-') or prereqs[doc.name], doc
         html = (site / (doc.stem + '.html')).read_text(encoding="utf-8")
+        widgets = re.findall(r'<!-- explore (\w+) -->', src)
+        assert widgets == re.findall(r'data-experiment="(\w+)"', html), doc
+        if widgets:
+            assert len(widgets) == 1 and 'explore.js' in parsed[doc.stem + '.html'].links, doc
         assert html.count('class="intuition"') == 1, doc
         assert 'data-limit="1"' in html and 'data-limit="3"' in html, doc
         assert 'data-depth="1"' in html, doc
@@ -104,6 +108,7 @@ def check_site():
     assert len(questions) == len(units) > 0
     assert len({q["prompt"] for q in exercises + questions}) == len(docs)
     for doc, question in zip(basic + units, exercises + questions):
+        assert question.get("id", doc.stem) == doc.stem, doc
         choices = question["options"]
         assert len(choices) == len(set(choices)) == 3 and all(choices), doc
         assert question["answer"] in range(3) and question["why"] and question["prompt"], doc

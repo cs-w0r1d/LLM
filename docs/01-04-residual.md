@@ -106,6 +106,8 @@ def block(x, gamma, w_gate, w_up, w_down):
 
 ## 延伸阅读
 
+把单路残差换成多路后，每份输出的系数和为 1，能保证所有输入只被用一次吗？看 [mHC 的两路实验](09-17-mhc.md)。
+
 - [On Layer Normalization in the Transformer Architecture](https://arxiv.org/abs/2002.04745) 重点看初始化时梯度尺度的分析及预热实验。
 - [Root Mean Square Layer Normalization](https://arxiv.org/abs/1910.07467) 追踪去掉中心化后保留的不变性。
 - [GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202) 比较不同门控函数和等参数量实验。

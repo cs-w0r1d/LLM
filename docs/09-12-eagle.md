@@ -118,6 +118,8 @@ Vicuna 组中第三代相对第二代的比率约为 $5.6/4.1=1.37$。原图没�
 
 ## 延伸阅读
 
+[DFlash 的并行草稿](09-19-dflash.md)把一次展开的多个位置改成一串掩码。试着沿两种草稿分别找出验证时哪些位置共享同一前缀。
+
 - [EAGLE-3 论文](https://arxiv.org/abs/2503.01840) 对照训练时展开和推理时展开的差异。
 - [官方训练源码](https://github.com/SafeAILab/EAGLE/blob/cb7e0841fe0c206c6ed74a197ad5e2a1f13f5a2b/eagle/traineagle3/cnets.py#L714-L868) 跟踪三层特征拼接、词表掩码和递归状态更新。
 - [候选树生成源码](https://github.com/SafeAILab/EAGLE/blob/cb7e0841fe0c206c6ed74a197ad5e2a1f13f5a2b/eagle/model/cnets.py#L670-L827) 核对累积分数、树形注意力和位置编号。

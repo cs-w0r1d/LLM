@@ -2,19 +2,21 @@
 
 从读懂一张成绩表，走到模型的训练与上线。全中文讲义，配套公式推导、论文导读、Mermaid 流程图与独立的 Python 数值实验。
 
-**10 个模块 · 85 篇讲义 · 85 道互动自测 · 52 张图解 · 363 个讲义资料链接 · 84 个 CPU 实验**
+**10 个模块 · 89 篇讲义 · 89 道互动自测 · 56 张图解 · 387 个讲义资料链接 · 89 个 CPU 实验**
 
-**[看图入门](https://cs-w0r1d.github.io/LLM/figures.html)** · [下载 52 页图解手册 PDF](https://cs-w0r1d.github.io/LLM/LLM-Atlas.pdf) · [查看原图](docs/figures/)
+**[看图入门](https://cs-w0r1d.github.io/LLM/figures.html)** · [下载 56 页图解手册 PDF](https://cs-w0r1d.github.io/LLM/LLM-Atlas.pdf) · [查看原图](docs/figures/)
 
 **[在线阅读 LLM Atlas](https://cs-w0r1d.github.io/LLM/)** · [论文精读与实验](https://cs-w0r1d.github.io/LLM/research.html) · [论文索引](https://cs-w0r1d.github.io/LLM/papers.html) · [代码实验](https://cs-w0r1d.github.io/LLM/labs.html) · [学习路线](https://cs-w0r1d.github.io/LLM/path.html)
 
 [CS336 八周实践](https://cs-w0r1d.github.io/LLM/08-01-cs336.html) · [逐章自测与复习](https://cs-w0r1d.github.io/LLM/practice.html) · [训练第一个 Transformer](docs/08-02-training.md) · [通义千问案例](docs/07-07-qwen.md) · [代码目录](examples/)
 
+**2026 研究选读**　[两路残差混合后还剩多少差异？](docs/09-17-mhc.md) · [第十个词能读哪份摘要？](docs/09-18-compression.md) · [草稿猜对第三个词为什么还要丢掉？](docs/09-19-dflash.md) · [多派一组为何更慢？](docs/09-20-parl.md)
+
 ## 按自己的基础开始
 
 - **第一次接触张量**　从[一份成绩单](docs/00-01-tensors.md)学会读形状，用[概率与信息量](docs/00-03-probability.md)理解模型为什么会因猜错一个词受到不同程度的惩罚。
 - **按层次阅读**　每篇开头有生活类比、核心问题和先修清单。网页版选“只看直觉”先读主干，选“加入推导”展开数学与源码，选“完整讲义”再看工程反例和排障。浏览器会记住选择。图册链接会自动展开对应讲解。
-- **边写边验证**　[算法填空](challenges/README.md)覆盖 00–09 模块，从 BPE、RoPE、GQA 写到在线 softmax 和分页分配器。每题有模板、提示、单元测试与独立参考解。可在[网页下载整包](https://cs-w0r1d.github.io/LLM/challenges.html)。
+- **边写边验证**　[14 道算法填空](challenges/README.md)覆盖 00–09 模块，从 BPE、RoPE、GQA 写到在线 softmax、分页分配器和草稿验收。每题有模板、提示、单元测试与独立参考解。可在[网页下载整包](https://cs-w0r1d.github.io/LLM/challenges.html)。
 - **准备做项目**　[GPU 选修实验](gpu_labs/README.md)介绍 Triton 分块矩阵乘法与 Nsight、双卡 FSDP2 与 Kineto、vLLM 开环压测及检索、QLoRA 微调与 GRPO、量化前后的任务评测。选修依赖单独安装。当前验证范围见实验说明，未报告 GPU 性能数据。
 - **两库联学**　按[与 AIinfra 第六版对齐的十二周路线](guides/route.md)在 LLM 学原理，在 [AIinfra](https://github.com/cs-w0r1d/AIinfra) 追源码与工程问题。对不上数字时先查[术语与符号表](guides/glossary.md)，特别留意张量轴、GB 与 GiB、GRPO 方差分母。
 
@@ -192,7 +194,7 @@ flowchart TD
 
 ### 09 · 论文精读与实验
 
-四组路线按从读表、推导到迁移的顺序编排。每篇有独立的实验脚本和自测讲解。奖项以作者公开记录为据。
+五组路线按从读表、推导到迁移的顺序编排。每篇有独立的实验脚本和自测讲解。奖项以作者公开记录为据。
 
 #### 读懂实验表与获奖工作
 
@@ -222,6 +224,17 @@ flowchart TD
 - [DeepGEMM 的 Mega MoE 如何重叠通信与计算](docs/09-11-mega-moe.md) · [实验](examples/09_11_mega_moe.py)
 - [EAGLE-3 的多步草稿训练与候选树](docs/09-12-eagle.md) · [实验](examples/09_12_draft_tree.py)
 
+#### 2026 · 从残差流到智能体分工
+
+网页中可以调参数，Markdown 里可以跟着图解手算。先做一次预测，再运行 CPU 实验。模型和内核版本以各篇的固定源码或技术报告为准。
+
+| 精读与图解 | 动手改一个条件 | CPU 对照 |
+| --- | --- | --- |
+| [mHC 残差混合](docs/09-17-mhc.md) · [图](docs/figures/mhc.svg) | 把本路保留比例改成一半，什么量会消失？ | [双随机约束与写回](examples/09_17_mhc.py) |
+| [DeepSeek-V4 压缩注意力](docs/09-18-compression.md) · [图](docs/figures/compression.svg) | 只改未来的两个数，已选摘要会变吗？ | [可见性与分段缓存](examples/09_18_compression.py) · [V4.1 存储布局](examples/06_kv_layout.py) |
+| [DFlash 与 DFlash 2](docs/09-19-dflash.md) · [图](docs/figures/dflash.svg) | 把条件提案换成平均分布，验收率变高就可靠吗？ | [连续前缀和拒绝修正](examples/09_19_dflash.py) |
+| [Kimi K2.5 的 PARL](docs/09-20-parl.md) · [图](docs/figures/parl.svg) | 把并发名额从三个减到两个，哪种分工更快？ | [表格复算和有限并发](examples/09_20_parl.py) |
+
 ## 本地构建、测试与发布
 
 安装 Node.js 20+ 和 Python 依赖，在仓库根目录执行以下命令。Windows 下的 npm 命令会优先使用已激活的 Python 虚拟环境，否则尝试 `py -3` 或 `python`，并为子进程启用 UTF-8。单独运行示例时可将 `python3` 换成 `python -X utf8`。选修 GPU 实验按 Linux 环境编写。
@@ -234,7 +247,8 @@ npm start
 
 - `npm test` 生成静态站点并核验 Markdown、HTML、站内链接与插图，随后在子进程中逐个运行 CPU 实验。它还会核对先修关系、阅读层级、自测题和下载包，测试填空题参考解并运行 GPU 选修的离线自检。无需安装 GPU 依赖或访问外部论文网站。
 - `npm start` 重新生成 `dist/`，并用 Python 静态服务器监听 3000 端口。资源随站点分发，阅读时无需 CDN。
-- 修改图解或问答后，可运行 `npm run build && python3 scripts/handbook.py && npm run build` 重新生成 `web/LLM-Atlas.pdf` 并同步到站点。仅导出手册需要 Python Playwright、Chromium 和中文字体。网页图解及参考答案在 `scripts/figures.js` 中维护。
+- **选测网页互动**　安装 Python Playwright 和 Chromium 后，运行 `npm run build && python3 scripts/check_experiments.py`。在手机和桌面两种视口检查 09.17–09.20 的滑块、匹配框和调度结果。
+- 修改图解或问答后，可运行 `npm run build && python3 scripts/handbook.py && npm run build` 重新生成 `web/LLM-Atlas.pdf` 并同步到站点。导出手册需要 Python Playwright、Chromium 和中文字体。网页图解及参考答案在 `scripts/figures.js` 中维护。
 - 维护者提交源码后可运行 `npm run deploy`。脚本再次测试，以独立 Git 索引将构建结果推送至 `gh-pages` 分支，无强制推送。若需公开网页，在 GitHub 的 Settings → Pages 选择 Deploy from a branch → gh-pages → / (root)。
 
 ## 内容边界

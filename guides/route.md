@@ -6,7 +6,7 @@ LLM 讲模型原理、推导和小实验，AIinfra 侧重系统源码、测量�
 
 ## 第一阶段 · 第 1 到 2 周，建立直觉
 
-先浏览 [LLM 的 52 张图](https://cs-w0r1d.github.io/LLM/figures.html)和 [AIinfra 的 12 张图](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/pictures.md)。打开网页讲义，选择“只看直觉”。读到公式卡住时，先回到最小的例子。
+先浏览 [LLM 的 56 张图](https://cs-w0r1d.github.io/LLM/figures.html)和 [AIinfra 的 12 张图](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/pictures.md)。打开网页讲义，选择“只看直觉”。读到公式卡住时，先回到最小的例子。
 
 | 周次 | 阅读与实践 | 过关条件 |
 | --- | --- | --- |
@@ -44,6 +44,12 @@ LLM 讲模型原理、推导和小实验，AIinfra 侧重系统源码、测量�
 | 12 | 从 [Mega MoE](../docs/09-11-mega-moe.md)提取一个通信假设，用[并行组](../docs/06-04-parallelism.md)和 CPU 时间线找出待测项 | 有双卡时做 [FSDP2 对照](../gpu_labs/README.md#lab-2)，结合 [NCCL 基线](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/network.md#L51-L76)与 [DCGM 指标](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/reliability.md#L109-L149)解释差异 |
 
 只有 NumPy 时，第 9 周可改做[时空切块](../examples/05_video.py)，第 12 周可改做[专家通信模拟](../examples/09_11_mega_moe.py)。按下面的表格交付一份结论，标明哪些是手算、模拟、公开记录复算或本机实测。
+
+### 选做一次研究复核
+
+- **架构方向**　先在 [mHC](../docs/09-17-mhc.md) 里关掉子层写回，分别报告跨流总和与差值。再到[压缩注意力](../docs/09-18-compression.md)，固定前十个词，只改未来两个词，检查可选集合。
+- **推理方向**　用 [DFlash](../docs/09-19-dflash.md) 对照实际提交长度和验收率。另用 [FlashMLA 缓存布局](../docs/06-07-compression.md) 把逻辑条数换成整页分配量。说明还缺哪些实测，才能判断服务延迟。
+- **智能体方向**　在 [PARL](../docs/09-20-parl.md) 中重算两种基线下的分数增幅。设计一次相同预算、相同目标分数的对比，同时记录等待时间和总工作量。
 
 ### 交付模板
 
