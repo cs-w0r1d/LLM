@@ -2,11 +2,13 @@
 
 LLM 讲模型原理、推导和小实验，AIinfra 侧重系统源码、测量和故障定位。每天约 60 到 90 分钟时，可以选下面的主线。学过相应内容就直接做验收题，卡住再读原理。两库可共用这份[术语与符号表](glossary.md)。
 
+想先把一次请求跑通，可以穿插[从数据到训练，再到 vLLM 推理](pipeline.md)。
+
 这份计划与 [AIinfra 联学课表](https://github.com/cs-w0r1d/AIinfra/blob/main/docs/joint.md)按周对应。两份课表任选一份跟读。这里从模型端提出问题，AIinfra 给出系统端的命令和验收步骤。下文的 AIinfra 链接固定到第六版，便于复核实验和代码行号。
 
 ## 第一阶段 · 第 1 到 2 周，建立直觉
 
-先浏览 [LLM 的 56 张图](https://cs-w0r1d.github.io/LLM/figures.html)和 [AIinfra 的 12 张图](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/pictures.md)。打开网页讲义，选择“只看直觉”。读到公式卡住时，先回到最小的例子。
+先浏览 [LLM 的 63 张图](https://cs-w0r1d.github.io/LLM/figures.html)和 [AIinfra 的 12 张图](https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/pictures.md)。打开网页讲义，选择“只看直觉”。读到公式卡住时，先回到最小的例子。
 
 | 周次 | 阅读与实践 | 过关条件 |
 | --- | --- | --- |

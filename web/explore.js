@@ -10,6 +10,23 @@ if(chart){
       <div><i style="width:${100*fraction}%"></i></div><b>${value}</b></div>`).join('')
   }
   const experiments={
+    schedule:{
+      title:'每轮多算一个位置，B 会提前收到回答吗？',
+      controls:range('每轮最多计算的词元数',1,8,1,4),
+      draw(budget){
+        const trace=JSON.parse(chart.dataset.traces)[budget]
+        const first=trace.findIndex(([,out])=>out.includes('B1'))+1
+        const peak=Math.max(...trace.map(([, ,used])=>used))
+        const body=trace.map(([plan,out,used],i)=>{
+          const work=Object.entries(plan).map(([id,n])=>id+'×'+n).join(' ')
+          return `<tr><td>${i+1}</td><td>${work}</td><td>${out.join(' ')||'—'}</td><td>${used}</td></tr>`
+        }).join('')
+        return bars([['总轮数',trace.length,trace.length/12],['B 首词轮',first,first/12],['峰值页数',peak,peak/7]])+
+          `<p>并发上限 2，KV 容量 7 页。A×3 表示为 A 计算 3 个输入位置。页数按本轮释放前统计。</p>
+           <div class="scroll"><table><thead><tr><th>轮</th><th>分配</th><th>新词</th><th>页数</th></tr></thead><tbody>${body}</tbody></table></div>
+           <p>试试从 6 调到 7。观察 B 何时读完提示，C 何时能入场。<a href="schedule.json" download>下载八组调度记录</a></p>`
+      }
+    },
     mhc:{
       title:'只做两路混合，看看差值还剩多少',
       controls:range('本路保留比例 p',0,1,.05,.75)+range('重复层数',0,8,1,1),

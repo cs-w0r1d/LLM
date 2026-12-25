@@ -2,6 +2,7 @@
 from graphlib import TopologicalSorter
 from html.parser import HTMLParser
 from pathlib import Path
+from runpy import run_path
 import json
 import re
 import subprocess
@@ -59,9 +60,24 @@ def check_reading(docs, parsed):
         if doc.name.startswith('06-'):
             assert '/AIinfra/blob/' in src.split('## 延伸阅读')[-1], doc
     assert set(TopologicalSorter(prereqs).static_order()) == set(prereqs)
-    for name in ['route', 'glossary', 'gpu', 'challenges']:
+    for name in ['route', 'pipeline', 'glossary', 'gpu', 'challenges']:
         assert f'{name}.html' in parsed['index.html'].links
     print(f"Verified reading levels and prerequisites for {len(docs)} lessons")
+
+
+def check_training_data(directory):
+    # Independent scripts share a toy vocabulary. Check the actual unpadded inputs,
+    # labels and inference prefixes in the download, not only the target counts.
+    data = run_path(str(Path(directory, 'examples/02_chat_packing.py')))
+    train = run_path(str(Path(directory, 'examples/08_train_step.py')))
+    for text, (question, answer) in zip(train['ROWS'], [('甲', '一'), ('乙', '二一')], strict=True):
+        chat = [{'role': 'user', 'content': question}, {'role': 'assistant', 'content': answer}]
+        ids, supervised = data['render'](chat)
+        prompt, _ = data['render'](chat[:1], generate=True)
+        row = train['encode'](text)
+        assert row['input_ids'] == ids.tolist()
+        assert row['labels'] == [int(t) if keep else data['IGNORE'] for t, keep in zip(ids, supervised)]
+        assert prompt.tolist() == row['input_ids'][:int(supervised.argmax())]
 
 
 def check_packs(docs, parsed):
@@ -74,14 +90,26 @@ def check_packs(docs, parsed):
     # Run the actual downloads in isolation. A missing dependency must not be
     # silently supplied by another file in the repository.
     for name, command in [('challenges', ['challenges/check.py', '--reference']),
-                          ('gpu', ['gpu_labs/selfcheck.py'])]:
+                          ('gpu', ['gpu_labs/selfcheck.py']), ('pipeline', None)]:
         with TemporaryDirectory() as directory, ZipFile(site / (name + '.zip')) as archive:
             assert name + '.zip' in parsed[name + '.html'].links
             for key in archive.namelist():
                 assert not Path(key).is_absolute() and '..' not in Path(key).parts
                 assert archive.read(key) == (root / key).read_bytes(), key
             archive.extractall(directory)
-            subprocess.run([sys.executable, *command], cwd=directory, check=True, timeout=60)
+            if name == 'pipeline':
+                check_training_data(directory)
+                labs = sorted(Path(directory, 'examples').glob('*.py'))
+                assert len(list(Path(directory, 'docs').glob('*.md'))) == 7
+                assert len(list(Path(directory, 'docs/figures').glob('*.svg'))) == 7
+                assert len(labs) == 7 and 'gpu_labs/verify_export.py' in archive.namelist()
+                for lab in labs:
+                    subprocess.run([sys.executable, str(lab)], cwd=directory, check=True, timeout=60,
+                                   stdout=subprocess.DEVNULL)
+            else:
+                if name == 'gpu':
+                    assert 'examples/08_train_step.py' in archive.namelist()
+                subprocess.run([sys.executable, *command], cwd=directory, check=True, timeout=60)
 
 
 def check_site():

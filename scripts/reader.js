@@ -3,11 +3,12 @@ import path from 'node:path'
 import {runPython} from './python.js'
 
 const tiers={'核心直觉':1,'数学推导':2,'源码机制':2,'工程反例':3,'排障实战':3}
-const paths={'guides/route.md':'route','guides/glossary.md':'glossary',
+const paths={'guides/pipeline.md':'pipeline','guides/route.md':'route','guides/glossary.md':'glossary',
   'gpu_labs/README.md':'gpu','challenges/README.md':'challenges'}
 
 export const guideLinks=`<div class="guide-links">
   <a href="00-01-tensors.html">00 数学入门</a>
+  <a href="pipeline.html">数据、训练与 vLLM</a>
   <a href="glossary.html">术语与符号</a>
   <a href="route.html">双库联学</a>
   <a href="challenges.html">算法填空</a>
@@ -55,8 +56,8 @@ export function renderGuides({md,pages,esc,shell,write}){
       .replaceAll('<p>&lt;/details&gt;</p>','</details>')
       .replaceAll('<table>','<div class="scroll"><table>').replaceAll('</table>','</table></div>')
     if(html.includes('katex-error'))throw Error('KaTeX '+file)
-    const download=['challenges','gpu'].includes(name)?
-      `<a class="pack" download href="${name}.zip">下载${name==='gpu'?'真机实验':'算法填空'}包 ↓</a>`:''
+    const pack={challenges:'算法填空包',gpu:'真机实验包',pipeline:'实战讲义、配图和脚本'}[name]
+    const download=pack?`<a class="pack" download href="${name}.zip">下载${pack} ↓</a>`:''
     let index=''
     if(name==='challenges'){
       index=`<div class="drills">${challenges.map(({id,title,lesson,hint})=>{

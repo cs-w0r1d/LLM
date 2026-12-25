@@ -109,6 +109,8 @@ $48\times6=288$ 个输入位置里，只有 $48\times3=144$ 个产生直接损�
 
 ## 延伸阅读
 
+**继续动手**　[换成真实 Trainer 做续训和导出](08-04-train-step.md)，再沿[完整路线](../guides/pipeline.md)核对推理结果。
+
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762) 对比原始多头与本实验单头的矩阵形状。
 - [Adam](https://arxiv.org/abs/1412.6980) 沿着一阶和二阶矩的偏差校正核对脚本。
 - [In-context Learning and Induction Heads](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html) 理解重复模式识别，区分复制成功与找到具体机制。

@@ -12,6 +12,7 @@ from align import exact, records
 from compare import configure_padding, paired
 from preflight import pins
 from serve import agent, launch, stream, summary, tokens
+from verify_export import compare
 
 
 class TestLab(unittest.TestCase):
@@ -81,7 +82,16 @@ class TestLab(unittest.TestCase):
         with self.assertRaises(ValueError):
             paired(x, dict(y, scores={"a":1}))
 
+    def test_export(self):
+        cases = [dict(prompt_token_ids=[0, 1, 2, 4], generated_token_ids=[5, 7]),
+                 dict(prompt_token_ids=[0, 1, 3, 4], generated_token_ids=[6, 5, 7])]
+        compare(cases, [[5, 7], [6, 5, 7]])
+        for bad in ([[5, 7]], [[5], [6, 5, 7]], [[6, 5, 7], [5, 7]], [[5, 7], [6, 5, 7, 7]]):
+            with self.assertRaises(ValueError):
+                compare(cases, bad)
+
     def test_versions(self):
+        self.assertEqual(dict(pins("requirements-v1.txt"))["vllm"], "0.36.0")
         self.assertEqual(dict(pins("requirements-hf.txt"))["torch"], "2.8.0")
 
 

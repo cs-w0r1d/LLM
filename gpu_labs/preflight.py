@@ -55,7 +55,7 @@ def check(track):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("track", choices=["kernels", "fsdp2", "hf", "serve"])
+    p.add_argument("track", choices=["kernels", "fsdp2", "hf", "serve", "v1"])
     report = check(p.parse_args().track)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     sys.exit(2 if report["problems"] else 0)

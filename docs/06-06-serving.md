@@ -98,6 +98,8 @@ while queued or running:
 
 ## 延伸阅读
 
+**继续动手**　[在 vLLM 调度器中追踪两条请求](06-10-vllm-scheduler.md)，再看 [Worker 怎样按页表存取 KV](06-11-vllm-worker.md)。
+
 **选修实验**　[vLLM 开环压测](../gpu_labs/README.md#lab-3)。固定分块设置，改变缓存开关，分别比较长短请求的首段时延。
 
 - [PagedAttention 与 vLLM](https://arxiv.org/abs/2309.06180) 细读逻辑块、物理块和共享采样分支。

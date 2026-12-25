@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from runpy import run_path
 from shutil import which
 from threading import Thread
 
@@ -23,6 +24,19 @@ def check(page, base):
 
     def bars():
         return list(map(float, page.locator('.bar-value b').all_text_contents()))
+
+    open_lesson("06-10-vllm-scheduler")
+    simulate = run_path(str(SITE / 'examples/06_vllm_scheduler.py'))['simulate']
+    for budget in range(1, 9):
+        set_control(0, budget)
+        rows = simulate(budget=budget)
+        first = next(i for i, (_, out, _) in enumerate(rows, 1) if 'B1' in out)
+        assert bars() == [len(rows), first, max(row[2] for row in rows)], budget
+        expected = [[str(i), ' '.join(f'{k}×{n}' for k, n in plan.items()),
+                     ' '.join(out) or '—', str(used)] for i, (plan, out, used) in enumerate(rows, 1)]
+        actual = page.locator('.plot tbody tr').evaluate_all(
+            '(rows) => rows.map(row => Array.from(row.cells, c => c.textContent))')
+        assert actual == expected, budget
 
     open_lesson("09-17-mhc")
     assert bars() == [6, 2]
@@ -79,6 +93,6 @@ if __name__ == "__main__":
             check(page, f"http://127.0.0.1:{server.server_port}/")
             assert not errors, errors
             page.close()
-            print(f"通过 09.17–09.20 互动检查，视口宽度 {width}px")
+            print(f"通过 06.10、09.17–09.20 互动检查，视口宽度 {width}px")
         browser.close()
         server.shutdown()

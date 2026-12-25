@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">读了 24 格，为什么只覆盖 20 个不同位置？</title>
+  <desc id="desc">短文和代码各读 12 格。短文库存 8 格，春播秋收重复读了一遍。代码库存 16 格，最后的 b-20 没读到。合计覆盖 20 个不同位置。</desc>
+  <defs>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#ffefe3"/>
+      <path d="M-1 1L1 -1M0 12L12 0M11 13L13 11" fill="none" stroke="#f4c7b2" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="720" rx="24" fill="#f3f7fc"/>
+  <g font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+    <rect x="38" y="32" width="8" height="66" rx="4" fill="#007367"/>
+    <text x="64" y="51" text-anchor="start" font-size="20" font-weight="700" fill="#244ec7">02.09  /  JSONL   ·   分域采样</text>
+    <text x="64" y="100" text-anchor="start" font-size="36" font-weight="700" fill="#132d4b">读了 24 格，为什么只覆盖 20 个不同位置？</text>
+    <rect x="36" y="130" width="888" height="444" rx="18" fill="#ffffff"/>
+    <text x="65" y="178" text-anchor="start" font-size="23" font-weight="700" fill="#132d4b">每块 4 格</text>
+    <text x="884" y="178" text-anchor="end" font-size="21" font-weight="500" fill="#425d78">两个来源各读 12 格   ·   小圆点代表空格</text>
+    <path d="M64 199L893 199" fill="none" stroke="#c3d1e0" stroke-width="2"/>
+    <text x="65" y="286" text-anchor="start" font-size="27" font-weight="700" fill="#132d4b">短文</text>
+    <text x="65" y="322" text-anchor="start" font-size="20" font-weight="700" fill="#425d78">库存 8 格</text>
+    <text x="273" y="250" text-anchor="middle" font-size="21" font-weight="700" fill="#244ec7">p1</text>
+    <rect x="190" y="264" width="166" height="68" rx="9" fill="#244ec7"/>
+    <text x="213" y="308" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">春</text>
+    <path d="M233 278L233 318" fill="none" stroke="#6483d5" stroke-width="1.5"/>
+    <text x="253" y="308" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">播</text>
+    <path d="M273 278L273 318" fill="none" stroke="#6483d5" stroke-width="1.5"/>
+    <text x="293" y="308" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">秋</text>
+    <path d="M313 278L313 318" fill="none" stroke="#6483d5" stroke-width="1.5"/>
+    <text x="333" y="308" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">收</text>
+    <text x="449" y="250" text-anchor="middle" font-size="21" font-weight="700" fill="#244ec7">p2</text>
+    <rect x="366" y="264" width="166" height="68" rx="9" fill="#244ec7"/>
+    <text x="389" y="308" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">日</text>
+    <path d="M409 278L409 318" fill="none" stroke="#6483d5" stroke-width="1.5"/>
+    <text x="429" y="308" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">升</text>
+    <path d="M449 278L449 318" fill="none" stroke="#6483d5" stroke-width="1.5"/>
+    <text x="469" y="308" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">月</text>
+    <path d="M489 278L489 318" fill="none" stroke="#6483d5" stroke-width="1.5"/>
+    <text x="509" y="308" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">落</text>
+    <text x="625" y="250" text-anchor="middle" font-size="21" font-weight="700" fill="#ab4021">再次读 p1</text>
+    <rect x="542" y="264" width="166" height="68" rx="9" fill="url(#hatch)"/>
+    <text x="565" y="308" text-anchor="middle" font-size="27" font-weight="700" fill="#ab4021">春</text>
+    <path d="M585 278L585 318" fill="none" stroke="#ccd7e5" stroke-width="1.5"/>
+    <text x="605" y="308" text-anchor="middle" font-size="27" font-weight="700" fill="#ab4021">播</text>
+    <path d="M625 278L625 318" fill="none" stroke="#ccd7e5" stroke-width="1.5"/>
+    <text x="645" y="308" text-anchor="middle" font-size="27" font-weight="700" fill="#ab4021">秋</text>
+    <path d="M665 278L665 318" fill="none" stroke="#ccd7e5" stroke-width="1.5"/>
+    <text x="685" y="308" text-anchor="middle" font-size="27" font-weight="700" fill="#ab4021">收</text>
+    <text x="800" y="292" text-anchor="middle" font-size="24" font-weight="700" fill="#ab4021">12 − 4</text>
+    <text x="800" y="327" text-anchor="middle" font-size="23" font-weight="700" fill="#132d4b">覆盖 8 格</text>
+    <path d="M64 359L893 359" fill="none" stroke="#c3d1e0" stroke-width="2"/>
+    <text x="65" y="441" text-anchor="start" font-size="27" font-weight="700" fill="#132d4b">代码</text>
+    <text x="65" y="477" text-anchor="start" font-size="20" font-weight="700" fill="#425d78">库存 16 格</text>
+    <text x="273" y="405" text-anchor="middle" font-size="21" font-weight="700" fill="#007367">c1 前半</text>
+    <rect x="190" y="419" width="166" height="68" rx="9" fill="#dcf6ef"/>
+    <text x="213" y="463" text-anchor="middle" font-size="27" font-weight="700" fill="#007367">x</text>
+    <path d="M233 433L233 473" fill="none" stroke="#a1dfd2" stroke-width="1.5"/>
+    <text x="253" y="463" text-anchor="middle" font-size="27" font-weight="700" fill="#007367">·</text>
+    <path d="M273 433L273 473" fill="none" stroke="#a1dfd2" stroke-width="1.5"/>
+    <text x="293" y="463" text-anchor="middle" font-size="27" font-weight="700" fill="#007367">=</text>
+    <path d="M313 433L313 473" fill="none" stroke="#a1dfd2" stroke-width="1.5"/>
+    <text x="333" y="463" text-anchor="middle" font-size="27" font-weight="700" fill="#007367">·</text>
+    <text x="449" y="405" text-anchor="middle" font-size="21" font-weight="700" fill="#007367">c1 后半</text>
+    <rect x="366" y="419" width="166" height="68" rx="9" fill="#dcf6ef"/>
+    <text x="389" y="463" text-anchor="middle" font-size="27" font-weight="700" fill="#007367">a</text>
+    <path d="M409 433L409 473" fill="none" stroke="#a1dfd2" stroke-width="1.5"/>
+    <text x="429" y="463" text-anchor="middle" font-size="27" font-weight="700" fill="#007367">+</text>
+    <path d="M449 433L449 473" fill="none" stroke="#a1dfd2" stroke-width="1.5"/>
+    <text x="469" y="463" text-anchor="middle" font-size="27" font-weight="700" fill="#007367">1</text>
+    <path d="M489 433L489 473" fill="none" stroke="#a1dfd2" stroke-width="1.5"/>
+    <text x="509" y="463" text-anchor="middle" font-size="27" font-weight="700" fill="#007367">0</text>
+    <text x="625" y="405" text-anchor="middle" font-size="21" font-weight="700" fill="#007367">c2 前半</text>
+    <rect x="542" y="419" width="166" height="68" rx="9" fill="#dcf6ef"/>
+    <text x="565" y="463" text-anchor="middle" font-size="27" font-weight="700" fill="#007367">y</text>
+    <path d="M585 433L585 473" fill="none" stroke="#a1dfd2" stroke-width="1.5"/>
+    <text x="605" y="463" text-anchor="middle" font-size="27" font-weight="700" fill="#007367">·</text>
+    <path d="M625 433L625 473" fill="none" stroke="#a1dfd2" stroke-width="1.5"/>
+    <text x="645" y="463" text-anchor="middle" font-size="27" font-weight="700" fill="#007367">=</text>
+    <path d="M665 433L665 473" fill="none" stroke="#a1dfd2" stroke-width="1.5"/>
+    <text x="685" y="463" text-anchor="middle" font-size="27" font-weight="700" fill="#007367">·</text>
+    <text x="801" y="405" text-anchor="middle" font-size="21" font-weight="700" fill="#425d78">c2 后半未读</text>
+    <rect x="718" y="419" width="166" height="68" rx="9" fill="#eef3f9"/>
+    <text x="741" y="463" text-anchor="middle" font-size="27" font-weight="700" fill="#425d78">b</text>
+    <path d="M761 433L761 473" fill="none" stroke="#ccd7e5" stroke-width="1.5"/>
+    <text x="781" y="463" text-anchor="middle" font-size="27" font-weight="700" fill="#425d78">-</text>
+    <path d="M801 433L801 473" fill="none" stroke="#ccd7e5" stroke-width="1.5"/>
+    <text x="821" y="463" text-anchor="middle" font-size="27" font-weight="700" fill="#425d78">2</text>
+    <path d="M841 433L841 473" fill="none" stroke="#ccd7e5" stroke-width="1.5"/>
+    <text x="861" y="463" text-anchor="middle" font-size="27" font-weight="700" fill="#425d78">0</text>
+    <path d="M190 508L708 508" fill="none" stroke="#007367" stroke-width="3"/>
+    <path d="M718 508L884 508" fill="none" stroke="#425d78" stroke-width="2" stroke-dasharray="7 6"/>
+    <text x="450" y="547" text-anchor="middle" font-size="23" font-weight="700" fill="#007367">覆盖 12 格</text>
+    <text x="801" y="547" text-anchor="middle" font-size="23" font-weight="700" fill="#425d78">剩余 4 格</text>
+    <rect x="36" y="594" width="888" height="96" rx="18" fill="#132d4b"/>
+    <text x="65" y="635" text-anchor="start" font-size="28" font-weight="700" fill="#ffffff">短文读了 8 个不同位置，代码读了 12 个。</text>
+    <text x="65" y="671" text-anchor="start" font-size="21" font-weight="500" fill="#c0e3ff">累计读入 24 格，短文多读的 4 格正好抵掉了代码漏读的 4 格。</text>
+  </g>
+</svg>

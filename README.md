@@ -2,9 +2,9 @@
 
 从读懂一张成绩表，走到模型的训练与上线。全中文讲义，配套公式推导、论文导读、Mermaid 流程图与独立的 Python 数值实验。
 
-**10 个模块 · 89 篇讲义 · 89 道互动自测 · 56 张图解 · 387 个讲义资料链接 · 89 个 CPU 实验**
+**10 个模块 · 96 篇讲义 · 96 道互动自测 · 63 张图解 · 484 个讲义资料链接 · 96 个 CPU 实验**
 
-**[看图入门](https://cs-w0r1d.github.io/LLM/figures.html)** · [下载 56 页图解手册 PDF](https://cs-w0r1d.github.io/LLM/LLM-Atlas.pdf) · [查看原图](docs/figures/)
+**[看图入门](https://cs-w0r1d.github.io/LLM/figures.html)** · [下载 63 页图解手册 PDF](https://cs-w0r1d.github.io/LLM/LLM-Atlas.pdf) · [查看原图](docs/figures/)
 
 **[在线阅读 LLM Atlas](https://cs-w0r1d.github.io/LLM/)** · [论文精读与实验](https://cs-w0r1d.github.io/LLM/research.html) · [论文索引](https://cs-w0r1d.github.io/LLM/papers.html) · [代码实验](https://cs-w0r1d.github.io/LLM/labs.html) · [学习路线](https://cs-w0r1d.github.io/LLM/path.html)
 
@@ -12,12 +12,20 @@
 
 **2026 研究选读**　[两路残差混合后还剩多少差异？](docs/09-17-mhc.md) · [第十个词能读哪份摘要？](docs/09-18-compression.md) · [草稿猜对第三个词为什么还要丢掉？](docs/09-19-dflash.md) · [多派一组为何更慢？](docs/09-20-parl.md)
 
+## 从一条数据追到 vLLM 的第一段回答
+
+[七步实战路线](guides/pipeline.md) · [在线阅读与交互实验](https://cs-w0r1d.github.io/LLM/pipeline.html) · [下载实战讲义、配图和七个 CPU 脚本](https://cs-w0r1d.github.io/LLM/pipeline.zip)
+
+- **做数据**　查清评测题的重复副本，按词元核对采样比例，再把对话变成输入、标签和注意力掩码。
+- **跑训练**　手算两个微批的梯度，再用 Trainer 在 CPU 上训练、续训、导出单层 Llama。用 NumPy 读取同一份权重，逐词验收。
+- **读推理源码**　沿 vLLM V1 的聊天入口、调度器和 GPU Worker 追踪一轮混合批次，最后看 TRL 如何用生成的回答更新策略。
+
 ## 按自己的基础开始
 
 - **第一次接触张量**　从[一份成绩单](docs/00-01-tensors.md)学会读形状，用[概率与信息量](docs/00-03-probability.md)理解模型为什么会因猜错一个词受到不同程度的惩罚。
 - **按层次阅读**　每篇开头有生活类比、核心问题和先修清单。网页版选“只看直觉”先读主干，选“加入推导”展开数学与源码，选“完整讲义”再看工程反例和排障。浏览器会记住选择。图册链接会自动展开对应讲解。
 - **边写边验证**　[14 道算法填空](challenges/README.md)覆盖 00–09 模块，从 BPE、RoPE、GQA 写到在线 softmax、分页分配器和草稿验收。每题有模板、提示、单元测试与独立参考解。可在[网页下载整包](https://cs-w0r1d.github.io/LLM/challenges.html)。
-- **准备做项目**　[GPU 选修实验](gpu_labs/README.md)介绍 Triton 分块矩阵乘法与 Nsight、双卡 FSDP2 与 Kineto、vLLM 开环压测及检索、QLoRA 微调与 GRPO、量化前后的任务评测。选修依赖单独安装。当前验证范围见实验说明，未报告 GPU 性能数据。
+- **准备做项目**　[GPU 选修实验](gpu_labs/README.md)介绍 Triton 分块矩阵乘法与 Nsight、双卡 FSDP2 与 Kineto、vLLM 开环压测及检索、QLoRA 微调与 GRPO、量化前后的任务评测和 vLLM V1 权重验收。选修依赖单独安装。当前验证范围见实验说明，未报告 GPU 性能数据。
 - **两库联学**　按[与 AIinfra 第六版对齐的十二周路线](guides/route.md)在 LLM 学原理，在 [AIinfra](https://github.com/cs-w0r1d/AIinfra) 追源码与工程问题。对不上数字时先查[术语与符号表](guides/glossary.md)，特别留意张量轴、GB 与 GiB、GRPO 方差分母。
 
 ## 怎样把一篇讲义学透？
@@ -126,6 +134,8 @@ flowchart TD
 - [06　训练稳定性与故障回放](docs/02-06-debugging.md)
 - [07　评估预训练与领域继续训练](docs/02-07-evaluation.md)
 - [08　从 BERT、GPT 到 Llama，怎样读懂预训练路线](docs/02-08-evolution.md)
+- [09　从 JSONL 到训练分片：为什么 24 个词元只读了 20 个不同位置？](docs/02-09-data-pipeline.md)
+- [10　多轮对话打包：同一行里的两个问题会互相偷看吗？](docs/02-10-packing.md)
 
 ### 03 · 后训练与强化学习
 
@@ -139,6 +149,7 @@ flowchart TD
 - [08　推理蒸馏与测试时计算](docs/03-08-distillation.md)
 - [09　结果奖励、过程监督与开放任务评分](docs/03-09-rewards.md)
 - [10　合成数据的自我改进与盲区审计](docs/03-10-synthetic.md)
+- [11　TRL 与 vLLM 怎样一起训练：从四条回答到下一版权重](docs/03-11-rollout.md)
 
 ### 04 · 视觉与多模态
 
@@ -170,6 +181,9 @@ flowchart TD
 - [06　vLLM 与 PagedAttention：管理 KV 缓存和请求队列](docs/06-06-serving.md)
 - [07　量化与推测解码：少搬权重，少等串行步骤](docs/06-07-compression.md)
 - [08　在线压测与 SLO：找出可承诺的服务容量](docs/06-08-slo.md)
+- [09　vLLM 源码一：从一条聊天请求追到第一段正文](docs/06-09-vllm-request.md)
+- [10　vLLM 源码二：调度器怎样让长提示和短回答搭同一班车](docs/06-10-vllm-scheduler.md)
+- [11　vLLM 源码三：GPU Worker 怎样把四个输入变成两个答案](docs/06-11-vllm-worker.md)
 
 ### 07 · 应用、评测与前沿
 
@@ -191,6 +205,7 @@ flowchart TD
 - [01　按 CS336 的五类作业规划学习](docs/08-01-cs336.md)
 - [02　综合实验：从零训练微型 Transformer](docs/08-02-training.md)
 - [03　实战设计：从七十亿参数到服务预算](docs/08-03-budget.md)
+- [04　跟着 Trainer 走一遍训练、续训与推理](docs/08-04-train-step.md)
 
 ### 09 · 论文精读与实验
 
@@ -247,7 +262,7 @@ npm start
 
 - `npm test` 生成静态站点并核验 Markdown、HTML、站内链接与插图，随后在子进程中逐个运行 CPU 实验。它还会核对先修关系、阅读层级、自测题和下载包，测试填空题参考解并运行 GPU 选修的离线自检。无需安装 GPU 依赖或访问外部论文网站。
 - `npm start` 重新生成 `dist/`，并用 Python 静态服务器监听 3000 端口。资源随站点分发，阅读时无需 CDN。
-- **选测网页互动**　安装 Python Playwright 和 Chromium 后，运行 `npm run build && python3 scripts/check_experiments.py`。在手机和桌面两种视口检查 09.17–09.20 的滑块、匹配框和调度结果。
+- **选测网页互动**　安装 Python Playwright 和 Chromium 后，运行 `npm run build && python3 scripts/check_experiments.py`。在手机和桌面两种视口检查 06.10、09.17–09.20 的滑块、匹配框和调度结果。
 - 修改图解或问答后，可运行 `npm run build && python3 scripts/handbook.py && npm run build` 重新生成 `web/LLM-Atlas.pdf` 并同步到站点。导出手册需要 Python Playwright、Chromium 和中文字体。网页图解及参考答案在 `scripts/figures.js` 中维护。
 - 维护者提交源码后可运行 `npm run deploy`。脚本再次测试，以独立 Git 索引将构建结果推送至 `gh-pages` 分支，无强制推送。若需公开网页，在 GitHub 的 Settings → Pages 选择 Deploy from a branch → gh-pages → / (root)。
 

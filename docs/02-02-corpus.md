@@ -91,6 +91,8 @@ for cluster in connected_components():
 
 ## 延伸阅读
 
+**继续动手**　[逐行审计一份 JSONL](02-09-data-pipeline.md)，检查评测隔离与分域采样的实际覆盖率。
+
 - [Lee 等，2022，Deduplicating Training Data](https://arxiv.org/abs/2107.06499) 阅读重复片段怎样影响记忆和验证结果。
 - [Penedo 等，2024，FineWeb](https://arxiv.org/abs/2406.17557) 关注各过滤步骤的消融设计。
 - [Xie 等，2023，DoReMi](https://arxiv.org/abs/2305.10429) 追踪域权重的更新方向和参考损失的作用。

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">第二个“答”应该能看到哪些格子？</title>
+  <desc id="desc">两条独立对话各占六格。全局位置 9 预测位置 10 的二。只做因果遮挡会读到前一段的六个 1，等权输出 0.6。按段隔离时只读到 6 至 9 的四个 0，输出 0。</desc>
+  <defs>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#ffefe3"/>
+      <path d="M-1 1L1 -1M0 12L12 0M11 13L13 11" fill="none" stroke="#f4c7b2" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="720" rx="24" fill="#f3f7fc"/>
+  <g font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+    <rect x="38" y="32" width="8" height="66" rx="4" fill="#007367"/>
+    <text x="64" y="51" text-anchor="start" font-size="20" font-weight="700" fill="#244ec7">02.10  /  SFT   ·   对话打包</text>
+    <text x="64" y="100" text-anchor="start" font-size="36" font-weight="700" fill="#132d4b">第二个“答”应该能看到哪些格子？</text>
+    <rect x="36" y="130" width="888" height="444" rx="18" fill="#ffffff"/>
+    <text x="66" y="175" text-anchor="start" font-size="21" font-weight="700" fill="#425d78">全局位置</text>
+    <text x="66" y="240" text-anchor="start" font-size="22" font-weight="700" fill="#132d4b">输入</text>
+    <text x="66" y="302" text-anchor="start" font-size="21" font-weight="700" fill="#425d78">段内位置</text>
+    <text x="66" y="349" text-anchor="start" font-size="21" font-weight="700" fill="#425d78">取值</text>
+    <text x="193" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">0</text>
+    <rect x="166" y="194" width="54" height="66" rx="10" fill="#eef3f9"/>
+    <text x="193" y="236.72" text-anchor="middle" font-size="27" font-weight="700" fill="#132d4b">始</text>
+    <text x="193" y="302" text-anchor="middle" font-size="22" font-weight="700" fill="#007367">0</text>
+    <text x="193" y="349" text-anchor="middle" font-size="22" font-weight="700" fill="#ab4021">1</text>
+    <text x="254" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">1</text>
+    <rect x="227" y="194" width="54" height="66" rx="10" fill="#eef3f9"/>
+    <text x="254" y="236.72" text-anchor="middle" font-size="27" font-weight="700" fill="#132d4b">问</text>
+    <text x="254" y="302" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">1</text>
+    <text x="254" y="349" text-anchor="middle" font-size="22" font-weight="700" fill="#ab4021">1</text>
+    <text x="315" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">2</text>
+    <rect x="288" y="194" width="54" height="66" rx="10" fill="#eef3f9"/>
+    <text x="315" y="236.72" text-anchor="middle" font-size="27" font-weight="700" fill="#132d4b">甲</text>
+    <text x="315" y="302" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">2</text>
+    <text x="315" y="349" text-anchor="middle" font-size="22" font-weight="700" fill="#ab4021">1</text>
+    <text x="376" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">3</text>
+    <rect x="349" y="194" width="54" height="66" rx="10" fill="#eef3f9"/>
+    <text x="376" y="236.72" text-anchor="middle" font-size="27" font-weight="700" fill="#132d4b">答</text>
+    <text x="376" y="302" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">3</text>
+    <text x="376" y="349" text-anchor="middle" font-size="22" font-weight="700" fill="#ab4021">1</text>
+    <text x="437" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">4</text>
+    <rect x="410" y="194" width="54" height="66" rx="10" fill="#eef3f9"/>
+    <text x="437" y="236.72" text-anchor="middle" font-size="27" font-weight="700" fill="#132d4b">一</text>
+    <text x="437" y="302" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">4</text>
+    <text x="437" y="349" text-anchor="middle" font-size="22" font-weight="700" fill="#ab4021">1</text>
+    <text x="498" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">5</text>
+    <rect x="471" y="194" width="54" height="66" rx="10" fill="#eef3f9"/>
+    <text x="498" y="236.72" text-anchor="middle" font-size="27" font-weight="700" fill="#132d4b">终</text>
+    <text x="498" y="302" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">5</text>
+    <text x="498" y="349" text-anchor="middle" font-size="22" font-weight="700" fill="#ab4021">1</text>
+    <text x="559" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">6</text>
+    <rect x="532" y="194" width="54" height="66" rx="10" fill="#dcf6ef"/>
+    <text x="559" y="236.72" text-anchor="middle" font-size="27" font-weight="700" fill="#007367">始</text>
+    <text x="559" y="302" text-anchor="middle" font-size="22" font-weight="700" fill="#007367">0</text>
+    <text x="559" y="349" text-anchor="middle" font-size="22" font-weight="700" fill="#007367">0</text>
+    <text x="620" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">7</text>
+    <rect x="593" y="194" width="54" height="66" rx="10" fill="#dcf6ef"/>
+    <text x="620" y="236.72" text-anchor="middle" font-size="27" font-weight="700" fill="#007367">问</text>
+    <text x="620" y="302" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">1</text>
+    <text x="620" y="349" text-anchor="middle" font-size="22" font-weight="700" fill="#007367">0</text>
+    <text x="681" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">8</text>
+    <rect x="654" y="194" width="54" height="66" rx="10" fill="#dcf6ef"/>
+    <text x="681" y="236.72" text-anchor="middle" font-size="27" font-weight="700" fill="#007367">乙</text>
+    <text x="681" y="302" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">2</text>
+    <text x="681" y="349" text-anchor="middle" font-size="22" font-weight="700" fill="#007367">0</text>
+    <text x="742" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#244ec7">9</text>
+    <rect x="715" y="194" width="54" height="66" rx="10" fill="#244ec7"/>
+    <text x="742" y="236.72" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">答</text>
+    <text x="742" y="302" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">3</text>
+    <text x="742" y="349" text-anchor="middle" font-size="22" font-weight="700" fill="#007367">0</text>
+    <text x="803" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">10</text>
+    <rect x="776" y="194" width="54" height="66" rx="10" fill="#eef3f9"/>
+    <text x="803" y="236.72" text-anchor="middle" font-size="27" font-weight="700" fill="#132d4b">二</text>
+    <text x="803" y="302" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">4</text>
+    <text x="803" y="349" text-anchor="middle" font-size="22" font-weight="700" fill="#007367">0</text>
+    <text x="864" y="175" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">11</text>
+    <rect x="837" y="194" width="54" height="66" rx="10" fill="#eef3f9"/>
+    <text x="864" y="236.72" text-anchor="middle" font-size="27" font-weight="700" fill="#132d4b">终</text>
+    <text x="864" y="302" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">5</text>
+    <text x="864" y="349" text-anchor="middle" font-size="22" font-weight="700" fill="#007367">0</text>
+    <path d="M528.5 149L528.5 552" fill="none" stroke="#425d78" stroke-width="2" stroke-dasharray="7 6"/>
+    <path d="M65 375L892 375" fill="none" stroke="#c3d1e0" stroke-width="2"/>
+    <text x="65" y="436" text-anchor="start" font-size="22" font-weight="700" fill="#132d4b">仅因果</text>
+    <text x="65" y="525" text-anchor="start" font-size="22" font-weight="700" fill="#132d4b">同段因果</text>
+    <rect x="166" y="397" width="358" height="58" rx="10" fill="url(#hatch)"/>
+    <text x="345" y="433.92" text-anchor="middle" font-size="22" font-weight="700" fill="#ab4021">多读 6 个 1</text>
+    <rect x="532" y="397" width="236" height="58" rx="10" fill="#dcf6ef"/>
+    <text x="650" y="433.92" text-anchor="middle" font-size="22" font-weight="700" fill="#007367">读取 4 个 0</text>
+    <rect x="776" y="397" width="115" height="58" rx="10" fill="#eef3f9"/>
+    <text x="833.5" y="433.56" text-anchor="middle" font-size="21" font-weight="700" fill="#425d78">未来</text>
+    <rect x="166" y="486" width="358" height="58" rx="10" fill="#eef3f9"/>
+    <text x="345" y="522.92" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">隔离前 6 格</text>
+    <rect x="532" y="486" width="236" height="58" rx="10" fill="#dcf6ef"/>
+    <text x="650" y="522.92" text-anchor="middle" font-size="22" font-weight="700" fill="#007367">读取 4 个 0</text>
+    <rect x="776" y="486" width="115" height="58" rx="10" fill="#eef3f9"/>
+    <text x="833.5" y="522.56" text-anchor="middle" font-size="21" font-weight="700" fill="#425d78">未来</text>
+    <rect x="36" y="594" width="888" height="96" rx="18" fill="#132d4b"/>
+    <text x="65" y="635" text-anchor="start" font-size="28" font-weight="700" fill="#ffffff">位置 9 预测“二”，只能读 6 至 9 这四格。</text>
+    <text x="65" y="671" text-anchor="start" font-size="21" font-weight="500" fill="#c0e3ff">各格等权时，仅因果得到 6 ÷ 10 = 0.6。加上会话边界，输出回到 0 ÷ 4 = 0。</text>
+  </g>
+</svg>

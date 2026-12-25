@@ -95,7 +95,7 @@ for(const p of pages){
     .replace(/```mermaid\nflowchart LR\n([\s\S]*?)```/g,(_,chart)=>'FLOW::'+[...chart.matchAll(/\["(.+?)"\]/g)].map(m=>m[1]).join('|'))
   let html=source.split(/^FLOW::(.+)$/gm).map((s,i)=>i%2?flow(s.split('|')):md.render(s,{file:`docs/${p.id}.md`})).join('')
     .replace('<p>&lt;!-- calculator --&gt;</p>',read('scripts/calculator.html'))
-    .replace(/<p>&lt;!-- explore (gate|speed|scale|ratio|mhc|compress|draft|parl) --&gt;<\/p>/,
+    .replace(/<p>&lt;!-- explore (gate|speed|scale|ratio|mhc|compress|draft|parl|schedule) --&gt;<\/p>/,
       '<section class="calc" data-experiment="$1"></section><script defer src="explore.js"></script>')
     .replace(/<table>/g,'<div class="scroll"><table>').replace(/<\/table>/g,'</table></div>')
   html=html.replace('<blockquote>','<blockquote class="intuition">')
@@ -103,6 +103,10 @@ for(const p of pages){
   if(html.includes('katex-error'))throw Error('KaTeX '+p.id)
   // Bind interactive comparisons to the cited table even if a lesson adds more tables.
   const demo=html.match(/data-experiment="(\w+)"/)?.[1]
+  if(demo==='schedule'){
+    // Embed Python's traces so the slider also works when the site is opened offline.
+    html=html.replace('data-experiment="schedule"',`data-experiment="schedule" data-traces="${esc(read('dist/schedule.json'))}"`)
+  }
   if(inputs[demo]){
     let found=0
     html=html.replace(/<table>\s*<thead>([\s\S]*?)<\/thead>/g,(table,header)=>{
