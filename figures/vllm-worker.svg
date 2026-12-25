@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">四行输入，各自写到哪一个 KV 槽？</title>
+  <desc id="desc">A 的逻辑位置 5 写入槽 5，B 的位置 1、2、3 写入槽 3、8、9。取批内第 0、3 行算下一词。</desc>
+  <defs>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#ffefe3"/>
+      <path d="M-1 1L1 -1M0 12L12 0M11 13L13 11" fill="none" stroke="#f4c7b2" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="720" rx="24" fill="#f3f7fc"/>
+  <g font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+    <rect x="38" y="32" width="8" height="66" rx="4" fill="#007367" stroke="none" stroke-width="2"/>
+    <text x="64" y="51" text-anchor="start" font-size="20" font-weight="700" fill="#244ec7">06.11  /  vLLM V1   ·   GPU Worker</text>
+    <text x="64" y="100" text-anchor="start" font-size="36" font-weight="700" fill="#132d4b">四行输入，各自写到哪一个 KV 槽？</text>
+    <rect x="36" y="128" width="888" height="438" rx="18" fill="#ffffff" stroke="none" stroke-width="2"/>
+    <rect x="60" y="151" width="406" height="57" rx="10" fill="#e8eeff" stroke="none" stroke-width="2"/>
+    <text x="263" y="188.14" text-anchor="middle" font-size="24" font-weight="700" fill="#244ec7">A 的页表   [ 3, 5, 2 ]</text>
+    <rect x="494" y="151" width="406" height="57" rx="10" fill="#dcf6ef" stroke="none" stroke-width="2"/>
+    <text x="697" y="188.14" text-anchor="middle" font-size="24" font-weight="700" fill="#007367">B 的页表   [ 1, 4 ]</text>
+    <text x="120" y="257" text-anchor="middle" font-size="21" font-weight="700" fill="#425d78">批内行</text>
+    <text x="255" y="257" text-anchor="middle" font-size="21" font-weight="700" fill="#425d78">请求</text>
+    <text x="413" y="257" text-anchor="middle" font-size="21" font-weight="700" fill="#425d78">原序列位置</text>
+    <text x="607" y="257" text-anchor="middle" font-size="21" font-weight="700" fill="#425d78">物理槽位</text>
+    <text x="812" y="257" text-anchor="middle" font-size="21" font-weight="700" fill="#425d78">预测下一词</text>
+    <rect x="60" y="278" width="840" height="55" rx="9" fill="#e8eeff" stroke="none" stroke-width="2"/>
+    <text x="120" y="315" text-anchor="middle" font-size="26" font-weight="700" fill="#244ec7">0</text>
+    <text x="255" y="315" text-anchor="middle" font-size="26" font-weight="700" fill="#244ec7">A</text>
+    <text x="413" y="315" text-anchor="middle" font-size="26" font-weight="700" fill="#244ec7">5</text>
+    <text x="607" y="315" text-anchor="middle" font-size="26" font-weight="700" fill="#244ec7">5</text>
+    <text x="812" y="315" text-anchor="middle" font-size="26" font-weight="700" fill="#244ec7">A2</text>
+    <text x="510" y="315" text-anchor="middle" font-size="26" font-weight="700" fill="#244ec7">→</text>
+    <rect x="60" y="344" width="840" height="55" rx="9" fill="#dcf6ef" stroke="none" stroke-width="2"/>
+    <text x="120" y="381" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">1</text>
+    <text x="255" y="381" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">B</text>
+    <text x="413" y="381" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">1</text>
+    <text x="607" y="381" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">3</text>
+    <text x="812" y="381" text-anchor="middle" font-size="26" font-weight="700" fill="#425d78">—</text>
+    <text x="510" y="381" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">→</text>
+    <rect x="60" y="410" width="840" height="55" rx="9" fill="#dcf6ef" stroke="none" stroke-width="2"/>
+    <text x="120" y="447" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">2</text>
+    <text x="255" y="447" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">B</text>
+    <text x="413" y="447" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">2</text>
+    <text x="607" y="447" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">8</text>
+    <text x="812" y="447" text-anchor="middle" font-size="26" font-weight="700" fill="#425d78">—</text>
+    <text x="510" y="447" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">→</text>
+    <rect x="60" y="476" width="840" height="55" rx="9" fill="#dcf6ef" stroke="none" stroke-width="2"/>
+    <text x="120" y="513" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">3</text>
+    <text x="255" y="513" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">B</text>
+    <text x="413" y="513" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">3</text>
+    <text x="607" y="513" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">9</text>
+    <text x="812" y="513" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">B1</text>
+    <text x="510" y="513" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">→</text>
+    <rect x="36" y="594" width="888" height="96" rx="18" fill="#132d4b" stroke="none" stroke-width="2"/>
+    <text x="65" y="635" text-anchor="start" font-size="28" font-weight="700" fill="#ffffff">页长为 2，B 的位置 2 在逻辑页 1，偏移 0。</text>
+    <text x="65" y="671" text-anchor="start" font-size="21" font-weight="500" fill="#c0e3ff">查 B 的页表得到物理页 4，写入槽 4 × 2 + 0 = 8。取分数时用批内行号 0、3。</text>
+  </g>
+</svg>

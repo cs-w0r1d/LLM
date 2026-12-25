@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从数据到训练，再到 vLLM 推理 · LLM Atlas</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="code.css"><link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.svg" width="34" alt="">LLM Atlas</a><nav><a class="" href="index.html">知识地图</a><a class="" href="papers.html">论文索引</a><a class="" href="labs.html">代码实验</a><a class="active" href="path.html">学习路线</a><a class="" href="research.html">论文精读</a><a class="" href="figures.html">图解</a></nav>
+<button id="search" aria-label="搜索知识库"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>搜索知识库</span><kbd>/</kbd></button><a class="gh" aria-label="GitHub 仓库" href="https://github.com/cs-w0r1d/LLM"><svg width="23" height="23" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.21-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
+</div></header><main class="wrap"><div class="guide-links">
+  <a href="00-01-tensors.html">00 数学入门</a>
+  <a href="pipeline.html">数据、训练与 vLLM</a>
+  <a href="glossary.html">术语与符号</a>
+  <a href="route.html">双库联学</a>
+  <a href="challenges.html">算法填空</a>
+  <a href="gpu.html">GPU 选修</a>
+</div><article class="guide"><div class="kicker">LLM ATLAS　/　pipeline</div><h1>从数据到训练，再到 vLLM 推理</h1><a class="pack" download href="pipeline.zip">下载实战讲义、配图和脚本 ↓</a><p>同一道题，训练时模型看过答案，为什么上线时只给问题也能接着写？沿着“始问乙答二一终”这条小样本，分别看数据程序、训练器和推理引擎手里有什么。</p>
+<h2>先跟踪一个词元</h2>
+<p>约定词表按“始问甲乙答一二终”从 0 编号。问乙时，期望的第一个答案是“二”，编号 6。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>在哪一步</th>
+<th>可以读到什么</th>
+<th>这一刻要核对什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>整理监督样本</td>
+<td>输入是 <code>[0,1,3,4,6,5,7]</code>，标签是 <code>[-100,-100,-100,-100,6,5,7]</code></td>
+<td>前四个位置不当作目标。保留真正的结束符 7</td>
+</tr>
+<tr>
+<td>训练前向</td>
+<td>“答”所在行只能看见 <code>[0,1,3,4]</code></td>
+<td>因果掩码挡住未来。损失函数把该行的预测与下一位 6 对齐，只错位一次</td>
+</tr>
+<tr>
+<td>训练反向</td>
+<td>“二、一、终”贡献三项损失，另一条样本贡献两项</td>
+<td>本次按目标等权，损失和除以 5。两个微批都反传完再更新一次</td>
+</tr>
+<tr>
+<td>推理第一步</td>
+<td>只交给引擎 <code>[0,1,3,4]</code></td>
+<td>算完整个提示，取最后一行的分数。微型模型训练后贪心选出 6</td>
+</tr>
+<tr>
+<td>推理下一步</td>
+<td>保留提示的 K、V，读入刚选出的 6</td>
+<td>读回一个词元就能算下一行。选出 5，再读入 5，选出 7，停止</td>
+</tr>
+</tbody>
+</table></div>
+<p>试着遮住答案列。训练用已知答案提供逐位置的反馈。推理时后一个输入取决于刚才采出了什么，所以同一条回答通常需要一轮一轮往下写。服务可以在每轮把不同请求的工作拼起来。</p>
+<h2>七个实验，按问题选择入口</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>想追查的现象</th>
+<th>读讲义与源码</th>
+<th>运行后核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>明明删了评测 ID，模型怎么还见过原题？</td>
+<td><a href="02-09-data-pipeline.html">02.09 语料与分片</a> · <a href="examples/02_data_pipeline.py">脚本</a></td>
+<td>查同文、近重复、许可与去向。读了 24 个词元，只覆盖 20 个不同位置</td>
+</tr>
+<tr>
+<td>换掉上一个问题，这次的输出怎么也变了？</td>
+<td><a href="02-10-packing.html">02.10 聊天模板与打包</a> · <a href="examples/02_chat_packing.py">脚本</a></td>
+<td>两段各自重置位置后，还要隔离注意力。替换首段时，第二段的测试值应保持 0</td>
+</tr>
+<tr>
+<td>为什么拆小批次后训练结果变了？</td>
+<td><a href="08-04-train-step.html">08.04 Trainer、续训与导出</a> · <a href="examples/08_train_step.py">脚本</a></td>
+<td>比较按有效目标求平均的 1.6 和按微批平均的 1.5，再看梯度</td>
+</tr>
+<tr>
+<td>第一条消息到了，为何正文还没出现？</td>
+<td><a href="06-09-vllm-request.html">06.09 聊天请求与事件流</a> · <a href="examples/06_vllm_stream.py">脚本</a></td>
+<td>回放时，9 ms 是角色，17 ms 才显示“北”，28 ms 流结束</td>
+</tr>
+<tr>
+<td>预算增加，为什么等待轮数没降？</td>
+<td><a href="06-10-vllm-scheduler.html">06.10 调度器与 KV 页</a> · <a href="examples/06_vllm_scheduler.py">脚本</a></td>
+<td>网页上把预算从 4 调到 6，再调到 7，观察 B 的首词和 C 的入场轮次</td>
+</tr>
+<tr>
+<td>同一批有四行输入，为什么只取两行输出？</td>
+<td><a href="06-11-vllm-worker.html">06.11 GPU Worker</a> · <a href="examples/06_vllm_worker.py">脚本</a></td>
+<td>把第 2 轮的输入映射到槽位 5、3、8、9，读取第 0、3 行。调换批次顺序，按请求核对答案</td>
+</tr>
+<tr>
+<td>vLLM 在 GRPO 训练里做什么？</td>
+<td><a href="03-11-rollout.html">03.11 TRL 与 vLLM 协作</a> · <a href="examples/03_rollout.py">脚本</a></td>
+<td>生成四条候选，训练端按组算优势，分两次反传，更新一次。下一组生成前核对权重版本和前缀缓存</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一节语料审计用虚构的业务记录。打包与训练共用微型词表，训练时把乙的回答延长到“二一”。调度与 Worker 共用 A、B 两个请求。最后一节另用算术题，让概率变化容易手算。</p>
+<h2>在本机复现</h2>
+<p>在仓库根目录或实战包的解压目录运行。基础实验只需要 Python 3.10+ 和 NumPy，使用合成数据及回放记录。日志里的轮次和毫秒数不代表实际 GPU 性能。</p>
+<p>实战包附上表的七篇讲义、原图、脚本和实验 6 的权重验收工具。其他章节和选修实验可从<a href="https://cs-w0r1d.github.io/LLM/">在线知识库</a>打开。</p>
+<pre><code class="language-bash">python3 -m pip install -r requirements.txt
+python3 examples/02_data_pipeline.py
+python3 examples/02_chat_packing.py
+python3 examples/08_train_step.py
+python3 examples/06_vllm_stream.py
+python3 examples/06_vllm_scheduler.py
+python3 examples/06_vllm_worker.py
+python3 examples/03_rollout.py
+</code></pre>
+<p>想读真实权重时，按 <a href="08-04-train-step.html">08.04</a> 建立独立的 CPU 训练环境。下面两条命令会在本地初始化单层 Llama，训练 32 步，再由一个独立的 NumPy 实现读同一份权重，逐个比对生成的 ID。导出目录应为空或尚未创建。</p>
+<pre><code class="language-bash">HF_HUB_OFFLINE=1 python3 examples/08_train_step.py --hf --<span class="hljs-built_in">export</span> ../tiny-llama
+python3 gpu_labs/verify_export.py --numpy ../tiny-llama
+</code></pre>
+<p>若第二条命令的结果无法对齐，先核对提示末尾是否为 4，再检查停止符 7 和权重目录。两条训练样本通过只能证明这次交接符合预期。评估泛化需要另备留出集。</p>
+<h2>读 vLLM 源码时，把版本写在笔记第一页</h2>
+<ul>
+<li><strong>推理主线</strong>　06.09–06.11 追踪 vLLM 0.36.0 的 V1 引擎。从 <code>create_chat_completion</code> 到 <code>AsyncLLM</code>，再到 <code>EngineCore</code> 与 <code>Scheduler.schedule</code>，沿着同一个请求 ID 看模型执行、采样、增量解码。用 <a href="gpu.html#lab-6">GPU 实验 6</a> 对照训练端导出的两组 ID。微型模型没有聊天模板，直接传词元。</li>
+<li><strong>服务对照</strong>　<a href="gpu.html#lab-3">GPU 实验 3</a> 用 vLLM 0.10.2 的 V0 控制分块与缓存开关。实验打开 eager 模式，解码时 CPU 启动开销可能更明显。</li>
+<li><strong>强化学习</strong>　03.11 依据 TRL 0.23.1 与 vLLM 0.10.2 的接口讲解采样和训练交接。训练端计算损失、更新参数，生成端使用同步后的权重。<a href="gpu.html#lab-4">GPU 实验 4</a> 的默认训练过程由本地模型直接生成。</li>
+</ul>
+<p>各环境分别安装。网页上的源码链接带版本和行号，换版本时优先按函数名和输入输出重新定位。</p>
+</article></main>
+<footer class="wrap"><b>LLM Atlas</b> · 开放的大模型学习笔记<a href="https://github.com/cs-w0r1d/LLM">GitHub ↗</a></footer>
+<dialog><form method="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input id="query" placeholder="搜索全文、论文或实验，如 RoPE" aria-label="搜索内容"><button>关闭</button></form><section id="results"></section></dialog></body></html>

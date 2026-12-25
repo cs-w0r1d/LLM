@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">两次反传，为什么只更新一次参数？</title>
+  <desc id="desc">甲有两个计分目标，损失和为二，乙有三个目标，损失和为六。每个目标等权，先统计五个目标，再分别对五分之二和五分之六反传。在同一份参数上累积梯度，统一裁剪、AdamW 更新并调整下次学习率。整步平均损失为一点六。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" viewBox="0 0 8 8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#587695"/>
+    </marker>
+    <g id="prefix" fill="#eef3f9">
+      <rect width="45" height="50" rx="8"/>
+      <rect x="52" width="45" height="50" rx="8"/>
+      <rect x="104" width="45" height="50" rx="8"/>
+      <rect x="156" width="45" height="50" rx="8"/>
+    </g>
+  </defs>
+  <rect width="960" height="720" rx="24" fill="#f3f7fc"/>
+  <g font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="700" fill="#132d4b">
+    <rect x="38" y="32" width="8" height="66" rx="4" fill="#007367"/>
+    <text x="64" y="51" font-size="20" fill="#244ec7">08.04  /  Trainer   ·   梯度累积</text>
+    <text x="64" y="100" font-size="36">两次反传，为什么只更新一次参数？</text>
+    <rect x="36" y="131" width="888" height="445" rx="18" fill="#ffffff"/>
+    <g text-anchor="middle">
+      <text x="480" y="176" font-size="25">先数有颜色的目标格，整步分母是 2 + 3 = 5</text>
+      <path d="M480 199V363" stroke="#d3dfea" stroke-width="2" stroke-dasharray="6 6"/>
+      <g transform="translate(82 0)">
+        <text x="178" y="226" font-size="23" fill="#244ec7">微批甲　·　2 个目标</text>
+        <g transform="translate(26 246)" font-size="24">
+          <use href="#prefix"/>
+          <rect x="208" width="45" height="50" rx="8" fill="#244ec7"/>
+          <rect x="260" width="45" height="50" rx="8" fill="#244ec7"/>
+          <text y="34" fill="#425d78"><tspan x="22">始</tspan><tspan x="74">问</tspan><tspan x="126">甲</tspan><tspan x="178">答</tspan></text>
+          <text y="34" fill="#ffffff"><tspan x="230">一</tspan><tspan x="282">终</tspan></text>
+        </g>
+        <rect x="0" y="314" width="357" height="54" rx="10" fill="#e8eeff"/>
+        <text x="178" y="349" font-size="23" fill="#244ec7">设损失和为 2　对 2 ÷ 5 反传</text>
+      </g>
+      <g transform="translate(522 0)">
+        <text x="178" y="226" font-size="23" fill="#007367">微批乙　·　3 个目标</text>
+        <g transform="translate(0 246)" font-size="24">
+          <use href="#prefix"/>
+          <g fill="#007367">
+            <rect x="208" width="45" height="50" rx="8"/>
+            <rect x="260" width="45" height="50" rx="8"/>
+            <rect x="312" width="45" height="50" rx="8"/>
+          </g>
+          <text y="34" fill="#425d78"><tspan x="22">始</tspan><tspan x="74">问</tspan><tspan x="126">乙</tspan><tspan x="178">答</tspan></text>
+          <text y="34" fill="#ffffff"><tspan x="230">二</tspan><tspan x="282">一</tspan><tspan x="334">终</tspan></text>
+        </g>
+        <rect x="0" y="314" width="357" height="54" rx="10" fill="#dcf6ef"/>
+        <text x="178" y="349" font-size="23" fill="#007367">设损失和为 6　对 6 ÷ 5 反传</text>
+      </g>
+      <g fill="none" stroke-width="3" stroke="#587695" marker-end="url(#arrow)">
+        <path d="M260 370V395Q260 411 276 411H342"/>
+        <path d="M700 370V395Q700 411 684 411H618"/>
+        <path d="M480 439V444Q480 453 471 453H195Q186 453 186 462V479"/>
+        <path d="M310 518H351"/>
+        <path d="M609 518H650"/>
+      </g>
+      <rect x="352" y="383" width="256" height="56" rx="12" fill="#132d4b"/>
+      <text x="480" y="420" font-size="24" fill="#ffffff">累加两份梯度</text>
+      <g font-size="22" fill="#132d4b">
+        <rect x="70" y="482" width="232" height="71" rx="12" fill="#eef3f9"/>
+        <text x="186" y="526">先统一裁剪</text>
+        <rect x="364" y="482" width="232" height="71" rx="12" fill="#e8eeff"/>
+        <text x="480" y="526" fill="#244ec7">AdamW 更新 1 次</text>
+        <rect x="658" y="482" width="232" height="71" rx="12" fill="#eef3f9"/>
+        <text x="774" y="526">准备下次学习率</text>
+      </g>
+    </g>
+    <rect x="36" y="594" width="888" height="96" rx="18" fill="#132d4b"/>
+    <text x="65" y="635" font-size="28" fill="#ffffff">每个目标等权，整步平均损失为 (2 + 6) ÷ 5 = 1.6。</text>
+    <text x="65" y="671" font-size="21" fill="#c0e3ff" font-weight="500">若让每个微批等权，(2 ÷ 2 + 6 ÷ 3) ÷ 2 = 1.5，甲的每一格就更重要了。</text>
+  </g>
+</svg>

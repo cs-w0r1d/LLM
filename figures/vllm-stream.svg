@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">开始收到数据，用户就能看到字了吗？</title>
+  <desc id="desc">9 毫秒到达助手角色，12 毫秒仅收到部分字节，17 毫秒才能读到北。25 毫秒正文结束，27 毫秒报告用量，28 毫秒流结束。</desc>
+  <defs>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#ffefe3"/>
+      <path d="M-1 1L1 -1M0 12L12 0M11 13L13 11" fill="none" stroke="#f4c7b2" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="720" rx="24" fill="#f3f7fc"/>
+  <g font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+    <rect x="38" y="32" width="8" height="66" rx="4" fill="#007367" stroke="none" stroke-width="2"/>
+    <text x="64" y="51" text-anchor="start" font-size="20" font-weight="700" fill="#244ec7">06.09  /  vLLM V1   ·   流式返回</text>
+    <text x="64" y="100" text-anchor="start" font-size="36" font-weight="700" fill="#132d4b">开始收到数据，用户就能看到字了吗？</text>
+    <rect x="36" y="128" width="888" height="435" rx="18" fill="#ffffff" stroke="none" stroke-width="2"/>
+    <text x="74" y="174" text-anchor="start" font-size="23" font-weight="700" fill="#132d4b">从请求发出开始计时</text>
+    <text x="884" y="174" text-anchor="end" font-size="20" font-weight="700" fill="#425d78">单位  ms</text>
+    <path d="M84 320L881.5 320" fill="none" stroke="#425d78" stroke-width="4"/>
+    <path d="M84 320L84 380" fill="none" stroke="#425d78" stroke-width="2"/>
+    <path d="M84 380L139 396" fill="none" stroke="#425d78" stroke-width="2"/>
+    <rect x="52" y="396" width="174" height="80" rx="12" fill="#eef3f9" stroke="none" stroke-width="2"/>
+    <text x="139" y="429" text-anchor="middle" font-size="22" font-weight="700" fill="#132d4b">发出请求</text>
+    <text x="139" y="460" text-anchor="middle" font-size="19" font-weight="500" fill="#132d4b">客户端计时</text>
+    <circle cx="84" cy="320" r="7" fill="#132d4b"/>
+    <text x="84" y="302" text-anchor="middle" font-size="21" font-weight="700" fill="#425d78">0</text>
+    <path d="M331.5 320L331.5 302" fill="none" stroke="#425d78" stroke-width="2"/>
+    <path d="M331.5 302L296.5 267" fill="none" stroke="#425d78" stroke-width="2"/>
+    <rect x="209.5" y="187" width="174" height="80" rx="12" fill="#e8eeff" stroke="none" stroke-width="2"/>
+    <text x="296.5" y="220" text-anchor="middle" font-size="22" font-weight="700" fill="#244ec7">角色先到</text>
+    <text x="296.5" y="251" text-anchor="middle" font-size="19" font-weight="500" fill="#244ec7">正文为空</text>
+    <circle cx="331.5" cy="320" r="7" fill="#132d4b"/>
+    <text x="331.5" y="356" text-anchor="middle" font-size="21" font-weight="700" fill="#425d78">9</text>
+    <path d="M414 320L414 380" fill="none" stroke="#425d78" stroke-width="2"/>
+    <path d="M414 380L374 396" fill="none" stroke="#425d78" stroke-width="2"/>
+    <rect x="287" y="396" width="174" height="80" rx="12" fill="#ffede2" stroke="none" stroke-width="2"/>
+    <text x="374" y="429" text-anchor="middle" font-size="22" font-weight="700" fill="#ab4021">字节未齐</text>
+    <text x="374" y="460" text-anchor="middle" font-size="19" font-weight="500" fill="#ab4021">还不能解码</text>
+    <circle cx="414" cy="320" r="7" fill="#132d4b"/>
+    <text x="414" y="302" text-anchor="middle" font-size="21" font-weight="700" fill="#425d78">12</text>
+    <path d="M551.5 320L551.5 302" fill="none" stroke="#007367" stroke-width="2"/>
+    <path d="M551.5 302L543.5 267" fill="none" stroke="#007367" stroke-width="2"/>
+    <rect x="456.5" y="187" width="174" height="80" rx="12" fill="#007367" stroke="none" stroke-width="2"/>
+    <text x="543.5" y="220" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">看见「北」</text>
+    <text x="543.5" y="251" text-anchor="middle" font-size="19" font-weight="500" fill="#ffffff">第一段正文</text>
+    <circle cx="551.5" cy="320" r="7" fill="#007367"/>
+    <text x="551.5" y="356" text-anchor="middle" font-size="21" font-weight="700" fill="#007367">17</text>
+    <path d="M771.5 320L771.5 380" fill="none" stroke="#425d78" stroke-width="2"/>
+    <path d="M771.5 380L606.5 396" fill="none" stroke="#425d78" stroke-width="2"/>
+    <rect x="519.5" y="396" width="174" height="80" rx="12" fill="#eef3f9" stroke="none" stroke-width="2"/>
+    <text x="606.5" y="429" text-anchor="middle" font-size="22" font-weight="700" fill="#132d4b">看见「京」</text>
+    <text x="606.5" y="460" text-anchor="middle" font-size="19" font-weight="500" fill="#132d4b">收到停止原因</text>
+    <circle cx="771.5" cy="320" r="7" fill="#132d4b"/>
+    <text x="771.5" y="302" text-anchor="middle" font-size="21" font-weight="700" fill="#425d78">25</text>
+    <path d="M826.5 320L826.5 302" fill="none" stroke="#425d78" stroke-width="2"/>
+    <path d="M826.5 302L784.5 267" fill="none" stroke="#425d78" stroke-width="2"/>
+    <rect x="697.5" y="187" width="174" height="80" rx="12" fill="#eef3f9" stroke="none" stroke-width="2"/>
+    <text x="784.5" y="220" text-anchor="middle" font-size="22" font-weight="700" fill="#132d4b">用量统计</text>
+    <text x="784.5" y="251" text-anchor="middle" font-size="19" font-weight="500" fill="#132d4b">3 个词元</text>
+    <circle cx="826.5" cy="320" r="7" fill="#132d4b"/>
+    <text x="826.5" y="356" text-anchor="middle" font-size="21" font-weight="700" fill="#425d78">27</text>
+    <path d="M854 320L854 380" fill="none" stroke="#425d78" stroke-width="2"/>
+    <path d="M854 380L816 396" fill="none" stroke="#425d78" stroke-width="2"/>
+    <rect x="729" y="396" width="174" height="80" rx="12" fill="#eef3f9" stroke="none" stroke-width="2"/>
+    <text x="816" y="429" text-anchor="middle" font-size="22" font-weight="700" fill="#132d4b">流结束</text>
+    <text x="816" y="460" text-anchor="middle" font-size="19" font-weight="500" fill="#132d4b">[DONE]</text>
+    <circle cx="854" cy="320" r="7" fill="#132d4b"/>
+    <text x="854" y="302" text-anchor="middle" font-size="21" font-weight="700" fill="#425d78">28</text>
+    <text x="480" y="539" text-anchor="middle" font-size="21" font-weight="700" fill="#425d78">一条消息可以拆成几段传来，一个网络块也可能带来两条消息。</text>
+    <rect x="36" y="594" width="888" height="96" rx="18" fill="#132d4b" stroke="none" stroke-width="2"/>
+    <text x="65" y="635" text-anchor="start" font-size="28" font-weight="700" fill="#ffffff">第一条事件用 9 ms，第一段可见正文用 17 ms。</text>
+    <text x="65" y="671" text-anchor="start" font-size="21" font-weight="500" fill="#c0e3ff">把第一条事件当成首段正文，这次就会少报 8 ms。两项都不能直接当作 GPU 计算时间。</text>
+  </g>
+</svg>

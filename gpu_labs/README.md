@@ -1,6 +1,6 @@
 # GPU 选修实验 · 从数值验证到真实框架
 
-先用 [CPU 实验](../examples/) 确认“算得对”，再选下面的一条路线测“在这台机器上付出了什么代价”。五项实验相互独立。每组命令从仓库根目录运行。默认测试不安装这里的包，不启动 GPU 任务。
+先用 [CPU 实验](../examples/) 确认“算得对”，再选下面的一条路线测“在这台机器上付出了什么代价”。六项实验可以分别选做。实验 6 会使用 08.04 导出的微型模型。每组命令从仓库根目录运行。默认测试不安装这里的包，不启动 GPU 任务。
 
 | 实验 | 准备 | 提交什么证据 |
 | --- | --- | --- |
@@ -9,8 +9,9 @@
 | [3 · vLLM](#lab-3) | 单卡，7B 指令模型 | 配置、开环逐请求记录、首段时延、引用核验 |
 | [4 · QLoRA 与 GRPO](#lab-4) | 单卡，建议从 1.5B 开始 | 适配器、梯度与奖励日志、固定留出集结果 |
 | [5 · 量化回归](#lab-5) | 单卡，先跑 1.5B，另需 ARC-Easy | 逐题配对、生成速度、峰值显存 |
+| [6 · 训练到部署](#lab-6) | CPU 可验收 NumPy 路径，vLLM 另需单卡 | 同一权重、同一提示、逐个比对输出 ID |
 
-**硬件与开销。** 示例以 Linux x86_64、Python 3.11 或 3.12、SM80 及以上 NVIDIA GPU、兼容 CUDA 12.8 的驱动为目标。24 GiB 可作为单卡起点，实际显存要看上下文、缓存、引擎和并发。模型下载、磁盘与租卡另计。一次只跑一项，做完服务实验用 Ctrl+C 结束进程，云端实验结束还需检查账单与实例状态。双卡实验不能靠一张卡上开两个进程替代。
+**硬件与开销。** 建议使用 Linux x86_64、Python 3.11 或 3.12 和 SM80 及以上 NVIDIA GPU。前五项实验以兼容 CUDA 12.8 的驱动为目标。实验 6 要单独核对所选 vLLM 轮子和本机驱动的兼容性。24 GiB 可作为单卡起点，实际显存要看上下文、缓存、引擎和并发。模型下载、磁盘与租卡另计。一次只跑一项，做完服务实验用 Ctrl+C 结束进程，云端实验结束还需检查账单与实例状态。双卡实验不能靠一张卡上开两个进程替代。
 
 **验证范围。** 仓库提供采集命令和判读方法。编写时只做了 CPU 检查、Triton 解释执行与 SM80 离线编译、双进程 Gloo 分片训练、随机小模型上的训练接口测试和合成记录的评测接口核对。没有在此环境执行真实 GPU 训练、推理与压测，也没有可报告的 Nsight 截图或公开任务分数。
 
@@ -22,7 +23,7 @@
 python3 gpu_labs/selfcheck.py
 ```
 
-按需选择 `kernels`、`serve` 或 `hf` 之一。前两项实验用 [kernels](requirements-kernels.txt)，第三项用 [serve](requirements-serve.txt)，第四和第五项用 [hf](requirements-hf.txt)。三个环境独立创建，避免损坏主线环境。下面用 Bash，所有产物保存在仓库之外。每次正式实验请指定一个新的 `RUN`。
+按需选择 `kernels`、`serve`、`hf` 或 `v1` 之一。前两项实验用 [kernels](requirements-kernels.txt)，第三项用 [serve](requirements-serve.txt)，第四和第五项用 [hf](requirements-hf.txt)。实验 6 的推理端用 [v1](requirements-v1.txt)。四个环境独立创建，避免损坏主线环境。下面用 Bash，所有产物保存在仓库之外。每次正式实验请指定一个新的 `RUN`。
 
 ```bash
 export ENVROOT="$HOME/.venvs/atlas"
@@ -248,6 +249,49 @@ python gpu_labs/compare.py diff "$RUN/bf16.json" "$RUN/nf4.json"
 [评测实现](compare.py)使用未做长度归一化的 `acc`。前 32 题只用来检查代码。正式评测两边都传 `--limit 0` 才跑完整测试集，并使用新文件。题目、提示、目标哈希或环境设置不同会拒绝配对。报告量化后新答对与新答错各多少题，净变化使用百分点。若要检验统计不确定性，参考[配对检验](../examples/07_eval.py)。
 
 生成速度是单独的一项测试。固定提示、批量 1、32 个新词元、贪心生成，预热 2 次，记录 5 次模型端预填充与生成总用时，前后同步，取中位数。加速比是 BF16 中位时间除以 NF4 中位时间。`peak_bytes` 是这一阶段 PyTorch 峰值分配，包含已驻留权重。量化可能节省显存却增加反量化开销。单请求速度、开环服务吞吐和 ARC 正确率应分别报告。
+
+<a id="lab-6"></a>
+## 6 · 同一份权重，从训练走到 vLLM
+
+**要验证什么？** 从 [08.04 的训练脚本](../examples/08_train_step.py) 导出一个单层、单头、64 维的 Llama。让两个后端读取同一份 `model.safetensors`，和训练端重载后的贪心基线逐个词元对照。样本只有两条，适合检查权重和输入交接。它们不能衡量泛化，也不代表服务性能。
+
+### 先用 CPU 跑通交接
+
+按 [08.04 的训练环境](../docs/08-04-train-step.md) 安装 PyTorch CPU 版和 Transformers。先在训练环境运行下面两条命令。若已导出到同一目录，直接从第二条开始。脚本拒绝覆盖非空目录。
+
+```bash
+HF_HUB_OFFLINE=1 python3 examples/08_train_step.py --hf --export ../tiny-llama
+python3 gpu_labs/verify_export.py --numpy ../tiny-llama
+```
+
+[verify_export.py](verify_export.py) 的 `numpy_generate` 用 safetensors 读权重。逐个送入嵌入，做 RMSNorm、Q/K 旋转、单头注意力、残差与门控前馈。每次只把新 K/V 追加到当前请求的列表。第一轮喂完整提示，下一轮只喂上一个生成词元。推理端没有优化器，也没有把答案作为输入。对照文件 `baseline.json` 中的答案只在完成生成后用于验收。
+
+| 提示 ID | HF 贪心基线 | 独立 NumPy 前向 | 解释 |
+| --- | --- | --- | --- |
+| 0、1、2、4 | 5、7 | 5、7 | 始问甲答 → 一终 |
+| 0、1、3、4 | 6、5、7 | 6、5、7 | 始问乙答 → 二一终 |
+
+### 再让 vLLM 读同一份权重
+
+在另一终端进入仓库。用新的 Linux 环境安装 [vLLM 0.36.0](requirements-v1.txt)，先核对 GPU、驱动、Python 版本和安装包要求。此环境和实验 3 的 0.10.2 V0 分开。
+
+```bash
+python3 -m venv ../atlas-v1
+source ../atlas-v1/bin/activate
+python -m pip install -r gpu_labs/requirements-v1.txt
+python -m pip check
+python gpu_labs/preflight.py v1
+python gpu_labs/verify_export.py ../tiny-llama
+```
+
+模型只定义了 8 个 ID，没有通用分词器。读 `vllm_generate` 时留意四个选择。
+
+1. `skip_tokenizer_init=True` 配合 `prompt_token_ids` 和 `detokenize=False`，不经过字符串编码。
+2. `temperature=0` 和相同的最大新增长度，明确把 7 设为停止 ID，比较时保留它。
+3. 单卡、单精度、`enforce_eager=True`，先简化执行路径。即使用微型模型，引擎仍要为运行时和 KV 池预留显存。
+4. 先检查返回的提示 ID 与请求顺序，再核对每一条回答。只差最后一个 ID，检查停止符。首步就分叉，检查权重、模板、位置与计算精度。两条都一致也只能说明这两条提示的贪心输出一致。
+
+本次实际运行了 CPU 训练、恢复、导出、HF 重载和 NumPy 逐词前向。vLLM 分支已按源码检查参数，未在 GPU 上运行。继续读 [V1 引擎入口](../docs/06-09-vllm-request.md)、[调度器](../docs/06-10-vllm-scheduler.md)和 [GPU Worker](../docs/06-11-vllm-worker.md)。想了解谁负责把新参数交给生成服务，转到 [TRL 与 vLLM 训练闭环](../docs/03-11-rollout.md)。
 
 ## 源码核对点
 

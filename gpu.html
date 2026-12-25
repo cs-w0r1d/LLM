@@ -4,11 +4,12 @@
 <button id="search" aria-label="搜索知识库"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>搜索知识库</span><kbd>/</kbd></button><a class="gh" aria-label="GitHub 仓库" href="https://github.com/cs-w0r1d/LLM"><svg width="23" height="23" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.21-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
 </div></header><main class="wrap"><div class="guide-links">
   <a href="00-01-tensors.html">00 数学入门</a>
+  <a href="pipeline.html">数据、训练与 vLLM</a>
   <a href="glossary.html">术语与符号</a>
   <a href="route.html">双库联学</a>
   <a href="challenges.html">算法填空</a>
   <a href="gpu.html">GPU 选修</a>
-</div><article class="guide"><div class="kicker">LLM ATLAS　/　gpu</div><h1>GPU 选修实验 · 从数值验证到真实框架</h1><a class="pack" download href="gpu.zip">下载真机实验包 ↓</a><p>先用 <a href="labs.html">CPU 实验</a> 确认“算得对”，再选下面的一条路线测“在这台机器上付出了什么代价”。五项实验相互独立。每组命令从仓库根目录运行。默认测试不安装这里的包，不启动 GPU 任务。</p>
+</div><article class="guide"><div class="kicker">LLM ATLAS　/　gpu</div><h1>GPU 选修实验 · 从数值验证到真实框架</h1><a class="pack" download href="gpu.zip">下载真机实验包 ↓</a><p>先用 <a href="labs.html">CPU 实验</a> 确认“算得对”，再选下面的一条路线测“在这台机器上付出了什么代价”。六项实验可以分别选做。实验 6 会使用 08.04 导出的微型模型。每组命令从仓库根目录运行。默认测试不安装这里的包，不启动 GPU 任务。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -43,15 +44,20 @@
 <td>单卡，先跑 1.5B，另需 ARC-Easy</td>
 <td>逐题配对、生成速度、峰值显存</td>
 </tr>
+<tr>
+<td><a href="#lab-6">6 · 训练到部署</a></td>
+<td>CPU 可验收 NumPy 路径，vLLM 另需单卡</td>
+<td>同一权重、同一提示、逐个比对输出 ID</td>
+</tr>
 </tbody>
 </table></div>
-<p><strong>硬件与开销。</strong> 示例以 Linux x86_64、Python 3.11 或 3.12、SM80 及以上 NVIDIA GPU、兼容 CUDA 12.8 的驱动为目标。24 GiB 可作为单卡起点，实际显存要看上下文、缓存、引擎和并发。模型下载、磁盘与租卡另计。一次只跑一项，做完服务实验用 Ctrl+C 结束进程，云端实验结束还需检查账单与实例状态。双卡实验不能靠一张卡上开两个进程替代。</p>
+<p><strong>硬件与开销。</strong> 建议使用 Linux x86_64、Python 3.11 或 3.12 和 SM80 及以上 NVIDIA GPU。前五项实验以兼容 CUDA 12.8 的驱动为目标。实验 6 要单独核对所选 vLLM 轮子和本机驱动的兼容性。24 GiB 可作为单卡起点，实际显存要看上下文、缓存、引擎和并发。模型下载、磁盘与租卡另计。一次只跑一项，做完服务实验用 Ctrl+C 结束进程，云端实验结束还需检查账单与实例状态。双卡实验不能靠一张卡上开两个进程替代。</p>
 <p><strong>验证范围。</strong> 仓库提供采集命令和判读方法。编写时只做了 CPU 检查、Triton 解释执行与 SM80 离线编译、双进程 Gloo 分片训练、随机小模型上的训练接口测试和合成记录的评测接口核对。没有在此环境执行真实 GPU 训练、推理与压测，也没有可报告的 Nsight 截图或公开任务分数。</p>
 <h2>先准备一个隔离环境</h2>
 <p>无需安装选修依赖即可运行 <a href="gpu_labs/selfcheck.py">selfcheck.py</a>，它只用标准库，检查奖励与留出集、流式响应、仿真工具结果、延迟统计、成对评测等。不能验证 GPU 内核吞吐。</p>
 <pre><code class="language-bash">python3 gpu_labs/selfcheck.py
 </code></pre>
-<p>按需选择 <code>kernels</code>、<code>serve</code> 或 <code>hf</code> 之一。前两项实验用 <a href="gpu_labs/requirements-kernels.txt">kernels</a>，第三项用 <a href="gpu_labs/requirements-serve.txt">serve</a>，第四和第五项用 <a href="gpu_labs/requirements-hf.txt">hf</a>。三个环境独立创建，避免损坏主线环境。下面用 Bash，所有产物保存在仓库之外。每次正式实验请指定一个新的 <code>RUN</code>。</p>
+<p>按需选择 <code>kernels</code>、<code>serve</code>、<code>hf</code> 或 <code>v1</code> 之一。前两项实验用 <a href="gpu_labs/requirements-kernels.txt">kernels</a>，第三项用 <a href="gpu_labs/requirements-serve.txt">serve</a>，第四和第五项用 <a href="gpu_labs/requirements-hf.txt">hf</a>。实验 6 的推理端用 <a href="gpu_labs/requirements-v1.txt">v1</a>。四个环境独立创建，避免损坏主线环境。下面用 Bash，所有产物保存在仓库之外。每次正式实验请指定一个新的 <code>RUN</code>。</p>
 <pre><code class="language-bash"><span class="hljs-built_in">export</span> ENVROOT=<span class="hljs-string">&quot;<span class="hljs-variable">$HOME</span>/.venvs/atlas&quot;</span>
 <span class="hljs-built_in">export</span> RUN=<span class="hljs-string">&quot;<span class="hljs-variable">$HOME</span>/atlas-runs/<span class="hljs-subst">$(date +%Y%m%d-%H%M%S)</span>&quot;</span>
 <span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&quot;<span class="hljs-variable">$RUN</span>&quot;</span>
@@ -246,6 +252,55 @@ python gpu_labs/compare.py diff <span class="hljs-string">&quot;<span class="hlj
 <p><strong>更换分词器时</strong>，先核对两份结果中的 <code>setup.pad_token_id</code>。脚本保留已有的填充符（包括 ID 0）。若缺少 PAD，就在评测与生成前统一借用 EOS。两者都缺失时会报告配置错误。</p>
 <p><a href="gpu_labs/compare.py">评测实现</a>使用未做长度归一化的 <code>acc</code>。前 32 题只用来检查代码。正式评测两边都传 <code>--limit 0</code> 才跑完整测试集，并使用新文件。题目、提示、目标哈希或环境设置不同会拒绝配对。报告量化后新答对与新答错各多少题，净变化使用百分点。若要检验统计不确定性，参考<a href="examples/07_eval.py">配对检验</a>。</p>
 <p>生成速度是单独的一项测试。固定提示、批量 1、32 个新词元、贪心生成，预热 2 次，记录 5 次模型端预填充与生成总用时，前后同步，取中位数。加速比是 BF16 中位时间除以 NF4 中位时间。<code>peak_bytes</code> 是这一阶段 PyTorch 峰值分配，包含已驻留权重。量化可能节省显存却增加反量化开销。单请求速度、开环服务吞吐和 ARC 正确率应分别报告。</p>
+<h2 id="lab-6">6 · 同一份权重，从训练走到 vLLM</h2>
+<p><strong>要验证什么？</strong> 从 <a href="examples/08_train_step.py">08.04 的训练脚本</a> 导出一个单层、单头、64 维的 Llama。让两个后端读取同一份 <code>model.safetensors</code>，和训练端重载后的贪心基线逐个词元对照。样本只有两条，适合检查权重和输入交接。它们不能衡量泛化，也不代表服务性能。</p>
+<h3>先用 CPU 跑通交接</h3>
+<p>按 <a href="08-04-train-step.html">08.04 的训练环境</a> 安装 PyTorch CPU 版和 Transformers。先在训练环境运行下面两条命令。若已导出到同一目录，直接从第二条开始。脚本拒绝覆盖非空目录。</p>
+<pre><code class="language-bash">HF_HUB_OFFLINE=1 python3 examples/08_train_step.py --hf --<span class="hljs-built_in">export</span> ../tiny-llama
+python3 gpu_labs/verify_export.py --numpy ../tiny-llama
+</code></pre>
+<p><a href="gpu_labs/verify_export.py">verify_export.py</a> 的 <code>numpy_generate</code> 用 safetensors 读权重。逐个送入嵌入，做 RMSNorm、Q/K 旋转、单头注意力、残差与门控前馈。每次只把新 K/V 追加到当前请求的列表。第一轮喂完整提示，下一轮只喂上一个生成词元。推理端没有优化器，也没有把答案作为输入。对照文件 <code>baseline.json</code> 中的答案只在完成生成后用于验收。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>提示 ID</th>
+<th>HF 贪心基线</th>
+<th>独立 NumPy 前向</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0、1、2、4</td>
+<td>5、7</td>
+<td>5、7</td>
+<td>始问甲答 → 一终</td>
+</tr>
+<tr>
+<td>0、1、3、4</td>
+<td>6、5、7</td>
+<td>6、5、7</td>
+<td>始问乙答 → 二一终</td>
+</tr>
+</tbody>
+</table></div>
+<h3>再让 vLLM 读同一份权重</h3>
+<p>在另一终端进入仓库。用新的 Linux 环境安装 <a href="gpu_labs/requirements-v1.txt">vLLM 0.36.0</a>，先核对 GPU、驱动、Python 版本和安装包要求。此环境和实验 3 的 0.10.2 V0 分开。</p>
+<pre><code class="language-bash">python3 -m venv ../atlas-v1
+<span class="hljs-built_in">source</span> ../atlas-v1/bin/activate
+python -m pip install -r gpu_labs/requirements-v1.txt
+python -m pip check
+python gpu_labs/preflight.py v1
+python gpu_labs/verify_export.py ../tiny-llama
+</code></pre>
+<p>模型只定义了 8 个 ID，没有通用分词器。读 <code>vllm_generate</code> 时留意四个选择。</p>
+<ol>
+<li><code>skip_tokenizer_init=True</code> 配合 <code>prompt_token_ids</code> 和 <code>detokenize=False</code>，不经过字符串编码。</li>
+<li><code>temperature=0</code> 和相同的最大新增长度，明确把 7 设为停止 ID，比较时保留它。</li>
+<li>单卡、单精度、<code>enforce_eager=True</code>，先简化执行路径。即使用微型模型，引擎仍要为运行时和 KV 池预留显存。</li>
+<li>先检查返回的提示 ID 与请求顺序，再核对每一条回答。只差最后一个 ID，检查停止符。首步就分叉，检查权重、模板、位置与计算精度。两条都一致也只能说明这两条提示的贪心输出一致。</li>
+</ol>
+<p>本次实际运行了 CPU 训练、恢复、导出、HF 重载和 NumPy 逐词前向。vLLM 分支已按源码检查参数，未在 GPU 上运行。继续读 <a href="06-09-vllm-request.html">V1 引擎入口</a>、<a href="06-10-vllm-scheduler.html">调度器</a>和 <a href="06-11-vllm-worker.html">GPU Worker</a>。想了解谁负责把新参数交给生成服务，转到 <a href="03-11-rollout.html">TRL 与 vLLM 训练闭环</a>。</p>
 <h2>源码核对点</h2>
 <ul>
 <li><a href="https://github.com/pytorch/pytorch/blob/v2.8.0/torch/distributed/fsdp/_fully_shard/_fully_shard.py">PyTorch FSDP2 2.8.0</a> 与 <a href="https://github.com/triton-lang/triton/blob/v3.4.0/python/triton/testing.py">Triton 3.4.0 计时工具</a>。</li>

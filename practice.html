@@ -7,7 +7,7 @@
     <div class="reading-plan"><div><b>复习哪一章？</b>
     <p>按最近一次作答更新进度。阅读和答题分别记录，保存在当前浏览器。</p>
     <div class="jump-set"><a href="#module-0" title="数学与张量编程">00 · 数学与张量编程</a><a href="#module-1" title="模型基础与架构">01 · 模型基础与架构</a><a href="#module-2" title="预训练">02 · 预训练</a><a href="#module-3" title="后训练与强化学习">03 · 后训练与强化学习</a><a href="#module-4" title="视觉与多模态">04 · 视觉与多模态</a><a href="#module-5" title="扩散与生成模型">05 · 扩散与生成模型</a><a href="#module-6" title="大模型系统">06 · 大模型系统</a><a href="#module-7" title="应用、评测与前沿">07 · 应用、评测与前沿</a><a href="#module-8" title="课程与综合实践">08 · 课程与综合实践</a><a href="#module-9" title="论文精读与实验">09 · 论文精读与实验</a></div></div>
-    <div><b id="checked" aria-live="polite"></b><progress id="test-progress" max="89" value="0"></progress>
+    <div><b id="checked" aria-live="polite"></b><progress id="test-progress" max="96" value="0"></progress>
     <button id="review">只看待练习</button></div></div>
     <div class="practice-list"><section class="track" id="module-0">
       <h2>00　数学与张量编程</h2>
@@ -81,6 +81,12 @@
       </div><div class="research">
         <a href="02-08-evolution.html"><small>02.08</small> 从 BERT、GPT 到 Llama，怎样读懂预训练路线</a>
         <a data-check="02-08-evolution" href="02-08-evolution.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="02-09-data-pipeline.html"><small>02.09</small> 从 JSONL 到训练分片：为什么 24 个词元只读了 20 个不同位置？</a>
+        <a data-check="02-09-data-pipeline" href="02-09-data-pipeline.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="02-10-packing.html"><small>02.10</small> 多轮对话打包：同一行里的两个问题会互相偷看吗？</a>
+        <a data-check="02-10-packing" href="02-10-packing.html#quiz">挑战自测 →</a>
       </div></section><section class="track" id="module-3">
       <h2>03　后训练与强化学习</h2>
       <div class="research">
@@ -113,6 +119,9 @@
       </div><div class="research">
         <a href="03-10-synthetic.html"><small>03.10</small> 合成数据的自我改进与盲区审计</a>
         <a data-check="03-10-synthetic" href="03-10-synthetic.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="03-11-rollout.html"><small>03.11</small> TRL 与 vLLM 怎样一起训练：从四条回答到下一版权重</a>
+        <a data-check="03-11-rollout" href="03-11-rollout.html#quiz">挑战自测 →</a>
       </div></section><section class="track" id="module-4">
       <h2>04　视觉与多模态</h2>
       <div class="research">
@@ -185,6 +194,15 @@
       </div><div class="research">
         <a href="06-08-slo.html"><small>06.08</small> 在线压测与 SLO：找出可承诺的服务容量</a>
         <a data-check="06-08-slo" href="06-08-slo.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="06-09-vllm-request.html"><small>06.09</small> vLLM 源码一：从一条聊天请求追到第一段正文</a>
+        <a data-check="06-09-vllm-request" href="06-09-vllm-request.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="06-10-vllm-scheduler.html"><small>06.10</small> vLLM 源码二：调度器怎样让长提示和短回答搭同一班车</a>
+        <a data-check="06-10-vllm-scheduler" href="06-10-vllm-scheduler.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="06-11-vllm-worker.html"><small>06.11</small> vLLM 源码三：GPU Worker 怎样把四个输入变成两个答案</a>
+        <a data-check="06-11-vllm-worker" href="06-11-vllm-worker.html#quiz">挑战自测 →</a>
       </div></section><section class="track" id="module-7">
       <h2>07　应用、评测与前沿</h2>
       <div class="research">
@@ -234,6 +252,9 @@
       </div><div class="research">
         <a href="08-03-budget.html"><small>08.03</small> 实战设计：从七十亿参数到服务预算</a>
         <a data-check="08-03-budget" href="08-03-budget.html#quiz">挑战自测 →</a>
+      </div><div class="research">
+        <a href="08-04-train-step.html"><small>08.04</small> 跟着 Trainer 走一遍训练、续训与推理</a>
+        <a data-check="08-04-train-step" href="08-04-train-step.html#quiz">挑战自测 →</a>
       </div></section><section class="track" id="module-9">
       <h2>09　论文精读与实验</h2>
       <div class="research">

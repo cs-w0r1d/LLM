@@ -1,0 +1,179 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vLLM 源码一：从一条聊天请求追到第一段正文 · LLM Atlas</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="code.css"><link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.svg" width="34" alt="">LLM Atlas</a><nav><a class="active" href="index.html">知识地图</a><a class="" href="papers.html">论文索引</a><a class="" href="labs.html">代码实验</a><a class="" href="path.html">学习路线</a><a class="" href="research.html">论文精读</a><a class="" href="figures.html">图解</a></nav>
+<button id="search" aria-label="搜索知识库"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>搜索知识库</span><kbd>/</kbd></button><a class="gh" aria-label="GitHub 仓库" href="https://github.com/cs-w0r1d/LLM"><svg width="23" height="23" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.21-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
+</div></header><main class="wrap"><div class="reader"><aside><details class="side" open><summary>章节目录</summary><details ><summary>00　数学与张量编程</summary><a href="00-01-tensors.html"><small>00.01</small>张量编程入门：给每个轴起个名字</a><a href="00-02-calculus.html"><small>00.02</small>反向传播之前：从一条斜率读到矩阵梯度</a><a href="00-03-probability.html"><small>00.03</small>概率与信息量：猜对一个词到底省了多少</a><a href="00-04-geometry.html"><small>00.04</small>几何速查：从矩阵拉伸到概率流</a></details><details ><summary>01　模型基础与架构</summary><a href="01-01-gradients.html"><small>01.01</small>从交叉熵到反向传播</a><a href="01-02-transformer.html"><small>01.02</small>从零搭建 Transformer 解码器</a><a href="01-03-attention.html"><small>01.03</small>因果注意力与掩码的边界条件</a><a href="01-04-residual.html"><small>01.04</small>残差流、归一化与门控前馈网络</a><a href="01-05-position.html"><small>01.05</small>RoPE 位置编码与长上下文外推</a><a href="01-06-kv.html"><small>01.06</small>KV 缓存、GQA 与 MLA 的显存账本</a><a href="01-07-moe.html"><small>01.07</small>混合专家 MoE 的路由与负载均衡</a><a href="01-08-ssm.html"><small>01.08</small>从线性递推到选择性状态空间模型</a><a href="01-09-decoding.html"><small>01.09</small>从温度采样到结构化输出</a><a href="01-10-long-context.html"><small>01.10</small>长上下文，能装下的资料有多少真的用上了</a></details><details ><summary>02　预训练</summary><a href="02-01-tokenization.html"><small>02.01</small>分词器如何分配模型的阅读预算</a><a href="02-02-corpus.html"><small>02.02</small>预训练语料的清洗、去重与配比</a><a href="02-03-objectives.html"><small>02.03</small>训练目标与样本拼接的边界条件</a><a href="02-04-scaling.html"><small>02.04</small>Scaling Laws 与训练预算的反推</a><a href="02-05-optimization.html"><small>02.05</small>从 AdamW 到学习率调度</a><a href="02-06-debugging.html"><small>02.06</small>训练稳定性与故障回放</a><a href="02-07-evaluation.html"><small>02.07</small>评估预训练与领域继续训练</a><a href="02-08-evolution.html"><small>02.08</small>从 BERT、GPT 到 Llama，怎样读懂预训练路线</a><a href="02-09-data-pipeline.html"><small>02.09</small>从 JSONL 到训练分片：为什么 24 个词元只读了 20 个不同位置？</a><a href="02-10-packing.html"><small>02.10</small>多轮对话打包：同一行里的两个问题会互相偷看吗？</a></details><details ><summary>03　后训练与强化学习</summary><a href="03-01-sft.html"><small>03.01</small>监督微调：对话模板与损失掩码</a><a href="03-02-lora.html"><small>03.02</small>参数高效微调：LoRA 与 QLoRA</a><a href="03-03-reward.html"><small>03.03</small>奖励模型：把人类比较转成学习信号</a><a href="03-04-mdp.html"><small>03.04</small>从 MDP 到策略梯度与 GAE</a><a href="03-05-ppo.html"><small>03.05</small>RLHF 与 PPO：从采样到受约束更新</a><a href="03-06-dpo.html"><small>03.06</small>DPO 与离线偏好优化</a><a href="03-07-grpo.html"><small>03.07</small>GRPO、可验证奖励与 DeepSeek-R1</a><a href="03-08-distillation.html"><small>03.08</small>推理蒸馏与测试时计算</a><a href="03-09-rewards.html"><small>03.09</small>结果奖励、过程监督与开放任务评分</a><a href="03-10-synthetic.html"><small>03.10</small>合成数据的自我改进与盲区审计</a><a href="03-11-rollout.html"><small>03.11</small>TRL 与 vLLM 怎样一起训练：从四条回答到下一版权重</a></details><details ><summary>04　视觉与多模态</summary><a href="04-01-vit.html"><small>04.01</small>ViT 与 Swin：把像素变成序列</a><a href="04-02-self-supervision.html"><small>04.02</small>MAE 与 DINO：没有标签时学什么</a><a href="04-03-clip.html"><small>04.03</small>CLIP 与 SigLIP：图文对齐的两种损失</a><a href="04-04-vlm.html"><small>04.04</small>从 BLIP-2 到 LLaVA：视觉特征如何进入语言模型</a><a href="04-05-grounding.html"><small>04.05</small>Qwen2.5-VL：动态分辨率、文档定位与视频时间</a><a href="04-06-omni.html"><small>04.06</small>从语音识别到 Qwen2.5-Omni 全模态对话</a><a href="04-07-vla.html"><small>04.07</small>具身智能：视觉语言动作模型与世界模型</a></details><details ><summary>05　扩散与生成模型</summary><a href="05-01-generative.html"><small>05.01</small>生成建模的起点：从似然到 VAE 与 GAN</a><a href="05-02-ddpm.html"><small>05.02</small>DDPM：把逐步生成变成一次随机去噪训练</a><a href="05-03-sampling.html"><small>05.03</small>从分数函数到 DDIM：采样为什么可以加速</a><a href="05-04-latent.html"><small>05.04</small>潜空间扩散：文本条件、CFG 与 ControlNet</a><a href="05-05-dit-video.html"><small>05.05</small>DiT 与视频生成：从图像块到时空序列</a><a href="05-06-flow.html"><small>05.06</small>Flow Matching 与 Rectified Flow：学习概率流的速度</a><a href="05-07-discrete.html"><small>05.07</small>离散扩散语言模型：从掩码恢复到并行解码</a></details><details open><summary>06　大模型系统</summary><a href="06-01-roofline.html"><small>06.01</small>GPU 性能与混合精度：用 Roofline 找瓶颈</a><a href="06-02-flash-attention.html"><small>06.02</small>FlashAttention 与 Triton：让注意力分块计算</a><a href="06-03-sharding.html"><small>06.03</small>数据并行与 ZeRO、FSDP：算清每卡显存</a><a href="06-04-parallelism.html"><small>06.04</small>张量、流水、上下文与专家并行</a><a href="06-05-recovery.html"><small>06.05</small>多机训练与容错：让断点恢复可验证</a><a href="06-06-serving.html"><small>06.06</small>vLLM 与 PagedAttention：管理 KV 缓存和请求队列</a><a href="06-07-compression.html"><small>06.07</small>量化与推测解码：少搬权重，少等串行步骤</a><a href="06-08-slo.html"><small>06.08</small>在线压测与 SLO：找出可承诺的服务容量</a><a href="06-09-vllm-request.html"><small>06.09</small>vLLM 源码一：从一条聊天请求追到第一段正文</a><a href="06-10-vllm-scheduler.html"><small>06.10</small>vLLM 源码二：调度器怎样让长提示和短回答搭同一班车</a><a href="06-11-vllm-worker.html"><small>06.11</small>vLLM 源码三：GPU Worker 怎样把四个输入变成两个答案</a></details><details ><summary>07　应用、评测与前沿</summary><a href="07-01-rag.html"><small>07.01</small>RAG 如何从文档得到有据可查的回答</a><a href="07-02-embeddings.html"><small>07.02</small>Embedding 对比学习与向量索引</a><a href="07-03-agents.html"><small>07.03</small>智能体：ReAct、函数调用与 MCP</a><a href="07-04-evaluation.html"><small>07.04</small>大模型评测：基准、裁判与统计判断</a><a href="07-05-interpretability.html"><small>07.05</small>机制可解释性与因果干预</a><a href="07-06-trust.html"><small>07.06</small>幻觉、概率校准与安全评测</a><a href="07-07-qwen.html"><small>07.07</small>通义千问案例：从模型报告到推理配置</a><a href="07-08-sparsity.html"><small>07.08</small>前沿精读：稀疏计算、稀疏注意力与条件记忆</a><a href="07-09-context.html"><small>07.09</small>上下文工程：怎样在有限窗口里保留有效信息</a><a href="07-10-orchestration.html"><small>07.10</small>多智能体编排：谁做决定，谁交接，谁核验</a><a href="07-11-safety.html"><small>07.11</small>智能体安全：从指令来源到可复核的行为评测</a><a href="07-12-advanced-rag.html"><small>07.12</small>进阶 RAG：从表格切分到多步检索与 GraphRAG</a></details><details ><summary>08　课程与综合实践</summary><a href="08-01-cs336.html"><small>08.01</small>按 CS336 的五类作业规划学习</a><a href="08-02-training.html"><small>08.02</small>综合实验：从零训练微型 Transformer</a><a href="08-03-budget.html"><small>08.03</small>实战设计：从七十亿参数到服务预算</a><a href="08-04-train-step.html"><small>08.04</small>跟着 Trainer 走一遍训练、续训与推理</a></details><details ><summary>09　论文精读与实验</summary><a href="09-01-engram.html"><small>09.01</small>Engram 条件记忆：把常见词组交给查表</a><a href="09-02-attnres.html"><small>09.02</small>Attention Residuals：让每一层选择要读取的深度</a><a href="09-03-curation.html"><small>09.03</small>等预算预训练，如何判断一次语料筛选值不值</a><a href="09-04-muon.html"><small>09.04</small>Muon 怎样改变矩阵更新，训练日志又能证明什么</a><a href="09-05-distill.html"><small>09.05</small>DeepSeek-R1：32B 模型该向老师学，还是自己探索？</a><a href="09-06-verification.html"><small>09.06</small>DeepSeekMath-V2：怎样训练模型检查自己的证明？</a><a href="09-07-mae.html"><small>09.07</small>MAE 精读：为什么故意让图像更难补全</a><a href="09-08-ocr.html"><small>09.08</small>DeepSeek-OCR 2 精读：让图块学会阅读顺序</a><a href="09-09-dit-gates.html"><small>09.09</small>精读 DiT：零初始化为何不会锁死扩散 Transformer</a><a href="09-10-rae.html"><small>09.10</small>精读 RAE：重建更准，为什么生成反而更差</a><a href="09-11-mega-moe.html"><small>09.11</small>DeepGEMM 的 Mega MoE 如何重叠通信与计算</a><a href="09-12-eagle.html"><small>09.12</small>EAGLE-3 的多步草稿训练与候选树</a><a href="09-13-gated-attention.html"><small>09.13</small>门控注意力：读到了，为什么还要关掉？</a><a href="09-14-awq.html"><small>09.14</small>AWQ：为什么相同的四位权重，输出误差差几十倍？</a><a href="09-15-var.html"><small>09.15</small>VAR：下一步生成一整张更细的图</a><a href="09-16-dialog.html"><small>09.16</small>多轮对话：同一个任务，分几次说为什么做不好？</a><a href="09-17-mhc.html"><small>09.17</small>mHC：总量守住了，两路信号还能分清吗？</a><a href="09-18-compression.html"><small>09.18</small>DeepSeek-V4 压缩注意力：第十个词能读哪份摘要？</a><a href="09-19-dflash.html"><small>09.19</small>DFlash 和 DFlash 2：一块并行猜，为什么只能从头收？</a><a href="09-20-parl.html"><small>09.20</small>Kimi K2.5 的 PARL：多派一组，为什么反而交得更晚？</a></details></details></aside>
+    <article><div class="kicker">06.09　/　大模型系统</div><h1>vLLM 源码一：从一条聊天请求追到第一段正文</h1><div class="lesson-text"><p>客户端第 9 毫秒收到了事件，第 17 毫秒才看到“北”。要优化这 8 毫秒，应该先看推理引擎，还是先看客户端？</p>
+<blockquote class="intuition">
+<p><strong>30 秒直觉</strong>　舞台报幕和第一句台词是两件事。聊天服务也可能先发助手角色，过一会儿才发正文。</p>
+<p><strong>核心问题</strong>　谁把聊天消息变成词元，谁安排计算，谁把生成的 ID 还原成流式文本？</p>
+<p><strong>先修</strong>　<a href="02-01-tokenization.html">02.01 分词</a> · <a href="06-06-serving.html">06.06 分页与队列</a> · <a href="06-08-slo.html">06.08 服务指标</a></p>
+</blockquote><div class="study-tools">
+    <div class="depth-controls" role="group" aria-label="选择阅读层次" hidden>
+      <button data-limit="1">只看直觉</button><button data-limit="2">加入推导</button><button data-limit="3" aria-pressed="true">完整讲义</button>
+    </div>
+    <div class="unit-actions"><a href="#quiz">随堂自测 ↓</a><a href="practice.html#module-6">本章练习</a>
+    <a href="#img-vllm-stream">看图 ↓</a>
+    
+    <a href="glossary.html">查符号</a></div></div>
+<figure class="flow"><figcaption>PROCESS　/　流程图</figcaption><ol><li><b>01</b>接收消息</li><li><b>02</b>套模板并编码</li><li><b>03</b>按请求登记</li><li><b>04</b>引擎调度与执行</li><li><b>05</b>增量解码</li><li><b>06</b>流式发送</li></ol></figure><h2 data-depth="1" id="s1"><span class="badge">核心直觉</span>先弄清手里拿的是哪种输入</h2>
+<p>训练时，训练器用已知答案算损失、反向传播并更新权重。服务时，vLLM 加载一份可供推理的权重，把许多请求的前向计算排在一起。做强化学习时，训练器也可以请 vLLM 批量生成候选回答，再把奖励和回答交给训练端。看日志时先分清是谁在改参数，谁在使用这些参数。</p>
+<p>本篇和后两篇对照 <strong>vLLM 0.36.0 的 V1 引擎</strong>。源码行号来自 <a href="https://pypi.org/project/vllm/0.36.0/#files">PyPI 0.36.0 源码包</a>，包内版本文件记录提交前缀 <code>770a0d5ea</code>。下面固定普通文本模型、单个候选、无工具、无投机。不同版本的文件路径会移动。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>入口</th>
+<th>调用者交给谁</th>
+<th>谁负责对话模板</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LLM.generate</code></td>
+<td>本地 Python 引擎，输入字符串或 <code>prompt_token_ids</code></td>
+<td>已经是生成提示，调用者保证格式正确</td>
+</tr>
+<tr>
+<td><code>LLM.chat</code></td>
+<td>本地 Python 引擎，输入角色消息</td>
+<td>按模型的聊天模板渲染</td>
+</tr>
+<tr>
+<td><code>POST /v1/chat/completions</code></td>
+<td>在线服务，输入 JSON 消息</td>
+<td>服务端按请求和模型配置渲染</td>
+</tr>
+<tr>
+<td><code>POST /v1/completions</code></td>
+<td>在线服务，输入已有提示或词元 ID</td>
+<td>不自动把普通提示改写为对话</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如训练序列为“始 问 甲 答 一 终”，服务只给“始 问 甲 答”。末尾的“答”提示模型接下来轮到助手。若训练时用的模板没有“答”，或者推理时又加了一次“始”，即使肉眼看到的问题相同，预测所依据的前缀也已改变。对照<a href="02-10-packing.html">多轮对话打包</a>逐项打印 ID 是最短的排查路径。</p>
+<h2 data-depth="2" id="s2"><span class="badge">源码机制</span>沿着在线调用栈读六处代码</h2>
+<p>设本机已有名为 <code>atlas</code> 的聊天服务。下面的请求只用标准 HTTP 接口，模型要有可用的聊天模板。命令中的 <code>-N</code> 让 curl 收到数据后及时显示。</p>
+<pre><code class="language-bash">curl -N http://127.0.0.1:8000/v1/chat/completions \
+  -H <span class="hljs-string">&#x27;Content-Type: application/json&#x27;</span> \
+  -d <span class="hljs-string">&#x27;{&quot;model&quot;:&quot;atlas&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;只回答中国的首都叫什么。&quot;}],&quot;temperature&quot;:0,&quot;max_tokens&quot;:64,&quot;stream&quot;:true,&quot;stream_options&quot;:{&quot;include_usage&quot;:true}}&#x27;</span>
+</code></pre>
+<p>每跳只追一个问题。表中的顺序是数据依赖，中间可以跨进程、异步交接。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>在哪里下断点</th>
+<th>到这里要找什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/entrypoints/openai/chat_completion/api_router.py#L40-L83">api_router.py 的 create_chat_completion</a></td>
+<td>解析出的请求对象，处理器返回普通响应还是事件流</td>
+</tr>
+<tr>
+<td><a href="https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/entrypoints/openai/chat_completion/serving.py#L305-L434">serving.py 的 _create_chat_completion</a></td>
+<td><code>render_chat_request</code> 得到引擎输入，<code>to_sampling_params</code> 确定生成限制，再调 <code>engine_client.generate</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/v1/engine/async_llm.py#L528-L630">AsyncLLM.add_request</a></td>
+<td>输入处理、内部请求 ID、输出队列登记和 <code>engine_core.add_request_async</code>。先登记收件处，才投递计算请求</td>
+</tr>
+<tr>
+<td><a href="https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/v1/engine/core.py#L550-L590">EngineCore.add_request</a></td>
+<td>请求交给调度器。等待队列里已有的其他请求会影响它的首轮计算时间</td>
+</tr>
+<tr>
+<td><a href="https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/v1/engine/output_processor.py#L766-L900">输出处理器</a> 与 <a href="https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/v1/engine/async_llm.py#L819-L857">异步生成循环</a></td>
+<td>按内部 ID 找状态，把词元增量转成请求输出，从相应队列取出结果。断开时还要走取消路径</td>
+</tr>
+<tr>
+<td><a href="https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/entrypoints/openai/chat_completion/serving.py#L474-L510">聊天流封装</a></td>
+<td>把对象序列化为一条条 <code>data:</code> 事件，最后写入 <code>[DONE]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>建议只记录测试请求的 ID、输入长度、输出计数和单调时钟。服务端内部 ID 可能带后缀，多候选还会分成子请求。跨进程排查时先建立映射，避免拿两条请求的时间相减。</p>
+<h3 data-depth="2"><span class="badge">源码机制</span>离线调用从哪里汇合</h3>
+<p>把模型路径替换为本地可信模型目录。以下调用直接喂原始提示，适合测试续写。希望使用聊天格式时改用 <code>llm.chat</code>，不要手工渲染后再套一次模板。</p>
+<pre><code class="language-python"><span class="hljs-keyword">from</span> vllm <span class="hljs-keyword">import</span> LLM, SamplingParams
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    llm = LLM(model=<span class="hljs-string">&quot;/path/to/local-model&quot;</span>)
+    params = SamplingParams(temperature=<span class="hljs-number">0</span>, max_tokens=<span class="hljs-number">16</span>)
+    <span class="hljs-keyword">for</span> result <span class="hljs-keyword">in</span> llm.generate([<span class="hljs-string">&quot;中国的首都是&quot;</span>, <span class="hljs-string">&quot;法国的首都是&quot;</span>], params):
+        <span class="hljs-built_in">print</span>(result.prompt_token_ids, result.outputs[<span class="hljs-number">0</span>].token_ids, result.outputs[<span class="hljs-number">0</span>].text)
+</code></pre>
+<p>从 <a href="https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/entrypoints/llm.py#L466-L530">LLM.generate</a> 跳到 <a href="https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/entrypoints/common/offline.py#L350-L373">_run_completion</a>，再看 <a href="https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/entrypoints/common/offline.py#L595-L664">add_request 与 _run_engine</a>。后者在还有未完成请求时反复调用 <code>llm_engine.step()</code>。<a href="https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/v1/engine/llm_engine.py#L318-L387">LLMEngine</a> 通过引擎客户端提交请求并取回结果。离线入口没有 HTTP 或 SSE，仍然需要同一类调度、KV 分配与采样工作。看到 <code>step</code> 时先看所属类，前端取一次输出与 GPU 做一次前向没有一一对应关系。</p>
+<h2 data-depth="1" id="s3"><span class="badge">核心直觉</span>读一段流，先画四个时间点</h2>
+<p>假设请求从客户端发出时记作 0。下面是有意构造的单候选聊天流，采用 vLLM 发送的单行 JSON 事件格式。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:right">到达时间</th>
+<th>收到的内容</th>
+<th>能确定什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">9 ms</td>
+<td>助手角色，正文为空</td>
+<td>第一条事件到了</td>
+</tr>
+<tr>
+<td style="text-align:right">12 ms</td>
+<td>“北”的 UTF-8 字节只到一部分</td>
+<td>还不能独立解析整行</td>
+</tr>
+<tr>
+<td style="text-align:right">17 ms</td>
+<td>第一行非空正文完整到达</td>
+<td>用户看到了“北”</td>
+</tr>
+<tr>
+<td style="text-align:right">25 ms</td>
+<td>“京”和停止原因在同一批字节中到达</td>
+<td>内容结束</td>
+</tr>
+<tr>
+<td style="text-align:right">27 ms</td>
+<td>用量报告 <code>completion_tokens=3</code></td>
+<td>以服务端词元统计为准</td>
+</tr>
+<tr>
+<td style="text-align:right">28 ms</td>
+<td><code>[DONE]</code></td>
+<td>流结束</td>
+</tr>
+</tbody>
+</table></div>
+<p><a class="enlarge" id="img-vllm-stream" href="figures/vllm-stream.svg" aria-label="放大查看：收到“北”和读完响应差多久？"><img src="figures/vllm-stream.svg" alt="第 9 毫秒收到角色事件，第 17 毫秒才收到首段完整正文，流在第 28 毫秒结束"></a><span class="img-actions"><a href="figures.html#fig-vllm-stream">图解集 ↗</a><a href="figures/vllm-stream.svg" download>下载原图 ↓</a></span></p>
+<p>vLLM 0.36.0 在<a href="https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/entrypoints/openai/chat_completion/serving.py#L580-L649">拿到第一份生成结果</a>后才构造角色帧，因此不能把收到角色帧的时间当作入队时刻。</p>
+<p>这里能测出首事件 9 ms、首段可见文本 17 ms、端到端 28 ms。用首事件代替首段文本会少报 8 ms。用两个汉字推断生成了两个 token 也不可靠，特殊词元可能不显示，连续若干词元也可能共同解出一段文字。单凭这份记录无法知道 GPU 在哪一毫秒产生第一个 token。</p>
+<p>运行<a href="examples/06_vllm_stream.py">聊天流回放</a>。脚本会把相同字节流从每个可能的切口拆为两份，核对文本、停止原因和用量。再分别删掉尾标记、删掉用量、插入错误事件。第二条命令仅在本机已有服务时运行。</p>
+<pre><code class="language-bash">python3 examples/06_vllm_stream.py
+python3 examples/06_vllm_stream.py --port 8000 --model atlas
+</code></pre>
+<h2 data-depth="3" id="s4"><span class="badge">排障实战</span>HTTP 200，为什么仍会少算一次失败</h2>
+<p>响应头已发出后，流中仍能出现错误对象。这个实验要求 <code>n=1</code>、有普通正文、明确请求用量且收到结束标记。遇到工具调用、仅有推理字段或多候选时，应该按相应协议分别记录。实际服务中还应记录业务是否接受 <code>finish_reason=&quot;length&quot;</code>，文本被截短的请求可能在传输上完整。</p>
+<p><strong>迁移练习</strong>　角色事件在 4 ms，推理字段在 7 ms，第一段普通正文在 24 ms，用户界面只展示普通正文。此时应该向产品报告哪个时间？</p>
+<p><strong>答案</strong>　报告首段可见文本 24 ms，并单列其他两项来定位延迟。若界面也展示推理字段，第一次可见内容则变为 7 ms。换展示规则时要重算，不能把它记成模型加速。</p>
+<h2 data-depth="0" id="s5">延伸阅读</h2>
+<ul>
+<li>继续走到 <a href="06-10-vllm-scheduler.html">V1 的每轮调度</a>，再追 <a href="06-11-vllm-worker.html">GPU Worker 的槽位和采样行</a>。</li>
+<li><a href="gpu.html#lab-3">本库实验 3</a> 使用 0.10.2 的 V0。压测走 completions 的 <code>choices[].text</code>，上面的聊天流读 <code>choices[].delta.content</code>，字段不同。</li>
+<li><a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/serving.md#L34-L81">AIinfra 的服务对照</a> 用 0.35.0。保持负载与计时起点一致，再比较服务设置。</li>
+</ul>
+</div>
+    <section class="quiz" id="quiz" data-id="06-09-vllm-request" data-answer="0">
+        <div class="kicker">QUICK CHECK　/　换个条件试试</div>
+        <h3>聊天客户端发出请求后，6 毫秒收到空正文的角色事件，12 毫秒收到半个汉字的字节，19 毫秒才收到完整的第一条正文事件，35 毫秒收到结束标记。界面只显示完整正文事件。用首事件时间代替首段可见文本时间，少报了多少？</h3>
+        <button type="button"><b>A</b>13 毫秒</button><button type="button"><b>B</b>6 毫秒</button><button type="button"><b>C</b>16 毫秒</button>
+        <div aria-live="polite"><p hidden>首事件在第 6 毫秒，第一段能显示的正文在第 19 毫秒，差 13 毫秒。第 12 毫秒的字节还不能解出完整正文。结束标记用于测量整条流的耗时。</p></div>
+        <a href="practice.html#module-6">逐章自测</a>
+        
+        <a href="06-10-vllm-scheduler.html#quiz">下一题 · 06.10 →</a>
+        </section><button id="finish" data-id="06-09-vllm-request">标记已读</button><div class="pager"><a href="06-08-slo.html"><small>← 上一篇 · 06.08</small>在线压测与 SLO：找出可承诺的服务容量</a><a href="06-10-vllm-scheduler.html"><small>下一篇 → · 06.10</small>vLLM 源码二：调度器怎样让长提示和短回答搭同一班车</a></div></article>
+    <aside class="outline"><b>本页内容</b><a href="#s1" data-nav-depth="1">先弄清手里拿的是哪种输入</a><a href="#s2" data-nav-depth="2">沿着在线调用栈读六处代码</a><a href="#s3" data-nav-depth="1">读一段流，先画四个时间点</a><a href="#s4" data-nav-depth="3">HTTP 200，为什么仍会少算一次失败</a><a href="#s5" data-nav-depth="0">延伸阅读</a><a href="#quiz">随堂自测</a><a href="https://github.com/cs-w0r1d/LLM/blob/main/docs/06-09-vllm-request.md">查看原文 ↗</a></aside></div></main>
+<footer class="wrap"><b>LLM Atlas</b> · 开放的大模型学习笔记<a href="https://github.com/cs-w0r1d/LLM">GitHub ↗</a></footer>
+<dialog><form method="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input id="query" placeholder="搜索全文、论文或实验，如 RoPE" aria-label="搜索内容"><button>关闭</button></form><section id="results"></section></dialog></body></html>

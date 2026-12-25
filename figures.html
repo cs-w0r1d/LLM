@@ -5,7 +5,7 @@
 </div></header><main class="wrap"><section class="intro visual-intro"><div class="kicker">ILLUSTRATED GUIDE　/　LLM ATLAS</div>
     <h1>大模型图解</h1><p>从一句话如何续写，到一张图怎样生成。点开图片放大，试着回答图下的问题。</p>
     <a class="pdf" href="LLM-Atlas.pdf" download>下载图解手册 PDF　↓</a></section>
-    <div class="topics"><button data-topic="all" aria-pressed="true">全部 56</button><button data-topic="0" aria-pressed="false">入门</button><button data-topic="1" aria-pressed="false">数学</button><button data-topic="2" aria-pressed="false">架构</button><button data-topic="3" aria-pressed="false">训练</button><button data-topic="4" aria-pressed="false">多模态</button><button data-topic="5" aria-pressed="false">生成</button><button data-topic="6" aria-pressed="false">系统</button><button data-topic="7" aria-pressed="false">应用</button><button data-topic="8" aria-pressed="false">精读</button></div>
+    <div class="topics"><button data-topic="all" aria-pressed="true">全部 63</button><button data-topic="0" aria-pressed="false">入门</button><button data-topic="1" aria-pressed="false">数学</button><button data-topic="2" aria-pressed="false">架构</button><button data-topic="3" aria-pressed="false">训练</button><button data-topic="4" aria-pressed="false">多模态</button><button data-topic="5" aria-pressed="false">生成</button><button data-topic="6" aria-pressed="false">系统</button><button data-topic="7" aria-pressed="false">应用</button><button data-topic="8" aria-pressed="false">精读</button><button data-topic="9" aria-pressed="false">实战</button></div>
     <div class="picture-grid"><section id="fig-training-stages" class="picture-card" data-group="0">
     <div class="kicker">FIG. 01　/　从一句话开始</div>
     <h2>模型怎样学会回答？</h2>
@@ -398,6 +398,55 @@
     <p>看每个名额横向排了多少工作。按最晚结束的名额算等待时间，按所有任务的和算总工作量。图中每一步都假设等时。</p><div class="ponder"><b>想一想</b>　两个名额，改为两组各查 6 家，要多久？
       <details class="solution"><summary>参考答案</summary><div>派工 1 步，两个组同时读规则并查店，各用 7 步，最后汇总 1 步，共 9 个时间单位。</div></details></div>
     <div class="more"><a class="lesson" href="09-20-parl.html#img-parl">阅读讲义　09.20 →</a><a href="figures/parl.svg" download>原图 ↓</a></div>
+    </section><section id="fig-data-pipeline" class="picture-card" data-group="9">
+    <div class="kicker">FIG. 57　/　从数据分片到 vLLM 推理</div>
+    <h2>读了多少，覆盖了多少？</h2>
+    <a class="enlarge" href="figures/data-pipeline.svg" aria-label="放大查看：读了多少，覆盖了多少？"><img loading="lazy" alt="短文和代码各读 12 格。短文 p1 的 4 格读了两次，代码 c2 的后 4 格没读到，总共覆盖 20 个不同位置。" src="figures/data-pipeline.svg"></a>
+    <p>沿每个来源数四格一组的分片。同一文档的同一位置每读一次都占预算，只在首次读到时增加覆盖量。</p><div class="ponder"><b>想一想</b>　若短文和代码各读 8 格，能覆盖多少个不同位置？
+      <details class="solution"><summary>参考答案</summary><div>按图中顺序，两边各读前两块，共覆盖 16 个位置。短文刚好读完，代码还剩 8 格。</div></details></div>
+    <div class="more"><a class="lesson" href="02-09-data-pipeline.html#img-data-pipeline">阅读讲义　02.09 →</a><a href="figures/data-pipeline.svg" download>原图 ↓</a></div>
+    </section><section id="fig-packing" class="picture-card" data-group="9">
+    <div class="kicker">FIG. 58　/　从数据分片到 vLLM 推理</div>
+    <h2>两条对话能共用一行吗？</h2>
+    <a class="enlarge" href="figures/packing.svg" aria-label="放大查看：两条对话能共用一行吗？"><img loading="lazy" alt="两段独立对话各六格，第二个答位于全局位置 9，只能读 6 至 9 并预测位置 10 的二。普通因果掩码让它多读六格，等权输出从 0 变为 0.6。" src="figures/packing.svg"></a>
+    <p>把手指放在第二个“答”上，往左数到本段的“始”。四格都属于这次提问，再往左就读到另一条对话了。</p><div class="ponder"><b>想一想</b>　若第一段的每个 1 都改为 2，位置 9 的等权输出怎样变？
+      <details class="solution"><summary>参考答案</summary><div>只挡未来时升到 12 ÷ 10 = 1.2。同段因果注意力只读后面四个 0，输出仍是 0。</div></details></div>
+    <div class="more"><a class="lesson" href="02-10-packing.html#img-packing">阅读讲义　02.10 →</a><a href="figures/packing.svg" download>原图 ↓</a></div>
+    </section><section id="fig-train-step" class="picture-card" data-group="9">
+    <div class="kicker">FIG. 59　/　从数据分片到 vLLM 推理</div>
+    <h2>两个微批怎样合成一步更新？</h2>
+    <a class="enlarge" href="figures/train-step.svg" aria-label="放大查看：两个微批怎样合成一步更新？"><img loading="lazy" alt="甲、乙两个微批分别贡献两个和三个目标，各自的损失和都除以五后反传。梯度累加后统一裁剪，AdamW 与学习率调度各前进一步。" src="figures/train-step.svg"></a>
+    <p>先数整步的有效目标。两次反传共用这个分母，累加梯度后再统一裁剪和更新。</p><div class="ponder"><b>想一想</b>　若乙的损失和从 6 降到 3，目标数不变，整步的平均损失是多少？
+      <details class="solution"><summary>参考答案</summary><div>甲和乙仍有 5 个目标，平均损失为 (2 + 3) ÷ 5 = 1。优化器仍更新一次。</div></details></div>
+    <div class="more"><a class="lesson" href="08-04-train-step.html#img-train-step">阅读讲义　08.04 →</a><a href="figures/train-step.svg" download>原图 ↓</a></div>
+    </section><section id="fig-vllm-stream" class="picture-card" data-group="9">
+    <div class="kicker">FIG. 60　/　从数据分片到 vLLM 推理</div>
+    <h2>收到“北”和读完响应差多久？</h2>
+    <a class="enlarge" href="figures/vllm-stream.svg" aria-label="放大查看：收到“北”和读完响应差多久？"><img loading="lazy" alt="第 9 毫秒收到角色事件，第 17 毫秒才收到首段完整正文，流在第 28 毫秒结束" src="figures/vllm-stream.svg"></a>
+    <p>按客户端的时钟区分角色、可见正文和流结束。网络分块可能截在一个汉字中间，要等字节收齐才能解码。</p><div class="ponder"><b>想一想</b>　从读到“北”到流结束还有多久？其中正文结束后又等了多久？
+      <details class="solution"><summary>参考答案</summary><div>共等 28 − 17 = 11 毫秒。正文在第 25 毫秒结束，之后又等了 3 毫秒。</div></details></div>
+    <div class="more"><a class="lesson" href="06-09-vllm-request.html#img-vllm-stream">阅读讲义　06.09 →</a><a href="figures/vllm-stream.svg" download>原图 ↓</a></div>
+    </section><section id="fig-vllm-schedule" class="picture-card" data-group="9">
+    <div class="kicker">FIG. 61　/　从数据分片到 vLLM 推理</div>
+    <h2>还有空格，为什么 C 仍要等？</h2>
+    <a class="enlarge" href="figures/vllm-schedule.svg" aria-label="放大查看：还有空格，为什么 C 仍要等？"><img loading="lazy" alt="四轮调度。第一轮 A 算 3 个位置，B 算 1 个。第二轮 A 算 1 个位置，B 算 3 个。第三轮各算 1 个，完成后释放。第四轮 C 才能进入。" src="figures/vllm-schedule.svg"></a>
+    <p>每轮既要数处理了几个输入位置，也要数占了几个请求名额。长提示可以分轮处理。</p><div class="ponder"><b>想一想</b>　前两轮共处理几个输入位置，产生几个新词？
+      <details class="solution"><summary>参考答案</summary><div>两轮各处理 4 个位置，共 8 个。第一轮只有 A1，第二轮有 A2 和 B1，共 3 个新词。</div></details></div>
+    <div class="more"><a class="lesson" href="06-10-vllm-scheduler.html#img-vllm-schedule">阅读讲义　06.10 →</a><a href="figures/vllm-schedule.svg" download>原图 ↓</a></div>
+    </section><section id="fig-vllm-worker" class="picture-card" data-group="9">
+    <div class="kicker">FIG. 62　/　从数据分片到 vLLM 推理</div>
+    <h2>批内行号和缓存槽位怎么区分？</h2>
+    <a class="enlarge" href="figures/vllm-worker.svg" aria-label="放大查看：批内行号和缓存槽位怎么区分？"><img loading="lazy" alt="四行的请求归属、序列位置和槽位。物理槽为 5、3、8、9，读出行 0 和 3 分别对应 A 和 B。" src="figures/vllm-worker.svg"></a>
+    <p>先按请求的页表查缓存写到哪里，再按批内行号取预测下一词的分数。两次查找用的下标不同。</p><div class="ponder"><b>想一想</b>　B 的位置 3 为什么写入槽 9？从哪一行取分数预测 B1？
+      <details class="solution"><summary>参考答案</summary><div>页长为 2，位置 3 对应逻辑页 1、偏移 1。物理页为 4，槽位为 4 × 2 + 1 = 9。取批内第 3 行。</div></details></div>
+    <div class="more"><a class="lesson" href="06-11-vllm-worker.html#img-vllm-worker">阅读讲义　06.11 →</a><a href="figures/vllm-worker.svg" download>原图 ↓</a></div>
+    </section><section id="fig-rollout" class="picture-card" data-group="9">
+    <div class="kicker">FIG. 63　/　从数据分片到 vLLM 推理</div>
+    <h2>训练器更新后，采样端跟上了吗？</h2>
+    <a class="enlarge" href="figures/rollout.svg" aria-label="放大查看：训练器更新后，采样端跟上了吗？"><img loading="lazy" alt="vLLM 用第 0 版权重生成四条回答，训练端比较奖励，分两次反传得到第 1 版权重。下一次生成前同步权重并重置前缀缓存。" src="figures/rollout.svg"></a>
+    <p>vLLM 生成回答，训练器根据奖励更新参数。下一轮采样前要同步权重，再检查旧的前缀缓存是否已清理。</p><div class="ponder"><b>想一想</b>　图中教学模型沿用旧缓存时，看到的答对概率比更新后的结果低多少？
+      <details class="solution"><summary>参考答案</summary><div>低 28.68% − 25.00% = 3.68 个百分点。清理缓存后，用同一题和新版模型冷启动的结果核对。</div></details></div>
+    <div class="more"><a class="lesson" href="03-11-rollout.html#img-rollout">阅读讲义　03.11 →</a><a href="figures/rollout.svg" download>原图 ↓</a></div>
     </section></div></main>
 <footer class="wrap"><b>LLM Atlas</b> · 开放的大模型学习笔记<a href="https://github.com/cs-w0r1d/LLM">GitHub ↗</a></footer>
 <dialog><form method="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input id="query" placeholder="搜索全文、论文或实验，如 RoPE" aria-label="搜索内容"><button>关闭</button></form><section id="results"></section></dialog></body></html>
