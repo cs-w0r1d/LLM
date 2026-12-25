@@ -2,7 +2,7 @@
 <link rel="icon" href="logo.svg"><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="code.css"><link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="app.js"></script></head>
 <body><header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.svg" width="34" alt="">LLM Atlas</a><nav><a class="" href="index.html">知识地图</a><a class="" href="papers.html">论文索引</a><a class="active" href="labs.html">代码实验</a><a class="" href="path.html">学习路线</a><a class="" href="research.html">论文精读</a><a class="" href="figures.html">图解</a></nav>
 <button id="search" aria-label="搜索知识库"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>搜索知识库</span><kbd>/</kbd></button><a class="gh" aria-label="GitHub 仓库" href="https://github.com/cs-w0r1d/LLM"><svg width="23" height="23" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.21-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
-</div></header><main class="wrap"><section class="intro"><div class="kicker">LABORATORY</div><h1>代码实验</h1><p>84 个可在 CPU 上独立运行的实验。安装 NumPy 后，在仓库根目录执行对应命令，或下载单个脚本。</p></section><div class="guide-links">
+</div></header><main class="wrap"><section class="intro"><div class="kicker">LABORATORY</div><h1>代码实验</h1><p>89 个可在 CPU 上独立运行的实验。安装 NumPy 后，在仓库根目录执行对应命令，或下载单个脚本。</p></section><div class="guide-links">
   <a href="00-01-tensors.html">00 数学入门</a>
   <a href="glossary.html">术语与符号</a>
   <a href="route.html">双库联学</a>
@@ -2532,6 +2532,55 @@ X = <span class="hljs-number">2.0</span>  <span class="hljs-comment"># z ~ N(0, 
     main()
 
 </code></pre>
+</details></section><section class="entry" id="06_kv_layout.py" data-ch="6"><small>06_kv_layout.py</small><h3>按 FlashMLA V4.1 的顺序打包 FP4 额外缓存，核算每行和整页的字节数。</h3><div class="tags"><a href="06-07-compression.html"><small>06.07</small>量化与推测解码：少搬权重，少等串行步骤</a></div><pre><code>python3 examples/06_kv_layout.py</code></pre><a class="download" href="examples/06_kv_layout.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;按 FlashMLA V4.1 的顺序打包 FP4 额外缓存，核算每行和整页的字节数。&quot;&quot;&quot;</span>
+
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fp4_row</span>():
+    <span class="hljs-comment"># 输入是已经量化的 E2M1 编码。每组都出现 16 种编码，先放 2、11。</span>
+    group = [<span class="hljs-number">2</span>, <span class="hljs-number">11</span>] + [i <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">16</span>) <span class="hljs-keyword">if</span> i <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> (<span class="hljs-number">2</span>, <span class="hljs-number">11</span>)]
+    codes = np.tile(np.array(group, dtype=np.uint8), <span class="hljs-number">32</span>)
+    packed = codes[::<span class="hljs-number">2</span>] | (codes[<span class="hljs-number">1</span>::<span class="hljs-number">2</span>] &lt;&lt; <span class="hljs-number">4</span>)
+    <span class="hljs-comment"># 只选两个能精确表示的 E4M3 比例，2 与 0.5，尾数均为零。</span>
+    scales = np.tile(np.array([<span class="hljs-number">0x40</span>, <span class="hljs-number">0x30</span>], dtype=np.uint8), <span class="hljs-number">16</span>)
+    row = np.concatenate((packed, scales))
+    <span class="hljs-keyword">assert</span> row.nbytes == <span class="hljs-number">288</span> <span class="hljs-keyword">and</span> row[<span class="hljs-number">0</span>] == <span class="hljs-number">0xB2</span>
+
+    data = row[:<span class="hljs-number">256</span>]
+    restored = np.column_stack((data &amp; <span class="hljs-number">15</span>, data &gt;&gt; <span class="hljs-number">4</span>)).ravel()
+    np.testing.assert_array_equal(restored, codes)
+    magnitudes = np.array([<span class="hljs-number">0.</span>, <span class="hljs-number">.5</span>, <span class="hljs-number">1.</span>, <span class="hljs-number">1.5</span>, <span class="hljs-number">2.</span>, <span class="hljs-number">3.</span>, <span class="hljs-number">4.</span>, <span class="hljs-number">6.</span>])
+    values = magnitudes[restored &amp; <span class="hljs-number">7</span>] * np.where(restored &amp; <span class="hljs-number">8</span>, -<span class="hljs-number">1</span>, <span class="hljs-number">1</span>)
+    <span class="hljs-comment"># 本例的比例都是正规数且尾数为零，指数偏置为 7。</span>
+    scale = np.exp2((row[<span class="hljs-number">256</span>:] &gt;&gt; <span class="hljs-number">3</span>).astype(<span class="hljs-built_in">int</span>) - <span class="hljs-number">7</span>)
+    output = values.reshape(<span class="hljs-number">32</span>, <span class="hljs-number">16</span>) * scale[:, <span class="hljs-literal">None</span>]
+    np.testing.assert_array_equal(output[:<span class="hljs-number">2</span>, :<span class="hljs-number">2</span>], [[<span class="hljs-number">2.</span>, -<span class="hljs-number">3.</span>], [<span class="hljs-number">.5</span>, -<span class="hljs-number">.75</span>]])
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;首字节 0x<span class="hljs-subst">{row[<span class="hljs-number">0</span>]:02X}</span>，前两组各自的前两维&quot;</span>, output[:<span class="hljs-number">2</span>, :<span class="hljs-number">2</span>])
+    <span class="hljs-keyword">return</span> row.nbytes
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">extra_bytes</span>(<span class="hljs-params">rows, row_bytes, page=<span class="hljs-number">64</span></span>):
+    slots = ((rows + page - <span class="hljs-number">1</span>) // page) * page
+    <span class="hljs-keyword">return</span> slots * row_bytes, (slots - rows) * row_bytes
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    fp8 = <span class="hljs-number">512</span> + <span class="hljs-number">512</span> // <span class="hljs-number">32</span>
+    fp4 = fp4_row()
+    <span class="hljs-keyword">assert</span> fp8 == <span class="hljs-number">528</span> <span class="hljs-keyword">and</span> fp4 == <span class="hljs-number">512</span> // <span class="hljs-number">2</span> + <span class="hljs-number">512</span> // <span class="hljs-number">16</span>
+    main = <span class="hljs-number">128</span> * fp8
+    <span class="hljs-keyword">for</span> count, expected_kib <span class="hljs-keyword">in</span> [(<span class="hljs-number">64</span>, <span class="hljs-number">84</span>), (<span class="hljs-number">65</span>, <span class="hljs-number">102</span>), (<span class="hljs-number">128</span>, <span class="hljs-number">102</span>)]:
+        allocated, waste = extra_bytes(count, fp4)
+        <span class="hljs-keyword">assert</span> allocated - waste == count * fp4
+        <span class="hljs-keyword">assert</span> main + allocated == expected_kib * <span class="hljs-number">1024</span>
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;额外缓存 <span class="hljs-subst">{count}</span> 行，页尾空置 <span class="hljs-subst">{waste}</span> 字节，合计 <span class="hljs-subst">{expected_kib}</span> KiB&quot;</span>)
+    before = main + extra_bytes(<span class="hljs-number">65</span>, fp8)[<span class="hljs-number">0</span>]
+    after = main + extra_bytes(<span class="hljs-number">65</span>, fp4)[<span class="hljs-number">0</span>]
+    <span class="hljs-keyword">assert</span> before == <span class="hljs-number">132</span> * <span class="hljs-number">1024</span> <span class="hljs-keyword">and</span> before - after == <span class="hljs-number">30</span> * <span class="hljs-number">1024</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;保持主缓存 FP8，65 行额外缓存换 FP4，整页分配量减少 <span class="hljs-subst">{<span class="hljs-number">1</span> - after / before:<span class="hljs-number">.1</span>%}</span>&quot;</span>)
+
+</code></pre>
 </details></section><section class="entry" id="06_pages.py" data-ch="6"><small>06_pages.py</small><h3>用整数 token 模拟 KV 页的共享、引用计数和写时复制。</h3><div class="tags"><a href="06-06-serving.html"><small>06.06</small>vLLM 与 PagedAttention：管理 KV 缓存和请求队列</a></div><pre><code>python3 examples/06_pages.py</code></pre><a class="download" href="examples/06_pages.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;用整数 token 模拟 KV 页的共享、引用计数和写时复制。&quot;&quot;&quot;</span>
 
 <span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> Counter
@@ -4692,6 +4741,364 @@ errors = []
     <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{name}</span>: interaction=<span class="hljs-subst">{diff.mean():<span class="hljs-number">.2</span>%}</span>, paired SE=<span class="hljs-subst">{se:<span class="hljs-number">.2</span>%}</span>&quot;</span>)
     <span class="hljs-keyword">assert</span> np.isclose(diff.mean(), <span class="hljs-number">.14</span>)
 <span class="hljs-keyword">assert</span> errors[<span class="hljs-number">0</span>] &lt; errors[<span class="hljs-number">1</span>]
+
+</code></pre>
+</details></section><section class="entry" id="09_17_mhc.py" data-ch="9"><small>09_17_mhc.py</small><h3>mHC 的残差混合：核对行列和、信号衰减与写回边界。</h3><div class="tags"><a href="09-17-mhc.html"><small>09.17</small>mHC：总量守住了，两路信号还能分清吗？</a></div><pre><code>python3 examples/09_17_mhc.py</code></pre><a class="download" href="examples/09_17_mhc.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;mHC 的残差混合：核对行列和、信号衰减与写回边界。&quot;&quot;&quot;</span>
+
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">sinkhorn</span>(<span class="hljs-params">logits, rounds, eps=<span class="hljs-number">1e-6</span></span>):
+    <span class="hljs-string">&quot;&quot;&quot;按 TileKernels 的顺序做近似归一化，行标输入流，列标输出流。&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> rounds &lt; <span class="hljs-number">1</span>:
+        <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;至少需要一轮归一化&quot;</span>)
+    x = np.exp(logits - logits.<span class="hljs-built_in">max</span>(axis=-<span class="hljs-number">1</span>, keepdims=<span class="hljs-literal">True</span>))
+    x = x / x.<span class="hljs-built_in">sum</span>(axis=-<span class="hljs-number">1</span>, keepdims=<span class="hljs-literal">True</span>) + eps
+    <span class="hljs-keyword">for</span> step <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(rounds):
+        <span class="hljs-keyword">if</span> step:
+            x /= x.<span class="hljs-built_in">sum</span>(axis=-<span class="hljs-number">1</span>, keepdims=<span class="hljs-literal">True</span>) + eps
+        x /= x.<span class="hljs-built_in">sum</span>(axis=-<span class="hljs-number">2</span>, keepdims=<span class="hljs-literal">True</span>) + eps
+    <span class="hljs-keyword">return</span> x
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">mix</span>(<span class="hljs-params">streams, matrix</span>):
+    <span class="hljs-comment"># 每个输入 i 把 matrix[i,j] 这份送到输出 j，沿 i 求和。</span>
+    <span class="hljs-keyword">return</span> matrix.T @ streams
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    streams = np.array([<span class="hljs-number">8.</span>, <span class="hljs-number">0.</span>])
+    copy = np.array([[<span class="hljs-number">.75</span>, <span class="hljs-number">.75</span>], [<span class="hljs-number">.25</span>, <span class="hljs-number">.25</span>]])
+    balanced = np.array([[<span class="hljs-number">.75</span>, <span class="hljs-number">.25</span>], [<span class="hljs-number">.25</span>, <span class="hljs-number">.75</span>]])
+    np.testing.assert_allclose(mix(streams, copy), [<span class="hljs-number">6</span>, <span class="hljs-number">6</span>])
+    np.testing.assert_allclose(mix(streams, balanced), [<span class="hljs-number">6</span>, <span class="hljs-number">2</span>])
+
+    <span class="hljs-comment"># 两路对称矩阵转置后不变。用非对称的三路轮换单独检验方向。</span>
+    cycle = np.array([[<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>], [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>], [<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>]])
+    np.testing.assert_array_equal(mix(np.array([<span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">7</span>]), cycle), [<span class="hljs-number">7</span>, <span class="hljs-number">2</span>, <span class="hljs-number">5</span>])
+
+    state = streams.copy()
+    <span class="hljs-keyword">for</span> depth <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">9</span>):
+        state = mix(state, balanced)
+        <span class="hljs-keyword">assert</span> np.isclose(state.<span class="hljs-built_in">sum</span>(), <span class="hljs-number">8</span>)
+        <span class="hljs-keyword">assert</span> np.isclose(state[<span class="hljs-number">0</span>] - state[<span class="hljs-number">1</span>], <span class="hljs-number">8</span> * <span class="hljs-number">.5</span>**depth)
+        <span class="hljs-keyword">if</span> depth <span class="hljs-keyword">in</span> (<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">8</span>):
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;混合 <span class="hljs-subst">{depth}</span> 层，输出 <span class="hljs-subst">{state}</span>，两路差值 <span class="hljs-subst">{state[<span class="hljs-number">0</span>] - state[<span class="hljs-number">1</span>]:<span class="hljs-number">.6</span>f}</span>&quot;</span>)
+
+    <span class="hljs-comment"># 四路教学分数。一列被多行同时偏爱，有限轮归一化的两项误差不同。</span>
+    logits = np.array([[<span class="hljs-number">5.</span>, <span class="hljs-number">1.</span>, <span class="hljs-number">0.</span>, <span class="hljs-number">0.</span>], [<span class="hljs-number">5.</span>, <span class="hljs-number">0.</span>, <span class="hljs-number">1.</span>, <span class="hljs-number">0.</span>],
+                       [<span class="hljs-number">5.</span>, <span class="hljs-number">0.</span>, <span class="hljs-number">0.</span>, <span class="hljs-number">1.</span>], [<span class="hljs-number">0.</span>, <span class="hljs-number">0.</span>, <span class="hljs-number">0.</span>, <span class="hljs-number">4.</span>]])
+    <span class="hljs-keyword">for</span> rounds <span class="hljs-keyword">in</span> (<span class="hljs-number">1</span>, <span class="hljs-number">3</span>, <span class="hljs-number">10</span>, <span class="hljs-number">20</span>, <span class="hljs-number">100</span>):
+        matrix = sinkhorn(logits, rounds)
+        row_err = np.<span class="hljs-built_in">max</span>(np.<span class="hljs-built_in">abs</span>(matrix.<span class="hljs-built_in">sum</span>(axis=<span class="hljs-number">1</span>) - <span class="hljs-number">1</span>))
+        col_err = np.<span class="hljs-built_in">max</span>(np.<span class="hljs-built_in">abs</span>(matrix.<span class="hljs-built_in">sum</span>(axis=<span class="hljs-number">0</span>) - <span class="hljs-number">1</span>))
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{rounds:3d}</span> 轮  最大行和偏差 <span class="hljs-subst">{row_err:<span class="hljs-number">.3</span>e}</span>  最大列和偏差 <span class="hljs-subst">{col_err:<span class="hljs-number">.3</span>e}</span>&quot;</span>)
+        <span class="hljs-keyword">assert</span> (matrix &gt;= <span class="hljs-number">0</span>).<span class="hljs-built_in">all</span>() <span class="hljs-keyword">and</span> col_err &lt; <span class="hljs-number">1e-4</span>
+        <span class="hljs-keyword">if</span> rounds == <span class="hljs-number">1</span>:
+            <span class="hljs-keyword">assert</span> row_err &gt; <span class="hljs-number">.1</span>
+            exact = sinkhorn(logits, rounds, eps=<span class="hljs-number">0</span>)
+            np.testing.assert_allclose(exact.<span class="hljs-built_in">sum</span>(axis=<span class="hljs-number">0</span>), <span class="hljs-number">1</span>, atol=<span class="hljs-number">1e-15</span>, rtol=<span class="hljs-number">0</span>)
+    <span class="hljs-keyword">assert</span> row_err &lt; <span class="hljs-number">2e-6</span>
+    np.testing.assert_allclose(sinkhorn(logits + <span class="hljs-number">1000</span>, <span class="hljs-number">10</span>), sinkhorn(logits, <span class="hljs-number">10</span>))
+
+    <span class="hljs-comment"># 打开子层路径。两路 pre 门均为 0.5，F 为恒等，两路 post 门均为 1。</span>
+    update = np.array([<span class="hljs-number">.5</span>, <span class="hljs-number">.5</span>]) @ streams
+    full = mix(streams, balanced) + np.ones(<span class="hljs-number">2</span>) * update
+    np.testing.assert_allclose(full, [<span class="hljs-number">10</span>, <span class="hljs-number">6</span>])
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;加上写回后 <span class="hljs-subst">{full}</span>，总和 <span class="hljs-subst">{full.<span class="hljs-built_in">sum</span>():g}</span>&quot;</span>)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    main()
+
+</code></pre>
+</details></section><section class="entry" id="09_18_compression.py" data-ch="9"><small>09_18_compression.py</small><h3>DeepSeek-V4 压缩项的可见性。标量教学模型，无需权重或 GPU。</h3><div class="tags"><a href="09-18-compression.html"><small>09.18</small>DeepSeek-V4 压缩注意力：第十个词能读哪份摘要？</a></div><pre><code>python3 examples/09_18_compression.py</code></pre><a class="download" href="examples/09_18_compression.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;DeepSeek-V4 压缩项的可见性。标量教学模型，无需权重或 GPU。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">pool</span>(<span class="hljs-params">values, logits</span>):
+    <span class="hljs-string">&quot;&quot;&quot;沿词元轴做逐通道加权。logits 已含组内位置偏置。&quot;&quot;&quot;</span>
+    weights = np.exp(logits - logits.<span class="hljs-built_in">max</span>(axis=<span class="hljs-number">0</span>))
+    <span class="hljs-keyword">return</span> (values * weights).<span class="hljs-built_in">sum</span>(axis=<span class="hljs-number">0</span>) / weights.<span class="hljs-built_in">sum</span>(axis=<span class="hljs-number">0</span>)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">summaries</span>(<span class="hljs-params">x, stride, overlap</span>):
+    <span class="hljs-string">&quot;&quot;&quot;只生成完整的组。两套投影均取恒等映射，门分数相同。&quot;&quot;&quot;</span>
+    width = <span class="hljs-number">2</span> * stride <span class="hljs-keyword">if</span> overlap <span class="hljs-keyword">else</span> stride
+    result = []
+    <span class="hljs-keyword">for</span> end <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(stride, <span class="hljs-built_in">len</span>(x) + <span class="hljs-number">1</span>, stride):
+        part = x[<span class="hljs-built_in">max</span>(<span class="hljs-number">0</span>, end - width):end]
+        result.append(pool(part, np.zeros_like(part)))
+    <span class="hljs-keyword">return</span> np.array(result)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">stream_means</span>(<span class="hljs-params">chunks, stride, overlap</span>):
+    <span class="hljs-string">&quot;&quot;&quot;分段输入。原始值只保留未完成部分，以及重叠所需的前一组。&quot;&quot;&quot;</span>
+    previous = pending = np.empty(<span class="hljs-number">0</span>)
+    result = []
+    <span class="hljs-keyword">for</span> chunk <span class="hljs-keyword">in</span> chunks:
+        pending = np.concatenate((pending, chunk))
+        <span class="hljs-keyword">while</span> <span class="hljs-built_in">len</span>(pending) &gt;= stride:
+            current, pending = pending[:stride], pending[stride:]
+            result.append(np.concatenate((previous, current)).mean())
+            <span class="hljs-keyword">if</span> overlap:
+                previous = current.copy()
+        pending = pending.copy()
+    <span class="hljs-keyword">return</span> np.array(result)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">select</span>(<span class="hljs-params">scores, count, stride, budget</span>):
+    <span class="hljs-string">&quot;&quot;&quot;count 包含当前词元。只给完整组排位，返回从 1 开始的组号。&quot;&quot;&quot;</span>
+    available = scores[:count // stride]
+    <span class="hljs-keyword">return</span> np.argsort(-available, kind=<span class="hljs-string">&quot;stable&quot;</span>)[:budget] + <span class="hljs-number">1</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">ledger</span>(<span class="hljs-params">length, window, stride, budget=<span class="hljs-literal">None</span></span>):
+    <span class="hljs-string">&quot;&quot;&quot;单层、单序列。只算逻辑条数，不计补齐、流水缓冲或物理访存。&quot;&quot;&quot;</span>
+    stored = length // stride
+    read = stored <span class="hljs-keyword">if</span> budget <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">else</span> <span class="hljs-built_in">min</span>(stored, budget)
+    <span class="hljs-keyword">return</span> stored, <span class="hljs-built_in">min</span>(window, length) + read
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    <span class="hljs-comment"># 两个通道分别偏向两个词元。同加 1000 不改变结果。</span>
+    logits = np.log([[<span class="hljs-number">1.</span>, <span class="hljs-number">3.</span>], [<span class="hljs-number">3.</span>, <span class="hljs-number">1.</span>]]) + <span class="hljs-number">1000</span>
+    <span class="hljs-keyword">with</span> np.errstate(over=<span class="hljs-string">&quot;raise&quot;</span>):
+        mixed = pool(np.array([[<span class="hljs-number">2.</span>, <span class="hljs-number">2.</span>], [<span class="hljs-number">8.</span>, <span class="hljs-number">8.</span>]]), logits)
+    np.testing.assert_allclose(mixed, [<span class="hljs-number">6.5</span>, <span class="hljs-number">3.5</span>])
+
+    x = np.array([<span class="hljs-number">2.</span>] * <span class="hljs-number">4</span> + [<span class="hljs-number">8.</span>] * <span class="hljs-number">4</span> + [<span class="hljs-number">10.</span>] * <span class="hljs-number">4</span>)
+    csa = summaries(x, <span class="hljs-number">4</span>, overlap=<span class="hljs-literal">True</span>)
+    hca = summaries(x, <span class="hljs-number">8</span>, overlap=<span class="hljs-literal">False</span>)
+    np.testing.assert_equal(csa, [<span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">9</span>])
+    np.testing.assert_equal(hca, [<span class="hljs-number">5</span>])
+    <span class="hljs-comment"># 在每个可能的位置切一次，再试跨过两个组边界和逐词解码。</span>
+    cut_plans = [[i] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(x))]
+    cut_plans.extend([[<span class="hljs-number">6</span>, <span class="hljs-number">10</span>], <span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(x)))])
+    <span class="hljs-keyword">for</span> cuts <span class="hljs-keyword">in</span> cut_plans:
+        chunks = np.split(x, cuts)
+        np.testing.assert_equal(stream_means(chunks, <span class="hljs-number">4</span>, <span class="hljs-literal">True</span>), csa)
+        np.testing.assert_equal(stream_means(chunks, <span class="hljs-number">8</span>, <span class="hljs-literal">False</span>), hca)
+    <span class="hljs-comment"># 教学用单头索引分数取 ReLU(摘要)，不模拟实际的索引器投影。</span>
+    scores = np.maximum(csa, <span class="hljs-number">0</span>)
+    <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(x) + <span class="hljs-number">1</span>):
+        <span class="hljs-comment"># 一次处理整段再按查询遮挡，应与只处理此前缀得到相同的可见项。</span>
+        prefix = summaries(x[:t], <span class="hljs-number">4</span>, overlap=<span class="hljs-literal">True</span>)
+        np.testing.assert_equal(csa[:t // <span class="hljs-number">4</span>], prefix)
+        np.testing.assert_equal(hca[:t // <span class="hljs-number">8</span>], summaries(x[:t], <span class="hljs-number">8</span>, overlap=<span class="hljs-literal">False</span>))
+        <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> (<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>):
+            chosen = select(scores, t, <span class="hljs-number">4</span>, k)
+            np.testing.assert_equal(chosen, select(np.maximum(prefix, <span class="hljs-number">0</span>), t, <span class="hljs-number">4</span>, k))
+            <span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(chosen) == <span class="hljs-built_in">min</span>(k, t // <span class="hljs-number">4</span>)
+            <span class="hljs-keyword">assert</span> np.<span class="hljs-built_in">all</span>(chosen * <span class="hljs-number">4</span> &lt;= t)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;12 个前缀 × 3 种预算全部通过。CSA 摘要&quot;</span>, csa, <span class="hljs-string">&quot;HCA 摘要&quot;</span>, hca)
+
+    <span class="hljs-comment"># 反例：即便最后剔除了越界组，先排位再过滤也会让未来改变候选集。</span>
+    t = <span class="hljs-number">10</span>
+    changed = x.copy()
+    changed[t:] = -<span class="hljs-number">26</span>
+    <span class="hljs-keyword">for</span> seq, expected_wrong <span class="hljs-keyword">in</span> [(x, []), (changed, [<span class="hljs-number">2</span>])]:
+        scores = np.maximum(summaries(seq, <span class="hljs-number">4</span>, overlap=<span class="hljs-literal">True</span>), <span class="hljs-number">0</span>)
+        correct = select(scores, t, <span class="hljs-number">4</span>, <span class="hljs-number">1</span>)
+        best = np.argmax(scores) + <span class="hljs-number">1</span>
+        wrong = [<span class="hljs-built_in">int</span>(best)] <span class="hljs-keyword">if</span> best * <span class="hljs-number">4</span> &lt;= t <span class="hljs-keyword">else</span> []
+        np.testing.assert_equal(correct, [<span class="hljs-number">2</span>])
+        <span class="hljs-keyword">assert</span> wrong == expected_wrong
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;位置 11、12 的值为 <span class="hljs-subst">{seq[-<span class="hljs-number">1</span>]:g}</span>，分数 <span class="hljs-subst">{scores}</span>，先遮挡 <span class="hljs-subst">{correct}</span>，后过滤 <span class="hljs-subst">{wrong}</span>&quot;</span>)
+
+    <span class="hljs-keyword">for</span> name, stride, budget, expected <span class="hljs-keyword">in</span> [
+        (<span class="hljs-string">&quot;CSA&quot;</span>, <span class="hljs-number">4</span>, <span class="hljs-number">512</span>, (<span class="hljs-number">262144</span>, <span class="hljs-number">640</span>)),
+        (<span class="hljs-string">&quot;HCA&quot;</span>, <span class="hljs-number">128</span>, <span class="hljs-literal">None</span>, (<span class="hljs-number">8192</span>, <span class="hljs-number">8320</span>)),
+    ]:
+        stored, read = ledger(<span class="hljs-number">2</span>**<span class="hljs-number">20</span>, <span class="hljs-number">128</span>, stride, budget)
+        <span class="hljs-keyword">assert</span> (stored, read) == expected
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{name}</span> 长程主缓存 <span class="hljs-subst">{stored}</span> 条，含局部窗口可读 <span class="hljs-subst">{read}</span> 条，&quot;</span>
+              <span class="hljs-string">f&quot;按 584 字节/条计算长程主缓存 <span class="hljs-subst">{stored * <span class="hljs-number">584</span> / <span class="hljs-number">2</span>**<span class="hljs-number">20</span>:g}</span> MiB&quot;</span>)
+
+</code></pre>
+</details></section><section class="entry" id="09_19_dflash.py" data-ch="9"><small>09_19_dflash.py</small><h3>DFlash 的前缀验收与 DFlash 2 的条件草稿概率，用小词表穷举。</h3><div class="tags"><a href="09-19-dflash.html"><small>09.19</small>DFlash 和 DFlash 2：一块并行猜，为什么只能从头收？</a></div><pre><code>python3 examples/09_19_dflash.py</code></pre><a class="download" href="examples/09_19_dflash.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;DFlash 的前缀验收与 DFlash 2 的条件草稿概率，用小词表穷举。&quot;&quot;&quot;</span>
+
+<span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> product
+
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">target</span>(<span class="hljs-params">prefix</span>):
+    <span class="hljs-comment"># 一字一个词元。对错误前缀也定义预测，模拟因果前向的每一行。</span>
+    <span class="hljs-keyword">return</span> {<span class="hljs-string">&quot;我&quot;</span>: <span class="hljs-string">&quot;爱&quot;</span>, <span class="hljs-string">&quot;我爱&quot;</span>: <span class="hljs-string">&quot;绿&quot;</span>, <span class="hljs-string">&quot;我爱红&quot;</span>: <span class="hljs-string">&quot;茶&quot;</span>, <span class="hljs-string">&quot;我爱绿&quot;</span>: <span class="hljs-string">&quot;豆&quot;</span>}.get(prefix, <span class="hljs-string">&quot;。&quot;</span>)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">verify</span>(<span class="hljs-params">prefix, draft, remaining</span>):
+    <span class="hljs-string">&quot;&quot;&quot;prefix 包含已确定的锚点。返回本轮新增词和下一轮开始前的缓存内容。&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">assert</span> remaining &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> prefix
+    <span class="hljs-comment"># 在真实系统中，这些预测来自同一次目标模型前向。</span>
+    predictions = [target(prefix + draft[:i]) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(draft) + <span class="hljs-number">1</span>)]
+    matches = np.equal(<span class="hljs-built_in">list</span>(draft), predictions[:-<span class="hljs-number">1</span>])
+    accepted = <span class="hljs-built_in">int</span>(np.cumprod(matches).<span class="hljs-built_in">sum</span>())
+    new = (draft[:accepted] + predictions[accepted])[:remaining]
+    <span class="hljs-keyword">if</span> <span class="hljs-string">&quot;。&quot;</span> <span class="hljs-keyword">in</span> new:
+        new = new[:new.index(<span class="hljs-string">&quot;。&quot;</span>) + <span class="hljs-number">1</span>]
+    <span class="hljs-comment"># 锚点已经送入目标模型，最末一个新词仍待送入。</span>
+    cached = (prefix + draft)[:<span class="hljs-built_in">len</span>(prefix) + <span class="hljs-built_in">len</span>(new) - <span class="hljs-number">1</span>]
+    <span class="hljs-keyword">return</span> new, cached
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">check_prefix</span>():
+    new, cached = verify(<span class="hljs-string">&quot;我&quot;</span>, <span class="hljs-string">&quot;爱红茶&quot;</span>, <span class="hljs-number">4</span>)
+    <span class="hljs-keyword">assert</span> (new, cached) == (<span class="hljs-string">&quot;爱绿&quot;</span>, <span class="hljs-string">&quot;我爱&quot;</span>)
+    <span class="hljs-keyword">assert</span> target(cached + new[-<span class="hljs-number">1</span>]) == <span class="hljs-string">&quot;豆&quot;</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;草稿=爱红茶  新增=<span class="hljs-subst">{new}</span>  缓存=<span class="hljs-subst">{cached}</span>  下一词=<span class="hljs-subst">{target(cached + new[-<span class="hljs-number">1</span>])}</span>&quot;</span>)
+
+    <span class="hljs-comment"># 包括首词失配、全中、块内停止、预算在块内用尽。</span>
+    trials = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> block <span class="hljs-keyword">in</span> product(<span class="hljs-string">&quot;爱红绿茶豆。&quot;</span>, repeat=<span class="hljs-number">3</span>):
+        <span class="hljs-keyword">for</span> budget <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>):
+            confirmed = <span class="hljs-string">&quot;我&quot;</span>
+            <span class="hljs-keyword">while</span> <span class="hljs-built_in">len</span>(confirmed) - <span class="hljs-number">1</span> &lt; budget <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> confirmed.endswith(<span class="hljs-string">&quot;。&quot;</span>):
+                left = budget - (<span class="hljs-built_in">len</span>(confirmed) - <span class="hljs-number">1</span>)
+                new, cached = verify(confirmed, <span class="hljs-string">&quot;&quot;</span>.join(block), left)
+                confirmed += new
+                <span class="hljs-keyword">assert</span> cached == confirmed[:-<span class="hljs-number">1</span>]
+            <span class="hljs-keyword">assert</span> confirmed == <span class="hljs-string">&quot;我爱绿豆。&quot;</span>[:budget + <span class="hljs-number">1</span>]
+            trials += <span class="hljs-number">1</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;贪心输出与缓存核对 <span class="hljs-subst">{trials}</span> 组通过&quot;</span>)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">exact_step</span>(<span class="hljs-params">p, actual, reported</span>):
+    <span class="hljs-string">&quot;&quot;&quot;枚举各候选的接受与拒绝质量。故意允许传入错误的验收分布。&quot;&quot;&quot;</span>
+    <span class="hljs-comment"># 没有提案概率的词不参与除法，但仍可由正残差补回。</span>
+    <span class="hljs-keyword">assert</span> np.<span class="hljs-built_in">all</span>(reported[actual &gt; <span class="hljs-number">0</span>] &gt; <span class="hljs-number">0</span>)
+    ratio = np.divide(p, reported, out=np.zeros_like(p), where=reported &gt; <span class="hljs-number">0</span>)
+    retained = actual * np.minimum(<span class="hljs-number">1</span>, ratio)
+    residual = np.maximum(p - reported, <span class="hljs-number">0</span>)
+    rejected = (actual - retained).<span class="hljs-built_in">sum</span>()
+    result = retained.copy()
+    <span class="hljs-keyword">if</span> rejected &gt; <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">assert</span> residual.<span class="hljs-built_in">sum</span>() &gt; <span class="hljs-number">0</span>
+        result += rejected * residual / residual.<span class="hljs-built_in">sum</span>()
+    np.testing.assert_allclose(result.<span class="hljs-built_in">sum</span>(), <span class="hljs-number">1.0</span>)
+    <span class="hljs-keyword">return</span> result, retained.<span class="hljs-built_in">sum</span>()
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">check_sampling</span>():
+    <span class="hljs-comment"># 第一词红、绿各占一半，且提案与目标相同。第二词顺序为茶、豆、水。</span>
+    p = np.array([[<span class="hljs-number">0.7</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.1</span>], [<span class="hljs-number">0.2</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.1</span>]])
+    <span class="hljs-comment"># 模拟秩一选择器。先筛选，按前词修正，再在两名候选内部归一化。</span>
+    base = np.array([<span class="hljs-number">0.0</span>, <span class="hljs-number">0.0</span>, -<span class="hljs-number">1.0</span>])
+    candidates = np.argsort(-base)[:<span class="hljs-number">2</span>]
+    prev = np.array([<span class="hljs-number">1.0</span>, -<span class="hljs-number">1.0</span>])
+    following = np.array([<span class="hljs-number">1.0</span>, -<span class="hljs-number">1.0</span>, <span class="hljs-number">0.0</span>])
+    scores = base[candidates] + np.outer(prev * np.log(<span class="hljs-number">3</span>), following[candidates])
+    weights = np.exp(scores - scores.<span class="hljs-built_in">max</span>(axis=<span class="hljs-number">1</span>, keepdims=<span class="hljs-literal">True</span>))
+    conditional = np.zeros_like(p)
+    conditional[:, candidates] = weights / weights.<span class="hljs-built_in">sum</span>(axis=<span class="hljs-number">1</span>, keepdims=<span class="hljs-literal">True</span>)
+    np.testing.assert_allclose(conditional, [[<span class="hljs-number">0.9</span>, <span class="hljs-number">0.1</span>, <span class="hljs-number">0</span>], [<span class="hljs-number">0.1</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">0</span>]])
+    marginal = conditional.mean(axis=<span class="hljs-number">0</span>)
+    <span class="hljs-keyword">for</span> first, row, q <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(<span class="hljs-string">&quot;红绿&quot;</span>, p, conditional):
+        independent, a = exact_step(row, marginal, marginal)
+        correct, b = exact_step(row, q, q)
+        wrong, c = exact_step(row, q, marginal)
+        np.testing.assert_allclose(independent, row)
+        np.testing.assert_allclose(correct, row)
+        np.testing.assert_allclose([a, b, c], [<span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.94</span>])
+        tv = np.<span class="hljs-built_in">abs</span>(wrong - row).<span class="hljs-built_in">sum</span>() / <span class="hljs-number">2</span>
+        np.testing.assert_allclose(tv, <span class="hljs-number">0.24</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{first}</span>后  正确=<span class="hljs-subst">{correct}</span>  错用边缘分布=<span class="hljs-subst">{wrong}</span>  总变差=<span class="hljs-subst">{tv:<span class="hljs-number">.2</span>f}</span>&quot;</span>)
+        <span class="hljs-comment"># 有两个草稿位，第一位总是接受。耗时是假设值，单位为毫秒。</span>
+        independent_time, conditional_time = <span class="hljs-number">2.4</span> / (<span class="hljs-number">2</span> + a), <span class="hljs-number">2.6</span> / (<span class="hljs-number">2</span> + b)
+        <span class="hljs-keyword">assert</span> a &lt; b <span class="hljs-keyword">and</span> independent_time &lt; conditional_time
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;独立与条件提案：平均新增 <span class="hljs-subst">{<span class="hljs-number">2</span>+a:<span class="hljs-number">.2</span>f}</span> / <span class="hljs-subst">{<span class="hljs-number">2</span>+b:<span class="hljs-number">.2</span>f}</span>，&quot;</span>
+              <span class="hljs-string">f&quot;每词 <span class="hljs-subst">{independent_time:<span class="hljs-number">.3</span>f}</span> / <span class="hljs-subst">{conditional_time:<span class="hljs-number">.3</span>f}</span> 毫秒&quot;</span>)
+    equal, rate = exact_step(marginal, marginal, marginal)
+    np.testing.assert_allclose(rate, <span class="hljs-number">1</span>)
+    np.testing.assert_allclose(equal, marginal)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    check_prefix()
+    check_sampling()
+
+</code></pre>
+</details></section><section class="entry" id="09_20_parl.py" data-ch="9"><small>09_20_parl.py</small><h3>复算 Kimi K2.5 表 4、表 6，再用合成任务比较关键步、总步和有限并发耗时。</h3><div class="tags"><a href="09-20-parl.html"><small>09.20</small>Kimi K2.5 的 PARL：多派一组，为什么反而交得更晚？</a></div><pre><code>python3 examples/09_20_parl.py</code></pre><a class="download" href="examples/09_20_parl.py" download>下载 .py ↓</a><details><summary>查看源代码</summary><pre><code class="language-python"><span class="hljs-string">&quot;&quot;&quot;复算 Kimi K2.5 表 4、表 6，再用合成任务比较关键步、总步和有限并发耗时。&quot;&quot;&quot;</span>
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">report_scores</span>():
+    <span class="hljs-comment"># 第 5 节，单位均为 0 至 100 的表内分数。输入只用原表显示的精度。</span>
+    single = np.array([<span class="hljs-number">60.6</span>, <span class="hljs-number">72.7</span>, <span class="hljs-number">41.6</span>])
+    swarm = np.array([<span class="hljs-number">78.4</span>, <span class="hljs-number">79.0</span>, <span class="hljs-number">58.3</span>])
+    gain = swarm - single
+    np.testing.assert_allclose(gain, [<span class="hljs-number">17.8</span>, <span class="hljs-number">6.3</span>, <span class="hljs-number">16.7</span>])
+    <span class="hljs-keyword">for</span> name, delta, base <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>((<span class="hljs-string">&quot;BrowseComp&quot;</span>, <span class="hljs-string">&quot;WideSearch&quot;</span>, <span class="hljs-string">&quot;In-house&quot;</span>), gain, single):
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{name}</span>: 增加 <span class="hljs-subst">{delta:<span class="hljs-number">.1</span>f}</span> 分，相对提升 <span class="hljs-subst">{delta / base:<span class="hljs-number">.1</span>%}</span>&quot;</span>)
+    discard_all = <span class="hljs-number">74.9</span>
+    <span class="hljs-keyword">assert</span> np.isclose(swarm[<span class="hljs-number">0</span>] - discard_all, <span class="hljs-number">3.5</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;BrowseComp 改用 Discard-all 对照，增加 <span class="hljs-subst">{swarm[<span class="hljs-number">0</span>] - discard_all:<span class="hljs-number">.1</span>f}</span> 分&quot;</span>)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">replay</span>(<span class="hljs-params">stages, slots</span>):
+    <span class="hljs-string">&quot;&quot;&quot;每个阶段先走主智能体的步数，再按给定顺序将子任务派到最早空闲的名额。&quot;&quot;&quot;</span>
+    critical = work = elapsed = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> main, branches <span class="hljs-keyword">in</span> stages:
+        critical += main + <span class="hljs-built_in">max</span>(branches, default=<span class="hljs-number">0</span>)
+        work += main + <span class="hljs-built_in">sum</span>(branches)
+        <span class="hljs-comment"># 所有分支结束后才进下一阶段。每步等时，忽略通信，不抢占。</span>
+        free_at = [<span class="hljs-number">0</span>] * slots
+        <span class="hljs-keyword">for</span> length <span class="hljs-keyword">in</span> branches:
+            slot = free_at.index(<span class="hljs-built_in">min</span>(free_at))
+            free_at[slot] += length
+        elapsed += main + <span class="hljs-built_in">max</span>(free_at)
+    <span class="hljs-keyword">return</span> critical, work, elapsed
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">shop_plan</span>(<span class="hljs-params">groups</span>):
+    <span class="hljs-comment"># 主智能体派工和汇总各 1 步，每组读口径 1 步，每店查询 1 步。</span>
+    <span class="hljs-keyword">assert</span> <span class="hljs-built_in">sum</span>(groups) == <span class="hljs-number">12</span> <span class="hljs-keyword">and</span> <span class="hljs-built_in">min</span>(groups) &gt; <span class="hljs-number">0</span>
+    <span class="hljs-keyword">return</span> [(<span class="hljs-number">1</span>, [<span class="hljs-number">1</span> + n <span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> groups]), (<span class="hljs-number">1</span>, [])]
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">compare_plans</span>():
+    <span class="hljs-keyword">for</span> groups, expected <span class="hljs-keyword">in</span> [
+        ((<span class="hljs-number">8</span>, <span class="hljs-number">4</span>), (<span class="hljs-number">11</span>, <span class="hljs-number">16</span>, <span class="hljs-number">11</span>)),
+        ((<span class="hljs-number">4</span>, <span class="hljs-number">4</span>, <span class="hljs-number">4</span>), (<span class="hljs-number">7</span>, <span class="hljs-number">17</span>, <span class="hljs-number">12</span>)),
+        ((<span class="hljs-number">6</span>, <span class="hljs-number">6</span>), (<span class="hljs-number">9</span>, <span class="hljs-number">16</span>, <span class="hljs-number">9</span>)),
+        ((<span class="hljs-number">3</span>, <span class="hljs-number">3</span>, <span class="hljs-number">3</span>, <span class="hljs-number">3</span>), (<span class="hljs-number">6</span>, <span class="hljs-number">18</span>, <span class="hljs-number">10</span>)),
+    ]:
+        plan = shop_plan(groups)
+        critical, work, elapsed = replay(plan, <span class="hljs-number">2</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{groups}</span>: 关键步 <span class="hljs-subst">{critical}</span>，总步 <span class="hljs-subst">{work}</span>，两个名额耗时 <span class="hljs-subst">{elapsed}</span>&quot;</span>)
+        <span class="hljs-keyword">assert</span> (critical, work, elapsed) == expected
+        <span class="hljs-keyword">assert</span> replay(plan, <span class="hljs-number">1</span>) == (critical, work, work)
+        <span class="hljs-keyword">assert</span> replay(plan, <span class="hljs-built_in">len</span>(groups)) == (critical, work, critical)
+
+    <span class="hljs-comment"># 两轮派工的最慢分支可以不同。每一轮都必须等齐。</span>
+    <span class="hljs-keyword">assert</span> replay([(<span class="hljs-number">1</span>, [<span class="hljs-number">5</span>, <span class="hljs-number">1</span>]), (<span class="hljs-number">1</span>, [<span class="hljs-number">1</span>, <span class="hljs-number">5</span>])], <span class="hljs-number">2</span>) == (<span class="hljs-number">12</span>, <span class="hljs-number">14</span>, <span class="hljs-number">12</span>)
+    <span class="hljs-comment"># 文末练习。第 1 家店单独多查 4 步，先对半分，再从慢组移走两家。</span>
+    <span class="hljs-keyword">assert</span> replay([(<span class="hljs-number">1</span>, [<span class="hljs-number">11</span>, <span class="hljs-number">7</span>]), (<span class="hljs-number">1</span>, [])], <span class="hljs-number">2</span>) == (<span class="hljs-number">13</span>, <span class="hljs-number">20</span>, <span class="hljs-number">13</span>)
+    <span class="hljs-keyword">assert</span> replay([(<span class="hljs-number">1</span>, [<span class="hljs-number">9</span>, <span class="hljs-number">9</span>]), (<span class="hljs-number">1</span>, [])], <span class="hljs-number">2</span>) == (<span class="hljs-number">11</span>, <span class="hljs-number">20</span>, <span class="hljs-number">11</span>)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">coverage</span>():
+    <span class="hljs-comment"># 子任务全都完成，但协调者可能把同一批店重复派给两组。</span>
+    groups = [<span class="hljs-built_in">set</span>(<span class="hljs-built_in">range</span>(i, i + <span class="hljs-number">4</span>)) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> (<span class="hljs-number">1</span>, <span class="hljs-number">5</span>, <span class="hljs-number">9</span>)]
+    <span class="hljs-keyword">for</span> batches, expected <span class="hljs-keyword">in</span> [(groups, <span class="hljs-number">12</span>), ([groups[<span class="hljs-number">0</span>], groups[<span class="hljs-number">1</span>], groups[<span class="hljs-number">0</span>]], <span class="hljs-number">8</span>)]:
+        requested = <span class="hljs-built_in">sum</span>(<span class="hljs-built_in">map</span>(<span class="hljs-built_in">len</span>, batches))
+        unique = <span class="hljs-built_in">len</span>(<span class="hljs-built_in">set</span>.union(*batches))
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;完成 <span class="hljs-subst">{requested}</span> 条查询，覆盖 <span class="hljs-subst">{unique}</span>/12 家店&quot;</span>)
+        <span class="hljs-keyword">assert</span> requested == <span class="hljs-number">12</span> <span class="hljs-keyword">and</span> unique == expected
+
+    <span class="hljs-comment"># 教学用奖励定义与权重。每行依次是创建奖励、完成率和全局覆盖率。</span>
+    policies = np.array([[<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>], [<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">8</span> / <span class="hljs-number">12</span>]])
+    early = policies @ [<span class="hljs-number">0.2</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">1</span>]
+    late = policies @ [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>]
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;重复派工方案的奖励从 <span class="hljs-subst">{early[<span class="hljs-number">1</span>]:<span class="hljs-number">.3</span>f}</span> 降至 <span class="hljs-subst">{late[<span class="hljs-number">1</span>]:<span class="hljs-number">.3</span>f}</span>&quot;</span>)
+    <span class="hljs-keyword">assert</span> early[<span class="hljs-number">1</span>] &gt; early[<span class="hljs-number">0</span>] <span class="hljs-keyword">and</span> late[<span class="hljs-number">1</span>] &lt; late[<span class="hljs-number">0</span>]
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    report_scores()
+    compare_plans()
+    coverage()
 
 </code></pre>
 </details></section></main>

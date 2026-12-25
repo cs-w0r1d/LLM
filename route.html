@@ -11,7 +11,7 @@
 </div><article class="guide"><div class="kicker">LLM ATLAS　/　route</div><h1>LLM 与 AIinfra 的十二周联学路线</h1><p>LLM 讲模型原理、推导和小实验，AIinfra 侧重系统源码、测量和故障定位。每天约 60 到 90 分钟时，可以选下面的主线。学过相应内容就直接做验收题，卡住再读原理。两库可共用这份<a href="glossary.html">术语与符号表</a>。</p>
 <p>这份计划与 <a href="https://github.com/cs-w0r1d/AIinfra/blob/main/docs/joint.md">AIinfra 联学课表</a>按周对应。两份课表任选一份跟读。这里从模型端提出问题，AIinfra 给出系统端的命令和验收步骤。下文的 AIinfra 链接固定到第六版，便于复核实验和代码行号。</p>
 <h2>第一阶段 · 第 1 到 2 周，建立直觉</h2>
-<p>先浏览 <a href="https://cs-w0r1d.github.io/LLM/figures.html">LLM 的 52 张图</a>和 <a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/pictures.md">AIinfra 的 12 张图</a>。打开网页讲义，选择“只看直觉”。读到公式卡住时，先回到最小的例子。</p>
+<p>先浏览 <a href="https://cs-w0r1d.github.io/LLM/figures.html">LLM 的 56 张图</a>和 <a href="https://github.com/cs-w0r1d/AIinfra/blob/3fdf7eb37f909ed5f811e71cc8e0c7bc570afc12/docs/pictures.md">AIinfra 的 12 张图</a>。打开网页讲义，选择“只看直觉”。读到公式卡住时，先回到最小的例子。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -113,6 +113,12 @@
 </tbody>
 </table></div>
 <p>只有 NumPy 时，第 9 周可改做<a href="examples/05_video.py">时空切块</a>，第 12 周可改做<a href="examples/09_11_mega_moe.py">专家通信模拟</a>。按下面的表格交付一份结论，标明哪些是手算、模拟、公开记录复算或本机实测。</p>
+<h3>选做一次研究复核</h3>
+<ul>
+<li><strong>架构方向</strong>　先在 <a href="09-17-mhc.html">mHC</a> 里关掉子层写回，分别报告跨流总和与差值。再到<a href="09-18-compression.html">压缩注意力</a>，固定前十个词，只改未来两个词，检查可选集合。</li>
+<li><strong>推理方向</strong>　用 <a href="09-19-dflash.html">DFlash</a> 对照实际提交长度和验收率。另用 <a href="06-07-compression.html">FlashMLA 缓存布局</a> 把逻辑条数换成整页分配量。说明还缺哪些实测，才能判断服务延迟。</li>
+<li><strong>智能体方向</strong>　在 <a href="09-20-parl.html">PARL</a> 中重算两种基线下的分数增幅。设计一次相同预算、相同目标分数的对比，同时记录等待时间和总工作量。</li>
+</ul>
 <h3>交付模板</h3>
 <div class="scroll"><table>
 <thead>

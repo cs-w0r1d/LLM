@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">第三份摘要分数最高，为什么不能选？</title>
+  <desc id="desc">第 10 个位置查询，局部窗口读取 7 到 10。摘要 C1 用位置 1 到 4，C2 用 1 到 8，C3 用 5 到 12。C3 未完成，先排除再选 C2。</desc>
+  <defs>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#ffefe3"/>
+      <path d="M-1 1L1 -1M0 12L12 0M11 13L13 11" fill="none" stroke="#f4c7b2" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="720" rx="24" fill="#f3f7fc"/>
+  <g font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+    <rect x="38" y="32" width="8" height="66" rx="4" fill="#007367" stroke="none" stroke-width="2"/>
+    <text x="64" y="51" text-anchor="start" font-size="20" font-weight="700" fill="#244ec7">09.18  /  DeepSeek-V4   ·   CSA</text>
+    <text x="64" y="100" text-anchor="start" font-size="36" font-weight="700" fill="#132d4b">第三份摘要分数最高，为什么不能选？</text>
+    <rect x="36" y="130" width="888" height="438" rx="18" fill="#ffffff" stroke="none" stroke-width="2"/>
+    <text x="60" y="179" text-anchor="start" font-size="22" font-weight="700" fill="#425d78">位置</text>
+    <text x="60" y="242" text-anchor="start" font-size="22" font-weight="700" fill="#425d78">取值</text>
+    <text x="171" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">1</text>
+    <rect x="142" y="199" width="56" height="62" rx="10" fill="#eef3f9" stroke="none" stroke-width="2"/>
+    <text x="170" y="239" text-anchor="middle" font-size="25" font-weight="700" fill="#132d4b">2</text>
+    <text x="233" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">2</text>
+    <rect x="204" y="199" width="56" height="62" rx="10" fill="#eef3f9" stroke="none" stroke-width="2"/>
+    <text x="232" y="239" text-anchor="middle" font-size="25" font-weight="700" fill="#132d4b">2</text>
+    <text x="295" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">3</text>
+    <rect x="266" y="199" width="56" height="62" rx="10" fill="#eef3f9" stroke="none" stroke-width="2"/>
+    <text x="294" y="239" text-anchor="middle" font-size="25" font-weight="700" fill="#132d4b">2</text>
+    <text x="357" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">4</text>
+    <rect x="328" y="199" width="56" height="62" rx="10" fill="#eef3f9" stroke="none" stroke-width="2"/>
+    <text x="356" y="239" text-anchor="middle" font-size="25" font-weight="700" fill="#132d4b">2</text>
+    <text x="419" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">5</text>
+    <rect x="390" y="199" width="56" height="62" rx="10" fill="#eef3f9" stroke="none" stroke-width="2"/>
+    <text x="418" y="239" text-anchor="middle" font-size="25" font-weight="700" fill="#132d4b">8</text>
+    <text x="481" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">6</text>
+    <rect x="452" y="199" width="56" height="62" rx="10" fill="#eef3f9" stroke="none" stroke-width="2"/>
+    <text x="480" y="239" text-anchor="middle" font-size="25" font-weight="700" fill="#132d4b">8</text>
+    <text x="543" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">7</text>
+    <rect x="514" y="199" width="56" height="62" rx="10" fill="#dcf6ef" stroke="none" stroke-width="2"/>
+    <text x="542" y="239" text-anchor="middle" font-size="25" font-weight="700" fill="#007367">8</text>
+    <text x="605" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">8</text>
+    <rect x="576" y="199" width="56" height="62" rx="10" fill="#dcf6ef" stroke="none" stroke-width="2"/>
+    <text x="604" y="239" text-anchor="middle" font-size="25" font-weight="700" fill="#007367">8</text>
+    <text x="667" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">9</text>
+    <rect x="638" y="199" width="56" height="62" rx="10" fill="#dcf6ef" stroke="none" stroke-width="2"/>
+    <text x="666" y="239" text-anchor="middle" font-size="25" font-weight="700" fill="#007367">10</text>
+    <text x="729" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#007367">10</text>
+    <rect x="700" y="199" width="56" height="62" rx="10" fill="#dcf6ef" stroke="none" stroke-width="2"/>
+    <text x="728" y="239" text-anchor="middle" font-size="25" font-weight="700" fill="#007367">10</text>
+    <text x="791" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#ab4021">11</text>
+    <rect x="762" y="199" width="56" height="62" rx="10" fill="url(#hatch)" stroke="none" stroke-width="2"/>
+    <text x="790" y="239" text-anchor="middle" font-size="25" font-weight="700" fill="#ab4021">10</text>
+    <text x="853" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#ab4021">12</text>
+    <rect x="824" y="199" width="56" height="62" rx="10" fill="url(#hatch)" stroke="none" stroke-width="2"/>
+    <text x="852" y="239" text-anchor="middle" font-size="25" font-weight="700" fill="#ab4021">10</text>
+    <path d="M514 276L756 276" fill="none" stroke="#007367" stroke-width="4"/>
+    <text x="635" y="310" text-anchor="middle" font-size="21" font-weight="700" fill="#007367">局部窗口 7–10</text>
+    <text x="824" y="310" text-anchor="middle" font-size="21" font-weight="700" fill="#ab4021">未来</text>
+    <text x="61" y="377" text-anchor="start" font-size="25" font-weight="700" fill="#425d78">C1</text>
+    <rect x="142" y="341" width="242" height="55" rx="12" fill="#eef3f9" stroke="none" stroke-width="2"/>
+    <text x="263" y="377" text-anchor="middle" font-size="22" font-weight="700" fill="#425d78">1–4   ·   得 2 分</text>
+    <text x="61" y="447" text-anchor="start" font-size="25" font-weight="700" fill="#244ec7">C2</text>
+    <rect x="142" y="411" width="490" height="55" rx="12" fill="#244ec7" stroke="none" stroke-width="2"/>
+    <text x="387" y="447" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">1–8   ·   得 5 分，入选</text>
+    <text x="61" y="517" text-anchor="start" font-size="25" font-weight="700" fill="#ab4021">C3</text>
+    <rect x="390" y="481" width="490" height="55" rx="12" fill="#ffede2" stroke="none" stroke-width="2"/>
+    <rect x="762" y="481" width="118" height="55" rx="12" fill="url(#hatch)" stroke="none" stroke-width="2"/>
+    <text x="576" y="517" text-anchor="middle" font-size="22" font-weight="700" fill="#ab4021">5–12   ·   得 9 分，未完成</text>
+    <path d="M759 147L759 548" fill="none" stroke="#ab4021" stroke-width="2.5" stroke-dasharray="7 6"/>
+    <rect x="36" y="594" width="888" height="96" rx="18" fill="#132d4b" stroke="none" stroke-width="2"/>
+    <text x="65" y="635" text-anchor="start" font-size="28" font-weight="700" fill="#ffffff">第 10 个位置只取 4 条原文和 1 条摘要 C2。</text>
+    <text x="65" y="671" text-anchor="start" font-size="21" font-weight="500" fill="#c0e3ff">先把未完成的组排除，再在可见组中排名。到第 12 个位置，C3 才能参选。</text>
+  </g>
+</svg>

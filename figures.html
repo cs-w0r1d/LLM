@@ -5,7 +5,7 @@
 </div></header><main class="wrap"><section class="intro visual-intro"><div class="kicker">ILLUSTRATED GUIDE　/　LLM ATLAS</div>
     <h1>大模型图解</h1><p>从一句话如何续写，到一张图怎样生成。点开图片放大，试着回答图下的问题。</p>
     <a class="pdf" href="LLM-Atlas.pdf" download>下载图解手册 PDF　↓</a></section>
-    <div class="topics"><button data-topic="all" aria-pressed="true">全部 52</button><button data-topic="0" aria-pressed="false">入门</button><button data-topic="1" aria-pressed="false">数学</button><button data-topic="2" aria-pressed="false">架构</button><button data-topic="3" aria-pressed="false">训练</button><button data-topic="4" aria-pressed="false">多模态</button><button data-topic="5" aria-pressed="false">生成</button><button data-topic="6" aria-pressed="false">系统</button><button data-topic="7" aria-pressed="false">应用</button><button data-topic="8" aria-pressed="false">精读</button></div>
+    <div class="topics"><button data-topic="all" aria-pressed="true">全部 56</button><button data-topic="0" aria-pressed="false">入门</button><button data-topic="1" aria-pressed="false">数学</button><button data-topic="2" aria-pressed="false">架构</button><button data-topic="3" aria-pressed="false">训练</button><button data-topic="4" aria-pressed="false">多模态</button><button data-topic="5" aria-pressed="false">生成</button><button data-topic="6" aria-pressed="false">系统</button><button data-topic="7" aria-pressed="false">应用</button><button data-topic="8" aria-pressed="false">精读</button></div>
     <div class="picture-grid"><section id="fig-training-stages" class="picture-card" data-group="0">
     <div class="kicker">FIG. 01　/　从一句话开始</div>
     <h2>模型怎样学会回答？</h2>
@@ -370,6 +370,34 @@
     <p>重建时输入来自真实图像，生成时输入带有模型误差。让解码器适应一些扰动，可能有利于生成质量。</p><div class="ponder"><b>想一想</b>　比较生成和重建的指标，哪个变好，哪个变差？
       <details class="solution"><summary>参考答案</summary><div>两项指标都是越低越好。生成的 gFID 从 4.81 降到 4.28，表现改善。重建的 rFID 从 0.49 升到 0.57，表现变差。</div></details></div>
     <div class="more"><a class="lesson" href="09-10-rae.html#img-rae-paths">阅读讲义　09.10 →</a><a href="figures/rae-paths.svg" download>原图 ↓</a></div>
+    </section><section id="fig-mhc" class="picture-card" data-group="8">
+    <div class="kicker">FIG. 53　/　读懂论文里的图</div>
+    <h2>mHC 怎样分配两份旧笔记？</h2>
+    <a class="enlarge" href="figures/mhc.svg" aria-label="放大查看：mHC 怎样分配两份旧笔记？"><img loading="lazy" alt="输入为 8 和 0。只约束列和，两份输出都取第一路的四分之三，得到 6 和 6。行列都平衡时，得到 6 和 2。" src="figures/mhc.svg"></a>
+    <p>从上往下读一列，看到一份输出的来源。横着读一行，看到一份输入被用了多少次。这里只看残差混合，暂时关掉子层写回。</p><div class="ponder"><b>想一想</b>　乙中两份输出都改为各取一半，会怎样？
+      <details class="solution"><summary>参考答案</summary><div>两路都变成 4。和仍是 8，原来两路之间的差异消失了。</div></details></div>
+    <div class="more"><a class="lesson" href="09-17-mhc.html#img-mhc">阅读讲义　09.17 →</a><a href="figures/mhc.svg" download>原图 ↓</a></div>
+    </section><section id="fig-compression" class="picture-card" data-group="8">
+    <div class="kicker">FIG. 54　/　读懂论文里的图</div>
+    <h2>压缩注意力何时能读下一份摘要？</h2>
+    <a class="enlarge" href="figures/compression.svg" aria-label="放大查看：压缩注意力何时能读下一份摘要？"><img loading="lazy" alt="第十个词元逐个读取第七至第十个词元，在已完成的两份摘要里选第二份。第三份用到了未来两个词元，得分再高也不可选" src="figures/compression.svg"></a>
+    <p>在第 10 个位置做查询，第三份摘要还差两条才写完。先排除它，再从写完的摘要里挑一份。即使本次没入选，摘要仍可留给以后查用。</p><div class="ponder"><b>想一想</b>　第 11 个位置允许取三份摘要，实际能取几份？
+      <details class="solution"><summary>参考答案</summary><div>两份。C3 要等到位置 12 才完成。扩大名额只能改变可见集合里的选择。</div></details></div>
+    <div class="more"><a class="lesson" href="09-18-compression.html#img-compression">阅读讲义　09.18 →</a><a href="figures/compression.svg" download>原图 ↓</a></div>
+    </section><section id="fig-dflash" class="picture-card" data-group="8">
+    <div class="kicker">FIG. 55　/　读懂论文里的图</div>
+    <h2>DFlash 怎样验收一整块草稿？</h2>
+    <a class="enlarge" href="figures/dflash.svg" aria-label="放大查看：DFlash 怎样验收一整块草稿？"><img loading="lazy" alt="锚点我之后，草稿爱红茶与三行预测爱绿茶逐位对照，只新增爱和绿，下一轮读入绿后预测豆" src="figures/dflash.svg"></a>
+    <p>每列的目标预测都依赖上一行写出的前缀。第一次出错后，后面的前缀已经变了。并行验证可以一次算出许多预测，验收仍要从左到右。</p><div class="ponder"><b>想一想</b>　三位全部猜对，最多能新增几个词？
+      <details class="solution"><summary>参考答案</summary><div>若没有提前结束且预算充足，三个草稿再加上目标模型给的一个额外词，共四个。</div></details></div>
+    <div class="more"><a class="lesson" href="09-19-dflash.html#img-dflash">阅读讲义　09.19 →</a><a href="figures/dflash.svg" download>原图 ↓</a></div>
+    </section><section id="fig-parl" class="picture-card" data-group="8">
+    <div class="kicker">FIG. 56　/　读懂论文里的图</div>
+    <h2>智能体分工时，谁在等谁？</h2>
+    <a class="enlarge" href="figures/parl.svg" aria-label="放大查看：智能体分工时，谁在等谁？"><img loading="lazy" alt="核价任务分成两组和三组，两个并发名额下第三组要排队，三组反而晚一个时间单位交表" src="figures/parl.svg"></a>
+    <p>看每个名额横向排了多少工作。按最晚结束的名额算等待时间，按所有任务的和算总工作量。图中每一步都假设等时。</p><div class="ponder"><b>想一想</b>　两个名额，改为两组各查 6 家，要多久？
+      <details class="solution"><summary>参考答案</summary><div>派工 1 步，两个组同时读规则并查店，各用 7 步，最后汇总 1 步，共 9 个时间单位。</div></details></div>
+    <div class="more"><a class="lesson" href="09-20-parl.html#img-parl">阅读讲义　09.20 →</a><a href="figures/parl.svg" download>原图 ↓</a></div>
     </section></div></main>
 <footer class="wrap"><b>LLM Atlas</b> · 开放的大模型学习笔记<a href="https://github.com/cs-w0r1d/LLM">GitHub ↗</a></footer>
 <dialog><form method="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input id="query" placeholder="搜索全文、论文或实验，如 RoPE" aria-label="搜索内容"><button>关闭</button></form><section id="results"></section></dialog></body></html>

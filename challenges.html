@@ -44,7 +44,13 @@
           <details><summary>解题提示</summary>只用同一方向上的两次函数值做中心差分。数值导数与解析导数都要保留方向的原长度，再逐项核对。</details></section><section id="drill-09-retention"><small>09-retention</small><h3>辨别论文中的两种相对保留率</h3>
           <a href="09-16-dialog.html">讲义 09.16</a>　<a href="challenges/09_retention_starter.py" download>下载模板 ↓</a>
           <pre><code>python3 challenges/check.py 09-retention</code></pre>
-          <details><summary>解题提示</summary>先把基线为零的任务单列，两个分数使用同一个有效任务集。先求比再平均和先加总再求比对应不同权重。</details></section></div><p>从 12 道题中挑一道，每题补全约 10 到 25 行核心逻辑。练习使用 Python 3.10 及以上版本和 NumPy，只需 CPU。每个文件都写明了输入形状、输出约定和异常处理要求。</p>
+          <details><summary>解题提示</summary>先把基线为零的任务单列，两个分数使用同一个有效任务集。先求比再平均和先加总再求比对应不同权重。</details></section><section id="drill-09-causal"><small>09-causal</small><h3>在已完成的压缩项里选 Top-k</h3>
+          <a href="09-18-compression.html">讲义 09.18</a>　<a href="challenges/09_causal_starter.py" download>下载模板 ↓</a>
+          <pre><code>python3 challenges/check.py 09-causal</code></pre>
+          <details><summary>解题提示</summary>第 j 组在累计读完 j × stride 个有效词元时才可参与。逐行先截取完整组，再做稳定降序排序，空位保留 −1。</details></section><section id="drill-09-verify"><small>09-verify</small><h3>验收连续草稿并回退目标缓存</h3>
+          <a href="09-19-dflash.html">讲义 09.19</a>　<a href="challenges/09_verify_starter.py" download>下载模板 ↓</a>
+          <pre><code>python3 challenges/check.py 09-verify</code></pre>
+          <details><summary>解题提示</summary>从左到右找到第一处失配，目标模型在该位置给出纠正词。先按预算和结束符截短，再把最后一个已确定的词留作锚点。</details></section></div><p>从 14 道题中挑一道，每题补全约 10 到 25 行核心逻辑。练习使用 Python 3.10 及以上版本和 NumPy，只需 CPU。每个文件都写明了输入形状、输出约定和异常处理要求。</p>
 <h2>开始第一题</h2>
 <p>在仓库根目录安装依赖、查看目录、运行一次尚未填写的 BPE 练习。Windows 用户可把下面的 <code>python3</code> 换成 <code>python -X utf8</code>，保证把中文提示重定向到文件时也使用 UTF-8。</p>
 <pre><code class="language-bash">python3 -m pip install -r requirements.txt
@@ -140,6 +146,18 @@ python3 challenges/check.py 02-bpe --reference
 <td><a href="challenges/09_retention_starter.py">辨别论文中的两种相对保留率</a></td>
 <td>两个分母不一样大的任务，先求比再平均会改变结论吗？</td>
 <td><a href="09-16-dialog.html">09-16</a></td>
+</tr>
+<tr>
+<td><code>09-causal</code></td>
+<td><a href="challenges/09_causal_starter.py">在已完成的压缩项里选 Top-k</a></td>
+<td>排完名再删去未来项，合法结果会变吗？</td>
+<td><a href="09-18-compression.html">09-18</a></td>
+</tr>
+<tr>
+<td><code>09-verify</code></td>
+<td><a href="challenges/09_verify_starter.py">验收连续草稿并回退目标缓存</a></td>
+<td>纠正词已经显示，应该进本轮保留的缓存吗？</td>
+<td><a href="09-19-dflash.html">09-19</a></td>
 </tr>
 </tbody>
 </table></div>

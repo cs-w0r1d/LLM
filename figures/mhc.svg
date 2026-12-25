@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">每列都凑满一份，为什么总量还是变了？</title>
+  <desc id="desc">两路旧状态为 8 和 0。两列都取第一路的 75% 会得到 6 和 6。第二列改取 25% 后，行列和都为 1，得到 6 和 2。这里只混合旧状态。</desc>
+  <defs>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#ffefe3"/>
+      <path d="M-1 1L1 -1M0 12L12 0M11 13L13 11" fill="none" stroke="#f4c7b2" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="720" rx="24" fill="#f3f7fc"/>
+  <g font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+    <rect x="38" y="32" width="8" height="66" rx="4" fill="#007367" stroke="none" stroke-width="2"/>
+    <text x="64" y="51" text-anchor="start" font-size="20" font-weight="700" fill="#244ec7">09.17  /  mHC   ·   残差流</text>
+    <text x="64" y="100" text-anchor="start" font-size="36" font-weight="700" fill="#132d4b">每列都凑满一份，为什么总量还是变了？</text>
+    <rect x="36" y="132" width="432" height="440" rx="18" fill="#ffffff" stroke="none" stroke-width="2"/>
+    <text x="60" y="177" text-anchor="start" font-size="27" font-weight="700" fill="#ab4021">甲   只检查每一列</text>
+    <text x="100" y="225" text-anchor="middle" font-size="20" font-weight="700" fill="#425d78">输入</text>
+    <text x="209" y="225" text-anchor="middle" font-size="20" font-weight="700" fill="#425d78">输出 1</text>
+    <text x="314" y="225" text-anchor="middle" font-size="20" font-weight="700" fill="#425d78">输出 2</text>
+    <text x="415" y="225" text-anchor="middle" font-size="20" font-weight="700" fill="#425d78">行和</text>
+    <rect x="56" y="244" width="88" height="60" rx="10" fill="#eef3f9" stroke="none" stroke-width="2"/>
+    <text x="100" y="284.44" text-anchor="middle" font-size="29" font-weight="700" fill="#132d4b">8</text>
+    <rect x="161" y="244" width="96" height="60" rx="10" fill="#244ec7" stroke="none" stroke-width="2"/>
+    <text x="209" y="283.36" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">75%</text>
+    <rect x="266" y="244" width="96" height="60" rx="10" fill="#244ec7" stroke="none" stroke-width="2"/>
+    <text x="314" y="283.36" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">75%</text>
+    <text x="415" y="284" text-anchor="middle" font-size="26" font-weight="700" fill="#ab4021">1.5</text>
+    <rect x="56" y="315" width="88" height="60" rx="10" fill="#eef3f9" stroke="none" stroke-width="2"/>
+    <text x="100" y="355.44" text-anchor="middle" font-size="29" font-weight="700" fill="#132d4b">0</text>
+    <rect x="161" y="315" width="96" height="60" rx="10" fill="#e8eeff" stroke="none" stroke-width="2"/>
+    <text x="209" y="354.36" text-anchor="middle" font-size="26" font-weight="700" fill="#244ec7">25%</text>
+    <rect x="266" y="315" width="96" height="60" rx="10" fill="#e8eeff" stroke="none" stroke-width="2"/>
+    <text x="314" y="354.36" text-anchor="middle" font-size="26" font-weight="700" fill="#244ec7">25%</text>
+    <text x="415" y="355" text-anchor="middle" font-size="26" font-weight="700" fill="#ab4021">0.5</text>
+    <path d="M56 392L448 392" fill="none" stroke="#c3d1e0" stroke-width="2"/>
+    <text x="100" y="429" text-anchor="middle" font-size="20" font-weight="700" fill="#425d78">列和</text>
+    <text x="209" y="429" text-anchor="middle" font-size="23" font-weight="700" fill="#425d78">1</text>
+    <text x="314" y="429" text-anchor="middle" font-size="23" font-weight="700" fill="#425d78">1</text>
+    <text x="100" y="484" text-anchor="middle" font-size="20" font-weight="700" fill="#425d78">结果</text>
+    <text x="209" y="486" text-anchor="middle" font-size="32" font-weight="700" fill="#244ec7">6</text>
+    <text x="314" y="486" text-anchor="middle" font-size="32" font-weight="700" fill="#244ec7">6</text>
+    <rect x="58" y="507" width="388" height="46" rx="10" fill="#ffede2" stroke="none" stroke-width="2"/>
+    <text x="252" y="538.64" text-anchor="middle" font-size="24" font-weight="700" fill="#ab4021">总和   6 + 6 = 12</text>
+    <rect x="492" y="132" width="432" height="440" rx="18" fill="#ffffff" stroke="none" stroke-width="2"/>
+    <text x="516" y="177" text-anchor="start" font-size="27" font-weight="700" fill="#007367">乙   行、列都平衡</text>
+    <text x="556" y="225" text-anchor="middle" font-size="20" font-weight="700" fill="#425d78">输入</text>
+    <text x="665" y="225" text-anchor="middle" font-size="20" font-weight="700" fill="#425d78">输出 1</text>
+    <text x="770" y="225" text-anchor="middle" font-size="20" font-weight="700" fill="#425d78">输出 2</text>
+    <text x="871" y="225" text-anchor="middle" font-size="20" font-weight="700" fill="#425d78">行和</text>
+    <rect x="512" y="244" width="88" height="60" rx="10" fill="#eef3f9" stroke="none" stroke-width="2"/>
+    <text x="556" y="284.44" text-anchor="middle" font-size="29" font-weight="700" fill="#132d4b">8</text>
+    <rect x="617" y="244" width="96" height="60" rx="10" fill="#244ec7" stroke="none" stroke-width="2"/>
+    <text x="665" y="283.36" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">75%</text>
+    <rect x="722" y="244" width="96" height="60" rx="10" fill="#e8eeff" stroke="none" stroke-width="2"/>
+    <text x="770" y="283.36" text-anchor="middle" font-size="26" font-weight="700" fill="#244ec7">25%</text>
+    <text x="871" y="284" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">1</text>
+    <rect x="512" y="315" width="88" height="60" rx="10" fill="#eef3f9" stroke="none" stroke-width="2"/>
+    <text x="556" y="355.44" text-anchor="middle" font-size="29" font-weight="700" fill="#132d4b">0</text>
+    <rect x="617" y="315" width="96" height="60" rx="10" fill="#e8eeff" stroke="none" stroke-width="2"/>
+    <text x="665" y="354.36" text-anchor="middle" font-size="26" font-weight="700" fill="#244ec7">25%</text>
+    <rect x="722" y="315" width="96" height="60" rx="10" fill="#244ec7" stroke="none" stroke-width="2"/>
+    <text x="770" y="354.36" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">75%</text>
+    <text x="871" y="355" text-anchor="middle" font-size="26" font-weight="700" fill="#007367">1</text>
+    <path d="M512 392L904 392" fill="none" stroke="#c3d1e0" stroke-width="2"/>
+    <text x="556" y="429" text-anchor="middle" font-size="20" font-weight="700" fill="#425d78">列和</text>
+    <text x="665" y="429" text-anchor="middle" font-size="23" font-weight="700" fill="#425d78">1</text>
+    <text x="770" y="429" text-anchor="middle" font-size="23" font-weight="700" fill="#425d78">1</text>
+    <text x="556" y="484" text-anchor="middle" font-size="20" font-weight="700" fill="#425d78">结果</text>
+    <text x="665" y="486" text-anchor="middle" font-size="32" font-weight="700" fill="#244ec7">6</text>
+    <text x="770" y="486" text-anchor="middle" font-size="32" font-weight="700" fill="#244ec7">2</text>
+    <rect x="514" y="507" width="388" height="46" rx="10" fill="#dcf6ef" stroke="none" stroke-width="2"/>
+    <text x="708" y="538.64" text-anchor="middle" font-size="24" font-weight="700" fill="#007367">总和   6 + 2 = 8</text>
+    <rect x="36" y="594" width="888" height="96" rx="18" fill="#132d4b" stroke="none" stroke-width="2"/>
+    <text x="65" y="635" text-anchor="start" font-size="28" font-weight="700" fill="#ffffff">看列，查每份输出怎么来。看行，查每份输入用几次。</text>
+    <text x="65" y="671" text-anchor="start" font-size="21" font-weight="500" fill="#c0e3ff">乙再混合一次就得到 5 和 3。总和仍是 8，两路差值却从 4 缩到了 2。</text>
+  </g>
+</svg>
